@@ -992,3 +992,51 @@ Findings:
     copies for the table.
 - **Duplicate-grading minor resolved (`ea77114`):** pilot items are now flagged
   `pilot_duplicate` in the blind key, and only full-run copies get `score_for_tables`.
+
+## E5 first full results: S2 on A-dev + H5 (`2394792`; reviewed ~02:15 IST)
+
+**I recomputed everything from the raw `eval_dev/*.jsonl` (200 A-dev worlds, high budget),
+`kl.json` and `probe_collapse.txt`. All of the commit's numbers reproduce exactly.**
+
+| cond | T1 (n 3,310) | T2 (n 1,600) | T2 seen∧differs (n 678) | T4 (n 384) | T4 binding (n 184) |
+|---|---|---|---|---|---|
+| none | 0.759 | 0.783 | 0.637 | 0.031 | 0.022 |
+| correct | **0.965** | **0.965** | **1.000** | 0.477 | **0.060** |
+| wrong | 0.484 | 0.708 | 0.491 | 0.000 | 0.000 |
+| shuffled | 0.522 | 0.726 | 0.529 | 0.016 | 0.016 |
+| B1 (computer alone) | 0.911 | – | – | 0.469 | 0.000 |
+
+### H5 (text fidelity): FAILS for S2, decisively. This is a measured, final result for this checkpoint.
+- `a_kl_no_skill_mean` = **14.03 nats**, top-1 = **0.000**, against a noise floor of 0.00065
+  (bar: ≤ 0.02 and ≥ 0.97). With a readout on every token: 15.65 nats.
+- `probe_collapse.txt`: on "Explain why the sky is blue…" the S2 model greedily emits
+  `" D left left left…"`, and on code `" A A A…"`. With LoRA off it produces normal text.
+- The named cause, answer-only loss leaving every other position unconstrained, is plausible.
+  At r = 16 on all 150 maps with lr 2e-4 (the grid-edge choice, see the sweep note), nothing
+  anchors the LoRA to base behaviour.
+
+### What the dev numbers say (dev, not the pre-registered test verdict)
+1. **The model uses the readout heavily, but as a lookup.** T1 and T2 rise to 0.965, and T2
+   seen∧differs to **1.000**, exactly the argmax/lookup channel (E5-1). B3 (readout-only MLP)
+   was also 1.000 on that subset on dev, so **H3 will tie at ceiling and fail.**
+2. **The task that needs Qwen's own reasoning doesn't improve.** T4-binding is correct 0.060 vs
+   none 0.022 (+3.8 pts, n = 184), far below H1's +15. On all of T4, correct (0.477) ≈ B1
+   (0.469): the model follows the computer's greedy route and ignores the text constraint.
+3. **Wrong and shuffled skills actively hurt** (T1 0.48–0.52 vs none 0.76). That passes H4's
+   direction (the brief: "should hurt or be ignored"), and it confirms that the model obeys
+   whatever is injected. That is the safety point in DESIGN §10: a wrong block silently degrades
+   behaviour, which is why the signed-header check matters.
+
+### What should happen next (my recommendation, per BRIEF §5 "stop after any experiment that fails its pass bar" and §9)
+- **Report to the user before any further training spend.** H5 has failed for S2, and the dev
+  signals point to H1 and H3 failing too.
+- The pre-registered contingency (DESIGN §3/§7) is to switch to **skill-gated LoRA**, which makes
+  H5(a) exact. It doesn't fix (b): with a skill loaded, chat stays collapsed (15.6 nats). It also
+  doesn't touch the T4 or argmax findings.
+- Anything else is a **methods change made after seeing dev data**: adding an LM or KL loss on
+  non-answer tokens, a lower lr, or S1 (P only, Qwen frozen, which is H5-exact by construction).
+  These are legitimate on dev, but they must be reported as a revision, with the original S2
+  failure kept in the results.
+- Running the pre-registered **test** evaluation of S2 as-is would be cheap. It would turn these
+  dev signals into the actual verdict on the core question, as long as the power-gate file is
+  committed first (gate 3).
