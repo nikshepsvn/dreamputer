@@ -227,6 +227,37 @@ default glyphs.
 65,535 would be silently truncated in the skill header. That's unreachable at 800, but the
 firmware should refuse it rather than wrap.
 
+## E6: fused TD-update instruction, modelling stage (`worktree-dp-e6` @ `60c1a35`; reviewed ~20:55 IST)
+
+**Verdict: sound, honest negative result.** It claims 1.08–1.23× token savings against a 10–20×
+target, and recommends not building the circuit. It asks before any circuit work, per BRIEF §9.
+
+### Re-checked
+- **Every table cell reproduces** from `results/e6/td_sweep.json`. I recomputed
+  `unfused.tokens / TDQI.tokens` per seed for all 15 cells (n = 8 each): the medians and min–max
+  match `savings.md` to 3 decimals, e.g. lava 12×8/20 is 1.230 [1.226–1.232].
+- **Bit-identical claim:** 120/120 runs have `identical_to_unfused` for both TDQ and TDQI, and
+  `block_sha256` is equal to unfused. The unfused medians equal `RESULTS.md`'s phase-1 re-run
+  (214,254; 953,834), which checks the toolchain.
+- **No overflow:** `ref_td.py:56` asserts that the TD target fits 16 bits. Semantics are
+  `mod 2^16` exactly as the C int16 store, and bit-identity over 120 runs confirms they agree.
+- Vendor untouched: the op is a `ref.Machine` subclass. I didn't independently verify the vendor
+  tree.
+
+### Findings
+**E6-1 · MINOR · the record cost (10 / 6 tokens) is an assumption, not a measurement.** The
+report says so and brackets it (lean/unit: 1.04–1.30×). Any downstream use, e.g. in the write-up,
+must quote the bracket, not 1.23× alone.
+
+**E6-2 · MINOR · "no TD op of any design can beat it with this software" overreaches slightly.**
+The "free op" bound removes the TD record's tokens but keeps TDQI's operand packing (~4 tok/dream).
+So it bounds this *interface*, not every TD op. The conclusion (the dream loop's RNG, REMU and
+loads dominate) doesn't change.
+
+**E6-3 · MINOR · the dream() share comes from one seed's profile (seed 1),** and the
+whole-dream-unit estimates ("~8 tokens/dream floor, ~7×"; "~19× at 50 dreams") are unmodelled.
+They're labelled as such. Keep them out of any results table.
+
 ## E2–E6
 
 As of 2026-11-01 ~14:25Z no other branch (`worktree-dp-e3-worlds`, `-dp-e4`, `-dp-e5-design`,
