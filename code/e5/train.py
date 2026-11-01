@@ -36,13 +36,15 @@ MAXS = 2 * 10 * 10
 
 # ---------------------------------------------------------------- dataset
 
-def build_examples(split: str, tok, text: bool, limit: int | None, budgets=("high", "low")):
-    """Sequences (qa + T4) for every (world, budget). tables[i] is (MAXS, K) int16 Q12."""
+def build_examples(split: str, tok, variant: str, limit: int | None, budgets=("high", "low")):
+    """Sequences (qa + T4) for every (world, budget). tables[i] is (MAXS, K) int16 Q12.
+    variant: inj (readout injected), text (condition 5), b2 (practice log in the prompt)."""
     worlds = D.load_split(split)[:limit]
     exs, tables, metas = [], [], []
+    text = variant == "text"
     for w in worlds:
         for b in budgets:
-            bd = D.world_bundle(w, b, 0, text=text)
+            bd = D.world_bundle(w, b, 0, text=text, b2=variant == "b2")
             wb = len(tables)
             tab = np.zeros((MAXS, D.K), dtype=np.int16)
             tab[:len(bd["table"])] = bd["table"]
@@ -50,12 +52,27 @@ def build_examples(split: str, tok, text: bool, limit: int | None, budgets=("hig
             metas.append({"wid": w.wid, "budget": b, "route_ok": bd["route_ok"]})
             tt = bd["table"] if text else None
             pieces, _ = bd["qa"]
-            seqs = [pieces] + [D.t4_sequence(w, c, tt) for c in bd["t4"]]
+            seqs = [pieces] + [D.t4_sequence(w, c, tt, bd["prefix"]) for c in bd["t4"]]
             for p in seqs:
                 ids, focus, ans, _ = D.tokenize(tok, p)
                 exs.append((np.array(ids, np.int32), np.array(focus, np.int16),
                             np.array(ans, np.bool_), wb))
     return exs, np.stack(tables), metas
+
+
+def cached_examples(split: str, tok, variant: str, limit: int | None):
+    """build_examples, cached under runs/cache (keyed by split, variant, limit, data.py's hash)."""
+    import hashlib
+    import pickle
+    tag = Path(D.__file__).read_bytes() + f"{split}:{variant}:{limit}".encode()
+    key = hashlib.sha256(tag).hexdigest()[:16]
+    p = Path("runs/cache") / f"{split}_{variant}_{limit}_{key}.pkl"
+    if p.exists():
+        return pickle.loads(p.read_bytes())
+    res = build_examples(split, tok, variant, limit)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(pickle.dumps(res))
+    return res
 
 
 def batches(exs, tokens_per_batch: int, rng: random.Random, shuffle=True):
@@ -112,7 +129,7 @@ def kernel_guard() -> list[str]:
 def build_model(mode: str, device, dtype, rank=16, alpha=32):
     from transformers import AutoModelForCausalLM
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=dtype).to(device)
-    lora = I.add_lora(model, rank, alpha) if mode in ("s2", "text") else []
+    lora = I.add_lora(model, rank, alpha) if mode in ("s2", "text", "b2") else []
     for l in lora:
         l.a.data = l.a.data.float().to(device)
         l.b.data = l.b.data.float().to(device)
@@ -155,7 +172,7 @@ def load_trained(sd: dict, lora, proj) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=("s1", "s2", "text"), required=True)
+    ap.add_argument("--mode", choices=("s1", "s2", "text", "b2"), required=True)
     ap.add_argument("--train", default="A-train")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--out", required=True)
@@ -168,9 +185,12 @@ def main() -> None:
     ap.add_argument("--max-hours", type=float, default=3.5, help="checkpoint and stop (job < 4 GPU-h)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--require-kernels", action="store_true")
+    ap.add_argument("--allow-fallback", action="store_true",
+                    help="allow HF's slow torch DeltaNet path (CPU smoke tests only)")
     ap.add_argument("--cpu", action="store_true")
     a = ap.parse_args()
+    if "test" in a.train:
+        raise SystemExit("refused: never train on a test split")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(a.seed)
@@ -183,7 +203,8 @@ def main() -> None:
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODEL)
     t0 = time.time()
-    exs, tables, metas = build_examples(a.train, tok, a.mode == "text", a.limit)
+    variant = a.mode if a.mode in ("text", "b2") else "inj"
+    exs, tables, metas = cached_examples(a.train, tok, variant, a.limit)
     tables_t = torch.from_numpy(tables)
     n_tok = sum(len(e[0]) for e in exs)
     n_ans = int(sum(e[2].sum() for e in exs))
@@ -231,7 +252,7 @@ def main() -> None:
         loss.backward()
         torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], 1.0)
         opt.step()
-        if a.require_kernels and fallbacks:
+        if not a.allow_fallback and fallbacks:
             raise SystemExit("kernel fallback: " + " | ".join(fallbacks))
         tok_seen += int(att.sum())
         if step % 20 == 0 or step == total - 1:

@@ -137,11 +137,23 @@ def step_cells(w, s: int, a: int) -> list[int]:
 # ---------------------------------------------------------------- skills and readouts
 
 def practice(w, budget: int, seed: int = PRACTICE_SEED, dreams: int = DREAMS):
+    sk, route, ok, _ = practice_log(w, budget, seed, dreams)
+    return sk, route, ok
+
+
+def practice_log(w, budget: int, seed: int = PRACTICE_SEED, dreams: int = DREAMS):
+    """The learner's skill, greedy route, route outcome, and E3's practice(log=1) text: the same
+    real moves as raw experience (baseline B2)."""
     fw = MR.Firmware([w], 0, 0)
     fw.select(w)
-    fw.practice(budget, dreams, seed, 0)
-    route_ok, route_n = fw.evaluate()
-    return fw.A, list(fw.route) if route_ok == 1 else list(fw.route), route_ok
+    log = fw.practice(budget, dreams, seed, 1)
+    route_ok, _ = fw.evaluate()
+    return fw.A, list(fw.route), route_ok, log
+
+
+def b2_piece(w, log: str) -> "Piece":
+    return Piece("Practice log (one line per attempt; U R D L moves, + reached the goal, "
+                 "x died):\n" + log, w.start)
 
 
 def readout(w, sk, s: int) -> np.ndarray:
@@ -286,11 +298,13 @@ def t2_options(w, s: int, a: int, rng: random.Random) -> tuple[list[str], int]:
 
 
 def qa_sequence(w, sk, rng: random.Random, n1: int = 20, n2: int = 8,
-                text_table: np.ndarray | None = None) -> tuple[list[Piece], list[Item]]:
-    """Map, then T1 and T2 items in random order. text_table: condition 5 (values as text)."""
+                text_table: np.ndarray | None = None,
+                prefix: list[Piece] | None = None) -> tuple[list[Piece], list[Item]]:
+    """Map, then T1 and T2 items in random order. text_table: condition 5 (values as text);
+    prefix: pieces right after the map (B2's practice log)."""
     states = reachable(w)
     d = goal_dist(w, states)
-    pieces = [Piece(header(w), w.start)]
+    pieces = [Piece(header(w), w.start)] + list(prefix or [])
     items: list[Item] = []
     jobs = [("T1", s) for s in t1_states(w, rng, d, n1)]
     live = [s for s in states if d[s] < float("inf")]
@@ -377,8 +391,10 @@ def t4_feedback(w, ns: int, r: int) -> str:
     return ">" + xy(w, ns)
 
 
-def t4_sequence(w, con: dict, text_table: np.ndarray | None = None) -> list[Piece]:
-    pieces = [Piece(header(w), w.start), Piece(t4_prompt(w, con["cell"]), w.start)]
+def t4_sequence(w, con: dict, text_table: np.ndarray | None = None,
+                prefix: list[Piece] | None = None) -> list[Piece]:
+    pieces = ([Piece(header(w), w.start)] + list(prefix or [])
+              + [Piece(t4_prompt(w, con["cell"]), w.start)])
     s = w.start
     for a in con["plan"]:
         if text_table is not None:
@@ -395,18 +411,20 @@ def t4_sequence(w, con: dict, text_table: np.ndarray | None = None) -> list[Piec
 
 # ---------------------------------------------------------------- per world bundle
 
-def world_bundle(w, budget_name: str, seed: int, text: bool = False) -> dict:
+def world_bundle(w, budget_name: str, seed: int, text: bool = False, b2: bool = False) -> dict:
     """Everything E5 needs about one (world, budget): skill readouts, tasks (as pieces).
-    text=True renders the readout into the prompt (condition 5); the questions are identical,
-    because rendering draws nothing from rng."""
-    sk, route, route_ok = practice(w, BUDGETS[budget_name])
+    text=True renders the readout into the prompt (condition 5); b2=True puts the practice log
+    after the map (baseline B2). The questions are identical in every variant, because neither
+    rendering nor the log draws anything from rng."""
+    sk, route, route_ok, log = practice_log(w, BUDGETS[budget_name])
     table = readout_table(w, sk)
     rng = random.Random(f"e5-tasks:{w.wid}:{budget_name}:{seed}")
-    pieces, items = qa_sequence(w, sk, rng, text_table=table if text else None)
+    prefix = [b2_piece(w, log)] if b2 else None
+    pieces, items = qa_sequence(w, sk, rng, text_table=table if text else None, prefix=prefix)
     cons = t4_constraints(w, route, rng)
     return {"wid": w.wid, "budget": budget_name, "table": table, "route": route,
             "route_ok": route_ok, "states": reachable(w), "qa": (pieces, items), "t4": cons,
-            "rng_seed": f"e5-tasks:{w.wid}:{budget_name}:{seed}"}
+            "prefix": prefix, "rng_seed": f"e5-tasks:{w.wid}:{budget_name}:{seed}"}
 
 
 def tokenize(tok, pieces: list[Piece]) -> tuple[list[int], list[int], list[int], list[int]]:

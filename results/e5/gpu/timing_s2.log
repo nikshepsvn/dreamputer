@@ -1,0 +1,14 @@
+fla 0.6.0 torch 2.12.0+cu130 tf 5.19.0
+data: 34762 sequences, 13429406 tokens, 565565 answer tokens, 255s
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 0, "of": 100, "loss": 1.6912, "tok_s": 164.7, "elapsed_s": 96.2, "mem_gb": 3.93}
+{"step": 20, "of": 100, "loss": 1.011, "tok_s": 2227.8, "elapsed_s": 151.7, "mem_gb": 6.52}
+{"step": 40, "of": 100, "loss": 0.8689, "tok_s": 3562.6, "elapsed_s": 185.1, "mem_gb": 6.52}
+{"step": 60, "of": 100, "loss": 0.8505, "tok_s": 4370.9, "elapsed_s": 224.6, "mem_gb": 6.72}
+{"step": 80, "of": 100, "loss": 0.9722, "tok_s": 5041.5, "elapsed_s": 258.3, "mem_gb": 6.72}
+{"step": 99, "of": 100, "loss": 0.6622, "tok_s": 5365.1, "elapsed_s": 299.4, "mem_gb": 6.96}
+{"mode": "s2", "train": "A-train", "limit": null, "sequences": 34762, "tokens_per_epoch": 13429406, "answer_tokens_per_epoch": 565565, "steps": 100, "steps_run": 100, "tokens_run": 1606299, "seconds": 299.4, "tok_s": 5365.1, "kernel_fallbacks": [], "lr_lora": 0.0001, "lr_proj": 0.001, "drop": 0.2, "seed": 0, "epochs": 2.0, "tokens_per_batch": 16384, "projected_full_run_h": 1.391, "argv": ["code/e5/train.py", "--mode", "s2", "--train", "A-train", "--timing", "100", "--require-kernels", "--tokens-per-batch", "16384", "--out", "runs/timing_s2"]}
+EXIT 0
+memory.used [MiB], utilization.gpu [%]
+41 MiB, 0 %
+TIMING_DONE
