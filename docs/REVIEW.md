@@ -258,6 +258,112 @@ loads dominate) doesn't change.
 whole-dream-unit estimates ("~8 tokens/dream floor, ~7×"; "~19× at 50 dreams") are unmodelled.
 They're labelled as such. Keep them out of any results table.
 
+## E5: design review (`worktree-dp-e5-design` @ `438ae73`, `docs/e5/DESIGN.md`; reviewed ~21:05 IST)
+
+Requested by @organizer before the user approves training. Nothing has been trained yet. The
+prototype checks in §9 are CPU-only and labelled as such. The design is careful and most
+controls are the right ones. These findings concern whether the **pass bars** can answer the
+core question.
+
+### Sound
+- **Glyph randomisation per world** (§4) is the right leakage control. Without it, 6,000
+  training worlds with true-optimal targets would teach glyph→rule mappings into the weights, and
+  *none* would rise along with *correct*. The map-only probe and the "*none* must not beat B0 on
+  held-out mechanics" check (§6.3) are good detectors.
+- **The readout comes from learner memory only** (§2.1). Every field comes from the learned
+  model or Q, not the world's rule table, and the zero-budget → zero-readout check verifies
+  this.
+- **One set of weights across conditions 1–4, with prompt bytes hashed** (§5). Readout dropout
+  makes *none* an in-distribution, trained baseline rather than a strawman.
+- **The text baselines get their own LoRA trained on the same examples** (condition 5 and B2).
+  **This is fair, and I recommend it.** Without it, a skeptic would say the readout path got
+  training and the text path didn't. Condition 5 renders the *same 32 values* as text at every
+  observation, which is the cleanest test of "does it matter that it's not text".
+- The cost arithmetic checks out: 6·N·T for 0.8B is 6 × 0.75e9 × 36e6 = 1.6e17 FLOPs, and at
+  25–40 TFLOPS that is 1.1–1.8 h, as stated. 2B gives 2.8–4.5 h, as stated.
+
+### Findings
+
+**E5-1 · BLOCKER for the pass bars · T1 can pass by argmax-copying, and so can the held-out
+mechanic bar.**
+- Bars 1 and 3 are T1 (act) success only. The readout's v0–3 is Q(s, ·) at the current state,
+  and the learner's greedy route already reaches the goal on 94/100 E3 test worlds
+  (`results/e3/REPORT.md` §2). A model that learns only "pick the argmax of v0–3" passes bar 1
+  with room to spare. The toy in §9 shows exactly this mapping trains easily (0.908 vs 0.218).
+- **Bar 3 (held-out mechanic) is the bigger problem.** Q is mechanic-agnostic: argmax Q is as
+  good on teleport worlds as on any other. So "gain holds on teleports" follows from copying
+  and says nothing about generalising to an unseen mechanic.
+- §6.10 already names this ("the claim then rests on T2 and T4"), but T2 and T4 have no pass
+  bar.
+- **Fix (pre-register it):**
+  - (a) T4 compose: correct − none ≥ X *and* correct > B1 (computer alone) on the subset where
+    the constraint binds. This is the only task where copying argmax Q fails.
+  - (b) T2 on the held-out mechanic: correct − none above 0 on (s, a) pairs whose outcome
+    differs from the naive rules. This needs dx/dy decoding (v4–11), not Q.
+  - (c) correct must beat B3, the readout-only MLP. If B3 ≈ correct, Qwen's layers add nothing
+    beyond a lookup.
+  - Keep bar 1 as a necessary condition, not the headline.
+
+**E5-2 · MAJOR · bar 2 ("wrong/shuffled upper CI < +5 pts") is underpowered at n = 300.**
+- With ~20% discordant pairs, the paired SE is ≈ √(0.2/300) ≈ 2.6 pts, so the 95% half-width is
+  ≈ 5 pts. A true zero effect has an upper bound near +5, so the bar fails about half the time by
+  chance.
+- **Fix:** use per-decision T1/T2 accuracy (~20 per world, cluster bootstrap by world) as the
+  bar-2 statistic, or more test worlds, or a margin justified by a power calculation. Compute
+  the power before training.
+
+**E5-3 · MAJOR · the *wrong*-skill control must bypass the header check, and must not be
+degenerate.**
+- §2.2 says the host zeros r when w1 doesn't match the loaded skill's header. Unless condition 3
+  deliberately bypasses that check, *wrong* is r = 0, identical to *none*, and bar 2 passes
+  trivially.
+- Also, "same (x, y, key) in a different world of the same size" will often land on a wall,
+  terminal or unseen cell there, giving a near-zero, "no skill"-looking readout.
+- **Fix:** state that condition 3 injects a header-valid relabelled block. Report the fraction of
+  wrong-readout tokens that are non-degenerate, or sample the other world's state from its
+  reachable non-terminal set, as *shuffled* already does.
+
+**E5-4 · MAJOR · freeze the splits before any training, and make the test sets verifiable.**
+- `GEN_VERSION` is still open (§11.4) and E3's generator is still changing on its branch. Before
+  the first training job:
+  - Generate train/dev/test-world/test-mech.
+  - Commit the manifest (world ids, layout hashes over the 8 symmetries, glyph seeds, sha256 per
+    file).
+  - Assert disjointness from **E3's** test split as well, since E3 prompts show those maps.
+- Hyper-parameters and early stopping use dev, which has no teleports. That's correct, and it
+  means nothing may be tuned after test-mech is looked at. Log every evaluation run on the test
+  sets, not just the final one.
+
+**E5-5 · MAJOR · B2 (experience as text) at 0.8B is likely weak by construction.**
+- B2 puts 800 real moves of logs in context, several thousand tokens (E3 stub: ~3.2k approx).
+  A 0.8B model with a LoRA may simply be bad at long-log reasoning. Then "readout ≫ B2" would
+  reflect model size, not the readout channel.
+- **Fix:** condition 5 (the same 32 values as text) is the decisive comparison. Make it the
+  primary contrast in the write-up. Report B2 as "raw experience" with that caveat, or also run
+  B2 on 4B zero-shot as a reference.
+- Equalise the tuning effort: the same LoRA rank, steps and lr sweep size for condition 5, B2
+  and S2.
+
+**E5-6 · MINOR · cost: two unpriced overheads.**
+- (a) Gradient checkpointing recomputes the forward pass (≈ 8·N·T, not 6), so add ~33%.
+- (b) **The DeltaNet kernel fallback.** Both the E1 pod log (`results/e1/vxcheck_ckpt.log`) and
+  §3 show `flash-linear-attention` / `causal-conv1d` falling back to torch. If training runs on
+  the fallback, the 25–40 TFLOPS assumption fails by a large factor.
+- Make "fla kernels installed and used" a precondition of the first job, measured by a
+  100-step timing run before the full job. With (a) alone, the 0.8B total becomes ≈ 13–26 GPU-h,
+  still within the proposed $15 cap at $0.35/h.
+- (c) "S1 compute close to full LoRA" is fine as an upper bound.
+
+**E5-7 · MINOR · scope of the result.**
+- The computer is the 4B-layout circuit running *alongside*, and the tap is a host-side read of
+  executor state (§2.2). A pass shows that Qwen's layers can use a computer-written vector
+  injected by the host, not that the merged model reads its own RAM (§2.3, not proposed).
+- That still answers the core question in its "loadable skill state, no text" form. The
+  write-up should say which form was tested.
+
+**Pass/fail verdict on the design:** approve the 0.8B phase only after the pass bars are amended
+per E5-1 to E5-3, and the splits are frozen per E5-4.
+
 ## E2–E6
 
 As of 2026-11-01 ~14:25Z no other branch (`worktree-dp-e3-worlds`, `-dp-e4`, `-dp-e5-design`,
