@@ -1,0 +1,228 @@
+{
+ "summary": {
+  "command": "code/e3/bridge_session.py",
+  "tokenizer": "/Users/nikshepsvn/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json",
+  "calls": 27,
+  "matches": 27,
+  "max_tokens_in_a_call": 41,
+  "max_token_bytes": 9
+ },
+ "calls": [
+  {
+   "world": 1003,
+   "tool": "practice",
+   "tokens_in_call": 41,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "explain_skill",
+   "tokens_in_call": 12,
+   "cap_max": 80,
+   "longest_token_bytes": 8,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "start",
+   "tokens_in_call": 26,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "save_skill",
+   "tokens_in_call": 27,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1003,
+   "tool": "load_skill",
+   "tokens_in_call": 40,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "practice",
+   "tokens_in_call": 41,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "explain_skill",
+   "tokens_in_call": 12,
+   "cap_max": 80,
+   "longest_token_bytes": 8,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "start",
+   "tokens_in_call": 26,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "save_skill",
+   "tokens_in_call": 27,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 1010,
+   "tool": "load_skill",
+   "tokens_in_call": 40,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "practice",
+   "tokens_in_call": 41,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "explain_skill",
+   "tokens_in_call": 12,
+   "cap_max": 80,
+   "longest_token_bytes": 8,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "start",
+   "tokens_in_call": 26,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "act",
+   "tokens_in_call": 23,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "save_skill",
+   "tokens_in_call": 27,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  },
+  {
+   "world": 2005,
+   "tool": "load_skill",
+   "tokens_in_call": 40,
+   "cap_max": 80,
+   "longest_token_bytes": 9,
+   "match": true
+  }
+ ]
+}

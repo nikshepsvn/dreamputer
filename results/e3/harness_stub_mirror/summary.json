@@ -1,0 +1,85 @@
+{
+ "command": "code/e3/harness.py --worlds 100 --out results/e3/harness_stub_mirror --sleep-export 50",
+ "model": "stub",
+ "backend": "mirror",
+ "split": "test",
+ "worlds": 100,
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+  "build_id": "0x2ca5ab88",
+  "bank_hash": "0x412e2420",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 20258,
+  "bss": 1792,
+  "bank_files": [
+   "test.jsonl",
+   "dev.jsonl"
+  ]
+ },
+ "seconds": 43.4,
+ "conditions": {
+  "alone": {
+   "n": 100,
+   "success_any": 0.54,
+   "success_first": 0.45,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 16,
+   "median_text_tokens": 1066,
+   "median_trace_tokens": null,
+   "median_seconds": 0.012,
+   "explain_recall_mean": 0.0,
+   "errors": 0
+  },
+  "text_exp": {
+   "n": 100,
+   "success_any": 0.59,
+   "success_first": 0.58,
+   "median_moves_when_solved": 7,
+   "median_real_interactions": 10,
+   "median_text_tokens": 3243,
+   "median_trace_tokens": null,
+   "median_seconds": 0.015,
+   "explain_recall_mean": 0.0,
+   "errors": 0
+  },
+  "practice": {
+   "n": 100,
+   "success_any": 0.94,
+   "success_first": 0.94,
+   "median_moves_when_solved": 9,
+   "median_real_interactions": 809,
+   "median_text_tokens": 993,
+   "median_trace_tokens": null,
+   "median_seconds": 0.143,
+   "explain_recall_mean": 0.385,
+   "errors": 0
+  },
+  "restored": {
+   "n": 100,
+   "success_any": 0.94,
+   "success_first": 0.94,
+   "median_moves_when_solved": 9,
+   "median_real_interactions": 9,
+   "median_text_tokens": 976,
+   "median_trace_tokens": null,
+   "median_seconds": 0.002,
+   "explain_recall_mean": 0.385,
+   "errors": 0
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)",
+ "sleep_export": {
+  "train_worlds": 50,
+  "trajectories": 49,
+  "file": "results/e3/harness_stub_mirror/sleep_train.jsonl"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "command": "code/e3/harness.py --backend ref --worlds 4 --out results/e3/harness_stub_ref",
+ "model": "stub",
+ "backend": "ref",
+ "split": "test",
+ "worlds": 4,
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+  "build_id": "0x2ca5ab88",
+  "bank_hash": "0x412e2420",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 20258,
+  "bss": 1792,
+  "bank_files": [
+   "test.jsonl",
+   "dev.jsonl"
+  ]
+ },
+ "seconds": 129.4,
+ "conditions": {
+  "alone": {
+   "n": 4,
+   "success_any": 0.75,
+   "success_first": 0.75,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 11,
+   "median_text_tokens": 801,
+   "median_trace_tokens": 21335,
+   "median_seconds": 1.182,
+   "explain_recall_mean": 0.0,
+   "errors": 0
+  },
+  "text_exp": {
+   "n": 4,
+   "success_any": 0.75,
+   "success_first": 0.75,
+   "median_moves_when_solved": 6,
+   "median_real_interactions": 7,
+   "median_text_tokens": 3219,
+   "median_trace_tokens": 14528,
+   "median_seconds": 0.703,
+   "explain_recall_mean": 0.0,
+   "errors": 0
+  },
+  "practice": {
+   "n": 4,
+   "success_any": 1.0,
+   "success_first": 1.0,
+   "median_moves_when_solved": 7,
+   "median_real_interactions": 807,
+   "median_text_tokens": 865,
+   "median_trace_tokens": 779285,
+   "median_seconds": 24.792,
+   "explain_recall_mean": 0.25,
+   "errors": 0
+  },
+  "restored": {
+   "n": 4,
+   "success_any": 1.0,
+   "success_first": 1.0,
+   "median_moves_when_solved": 7,
+   "median_real_interactions": 7,
+   "median_text_tokens": 848,
+   "median_trace_tokens": 143498,
+   "median_seconds": 3.128,
+   "explain_recall_mean": 0.25,
+   "errors": 0
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)"
+}

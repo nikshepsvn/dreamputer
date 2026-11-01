@@ -1,0 +1,43 @@
+{
+ "command": "code/e3/verify_ref.py --jobs 8",
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+  "build_id": "0x2ca5ab88",
+  "bank_hash": "0x412e2420",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 20258,
+  "bss": 1792,
+  "bank_files": [
+   "test.jsonl",
+   "dev.jsonl"
+  ]
+ },
+ "budget": 800,
+ "dreams": 10,
+ "seed": 1,
+ "worlds": 160,
+ "all_responses_match": 160,
+ "logs_match": 160,
+ "blocks_match": 160,
+ "calls_compared": 4861,
+ "learned_route_succeeds": 151,
+ "practice_tokens_median": 771542,
+ "practice_tokens_min": 736522,
+ "practice_tokens_max": 841299,
+ "q_min": -4096,
+ "q_max": 4095,
+ "persistence_restored_success": [
+  true,
+  true,
+  true
+ ],
+ "persistence_cases": 3,
+ "firmware_refusals_all_refused": true,
+ "host_refusals_all_refused": true,
+ "seconds": 609.8
+}

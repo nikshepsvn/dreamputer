@@ -1,0 +1,56 @@
+{
+ "gen": "e3-worlds-v1",
+ "splits": {
+  "test.random_glyphs": {
+   "n": 100,
+   "ids": [
+    1000,
+    1099
+   ],
+   "file_sha256": "6e56f4de9982f3b044002d36a1dbb9c158f7f90d0b595fe90b286a04c09dfc38",
+   "mechanic_counts": {
+    "ice": 39,
+    "oneway": 13,
+    "teleport": 32,
+    "lava": 16,
+    "keydoor": 41
+   },
+   "naive_plan_reaches_goal": 37,
+   "opt_len_median": 9
+  },
+  "dev.random_glyphs": {
+   "n": 60,
+   "ids": [
+    2000,
+    2059
+   ],
+   "file_sha256": "a69e266f13392105f8282185b9b4aa4aaeea89be9112047776c45a18e778185c",
+   "mechanic_counts": {
+    "ice": 23,
+    "oneway": 8,
+    "teleport": 22,
+    "lava": 9,
+    "keydoor": 22
+   },
+   "naive_plan_reaches_goal": 18,
+   "opt_len_median": 9
+  },
+  "train.random_glyphs": {
+   "n": 1000,
+   "ids": [
+    10000,
+    10999
+   ],
+   "file_sha256": "5709b2c035cb1010ca24f182ad9eb8853f16d600fd43a358ee4310b643c7a8f8",
+   "mechanic_counts": {
+    "ice": 407,
+    "oneway": 126,
+    "teleport": 313,
+    "lava": 171,
+    "keydoor": 432
+   },
+   "naive_plan_reaches_goal": 305,
+   "opt_len_median": 9
+  }
+ }
+}

@@ -1,0 +1,10927 @@
+{
+ "summary": {
+  "command": "code/e3/verify_ref.py --jobs 8",
+  "build": {
+   "elf": "e3_bridge.elf",
+   "sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+   "build_id": "0x2ca5ab88",
+   "bank_hash": "0x412e2420",
+   "skill_addr": 12288,
+   "stage_addr": 17408,
+   "skill_bytes": 4840,
+   "skill_version": 1,
+   "text": 26352,
+   "rodata": 20258,
+   "bss": 1792,
+   "bank_files": [
+    "test.jsonl",
+    "dev.jsonl"
+   ]
+  },
+  "budget": 800,
+  "dreams": 10,
+  "seed": 1,
+  "worlds": 160,
+  "all_responses_match": 160,
+  "logs_match": 160,
+  "blocks_match": 160,
+  "calls_compared": 4861,
+  "learned_route_succeeds": 151,
+  "practice_tokens_median": 771542,
+  "practice_tokens_min": 736522,
+  "practice_tokens_max": 841299,
+  "q_min": -4096,
+  "q_max": 4095,
+  "persistence_restored_success": [
+   true,
+   true,
+   true
+  ],
+  "persistence_cases": 3,
+  "firmware_refusals_all_refused": true,
+  "host_refusals_all_refused": true,
+  "seconds": 609.8
+ },
+ "persistence": [
+  {
+   "world": 1003,
+   "other_world": 1004,
+   "header": {
+    "format": "dreamputer-e3-skill",
+    "format_version": 1,
+    "name": "maze",
+    "world_id": 1003,
+    "world_sha256": "57a2172e210568643559ea77f25e4cd764559d7f44c66862dc2ba2b18c2193e3",
+    "target": "QwenPU RV32IM+Zba (chipformer ref.py / compiled chip layers)",
+    "build_id": "0x2ca5ab88",
+    "elf_sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+    "bank_hash": "0x412e2420",
+    "skill_version": 1,
+    "budget": 800,
+    "dreams": 10,
+    "seed": 1,
+    "bytes": 4840,
+    "block_sha256": "1d4287ef82ab16d3cfc661c8345022fa51dce6ef98ec5b842b3312c87e05ee27",
+    "credit": "runs on QwenPU/Qwenputer by Divyansh Agrawal (MIT)"
+   },
+   "load": "loaded skill 'maze' for world 1003 (learned from 800 practice moves).\n",
+   "restored_success": true,
+   "restored_moves": 10,
+   "restored_tokens_total": 138798,
+   "firmware_refusals": {
+    "empty_slot": {
+     "response": "refused: no skill file in the slot.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_name": {
+     "response": "refused: the skill in the slot is not named 'lava'.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_world": {
+     "response": "refused: skill 'maze' is for world 1003, not world 1004.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "corrupted": {
+     "response": "refused: skill file is corrupted.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "other_build": {
+     "response": "refused: skill made by another computer build.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    }
+   },
+   "host_refusals": {
+    "wrong_name": "refused: file holds skill 'maze', not 'lava'",
+    "wrong_world": "refused: skill is for world 1003, not 1004",
+    "other_build": "refused: made by computer build 0x2ca5ab88, this is 0x00000000",
+    "corrupted": "refused: block does not match its header (corrupted)"
+   }
+  },
+  {
+   "world": 1010,
+   "other_world": 2000,
+   "header": {
+    "format": "dreamputer-e3-skill",
+    "format_version": 1,
+    "name": "maze",
+    "world_id": 1010,
+    "world_sha256": "9b28d9eea777fe443b64f310b9618317c9ea0bdd2665a73a9bb1b0e68aa73661",
+    "target": "QwenPU RV32IM+Zba (chipformer ref.py / compiled chip layers)",
+    "build_id": "0x2ca5ab88",
+    "elf_sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+    "bank_hash": "0x412e2420",
+    "skill_version": 1,
+    "budget": 800,
+    "dreams": 10,
+    "seed": 1,
+    "bytes": 4840,
+    "block_sha256": "8ba27abe6ab8f60c4f8a2bc0b741b708433d67c1a6622377ad982e20d7b6e602",
+    "credit": "runs on QwenPU/Qwenputer by Divyansh Agrawal (MIT)"
+   },
+   "load": "loaded skill 'maze' for world 1010 (learned from 800 practice moves).\n",
+   "restored_success": true,
+   "restored_moves": 7,
+   "restored_tokens_total": 133907,
+   "firmware_refusals": {
+    "empty_slot": {
+     "response": "refused: no skill file in the slot.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_name": {
+     "response": "refused: the skill in the slot is not named 'lava'.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_world": {
+     "response": "refused: skill 'maze' is for world 1010, not world 2000.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "corrupted": {
+     "response": "refused: skill file is corrupted.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "other_build": {
+     "response": "refused: skill made by another computer build.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    }
+   },
+   "host_refusals": {
+    "wrong_name": "refused: file holds skill 'maze', not 'lava'",
+    "wrong_world": "refused: skill is for world 1010, not 2000",
+    "other_build": "refused: made by computer build 0x2ca5ab88, this is 0x00000000",
+    "corrupted": "refused: block does not match its header (corrupted)"
+   }
+  },
+  {
+   "world": 2005,
+   "other_world": 1003,
+   "header": {
+    "format": "dreamputer-e3-skill",
+    "format_version": 1,
+    "name": "maze",
+    "world_id": 2005,
+    "world_sha256": "c6b2df56e805d440abb1472da1ff2200afd3f5fab97f417551cb4589ab5ebdd9",
+    "target": "QwenPU RV32IM+Zba (chipformer ref.py / compiled chip layers)",
+    "build_id": "0x2ca5ab88",
+    "elf_sha256": "ec577bea76dc023428cfef65c4c5742557f27742d538195177d97582dfb8869f",
+    "bank_hash": "0x412e2420",
+    "skill_version": 1,
+    "budget": 800,
+    "dreams": 10,
+    "seed": 1,
+    "bytes": 4840,
+    "block_sha256": "2de293020c6d09068cc896437c34b4c36ca294558b34e48790647894af5926ed",
+    "credit": "runs on QwenPU/Qwenputer by Divyansh Agrawal (MIT)"
+   },
+   "load": "loaded skill 'maze' for world 2005 (learned from 800 practice moves).\n",
+   "restored_success": true,
+   "restored_moves": 5,
+   "restored_tokens_total": 131439,
+   "firmware_refusals": {
+    "empty_slot": {
+     "response": "refused: no skill file in the slot.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_name": {
+     "response": "refused: the skill in the slot is not named 'lava'.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "wrong_world": {
+     "response": "refused: skill 'maze' is for world 2005, not world 1003.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "corrupted": {
+     "response": "refused: skill file is corrupted.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    },
+    "other_build": {
+     "response": "refused: skill made by another computer build.\n",
+     "refused": true,
+     "act_skill_after": "no skill loaded.\n",
+     "match": true
+    }
+   },
+   "host_refusals": {
+    "wrong_name": "refused: file holds skill 'maze', not 'lava'",
+    "wrong_world": "refused: skill is for world 2005, not 1003",
+    "other_build": "refused: made by computer build 0x2ca5ab88, this is 0x00000000",
+    "corrupted": "refused: block does not match its header (corrupted)"
+   }
+  }
+ ],
+ "worlds": [
+  {
+   "world": 1000,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1000: 800 moves in 95 attempts (94 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 767976,
+   "q_min": -126,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1825,
+     1786,
+     1788,
+     1788,
+     1787,
+     1971,
+     1756,
+     1719,
+     1718,
+     1666,
+     1719,
+     1646,
+     1646,
+     1717,
+     1643,
+     1643,
+     1746,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     767976
+    ],
+    "explain_skill": [
+     9487
+    ],
+    "start": [
+     2008,
+     2008
+    ],
+    "save_skill": [
+     49528
+    ]
+   },
+   "seconds": 16.6
+  },
+  {
+   "world": 1001,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1001: 800 moves in 85 attempts (84 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 789116,
+   "q_min": -59,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1787,
+     2022,
+     1792,
+     1792,
+     1793,
+     1975,
+     1705,
+     1705,
+     1704,
+     1705,
+     1704,
+     1704,
+     1705,
+     1666,
+     1718,
+     1705,
+     1705,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     789116
+    ],
+    "explain_skill": [
+     9681
+    ],
+    "start": [
+     2012,
+     2012
+    ],
+    "save_skill": [
+     49433
+    ]
+   },
+   "seconds": 22.9
+  },
+  {
+   "world": 1002,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1002: 800 moves in 90 attempts (88 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 766948,
+   "q_min": -195,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1804,
+     1774,
+     1771,
+     1788,
+     1788,
+     1973,
+     1782,
+     1707,
+     1754,
+     1707,
+     1701,
+     1710,
+     1710,
+     1753,
+     1707,
+     1701,
+     1671,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766948
+    ],
+    "explain_skill": [
+     10835
+    ],
+    "start": [
+     2020,
+     2020
+    ],
+    "save_skill": [
+     49343
+    ]
+   },
+   "seconds": 28.8
+  },
+  {
+   "world": 1003,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1003: 800 moves in 50 attempts (48 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 758978,
+   "q_min": -219,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1787,
+     1786,
+     1770,
+     1794,
+     1794,
+     1789,
+     1797,
+     1798,
+     1999,
+     1695,
+     1664,
+     1692,
+     1643,
+     1717,
+     1664,
+     1692,
+     1717,
+     1747,
+     1652,
+     1652,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     758978
+    ],
+    "explain_skill": [
+     11839
+    ],
+    "start": [
+     2024,
+     2024
+    ],
+    "save_skill": [
+     49317
+    ]
+   },
+   "seconds": 17.4
+  },
+  {
+   "world": 1004,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1004: 800 moves in 136 attempts (134 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 792460,
+   "q_min": -126,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1933,
+     1772,
+     1854,
+     1979,
+     1668,
+     1695,
+     1747,
+     1666,
+     1666,
+     1718,
+     1747,
+     1719,
+     1666,
+     1717,
+     1692,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     792460
+    ],
+    "explain_skill": [
+     11531
+    ],
+    "start": [
+     2032,
+     2032
+    ],
+    "save_skill": [
+     49354
+    ]
+   },
+   "seconds": 17.4
+  },
+  {
+   "world": 1005,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1005: 800 moves in 96 attempts (94 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 783318,
+   "q_min": -175,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1768,
+     1997,
+     1799,
+     1799,
+     1974,
+     1664,
+     1692,
+     1692,
+     1717,
+     1718,
+     1666,
+     1695,
+     1718,
+     1747,
+     1666,
+     1719,
+     1718
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     783318
+    ],
+    "explain_skill": [
+     11150
+    ],
+    "start": [
+     2036,
+     2036
+    ],
+    "save_skill": [
+     49359
+    ]
+   },
+   "seconds": 16.7
+  },
+  {
+   "world": 1006,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1006: 800 moves in 86 attempts (86 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 763974,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     1785,
+     1854,
+     1794,
+     1790,
+     1800,
+     1974,
+     1747,
+     1747,
+     1718,
+     1704,
+     1666,
+     1718,
+     1779,
+     1664,
+     1717,
+     1807,
+     1747,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     763974
+    ],
+    "explain_skill": [
+     10698
+    ],
+    "start": [
+     2042,
+     2042
+    ],
+    "save_skill": [
+     49452
+    ]
+   },
+   "seconds": 22.3
+  },
+  {
+   "world": 1007,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1007: 800 moves in 62 attempts (38 reached the goal, 23 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 750740,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1800,
+     1791,
+     1791,
+     1799,
+     1799,
+     1775,
+     1799,
+     1799,
+     1774,
+     1799,
+     1983,
+     1723,
+     1700,
+     1723,
+     1723,
+     1738,
+     1671,
+     1671,
+     1700,
+     1723,
+     1723,
+     1738,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     750740
+    ],
+    "explain_skill": [
+     14122
+    ],
+    "start": [
+     2050,
+     2050
+    ],
+    "save_skill": [
+     49353
+    ]
+   },
+   "seconds": 29.1
+  },
+  {
+   "world": 1008,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1008: 800 moves in 93 attempts (92 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 776360,
+   "q_min": -115,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1882,
+     1792,
+     1792,
+     1981,
+     1723,
+     1723,
+     1814,
+     1723,
+     1724,
+     1700,
+     1752,
+     1671,
+     1671,
+     1842,
+     1723,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776360
+    ],
+    "explain_skill": [
+     11002
+    ],
+    "start": [
+     2056,
+     2056
+    ],
+    "save_skill": [
+     49346
+    ]
+   },
+   "seconds": 17.6
+  },
+  {
+   "world": 1009,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1009: 800 moves in 29 attempts (24 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 770619,
+   "q_min": -332,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1787,
+     1789,
+     1792,
+     1792,
+     1789,
+     1773,
+     1797,
+     1797,
+     1797,
+     1797,
+     2006,
+     1721,
+     1668,
+     1719,
+     1666,
+     1717,
+     1692,
+     1692,
+     1692,
+     1692,
+     1717,
+     1718,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770619
+    ],
+    "explain_skill": [
+     15405
+    ],
+    "start": [
+     2060,
+     2060
+    ],
+    "save_skill": [
+     49360
+    ]
+   },
+   "seconds": 16.9
+  },
+  {
+   "world": 1010,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1010: 800 moves in 76 attempts (75 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 766278,
+   "q_min": -61,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1792,
+     1791,
+     1793,
+     1793,
+     1792,
+     1975,
+     1719,
+     1666,
+     1646,
+     1747,
+     1718,
+     1666,
+     1747,
+     1747,
+     1718,
+     1725,
+     1719,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766278
+    ],
+    "explain_skill": [
+     11665
+    ],
+    "start": [
+     2066,
+     2066
+    ],
+    "save_skill": [
+     49339
+    ]
+   },
+   "seconds": 16.4
+  },
+  {
+   "world": 1011,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1011: 800 moves in 47 attempts (44 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 767258,
+   "q_min": -203,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1769,
+     1786,
+     1783,
+     1786,
+     1788,
+     1789,
+     1791,
+     1789,
+     1972,
+     1719,
+     1719,
+     1719,
+     1721,
+     1738,
+     1668,
+     1666,
+     1718,
+     1747,
+     1704,
+     1747,
+     1704
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     767258
+    ],
+    "explain_skill": [
+     14618
+    ],
+    "start": [
+     2072,
+     2072
+    ],
+    "save_skill": [
+     49351
+    ]
+   },
+   "seconds": 21.9
+  },
+  {
+   "world": 1012,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1012: 800 moves in 75 attempts (69 reached the goal, 5 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 765370,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1822,
+     1792,
+     1792,
+     1792,
+     1792,
+     1793,
+     1975,
+     1754,
+     1782,
+     1723,
+     1754,
+     1724,
+     1752,
+     1724,
+     1671,
+     1657,
+     1723,
+     1671,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765370
+    ],
+    "explain_skill": [
+     12508
+    ],
+    "start": [
+     2080,
+     2080
+    ],
+    "save_skill": [
+     49421
+    ]
+   },
+   "seconds": 28.9
+  },
+  {
+   "world": 1013,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 34,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1013: 800 moves in 24 attempts (20 reached the goal, 0 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 785217,
+   "q_min": -342,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1957,
+     1792,
+     1792,
+     1792,
+     1792,
+     1787,
+     1773,
+     1797,
+     1797,
+     1797,
+     1797,
+     1797,
+     1999,
+     1721,
+     1724,
+     1752,
+     1724,
+     1752,
+     1724,
+     1949,
+     1709,
+     1671,
+     1888,
+     1668,
+     1705
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     785217
+    ],
+    "explain_skill": [
+     19691
+    ],
+    "start": [
+     2084,
+     2084
+    ],
+    "save_skill": [
+     49294
+    ]
+   },
+   "seconds": 18.5
+  },
+  {
+   "world": 1014,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1014: 800 moves in 45 attempts (43 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 764801,
+   "q_min": -251,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1791,
+     1789,
+     1773,
+     1797,
+     1797,
+     1772,
+     1770,
+     1769,
+     1794,
+     2005,
+     1723,
+     1707,
+     1752,
+     1724,
+     1720,
+     1750,
+     1718,
+     1707,
+     1669,
+     1750,
+     1657,
+     1722
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     764801
+    ],
+    "explain_skill": [
+     14173
+    ],
+    "start": [
+     2092,
+     2092
+    ],
+    "save_skill": [
+     49262
+    ]
+   },
+   "seconds": 16.8
+  },
+  {
+   "world": 1015,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1015: 800 moves in 88 attempts (87 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 802128,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1770,
+     2158,
+     1792,
+     1792,
+     1793,
+     1975,
+     1704,
+     1704,
+     1719,
+     1705,
+     1652,
+     1721,
+     1668,
+     1747,
+     1704,
+     1719,
+     1705,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     802128
+    ],
+    "explain_skill": [
+     12326
+    ],
+    "start": [
+     2096,
+     2096
+    ],
+    "save_skill": [
+     49480
+    ]
+   },
+   "seconds": 17.2
+  },
+  {
+   "world": 1016,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1016: 800 moves in 90 attempts (89 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 770187,
+   "q_min": -154,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1787,
+     1790,
+     1889,
+     1792,
+     1981,
+     1666,
+     1747,
+     1719,
+     1747,
+     1646,
+     1747,
+     1718,
+     1718,
+     1737,
+     1784,
+     1723,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770187
+    ],
+    "explain_skill": [
+     9504
+    ],
+    "start": [
+     2102,
+     2102
+    ],
+    "save_skill": [
+     49442
+    ]
+   },
+   "seconds": 22.7
+  },
+  {
+   "world": 1017,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 8,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1017: 800 moves in 71 attempts (70 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 768761,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1792,
+     1792,
+     1792,
+     1792,
+     1792,
+     1792,
+     1793,
+     1974,
+     1725,
+     1666,
+     1705,
+     1646,
+     1646,
+     1718,
+     1725,
+     1725,
+     1725,
+     1666,
+     1646,
+     1718
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768761
+    ],
+    "explain_skill": [
+     10365
+    ],
+    "start": [
+     2108,
+     2108
+    ],
+    "save_skill": [
+     49549
+    ]
+   },
+   "seconds": 29.7
+  },
+  {
+   "world": 1018,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1018: 800 moves in 77 attempts (74 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 771542,
+   "q_min": -203,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1774,
+     1793,
+     1791,
+     1793,
+     2016,
+     1671,
+     1723,
+     1724,
+     1671,
+     1671,
+     1657,
+     1657,
+     1752,
+     1724,
+     1657,
+     1752,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771542
+    ],
+    "explain_skill": [
+     12772
+    ],
+    "start": [
+     2116,
+     2116
+    ],
+    "save_skill": [
+     49317
+    ]
+   },
+   "seconds": 16.9
+  },
+  {
+   "world": 1019,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1019: 800 moves in 30 attempts (26 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 777177,
+   "q_min": -205,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1822,
+     1774,
+     1789,
+     1790,
+     1789,
+     1790,
+     1791,
+     1790,
+     1790,
+     1772,
+     2000,
+     1730,
+     1730,
+     1730,
+     1754,
+     1782,
+     1730,
+     1728,
+     1725,
+     1725,
+     1652,
+     1781,
+     1730
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     777177
+    ],
+    "explain_skill": [
+     18121
+    ],
+    "start": [
+     2122,
+     2122
+    ],
+    "save_skill": [
+     49421
+    ]
+   },
+   "seconds": 17.3
+  },
+  {
+   "world": 1020,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1020: 800 moves in 41 attempts (38 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 769760,
+   "q_min": -338,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1795,
+     1790,
+     1791,
+     1789,
+     1790,
+     1818,
+     1770,
+     1769,
+     1769,
+     1997,
+     1710,
+     1657,
+     1752,
+     1709,
+     1668,
+     1666,
+     1718,
+     1705,
+     1747,
+     1719,
+     1666,
+     1718
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     769760
+    ],
+    "explain_skill": [
+     13313
+    ],
+    "start": [
+     2128,
+     2128
+    ],
+    "save_skill": [
+     49431
+    ]
+   },
+   "seconds": 16.7
+  },
+  {
+   "world": 1021,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1021: 800 moves in 55 attempts (54 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 761937,
+   "q_min": -212,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1799,
+     1799,
+     1774,
+     1774,
+     1802,
+     1794,
+     1794,
+     1979,
+     1668,
+     1695,
+     1721,
+     1723,
+     1709,
+     1700,
+     1700,
+     1671,
+     1723,
+     1709,
+     1709,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761937
+    ],
+    "explain_skill": [
+     13698
+    ],
+    "start": [
+     2134,
+     2134
+    ],
+    "save_skill": [
+     49396
+    ]
+   },
+   "seconds": 21.9
+  },
+  {
+   "world": 1022,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1022: 800 moves in 56 attempts (55 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 761816,
+   "q_min": -304,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1787,
+     1782,
+     1793,
+     1794,
+     1794,
+     1794,
+     1794,
+     1787,
+     1789,
+     1999,
+     1719,
+     1719,
+     1646,
+     1704,
+     1646,
+     1704,
+     1747,
+     1719,
+     1714,
+     1746,
+     1713,
+     1703
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761816
+    ],
+    "explain_skill": [
+     9768
+    ],
+    "start": [
+     2138,
+     2138
+    ],
+    "save_skill": [
+     49324
+    ]
+   },
+   "seconds": 28.9
+  },
+  {
+   "world": 1023,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1023: 800 moves in 144 attempts (143 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 790225,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1974,
+     1792,
+     1974,
+     1719,
+     1719,
+     1718,
+     1718,
+     1802,
+     1733,
+     1666,
+     1719,
+     1718,
+     1935,
+     1668,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     790225
+    ],
+    "explain_skill": [
+     8315
+    ],
+    "start": [
+     2144,
+     2144
+    ],
+    "save_skill": [
+     49356
+    ]
+   },
+   "seconds": 18.3
+  },
+  {
+   "world": 1024,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1024: 800 moves in 67 attempts (65 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 766190,
+   "q_min": -181,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1828,
+     1771,
+     1769,
+     1847,
+     1786,
+     1787,
+     1786,
+     1954,
+     1652,
+     1652,
+     1652,
+     1712,
+     1780,
+     1751,
+     1780,
+     1668,
+     1725,
+     1735,
+     1676,
+     1781
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766190
+    ],
+    "explain_skill": [
+     10975
+    ],
+    "start": [
+     2150,
+     2150
+    ],
+    "save_skill": [
+     49308
+    ]
+   },
+   "seconds": 16.7
+  },
+  {
+   "world": 1025,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1025: 800 moves in 58 attempts (50 reached the goal, 7 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 757211,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1770,
+     1794,
+     1794,
+     1794,
+     1795,
+     1787,
+     1790,
+     1792,
+     1792,
+     1792,
+     2002,
+     1747,
+     1719,
+     1719,
+     1664,
+     1643,
+     1717,
+     1747,
+     1747,
+     1666,
+     1646,
+     1747,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     757211
+    ],
+    "explain_skill": [
+     11972
+    ],
+    "start": [
+     2156,
+     2156
+    ],
+    "save_skill": [
+     49377
+    ]
+   },
+   "seconds": 16.2
+  },
+  {
+   "world": 1026,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1026: 800 moves in 88 attempts (85 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 775187,
+   "q_min": -187,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1800,
+     1800,
+     1800,
+     1792,
+     2071,
+     1671,
+     1668,
+     1721,
+     1752,
+     1668,
+     1666,
+     1646,
+     1646,
+     1705,
+     1747,
+     1718,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     775187
+    ],
+    "explain_skill": [
+     13962
+    ],
+    "start": [
+     2164,
+     2164
+    ],
+    "save_skill": [
+     49381
+    ]
+   },
+   "seconds": 22.3
+  },
+  {
+   "world": 1027,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1027: 800 moves in 93 attempts (68 reached the goal, 24 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 743716,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1771,
+     1787,
+     1769,
+     1787,
+     1787,
+     1786,
+     1971,
+     1723,
+     1723,
+     1730,
+     1671,
+     1723,
+     1730,
+     1671,
+     1724,
+     1723,
+     1671,
+     1724,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     743716
+    ],
+    "explain_skill": [
+     10085
+    ],
+    "start": [
+     2170,
+     2170
+    ],
+    "save_skill": [
+     49329
+    ]
+   },
+   "seconds": 27.9
+  },
+  {
+   "world": 1028,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1028: 800 moves in 144 attempts (143 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 776929,
+   "q_min": -136,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1862,
+     1820,
+     1792,
+     1974,
+     1676,
+     1749,
+     1718,
+     1777,
+     1751,
+     1752,
+     1752,
+     1752,
+     1738,
+     1839,
+     1875,
+     1646
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776929
+    ],
+    "explain_skill": [
+     10145
+    ],
+    "start": [
+     2174,
+     2174
+    ],
+    "save_skill": [
+     49303
+    ]
+   },
+   "seconds": 18.5
+  },
+  {
+   "world": 1029,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1029: 800 moves in 68 attempts (67 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 788083,
+   "q_min": -112,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1791,
+     1792,
+     2114,
+     1791,
+     1799,
+     1799,
+     1956,
+     1747,
+     1747,
+     1747,
+     1719,
+     1719,
+     1666,
+     1718,
+     1747,
+     1747,
+     1721,
+     1723,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     788083
+    ],
+    "explain_skill": [
+     13193
+    ],
+    "start": [
+     2180,
+     2180
+    ],
+    "save_skill": [
+     49538
+    ]
+   },
+   "seconds": 17.3
+  },
+  {
+   "world": 1030,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1030: 800 moves in 64 attempts (61 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 783102,
+   "q_min": -187,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     2003,
+     1774,
+     1771,
+     1769,
+     1972,
+     1724,
+     1707,
+     1707,
+     1752,
+     1752,
+     1724,
+     1752,
+     1752,
+     1707,
+     1738,
+     1657,
+     1738
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     783102
+    ],
+    "explain_skill": [
+     14335
+    ],
+    "start": [
+     2188,
+     2188
+    ],
+    "save_skill": [
+     49408
+    ]
+   },
+   "seconds": 16.6
+  },
+  {
+   "world": 1031,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 16,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1031: 800 moves in 10 attempts (2 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 797976,
+   "q_min": -338,
+   "q_max": 3840,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1792,
+     1774,
+     1939,
+     1723,
+     1709,
+     1724,
+     1752,
+     1709,
+     1752,
+     1738,
+     1671,
+     1671,
+     1724,
+     1752,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     797976
+    ],
+    "explain_skill": [
+     35024
+    ],
+    "start": [
+     2194,
+     2194
+    ],
+    "save_skill": [
+     49443
+    ]
+   },
+   "seconds": 25.7
+  },
+  {
+   "world": 1032,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 18,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1032: 800 moves in 9 attempts (1 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 792054,
+   "q_min": -316,
+   "q_max": 2048,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1790,
+     1792,
+     1799,
+     1792,
+     1799,
+     1799,
+     1775,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1760,
+     1907,
+     1747,
+     1666,
+     1718,
+     1733,
+     1733,
+     1719,
+     1664,
+     1692,
+     1692,
+     1692,
+     1643,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     792054
+    ],
+    "explain_skill": [
+     32802
+    ],
+    "start": [
+     2198,
+     2198
+    ],
+    "save_skill": [
+     49398
+    ]
+   },
+   "seconds": 31.5
+  },
+  {
+   "world": 1033,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1033: 800 moves in 57 attempts (54 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 768920,
+   "q_min": -275,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1784,
+     1794,
+     1796,
+     1770,
+     1779,
+     1822,
+     1794,
+     1978,
+     1716,
+     1720,
+     1721,
+     1700,
+     1707,
+     1750,
+     1722,
+     1707,
+     1700,
+     1750,
+     1707,
+     1738
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768920
+    ],
+    "explain_skill": [
+     13855
+    ],
+    "start": [
+     2204,
+     2204
+    ],
+    "save_skill": [
+     49406
+    ]
+   },
+   "seconds": 16.3
+  },
+  {
+   "world": 1034,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1034: 800 moves in 39 attempts (37 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 777912,
+   "q_min": -358,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1790,
+     1792,
+     1792,
+     1788,
+     1772,
+     1772,
+     1772,
+     1797,
+     1797,
+     2023,
+     1998,
+     1733,
+     1719,
+     1664,
+     1643,
+     1717,
+     1664,
+     1746,
+     1718,
+     1718,
+     1721,
+     1724,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     777912
+    ],
+    "explain_skill": [
+     15077
+    ],
+    "start": [
+     2210,
+     2210
+    ],
+    "save_skill": [
+     49338
+    ]
+   },
+   "seconds": 17.1
+  },
+  {
+   "world": 1035,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1035: 800 moves in 110 attempts (109 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 779694,
+   "q_min": -146,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1921,
+     1769,
+     1954,
+     1723,
+     1752,
+     1738,
+     1738,
+     1738,
+     1724,
+     1671,
+     1724,
+     1752,
+     1723,
+     1671,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     779694
+    ],
+    "explain_skill": [
+     11731
+    ],
+    "start": [
+     2218,
+     2218
+    ],
+    "save_skill": [
+     49393
+    ]
+   },
+   "seconds": 16.3
+  },
+  {
+   "world": 1036,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1036: 800 moves in 66 attempts (65 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 785805,
+   "q_min": -125,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1875,
+     1792,
+     2036,
+     1774,
+     1772,
+     1788,
+     1769,
+     1979,
+     1707,
+     1687,
+     1828,
+     1723,
+     1989,
+     1753,
+     1710,
+     2070,
+     1707,
+     1707,
+     1707,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     785805
+    ],
+    "explain_skill": [
+     12657
+    ],
+    "start": [
+     2224,
+     2224
+    ],
+    "save_skill": [
+     49354
+    ]
+   },
+   "seconds": 22.8
+  },
+  {
+   "world": 1037,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 34,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1037: 800 moves in 29 attempts (26 reached the goal, 0 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 774284,
+   "q_min": -292,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1794,
+     1906,
+     1769,
+     1785,
+     1787,
+     1788,
+     1788,
+     1789,
+     1790,
+     1798,
+     1789,
+     1790,
+     2006,
+     1718,
+     1719,
+     1704,
+     1664,
+     1746,
+     1646,
+     1747,
+     1747,
+     1719,
+     1747,
+     1719,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     774284
+    ],
+    "explain_skill": [
+     16467
+    ],
+    "start": [
+     2228,
+     2228
+    ],
+    "save_skill": [
+     49374
+    ]
+   },
+   "seconds": 30.0
+  },
+  {
+   "world": 1038,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1038: 800 moves in 115 attempts (114 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 771252,
+   "q_min": -145,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1790,
+     1788,
+     1824,
+     1984,
+     1724,
+     1668,
+     1666,
+     1747,
+     1652,
+     1652,
+     1719,
+     1719,
+     1666,
+     1719,
+     1646,
+     1931
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771252
+    ],
+    "explain_skill": [
+     8812
+    ],
+    "start": [
+     2236,
+     2236
+    ],
+    "save_skill": [
+     49379
+    ]
+   },
+   "seconds": 16.8
+  },
+  {
+   "world": 1039,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 7,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1039: 800 moves in 67 attempts (66 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 767926,
+   "q_min": -186,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1774,
+     1774,
+     1793,
+     1853,
+     1771,
+     1769,
+     1979,
+     1723,
+     1738,
+     1724,
+     1707,
+     1724,
+     1707,
+     1657,
+     1707,
+     1752,
+     1707,
+     1707,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     767926
+    ],
+    "explain_skill": [
+     11783
+    ],
+    "start": [
+     2242,
+     2242
+    ],
+    "save_skill": [
+     49410
+    ]
+   },
+   "seconds": 16.8
+  },
+  {
+   "world": 1040,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1040: 800 moves in 49 attempts (48 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 772058,
+   "q_min": -187,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1792,
+     1799,
+     1799,
+     1799,
+     1996,
+     1771,
+     1954,
+     1723,
+     1700,
+     1671,
+     1738,
+     1738,
+     1657,
+     1723,
+     1671,
+     1723,
+     1723,
+     1723,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     772058
+    ],
+    "explain_skill": [
+     14011
+    ],
+    "start": [
+     2248,
+     2248
+    ],
+    "save_skill": [
+     49346
+    ]
+   },
+   "seconds": 18.4
+  },
+  {
+   "world": 1041,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1041: 800 moves in 54 attempts (53 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 760177,
+   "q_min": -197,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1786,
+     1770,
+     1769,
+     1787,
+     1787,
+     1786,
+     1786,
+     1788,
+     1790,
+     2000,
+     1725,
+     1710,
+     1710,
+     1718,
+     1705,
+     1717,
+     1710,
+     1710,
+     1667,
+     1666,
+     1719,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     760177
+    ],
+    "explain_skill": [
+     12035
+    ],
+    "start": [
+     2252,
+     2252
+    ],
+    "save_skill": [
+     49317
+    ]
+   },
+   "seconds": 17.9
+  },
+  {
+   "world": 1042,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1042: 800 moves in 115 attempts (114 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 770341,
+   "q_min": -109,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1771,
+     1787,
+     1788,
+     1873,
+     1954,
+     1710,
+     1668,
+     1652,
+     1719,
+     1666,
+     1733,
+     1646,
+     1646,
+     1718,
+     1666,
+     1718,
+     1704
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770341
+    ],
+    "explain_skill": [
+     8590
+    ],
+    "start": [
+     2260,
+     2260
+    ],
+    "save_skill": [
+     49397
+    ]
+   },
+   "seconds": 22.8
+  },
+  {
+   "world": 1043,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1043: 800 moves in 32 attempts (28 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 769768,
+   "q_min": -501,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1800,
+     1801,
+     1788,
+     1790,
+     1772,
+     1771,
+     1794,
+     1794,
+     1794,
+     1794,
+     1795,
+     1997,
+     1752,
+     1723,
+     1723,
+     1724,
+     1700,
+     1700,
+     1723,
+     1752,
+     1738,
+     1724,
+     1752,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     769768
+    ],
+    "explain_skill": [
+     16977
+    ],
+    "start": [
+     2266,
+     2266
+    ],
+    "save_skill": [
+     49379
+    ]
+   },
+   "seconds": 35.1
+  },
+  {
+   "world": 1044,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 18,
+   "calls": 38,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1044: 800 moves in 18 attempts (13 reached the goal, 0 died).\nlearned route: reaches the goal in 18 moves.",
+   "skill_success": true,
+   "skill_moves": 18,
+   "practice_tokens": 776142,
+   "q_min": -395,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1797,
+     1799,
+     1768,
+     1788,
+     1787,
+     1787,
+     1787,
+     1788,
+     1787,
+     1788,
+     1790,
+     1798,
+     1790,
+     1797,
+     1797,
+     1797,
+     2006,
+     1747,
+     1719,
+     1719,
+     1719,
+     1747,
+     1747,
+     1747,
+     1750,
+     1668,
+     1719,
+     1718,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776142
+    ],
+    "explain_skill": [
+     15810
+    ],
+    "start": [
+     2270,
+     2270
+    ],
+    "save_skill": [
+     49362
+    ]
+   },
+   "seconds": 44.1
+  },
+  {
+   "world": 1045,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1045: 800 moves in 53 attempts (52 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 772569,
+   "q_min": -202,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1820,
+     1792,
+     1792,
+     1792,
+     1793,
+     1793,
+     1791,
+     1792,
+     1974,
+     1751,
+     1724,
+     1752,
+     1723,
+     1752,
+     1671,
+     1657,
+     1724,
+     1723,
+     1723,
+     1723,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     772569
+    ],
+    "explain_skill": [
+     13653
+    ],
+    "start": [
+     2276,
+     2276
+    ],
+    "save_skill": [
+     49343
+    ]
+   },
+   "seconds": 18.5
+  },
+  {
+   "world": 1046,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 34,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1046: 800 moves in 27 attempts (24 reached the goal, 0 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 775627,
+   "q_min": -384,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1783,
+     1858,
+     1789,
+     1790,
+     1790,
+     1790,
+     1790,
+     1791,
+     1791,
+     1791,
+     1790,
+     1791,
+     1981,
+     1646,
+     1747,
+     1815,
+     1725,
+     1725,
+     1725,
+     1725,
+     1646,
+     1725,
+     1725,
+     1739,
+     1676
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     775627
+    ],
+    "explain_skill": [
+     14198
+    ],
+    "start": [
+     2282,
+     2282
+    ],
+    "save_skill": [
+     49345
+    ]
+   },
+   "seconds": 18.0
+  },
+  {
+   "world": 1047,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1047: 800 moves in 59 attempts (58 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 764854,
+   "q_min": -151,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1771,
+     1787,
+     1788,
+     1788,
+     1787,
+     1790,
+     1791,
+     1793,
+     2001,
+     1752,
+     1753,
+     1707,
+     1701,
+     1753,
+     1701,
+     1753,
+     1701,
+     1724,
+     1724,
+     1753,
+     1707
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     764854
+    ],
+    "explain_skill": [
+     12346
+    ],
+    "start": [
+     2290,
+     2290
+    ],
+    "save_skill": [
+     49374
+    ]
+   },
+   "seconds": 23.3
+  },
+  {
+   "world": 1048,
+   "mechanics": [
+    "oneway"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1048: 800 moves in 60 attempts (58 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 764542,
+   "q_min": -159,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     1771,
+     1769,
+     1786,
+     1786,
+     1786,
+     1787,
+     1971,
+     1657,
+     1657,
+     1752,
+     1724,
+     1723,
+     1671,
+     1752,
+     1724,
+     1657,
+     1717,
+     1723,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     764542
+    ],
+    "explain_skill": [
+     13787
+    ],
+    "start": [
+     2296,
+     2296
+    ],
+    "save_skill": [
+     49349
+    ]
+   },
+   "seconds": 33.6
+  },
+  {
+   "world": 1049,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 11,
+   "calls": 22,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1049: 800 moves in 77 attempts (38 reached the goal, 38 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 736522,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     1774,
+     1774,
+     1771,
+     1769,
+     1794,
+     1794,
+     1795,
+     1786,
+     2006,
+     1752,
+     1671,
+     1745
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     736522
+    ],
+    "explain_skill": [
+     10971
+    ],
+    "start": [
+     2302,
+     2302
+    ],
+    "save_skill": [
+     49324
+    ]
+   },
+   "seconds": 40.9
+  },
+  {
+   "world": 1050,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 16,
+   "calls": 36,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1050: 800 moves in 19 attempts (15 reached the goal, 0 died).\nlearned route: reaches the goal in 16 moves.",
+   "skill_success": true,
+   "skill_moves": 16,
+   "practice_tokens": 776101,
+   "q_min": -367,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1790,
+     1792,
+     1787,
+     1772,
+     1772,
+     1797,
+     1770,
+     1769,
+     1794,
+     1794,
+     1786,
+     1788,
+     1789,
+     1790,
+     2006,
+     1719,
+     1747,
+     1666,
+     1738,
+     1738,
+     1738,
+     1718,
+     1666,
+     1718,
+     1721,
+     1724,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776101
+    ],
+    "explain_skill": [
+     16653
+    ],
+    "start": [
+     2306,
+     2306
+    ],
+    "save_skill": [
+     49490
+    ]
+   },
+   "seconds": 18.9
+  },
+  {
+   "world": 1051,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1051: 800 moves in 41 attempts (39 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 765918,
+   "q_min": -301,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1774,
+     1771,
+     1766,
+     1787,
+     1789,
+     1790,
+     1790,
+     1791,
+     1846,
+     1790,
+     1772,
+     1999,
+     1707,
+     1671,
+     1671,
+     1730,
+     1668,
+     1721,
+     1723,
+     1717,
+     1723,
+     1724,
+     1707,
+     1664
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765918
+    ],
+    "explain_skill": [
+     13029
+    ],
+    "start": [
+     2314,
+     2314
+    ],
+    "save_skill": [
+     49416
+    ]
+   },
+   "seconds": 17.9
+  },
+  {
+   "world": 1052,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1052: 800 moves in 72 attempts (71 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 768806,
+   "q_min": -94,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1792,
+     1791,
+     1774,
+     1841,
+     1794,
+     1786,
+     1979,
+     1724,
+     1723,
+     1724,
+     1724,
+     1700,
+     1700,
+     1707,
+     1752,
+     1671,
+     1723,
+     1671,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768806
+    ],
+    "explain_skill": [
+     11518
+    ],
+    "start": [
+     2320,
+     2320
+    ],
+    "save_skill": [
+     49251
+    ]
+   },
+   "seconds": 24.5
+  },
+  {
+   "world": 1053,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1053: 800 moves in 29 attempts (23 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 776476,
+   "q_min": -285,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1766,
+     1786,
+     1786,
+     1787,
+     1787,
+     1789,
+     1790,
+     1789,
+     1972,
+     1721,
+     1668,
+     1747,
+     1747,
+     1747,
+     1747,
+     1666,
+     1719,
+     1747,
+     1718,
+     1666,
+     1646
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776476
+    ],
+    "explain_skill": [
+     17760
+    ],
+    "start": [
+     2324,
+     2324
+    ],
+    "save_skill": [
+     49384
+    ]
+   },
+   "seconds": 33.9
+  },
+  {
+   "world": 1054,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 36,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1054: 800 moves in 34 attempts (33 reached the goal, 0 died).\nlearned route: reaches the goal in 16 moves.",
+   "skill_success": true,
+   "skill_moves": 16,
+   "practice_tokens": 765403,
+   "q_min": -243,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1793,
+     1791,
+     1793,
+     1793,
+     1789,
+     1773,
+     1797,
+     1797,
+     1797,
+     1772,
+     1772,
+     1787,
+     1769,
+     1787,
+     1787,
+     1998,
+     1709,
+     1657,
+     1709,
+     1730,
+     1730,
+     1730,
+     1709,
+     1709,
+     1724,
+     1662,
+     1724,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765403
+    ],
+    "explain_skill": [
+     13718
+    ],
+    "start": [
+     2332,
+     2332
+    ],
+    "save_skill": [
+     49362
+    ]
+   },
+   "seconds": 45.0
+  },
+  {
+   "world": 1055,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1055: 800 moves in 70 attempts (69 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 761127,
+   "q_min": -79,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1766,
+     1786,
+     1788,
+     1791,
+     1791,
+     1789,
+     1790,
+     1972,
+     1747,
+     1721,
+     1668,
+     1725,
+     1725,
+     1666,
+     1716,
+     1719,
+     1719,
+     1707,
+     1648,
+     1648
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761127
+    ],
+    "explain_skill": [
+     11330
+    ],
+    "start": [
+     2336,
+     2336
+    ],
+    "save_skill": [
+     49361
+    ]
+   },
+   "seconds": 18.2
+  },
+  {
+   "world": 1056,
+   "mechanics": [
+    "oneway",
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1056: 800 moves in 64 attempts (61 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 798183,
+   "q_min": -192,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     2021,
+     1792,
+     1958,
+     1792,
+     1792,
+     1792,
+     1981,
+     1918,
+     1671,
+     1748,
+     1646,
+     1718,
+     1918,
+     1724,
+     1777,
+     1646,
+     1747,
+     1971,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     798183
+    ],
+    "explain_skill": [
+     15002
+    ],
+    "start": [
+     2342,
+     2342
+    ],
+    "save_skill": [
+     49384
+    ]
+   },
+   "seconds": 18.6
+  },
+  {
+   "world": 1057,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1057: 800 moves in 36 attempts (32 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 771621,
+   "q_min": -267,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     1769,
+     1783,
+     1795,
+     1786,
+     1789,
+     1790,
+     1790,
+     1791,
+     1789,
+     1998,
+     1666,
+     1719,
+     1716,
+     1719,
+     1743,
+     1648,
+     1719,
+     1743,
+     1648,
+     1719,
+     1707,
+     1743
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771621
+    ],
+    "explain_skill": [
+     15030
+    ],
+    "start": [
+     2348,
+     2348
+    ],
+    "save_skill": [
+     49428
+    ]
+   },
+   "seconds": 24.0
+  },
+  {
+   "world": 1058,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1058: 800 moves in 62 attempts (62 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 766796,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1789,
+     1792,
+     1792,
+     1792,
+     1791,
+     1793,
+     1793,
+     2005,
+     1646,
+     1719,
+     1719,
+     1747,
+     1747,
+     1646,
+     1718,
+     1666,
+     1725,
+     1646,
+     1719,
+     1704
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766796
+    ],
+    "explain_skill": [
+     12226
+    ],
+    "start": [
+     2354,
+     2354
+    ],
+    "save_skill": [
+     49403
+    ]
+   },
+   "seconds": 34.5
+  },
+  {
+   "world": 1059,
+   "mechanics": [
+    "oneway"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1059: 800 moves in 37 attempts (33 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 772576,
+   "q_min": -333,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1790,
+     1792,
+     1800,
+     1792,
+     1799,
+     1799,
+     1799,
+     1799,
+     1799,
+     2000,
+     1719,
+     1664,
+     1717,
+     1747,
+     1666,
+     1747,
+     1704,
+     1719,
+     1747,
+     1719,
+     1646,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     772576
+    ],
+    "explain_skill": [
+     15485
+    ],
+    "start": [
+     2360,
+     2360
+    ],
+    "save_skill": [
+     49390
+    ]
+   },
+   "seconds": 46.4
+  },
+  {
+   "world": 1060,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1060: 800 moves in 26 attempts (22 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 773010,
+   "q_min": -254,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1794,
+     1794,
+     1787,
+     1786,
+     1791,
+     1791,
+     1790,
+     1789,
+     1789,
+     1789,
+     1790,
+     1999,
+     1704,
+     1705,
+     1747,
+     1704,
+     1719,
+     1705,
+     1747,
+     1704,
+     1704,
+     1719,
+     1704,
+     1705
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     773010
+    ],
+    "explain_skill": [
+     19365
+    ],
+    "start": [
+     2366,
+     2366
+    ],
+    "save_skill": [
+     49338
+    ]
+   },
+   "seconds": 18.8
+  },
+  {
+   "world": 1061,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 7,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1061: 800 moves in 99 attempts (74 reached the goal, 25 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 751588,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1786,
+     1786,
+     1787,
+     1788,
+     1788,
+     1954,
+     1719,
+     1719,
+     1747,
+     1719,
+     1747,
+     1646,
+     1646,
+     1742
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     751588
+    ],
+    "explain_skill": [
+     8712
+    ],
+    "start": [
+     2372,
+     2372
+    ],
+    "save_skill": [
+     49426
+    ]
+   },
+   "seconds": 17.0
+  },
+  {
+   "world": 1062,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1062: 800 moves in 86 attempts (85 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 778387,
+   "q_min": -184,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1799,
+     1867,
+     1822,
+     1792,
+     2076,
+     1752,
+     1820,
+     1784,
+     1820,
+     1768,
+     1646,
+     1646,
+     1646,
+     1904
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     778387
+    ],
+    "explain_skill": [
+     11022
+    ],
+    "start": [
+     2380,
+     2380
+    ],
+    "save_skill": [
+     49328
+    ]
+   },
+   "seconds": 23.2
+  },
+  {
+   "world": 1063,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 14,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1063: 800 moves in 51 attempts (28 reached the goal, 22 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 760668,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1793,
+     1793,
+     1771,
+     1787,
+     1787,
+     1790,
+     1792,
+     1792,
+     1791,
+     1800,
+     1792,
+     1791,
+     2008,
+     1743
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     760668
+    ],
+    "explain_skill": [
+     14232
+    ],
+    "start": [
+     2384,
+     2384
+    ],
+    "save_skill": [
+     49389
+    ]
+   },
+   "seconds": 32.5
+  },
+  {
+   "world": 1064,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 20,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1064: 800 moves in 78 attempts (59 reached the goal, 18 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 752957,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     1774,
+     1774,
+     1771,
+     1769,
+     1787,
+     1971,
+     1752,
+     1730,
+     1724,
+     1692
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     752957
+    ],
+    "explain_skill": [
+     11998
+    ],
+    "start": [
+     2392,
+     2392
+    ],
+    "save_skill": [
+     49349
+    ]
+   },
+   "seconds": 40.4
+  },
+  {
+   "world": 1065,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "opt_len": 19,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1065: 800 moves in 10 attempts (3 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 795075,
+   "q_min": -406,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1777,
+     1924,
+     1724,
+     1668,
+     1719,
+     1666,
+     1718,
+     1666,
+     1747,
+     1719,
+     1747,
+     1718,
+     1719,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     795075
+    ],
+    "explain_skill": [
+     30636
+    ],
+    "start": [
+     2398,
+     2398
+    ],
+    "save_skill": [
+     49295
+    ]
+   },
+   "seconds": 21.0
+  },
+  {
+   "world": 1066,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1066: 800 moves in 74 attempts (66 reached the goal, 7 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 761838,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1818,
+     1795,
+     1795,
+     1795,
+     1786,
+     1979,
+     1724,
+     1752,
+     1657,
+     1724,
+     1700,
+     1700,
+     1723,
+     1671,
+     1671,
+     1723,
+     1700,
+     1700
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761838
+    ],
+    "explain_skill": [
+     12142
+    ],
+    "start": [
+     2404,
+     2404
+    ],
+    "save_skill": [
+     49376
+    ]
+   },
+   "seconds": 17.5
+  },
+  {
+   "world": 1067,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "opt_len": 7,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1067: 800 moves in 104 attempts (74 reached the goal, 29 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 746114,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1769,
+     1786,
+     1787,
+     1786,
+     1789,
+     1974,
+     1750,
+     1721,
+     1711,
+     1711,
+     1719,
+     1704,
+     1704,
+     1704,
+     1666,
+     1652,
+     1798
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     746114
+    ],
+    "explain_skill": [
+     8955
+    ],
+    "start": [
+     2408,
+     2408
+    ],
+    "save_skill": [
+     49471
+    ]
+   },
+   "seconds": 25.2
+  },
+  {
+   "world": 1068,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1068: 800 moves in 66 attempts (64 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 775484,
+   "q_min": -172,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1785,
+     1787,
+     1790,
+     1949,
+     1800,
+     1799,
+     1792,
+     1974,
+     1717,
+     1747,
+     1719,
+     1718,
+     1695,
+     1733,
+     1721,
+     1668,
+     1666,
+     1695,
+     1718,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     775484
+    ],
+    "explain_skill": [
+     12102
+    ],
+    "start": [
+     2412,
+     2412
+    ],
+    "save_skill": [
+     49342
+    ]
+   },
+   "seconds": 36.4
+  },
+  {
+   "world": 1069,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1069: 800 moves in 107 attempts (106 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 770341,
+   "q_min": -66,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1789,
+     1792,
+     1808,
+     1823,
+     1975,
+     1652,
+     1719,
+     1721,
+     1668,
+     1666,
+     1719,
+     1646,
+     1646,
+     1646,
+     1717,
+     1746,
+     1704
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770341
+    ],
+    "explain_skill": [
+     8838
+    ],
+    "start": [
+     2420,
+     2420
+    ],
+    "save_skill": [
+     49377
+    ]
+   },
+   "seconds": 44.6
+  },
+  {
+   "world": 1070,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1070: 800 moves in 47 attempts (45 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 766477,
+   "q_min": -246,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1795,
+     1795,
+     1784,
+     1788,
+     1789,
+     1790,
+     1797,
+     1832,
+     1791,
+     1999,
+     1646,
+     1646,
+     1747,
+     1646,
+     1718,
+     1719,
+     1747,
+     1666,
+     1719,
+     1719,
+     1717,
+     1746
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766477
+    ],
+    "explain_skill": [
+     13848
+    ],
+    "start": [
+     2426,
+     2426
+    ],
+    "save_skill": [
+     49430
+    ]
+   },
+   "seconds": 18.8
+  },
+  {
+   "world": 1071,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1071: 800 moves in 16 attempts (10 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 774717,
+   "q_min": -284,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1791,
+     1787,
+     1797,
+     1772,
+     1797,
+     1772,
+     1772,
+     1772,
+     1797,
+     1797,
+     1770,
+     1769,
+     2005,
+     1752,
+     1723,
+     1671,
+     1724,
+     1657,
+     1657,
+     1723,
+     1720,
+     1722,
+     1700,
+     1746,
+     1721
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     774717
+    ],
+    "explain_skill": [
+     19889
+    ],
+    "start": [
+     2434,
+     2434
+    ],
+    "save_skill": [
+     49408
+    ]
+   },
+   "seconds": 18.1
+  },
+  {
+   "world": 1072,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 15,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1072: 800 moves in 8 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 789209,
+   "q_min": -369,
+   "q_max": 0,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1791,
+     1792,
+     1793,
+     1788,
+     1797,
+     1797,
+     1772,
+     1772,
+     1772,
+     1772,
+     1770,
+     1769,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1752,
+     1899,
+     1671,
+     1724,
+     1657,
+     1752,
+     1738,
+     1662,
+     1724,
+     1724,
+     1723,
+     1710,
+     1710,
+     1710
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     789209
+    ],
+    "explain_skill": [
+     29320
+    ],
+    "start": [
+     2440,
+     2440
+    ],
+    "save_skill": [
+     49418
+    ]
+   },
+   "seconds": 30.1
+  },
+  {
+   "world": 1073,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1073: 800 moves in 53 attempts (50 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 772142,
+   "q_min": -225,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1798,
+     1800,
+     1800,
+     1822,
+     1792,
+     1792,
+     1800,
+     1973,
+     1666,
+     1718,
+     1751,
+     1752,
+     1723,
+     1723,
+     1724,
+     1723,
+     1707,
+     1707,
+     1671,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     772142
+    ],
+    "explain_skill": [
+     14695
+    ],
+    "start": [
+     2444,
+     2444
+    ],
+    "save_skill": [
+     49412
+    ]
+   },
+   "seconds": 36.5
+  },
+  {
+   "world": 1074,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 14,
+   "calls": 34,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1074: 800 moves in 42 attempts (16 reached the goal, 25 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 774975,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1793,
+     1787,
+     1794,
+     1790,
+     1791,
+     1792,
+     1791,
+     2081,
+     1792,
+     1799,
+     1799,
+     1799,
+     1799,
+     2008,
+     1717,
+     1695,
+     1664,
+     1692,
+     1717,
+     1747,
+     1718,
+     1704,
+     1750,
+     1723,
+     1752,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     774975
+    ],
+    "explain_skill": [
+     15148
+    ],
+    "start": [
+     2448,
+     2448
+    ],
+    "save_skill": [
+     49388
+    ]
+   },
+   "seconds": 45.0
+  },
+  {
+   "world": 1075,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1075: 800 moves in 81 attempts (79 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 794495,
+   "q_min": -156,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     2112,
+     1800,
+     1792,
+     1792,
+     1974,
+     1724,
+     1723,
+     1671,
+     1724,
+     1710,
+     1752,
+     1724,
+     1723,
+     1671,
+     1671,
+     1668,
+     1733
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     794495
+    ],
+    "explain_skill": [
+     15861
+    ],
+    "start": [
+     2458,
+     2458
+    ],
+    "save_skill": [
+     49367
+    ]
+   },
+   "seconds": 19.6
+  },
+  {
+   "world": 1076,
+   "mechanics": [
+    "ice",
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1076: 800 moves in 53 attempts (52 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 784862,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1982,
+     1774,
+     1789,
+     1784,
+     1788,
+     1789,
+     1790,
+     1789,
+     1790,
+     2000,
+     1671,
+     1671,
+     1668,
+     1719,
+     1721,
+     1668,
+     1747,
+     1725,
+     1721,
+     1730,
+     1730,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     784862
+    ],
+    "explain_skill": [
+     17251
+    ],
+    "start": [
+     2464,
+     2464
+    ],
+    "save_skill": [
+     49414
+    ]
+   },
+   "seconds": 18.0
+  },
+  {
+   "world": 1077,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 9,
+   "calls": 21,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1077: 800 moves in 65 attempts (44 reached the goal, 20 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 763068,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1791,
+     1792,
+     1792,
+     1793,
+     1793,
+     1792,
+     1774,
+     1792,
+     1792,
+     2001,
+     1723,
+     1929,
+     1692
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     763068
+    ],
+    "explain_skill": [
+     13405
+    ],
+    "start": [
+     2470,
+     2470
+    ],
+    "save_skill": [
+     49360
+    ]
+   },
+   "seconds": 28.5
+  },
+  {
+   "world": 1078,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1078: 800 moves in 90 attempts (88 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 766809,
+   "q_min": -153,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1859,
+     1775,
+     1799,
+     1799,
+     1981,
+     1657,
+     1724,
+     1723,
+     1752,
+     1768,
+     1723,
+     1707,
+     1724,
+     1671,
+     1671,
+     1724,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766809
+    ],
+    "explain_skill": [
+     13200
+    ],
+    "start": [
+     2476,
+     2476
+    ],
+    "save_skill": [
+     49378
+    ]
+   },
+   "seconds": 38.1
+  },
+  {
+   "world": 1079,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1079: 800 moves in 72 attempts (71 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 762509,
+   "q_min": -184,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1766,
+     1787,
+     1794,
+     1794,
+     1802,
+     2027,
+     1719,
+     1718,
+     1763,
+     1751,
+     1707,
+     1724,
+     1707,
+     1707,
+     1724,
+     1707,
+     1752,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     762509
+    ],
+    "explain_skill": [
+     12986
+    ],
+    "start": [
+     2480,
+     2480
+    ],
+    "save_skill": [
+     49451
+    ]
+   },
+   "seconds": 43.0
+  },
+  {
+   "world": 1080,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 8,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1080: 800 moves in 49 attempts (48 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 767353,
+   "q_min": -155,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1794,
+     1786,
+     1790,
+     1799,
+     1791,
+     1882,
+     1792,
+     1774,
+     1774,
+     2038,
+     1718,
+     1721,
+     1668,
+     1719,
+     1695,
+     1721,
+     1668,
+     1664,
+     1643,
+     1717,
+     1695,
+     1664
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     767353
+    ],
+    "explain_skill": [
+     13699
+    ],
+    "start": [
+     2486,
+     2486
+    ],
+    "save_skill": [
+     49515
+    ]
+   },
+   "seconds": 38.2
+  },
+  {
+   "world": 1081,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1081: 800 moves in 10 attempts (3 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 795844,
+   "q_min": -302,
+   "q_max": 4080,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1790,
+     1791,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1799,
+     1792,
+     1946,
+     1719,
+     1747,
+     1733,
+     1718,
+     1719,
+     1721,
+     1752,
+     1752,
+     1724,
+     1723,
+     1739,
+     1709
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     795844
+    ],
+    "explain_skill": [
+     34877
+    ],
+    "start": [
+     2492,
+     2492
+    ],
+    "save_skill": [
+     49308
+    ]
+   },
+   "seconds": 22.0
+  },
+  {
+   "world": 1082,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1082: 800 moves in 60 attempts (57 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 777356,
+   "q_min": -233,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1775,
+     1799,
+     1774,
+     1801,
+     1788,
+     1810,
+     2099,
+     1738,
+     1700,
+     1738,
+     1671,
+     1752,
+     1671,
+     1723,
+     1752,
+     1671,
+     1724,
+     1752,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     777356
+    ],
+    "explain_skill": [
+     15334
+    ],
+    "start": [
+     2500,
+     2500
+    ],
+    "save_skill": [
+     49301
+    ]
+   },
+   "seconds": 21.3
+  },
+  {
+   "world": 1083,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1083: 800 moves in 8 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 792561,
+   "q_min": -270,
+   "q_max": 0,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1770,
+     1791,
+     1787,
+     1789,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1772,
+     1789,
+     1919,
+     1747,
+     1663,
+     1719,
+     1648,
+     1718,
+     1666,
+     1718,
+     1720,
+     1750,
+     1750,
+     1721,
+     1669
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     792561
+    ],
+    "explain_skill": [
+     36962
+    ],
+    "start": [
+     2504,
+     2504
+    ],
+    "save_skill": [
+     49425
+    ]
+   },
+   "seconds": 34.4
+  },
+  {
+   "world": 1084,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1084: 800 moves in 37 attempts (34 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 766935,
+   "q_min": -247,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1800,
+     1818,
+     1790,
+     1797,
+     1797,
+     1773,
+     1797,
+     1773,
+     1773,
+     1770,
+     1794,
+     1980,
+     1710,
+     1723,
+     1709,
+     1743,
+     1743,
+     1709,
+     1724,
+     1723,
+     1707,
+     1707,
+     1671,
+     1657
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766935
+    ],
+    "explain_skill": [
+     16444
+    ],
+    "start": [
+     2512,
+     2512
+    ],
+    "save_skill": [
+     49342
+    ]
+   },
+   "seconds": 25.7
+  },
+  {
+   "world": 1085,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1085: 800 moves in 68 attempts (66 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 773439,
+   "q_min": -155,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1915,
+     1772,
+     1794,
+     1794,
+     1794,
+     1794,
+     1954,
+     1812,
+     1700,
+     1723,
+     1723,
+     1671,
+     1723,
+     1671,
+     1700,
+     1723,
+     1707,
+     1671,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     773439
+    ],
+    "explain_skill": [
+     12632
+    ],
+    "start": [
+     2518,
+     2518
+    ],
+    "save_skill": [
+     49285
+    ]
+   },
+   "seconds": 36.7
+  },
+  {
+   "world": 1086,
+   "mechanics": [
+    "ice",
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1086: 800 moves in 49 attempts (49 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 775241,
+   "q_min": -189,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1968,
+     1788,
+     1797,
+     1826,
+     1794,
+     1794,
+     1794,
+     1794,
+     1971,
+     1646,
+     1718,
+     1666,
+     1733,
+     1899,
+     1719,
+     1700,
+     1700,
+     1700,
+     1707,
+     1676,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     775241
+    ],
+    "explain_skill": [
+     14468
+    ],
+    "start": [
+     2522,
+     2522
+    ],
+    "save_skill": [
+     49407
+    ]
+   },
+   "seconds": 19.7
+  },
+  {
+   "world": 1087,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1087: 800 moves in 131 attempts (129 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 805708,
+   "q_min": -200,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     2118,
+     1775,
+     1775,
+     1981,
+     2071,
+     1752,
+     1707,
+     1752,
+     1724,
+     1853,
+     1719,
+     1721,
+     1700,
+     1668,
+     2071,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     805708
+    ],
+    "explain_skill": [
+     12541
+    ],
+    "start": [
+     2528,
+     2528
+    ],
+    "save_skill": [
+     49451
+    ]
+   },
+   "seconds": 19.8
+  },
+  {
+   "world": 1088,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1088: 800 moves in 32 attempts (28 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 782886,
+   "q_min": -250,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     1791,
+     1788,
+     1769,
+     1786,
+     1787,
+     1786,
+     2063,
+     1791,
+     1981,
+     1646,
+     1646,
+     1975,
+     1671,
+     1710,
+     1710,
+     1738,
+     1738,
+     1710,
+     1764,
+     1646,
+     1715
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     782886
+    ],
+    "explain_skill": [
+     17142
+    ],
+    "start": [
+     2534,
+     2534
+    ],
+    "save_skill": [
+     49333
+    ]
+   },
+   "seconds": 33.3
+  },
+  {
+   "world": 1089,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1089: 800 moves in 101 attempts (100 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 765610,
+   "q_min": -41,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1792,
+     1791,
+     1793,
+     1793,
+     1975,
+     1666,
+     1646,
+     1646,
+     1718,
+     1747,
+     1652,
+     1719,
+     1719,
+     1666,
+     1646,
+     1718,
+     1721
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765610
+    ],
+    "explain_skill": [
+     8714
+    ],
+    "start": [
+     2540,
+     2540
+    ],
+    "save_skill": [
+     49395
+    ]
+   },
+   "seconds": 25.6
+  },
+  {
+   "world": 1090,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1090: 800 moves in 37 attempts (32 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 773810,
+   "q_min": -302,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1795,
+     1789,
+     1791,
+     1791,
+     1791,
+     1798,
+     1779,
+     1971,
+     1657,
+     1657,
+     1738,
+     1738,
+     1738,
+     1657,
+     1738,
+     1657,
+     1844,
+     1700,
+     1700,
+     1657
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     773810
+    ],
+    "explain_skill": [
+     15036
+    ],
+    "start": [
+     2548,
+     2548
+    ],
+    "save_skill": [
+     49356
+    ]
+   },
+   "seconds": 34.8
+  },
+  {
+   "world": 1091,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 16,
+   "calls": 36,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1091: 800 moves in 26 attempts (22 reached the goal, 0 died).\nlearned route: reaches the goal in 16 moves.",
+   "skill_success": true,
+   "skill_moves": 16,
+   "practice_tokens": 779145,
+   "q_min": -438,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1794,
+     1794,
+     1791,
+     1787,
+     1788,
+     1787,
+     1787,
+     1788,
+     1789,
+     1790,
+     1797,
+     1797,
+     1797,
+     2110,
+     2006,
+     1747,
+     1747,
+     1747,
+     1719,
+     1652,
+     1747,
+     1744,
+     1706,
+     1727,
+     1727,
+     1727,
+     1706
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     779145
+    ],
+    "explain_skill": [
+     16823
+    ],
+    "start": [
+     2552,
+     2552
+    ],
+    "save_skill": [
+     49393
+    ]
+   },
+   "seconds": 20.4
+  },
+  {
+   "world": 1092,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "opt_len": 15,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1092: 800 moves in 55 attempts (12 reached the goal, 42 died).\nlearned route: reaches the goal in 15 moves.",
+   "skill_success": true,
+   "skill_moves": 15,
+   "practice_tokens": 758657,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1771,
+     1769,
+     1786,
+     1784,
+     1782,
+     1767,
+     1793,
+     1794,
+     1786,
+     1794,
+     1794,
+     1810,
+     1817,
+     1846,
+     2006,
+     1721,
+     1743
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     758657
+    ],
+    "explain_skill": [
+     15662
+    ],
+    "start": [
+     2560,
+     2560
+    ],
+    "save_skill": [
+     49355
+    ]
+   },
+   "seconds": 19.1
+  },
+  {
+   "world": 1093,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1093: 800 moves in 84 attempts (83 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 771501,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1792,
+     1792,
+     1792,
+     1793,
+     1974,
+     1724,
+     1761,
+     1726,
+     1692,
+     1692,
+     1692,
+     1643,
+     1810,
+     1756,
+     1810,
+     1756,
+     1643
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771501
+    ],
+    "explain_skill": [
+     11288
+    ],
+    "start": [
+     2566,
+     2566
+    ],
+    "save_skill": [
+     49364
+    ]
+   },
+   "seconds": 32.1
+  },
+  {
+   "world": 1094,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1094: 800 moves in 29 attempts (25 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 773471,
+   "q_min": -298,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1791,
+     1791,
+     1792,
+     1791,
+     1789,
+     1797,
+     1772,
+     1797,
+     1797,
+     1797,
+     2006,
+     1723,
+     1752,
+     1709,
+     1724,
+     1752,
+     1724,
+     1724,
+     1709,
+     1752,
+     1723,
+     1738,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     773471
+    ],
+    "explain_skill": [
+     16936
+    ],
+    "start": [
+     2572,
+     2572
+    ],
+    "save_skill": [
+     49348
+    ]
+   },
+   "seconds": 26.5
+  },
+  {
+   "world": 1095,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 9,
+   "calls": 19,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1095: 800 moves in 62 attempts (44 reached the goal, 17 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 761613,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     1792,
+     1793,
+     1793,
+     1793,
+     1793,
+     1771,
+     1769,
+     1971,
+     1747,
+     1742
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761613
+    ],
+    "explain_skill": [
+     11751
+    ],
+    "start": [
+     2576,
+     2576
+    ],
+    "save_skill": [
+     49346
+    ]
+   },
+   "seconds": 32.5
+  },
+  {
+   "world": 1096,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "opt_len": 5,
+   "calls": 18,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1096: 800 moves in 121 attempts (107 reached the goal, 14 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 761496,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     1786,
+     1786,
+     1865,
+     1974,
+     1747,
+     1719,
+     1718,
+     1809,
+     1742
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761496
+    ],
+    "explain_skill": [
+     9460
+    ],
+    "start": [
+     2582,
+     2582
+    ],
+    "save_skill": [
+     49449
+    ]
+   },
+   "seconds": 19.2
+  },
+  {
+   "world": 1097,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1097: 800 moves in 60 attempts (60 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 761249,
+   "q_min": -151,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1785,
+     1795,
+     1795,
+     1787,
+     1789,
+     1790,
+     1790,
+     1797,
+     1979,
+     1718,
+     1719,
+     1663,
+     1664,
+     1746,
+     1747,
+     1735,
+     1735,
+     1718,
+     1718,
+     1735,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761249
+    ],
+    "explain_skill": [
+     12212
+    ],
+    "start": [
+     2588,
+     2588
+    ],
+    "save_skill": [
+     49400
+    ]
+   },
+   "seconds": 18.8
+  },
+  {
+   "world": 1098,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1098: 800 moves in 26 attempts (23 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 771371,
+   "q_min": -319,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1793,
+     1791,
+     1787,
+     1772,
+     1772,
+     1791,
+     1790,
+     1770,
+     1787,
+     1788,
+     1998,
+     1723,
+     1723,
+     1724,
+     1752,
+     1671,
+     1723,
+     1730,
+     1724,
+     1671,
+     1671,
+     1723,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771371
+    ],
+    "explain_skill": [
+     15182
+    ],
+    "start": [
+     2596,
+     2596
+    ],
+    "save_skill": [
+     49325
+    ]
+   },
+   "seconds": 32.5
+  },
+  {
+   "world": 1099,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 9,
+   "calls": 22,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 1099: 800 moves in 66 attempts (50 reached the goal, 15 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 751836,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1771,
+     1769,
+     1794,
+     1794,
+     1794,
+     1795,
+     1790,
+     1792,
+     1974,
+     1752,
+     1752,
+     1657,
+     1657,
+     1773
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     751836
+    ],
+    "explain_skill": [
+     10436
+    ],
+    "start": [
+     2602,
+     2602
+    ],
+    "save_skill": [
+     49363
+    ]
+   },
+   "seconds": 24.9
+  },
+  {
+   "world": 2000,
+   "mechanics": [
+    "oneway",
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 9,
+   "calls": 18,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2000: 800 moves in 92 attempts (53 reached the goal, 38 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 781174,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1790,
+     1840,
+     1787,
+     1973,
+     1801,
+     2129,
+     1792,
+     1975,
+     1690
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     781174
+    ],
+    "explain_skill": [
+     13495
+    ],
+    "start": [
+     2606,
+     2606
+    ],
+    "save_skill": [
+     49357
+    ]
+   },
+   "seconds": 31.5
+  },
+  {
+   "world": 2001,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2001: 800 moves in 113 attempts (111 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 841299,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1980,
+     2016,
+     1775,
+     1981,
+     1981,
+     1657,
+     1933,
+     1724,
+     1724,
+     1724,
+     1710,
+     1912,
+     1723,
+     1723,
+     1671,
+     1752,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     841299
+    ],
+    "explain_skill": [
+     11680
+    ],
+    "start": [
+     2614,
+     2614
+    ],
+    "save_skill": [
+     49377
+    ]
+   },
+   "seconds": 21.6
+  },
+  {
+   "world": 2002,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2002: 800 moves in 40 attempts (38 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 762849,
+   "q_min": -169,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1788,
+     1773,
+     1797,
+     1772,
+     1770,
+     1769,
+     1794,
+     1794,
+     1795,
+     1787,
+     1794,
+     1998,
+     1707,
+     1710,
+     1738,
+     1738,
+     1707,
+     1738,
+     1710,
+     1710,
+     1707,
+     1738,
+     1710,
+     1710
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     762849
+    ],
+    "explain_skill": [
+     16205
+    ],
+    "start": [
+     2620,
+     2620
+    ],
+    "save_skill": [
+     49321
+    ]
+   },
+   "seconds": 22.4
+  },
+  {
+   "world": 2003,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 10,
+   "calls": 20,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2003: 800 moves in 58 attempts (47 reached the goal, 10 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 761342,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1787,
+     1790,
+     1800,
+     1800,
+     1792,
+     1791,
+     1792,
+     1792,
+     2008,
+     1704,
+     1771
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761342
+    ],
+    "explain_skill": [
+     12453
+    ],
+    "start": [
+     2624,
+     2624
+    ],
+    "save_skill": [
+     49221
+    ]
+   },
+   "seconds": 29.9
+  },
+  {
+   "world": 2004,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 21,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2004: 800 moves in 11 attempts (4 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 793924,
+   "q_min": -388,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1774,
+     1799,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1778,
+     1925,
+     1752,
+     1671,
+     1671,
+     1724,
+     1668,
+     1652,
+     1733,
+     1721,
+     1700,
+     1752,
+     1752,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     793924
+    ],
+    "explain_skill": [
+     29847
+    ],
+    "start": [
+     2632,
+     2632
+    ],
+    "save_skill": [
+     49321
+    ]
+   },
+   "seconds": 29.0
+  },
+  {
+   "world": 2005,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2005: 800 moves in 109 attempts (108 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 779883,
+   "q_min": -121,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1933,
+     1771,
+     1786,
+     1769,
+     1972,
+     1865,
+     1668,
+     1652,
+     1719,
+     1719,
+     1719,
+     1666,
+     1646,
+     1705,
+     1718,
+     1747,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     779883
+    ],
+    "explain_skill": [
+     11895
+    ],
+    "start": [
+     2638,
+     2638
+    ],
+    "save_skill": [
+     49318
+    ]
+   },
+   "seconds": 30.6
+  },
+  {
+   "world": 2006,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2006: 800 moves in 93 attempts (92 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 762330,
+   "q_min": -153,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1799,
+     1799,
+     1774,
+     1774,
+     2016,
+     1724,
+     1723,
+     1752,
+     1724,
+     1752,
+     1752,
+     1723,
+     1707,
+     1724,
+     1724,
+     1752,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     762330
+    ],
+    "explain_skill": [
+     10901
+    ],
+    "start": [
+     2644,
+     2644
+    ],
+    "save_skill": [
+     49295
+    ]
+   },
+   "seconds": 19.6
+  },
+  {
+   "world": 2007,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2007: 800 moves in 52 attempts (50 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 763138,
+   "q_min": -219,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1768,
+     1790,
+     1787,
+     1787,
+     1789,
+     1797,
+     1797,
+     1798,
+     1823,
+     2005,
+     1718,
+     1666,
+     1664,
+     1743,
+     1717,
+     1694,
+     1717,
+     1664,
+     1717,
+     1747,
+     1718,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     763138
+    ],
+    "explain_skill": [
+     13161
+    ],
+    "start": [
+     2648,
+     2648
+    ],
+    "save_skill": [
+     49339
+    ]
+   },
+   "seconds": 22.8
+  },
+  {
+   "world": 2008,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "opt_len": 10,
+   "calls": 19,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2008: 800 moves in 63 attempts (48 reached the goal, 15 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 752103,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1831,
+     1769,
+     1794,
+     1794,
+     1795,
+     1795,
+     1786,
+     1790,
+     1791,
+     2008,
+     1833
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     752103
+    ],
+    "explain_skill": [
+     12272
+    ],
+    "start": [
+     2656,
+     2656
+    ],
+    "save_skill": [
+     49419
+    ]
+   },
+   "seconds": 29.0
+  },
+  {
+   "world": 2009,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2009: 800 moves in 54 attempts (52 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 797865,
+   "q_min": -187,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     2071,
+     1793,
+     1793,
+     1792,
+     1979,
+     1792,
+     1974,
+     1646,
+     1718,
+     2002,
+     1724,
+     1753,
+     1724,
+     1723,
+     1700,
+     1671,
+     1752,
+     1701,
+     1941
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     797865
+    ],
+    "explain_skill": [
+     17783
+    ],
+    "start": [
+     2660,
+     2660
+    ],
+    "save_skill": [
+     49403
+    ]
+   },
+   "seconds": 26.7
+  },
+  {
+   "world": 2010,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2010: 800 moves in 64 attempts (61 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 765389,
+   "q_min": -218,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1801,
+     1770,
+     1794,
+     1794,
+     1794,
+     1794,
+     1979,
+     1709,
+     1752,
+     1752,
+     1752,
+     1671,
+     1724,
+     1723,
+     1723,
+     1724,
+     1709,
+     1709,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765389
+    ],
+    "explain_skill": [
+     15669
+    ],
+    "start": [
+     2668,
+     2668
+    ],
+    "save_skill": [
+     49365
+    ]
+   },
+   "seconds": 28.2
+  },
+  {
+   "world": 2011,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2011: 800 moves in 84 attempts (82 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 788078,
+   "q_min": -161,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1790,
+     2019,
+     1774,
+     1771,
+     1769,
+     1971,
+     1737,
+     1710,
+     1707,
+     1707,
+     1671,
+     1754,
+     1723,
+     1738,
+     1738,
+     1671,
+     1782,
+     1737
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     788078
+    ],
+    "explain_skill": [
+     15015
+    ],
+    "start": [
+     2674,
+     2674
+    ],
+    "save_skill": [
+     49295
+    ]
+   },
+   "seconds": 20.4
+  },
+  {
+   "world": 2012,
+   "mechanics": [
+    "oneway"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2012: 800 moves in 48 attempts (47 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 762089,
+   "q_min": -219,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1793,
+     1774,
+     1792,
+     1791,
+     1774,
+     1774,
+     1799,
+     1799,
+     1799,
+     1775,
+     1799,
+     1983,
+     1738,
+     1707,
+     1657,
+     1724,
+     1752,
+     1724,
+     1752,
+     1738,
+     1738,
+     1738,
+     1724,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     762089
+    ],
+    "explain_skill": [
+     11780
+    ],
+    "start": [
+     2680,
+     2680
+    ],
+    "save_skill": [
+     49433
+    ]
+   },
+   "seconds": 28.1
+  },
+  {
+   "world": 2013,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2013: 800 moves in 114 attempts (113 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 776549,
+   "q_min": -115,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1793,
+     1774,
+     1919,
+     1956,
+     1707,
+     1752,
+     1671,
+     1728,
+     1666,
+     1718,
+     1747,
+     1781,
+     1752,
+     1738,
+     1728,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776549
+    ],
+    "explain_skill": [
+     9622
+    ],
+    "start": [
+     2686,
+     2686
+    ],
+    "save_skill": [
+     49356
+    ]
+   },
+   "seconds": 26.1
+  },
+  {
+   "world": 2014,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2014: 800 moves in 43 attempts (40 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 765701,
+   "q_min": -203,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1788,
+     1772,
+     1772,
+     1789,
+     1770,
+     1769,
+     1769,
+     1788,
+     1786,
+     1997,
+     1752,
+     1671,
+     1730,
+     1657,
+     1730,
+     1724,
+     1752,
+     1724,
+     1752,
+     1723,
+     1671,
+     1730
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765701
+    ],
+    "explain_skill": [
+     14702
+    ],
+    "start": [
+     2692,
+     2692
+    ],
+    "save_skill": [
+     49363
+    ]
+   },
+   "seconds": 27.4
+  },
+  {
+   "world": 2015,
+   "mechanics": [
+    "oneway",
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 19,
+   "calls": 39,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2015: 800 moves in 12 attempts (9 reached the goal, 0 died).\nlearned route: reaches the goal in 19 moves.",
+   "skill_success": true,
+   "skill_moves": 19,
+   "practice_tokens": 791844,
+   "q_min": -388,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     2054,
+     1793,
+     1791,
+     1792,
+     1795,
+     1774,
+     1886,
+     1769,
+     1794,
+     1769,
+     1794,
+     1794,
+     1786,
+     1788,
+     1790,
+     1797,
+     1789,
+     1790,
+     1998,
+     1733,
+     1721,
+     1724,
+     1723,
+     1723,
+     1723,
+     1723,
+     1710,
+     1748,
+     1722,
+     1669,
+     1743
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     791844
+    ],
+    "explain_skill": [
+     21158
+    ],
+    "start": [
+     2696,
+     2696
+    ],
+    "save_skill": [
+     49267
+    ]
+   },
+   "seconds": 27.6
+  },
+  {
+   "world": 2016,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2016: 800 moves in 79 attempts (79 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 768349,
+   "q_min": -134,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1786,
+     1794,
+     1854,
+     1789,
+     1792,
+     2005,
+     1717,
+     1643,
+     1643,
+     1717,
+     1664,
+     1692,
+     1746,
+     1717,
+     1692,
+     1746,
+     1717,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768349
+    ],
+    "explain_skill": [
+     10444
+    ],
+    "start": [
+     2702,
+     2702
+    ],
+    "save_skill": [
+     49437
+    ]
+   },
+   "seconds": 19.4
+  },
+  {
+   "world": 2017,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2017: 800 moves in 79 attempts (78 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 778928,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1890,
+     1792,
+     1792,
+     1793,
+     1864,
+     1771,
+     1979,
+     1842,
+     1723,
+     1723,
+     1671,
+     1730,
+     1814,
+     1724,
+     1724,
+     1723,
+     1707,
+     1700,
+     1700
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     778928
+    ],
+    "explain_skill": [
+     11129
+    ],
+    "start": [
+     2710,
+     2710
+    ],
+    "save_skill": [
+     49402
+    ]
+   },
+   "seconds": 29.6
+  },
+  {
+   "world": 2018,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2018: 800 moves in 57 attempts (55 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 765784,
+   "q_min": -153,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1792,
+     1774,
+     1774,
+     1817,
+     1787,
+     1769,
+     1787,
+     1786,
+     1998,
+     1671,
+     1723,
+     1707,
+     1707,
+     1707,
+     1671,
+     1657,
+     1657,
+     1657,
+     1724,
+     1752,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     765784
+    ],
+    "explain_skill": [
+     12457
+    ],
+    "start": [
+     2716,
+     2716
+    ],
+    "save_skill": [
+     49368
+    ]
+   },
+   "seconds": 24.4
+  },
+  {
+   "world": 2019,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2019: 800 moves in 81 attempts (68 reached the goal, 12 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 753152,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1793,
+     1791,
+     1774,
+     1792,
+     1774,
+     1811,
+     1979,
+     1671,
+     1724,
+     1723,
+     1723,
+     1752,
+     1723,
+     1730,
+     1745
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     753152
+    ],
+    "explain_skill": [
+     11277
+    ],
+    "start": [
+     2722,
+     2722
+    ],
+    "save_skill": [
+     49207
+    ]
+   },
+   "seconds": 24.7
+  },
+  {
+   "world": 2020,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2020: 800 moves in 118 attempts (117 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 801391,
+   "q_min": -80,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1794,
+     2166,
+     1981,
+     1718,
+     1747,
+     1721,
+     1710,
+     1710,
+     1668,
+     1719,
+     1747,
+     1719,
+     1666,
+     1646,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     801391
+    ],
+    "explain_skill": [
+     12509
+    ],
+    "start": [
+     2726,
+     2726
+    ],
+    "save_skill": [
+     49469
+    ]
+   },
+   "seconds": 23.2
+  },
+  {
+   "world": 2021,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2021: 800 moves in 78 attempts (75 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 776760,
+   "q_min": -187,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1793,
+     1774,
+     1771,
+     1862,
+     1787,
+     1972,
+     1657,
+     1724,
+     1723,
+     1724,
+     1657,
+     1657,
+     1657,
+     1723,
+     1671,
+     1657,
+     1752,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776760
+    ],
+    "explain_skill": [
+     13336
+    ],
+    "start": [
+     2734,
+     2734
+    ],
+    "save_skill": [
+     49323
+    ]
+   },
+   "seconds": 29.5
+  },
+  {
+   "world": 2022,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2022: 800 moves in 130 attempts (129 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 779411,
+   "q_min": -110,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1892,
+     1820,
+     1792,
+     1975,
+     1666,
+     1845,
+     1725,
+     1809,
+     1845,
+     1781,
+     1738,
+     1646,
+     1646,
+     1725,
+     1809,
+     1718
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     779411
+    ],
+    "explain_skill": [
+     8089
+    ],
+    "start": [
+     2738,
+     2738
+    ],
+    "save_skill": [
+     49373
+    ]
+   },
+   "seconds": 20.7
+  },
+  {
+   "world": 2023,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "opt_len": 25,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2023: 800 moves in 9 attempts (3 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 797400,
+   "q_min": -367,
+   "q_max": 4064,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1787,
+     1934,
+     1652,
+     1740,
+     1740,
+     1721,
+     1700,
+     1723,
+     1714,
+     1671,
+     1752,
+     1724,
+     1668,
+     1652
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     797400
+    ],
+    "explain_skill": [
+     33220
+    ],
+    "start": [
+     2744,
+     2744
+    ],
+    "save_skill": [
+     49426
+    ]
+   },
+   "seconds": 34.3
+  },
+  {
+   "world": 2024,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2024: 800 moves in 74 attempts (72 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 777448,
+   "q_min": -164,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1800,
+     1800,
+     1889,
+     1769,
+     1786,
+     1786,
+     1971,
+     1671,
+     1917,
+     1724,
+     1710,
+     1723,
+     1671,
+     1901,
+     1709,
+     1710,
+     1668,
+     2031,
+     1730
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     777448
+    ],
+    "explain_skill": [
+     11423
+    ],
+    "start": [
+     2752,
+     2752
+    ],
+    "save_skill": [
+     49292
+    ]
+   },
+   "seconds": 58.4
+  },
+  {
+   "world": 2025,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 10,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2025: 800 moves in 63 attempts (40 reached the goal, 22 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 754832,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1771,
+     1786,
+     1769,
+     1787,
+     1786,
+     1787,
+     1786,
+     1787,
+     1999,
+     1752,
+     1730,
+     1730,
+     1730,
+     1692
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     754832
+    ],
+    "explain_skill": [
+     10808
+    ],
+    "start": [
+     2758,
+     2758
+    ],
+    "save_skill": [
+     49372
+    ]
+   },
+   "seconds": 21.6
+  },
+  {
+   "world": 2026,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 34,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2026: 800 moves in 38 attempts (36 reached the goal, 0 died).\nlearned route: reaches the goal in 14 moves.",
+   "skill_success": true,
+   "skill_moves": 14,
+   "practice_tokens": 761712,
+   "q_min": -250,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1774,
+     1771,
+     1769,
+     1787,
+     1769,
+     1782,
+     1794,
+     1787,
+     1795,
+     1787,
+     1794,
+     1796,
+     2006,
+     1710,
+     1671,
+     1671,
+     1723,
+     1724,
+     1709,
+     1671,
+     1724,
+     1668,
+     1721,
+     1668,
+     1721
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761712
+    ],
+    "explain_skill": [
+     13906
+    ],
+    "start": [
+     2764,
+     2764
+    ],
+    "save_skill": [
+     49456
+    ]
+   },
+   "seconds": 29.5
+  },
+  {
+   "world": 2027,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2027: 800 moves in 105 attempts (104 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 770818,
+   "q_min": -108,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     1803,
+     1884,
+     1789,
+     1792,
+     1974,
+     1704,
+     1646,
+     1646,
+     1646,
+     1704,
+     1704,
+     1704,
+     1646,
+     1646,
+     1646,
+     1705,
+     1704
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770818
+    ],
+    "explain_skill": [
+     8501
+    ],
+    "start": [
+     2768,
+     2768
+    ],
+    "save_skill": [
+     49420
+    ]
+   },
+   "seconds": 20.1
+  },
+  {
+   "world": 2028,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2028: 800 moves in 36 attempts (33 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 766465,
+   "q_min": -212,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1768,
+     1795,
+     1797,
+     1798,
+     1790,
+     1790,
+     1797,
+     1797,
+     1797,
+     1772,
+     1981,
+     1665,
+     1697,
+     1720,
+     1663,
+     1720,
+     1721,
+     1700,
+     1738,
+     1669,
+     1721,
+     1738,
+     1707
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     766465
+    ],
+    "explain_skill": [
+     15726
+    ],
+    "start": [
+     2776,
+     2776
+    ],
+    "save_skill": [
+     49427
+    ]
+   },
+   "seconds": 24.8
+  },
+  {
+   "world": 2029,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2029: 800 moves in 39 attempts (36 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 764911,
+   "q_min": -269,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1768,
+     1790,
+     1787,
+     1788,
+     1787,
+     1789,
+     1797,
+     1797,
+     1797,
+     1790,
+     2006,
+     1718,
+     1721,
+     1723,
+     1738,
+     1707,
+     1671,
+     1700,
+     1723,
+     1700,
+     1738,
+     1707,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     764911
+    ],
+    "explain_skill": [
+     13253
+    ],
+    "start": [
+     2780,
+     2780
+    ],
+    "save_skill": [
+     49428
+    ]
+   },
+   "seconds": 57.8
+  },
+  {
+   "world": 2030,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2030: 800 moves in 45 attempts (42 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 768347,
+   "q_min": -167,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1772,
+     1791,
+     1795,
+     1789,
+     1789,
+     1789,
+     1790,
+     1790,
+     1979,
+     1668,
+     1666,
+     1719,
+     1747,
+     1646,
+     1718,
+     1721,
+     1723,
+     1671,
+     1723,
+     1723,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768347
+    ],
+    "explain_skill": [
+     18516
+    ],
+    "start": [
+     2788,
+     2788
+    ],
+    "save_skill": [
+     49292
+    ]
+   },
+   "seconds": 22.0
+  },
+  {
+   "world": 2031,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2031: 800 moves in 102 attempts (101 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 771990,
+   "q_min": -103,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1793,
+     1890,
+     1954,
+     1724,
+     1671,
+     1724,
+     1668,
+     1695,
+     1666,
+     1695,
+     1747,
+     1747,
+     1747,
+     1719,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     771990
+    ],
+    "explain_skill": [
+     10842
+    ],
+    "start": [
+     2794,
+     2794
+    ],
+    "save_skill": [
+     49326
+    ]
+   },
+   "seconds": 29.8
+  },
+  {
+   "world": 2032,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2032: 800 moves in 105 attempts (103 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 774299,
+   "q_min": -183,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1882,
+     1771,
+     1788,
+     1769,
+     1954,
+     1753,
+     1752,
+     1724,
+     1752,
+     1730,
+     1671,
+     1844,
+     1724,
+     1671,
+     1752,
+     1724,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     774299
+    ],
+    "explain_skill": [
+     11253
+    ],
+    "start": [
+     2800,
+     2800
+    ],
+    "save_skill": [
+     49414
+    ]
+   },
+   "seconds": 20.6
+  },
+  {
+   "world": 2033,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 8,
+   "calls": 28,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2033: 800 moves in 66 attempts (64 reached the goal, 0 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 760923,
+   "q_min": -194,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1787,
+     1790,
+     1788,
+     1772,
+     1790,
+     1787,
+     1787,
+     1971,
+     1719,
+     1704,
+     1747,
+     1719,
+     1646,
+     1747,
+     1646,
+     1646,
+     1646,
+     1725,
+     1725,
+     1646
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     760923
+    ],
+    "explain_skill": [
+     11149
+    ],
+    "start": [
+     2804,
+     2804
+    ],
+    "save_skill": [
+     49426
+    ]
+   },
+   "seconds": 27.9
+  },
+  {
+   "world": 2034,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 8,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2034: 800 moves in 59 attempts (58 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 795066,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1792,
+     1792,
+     1792,
+     1793,
+     1793,
+     2085,
+     1792,
+     1974,
+     1709,
+     1752,
+     1671,
+     1730,
+     1730,
+     1723,
+     1671,
+     1668,
+     1725,
+     1666,
+     1718,
+     1721
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     795066
+    ],
+    "explain_skill": [
+     14548
+    ],
+    "start": [
+     2812,
+     2812
+    ],
+    "save_skill": [
+     49431
+    ]
+   },
+   "seconds": 62.8
+  },
+  {
+   "world": 2035,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 14,
+   "calls": 36,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2035: 800 moves in 31 attempts (29 reached the goal, 0 died).\nlearned route: reaches the goal in 16 moves.",
+   "skill_success": true,
+   "skill_moves": 16,
+   "practice_tokens": 763577,
+   "q_min": -277,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1799,
+     1774,
+     1774,
+     1774,
+     1771,
+     1787,
+     1785,
+     1788,
+     1790,
+     1791,
+     1790,
+     1772,
+     1789,
+     1769,
+     2005,
+     1710,
+     1752,
+     1752,
+     1707,
+     1724,
+     1707,
+     1657,
+     1752,
+     1724,
+     1657,
+     1752,
+     1671
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     763577
+    ],
+    "explain_skill": [
+     15317
+    ],
+    "start": [
+     2818,
+     2818
+    ],
+    "save_skill": [
+     49480
+    ]
+   },
+   "seconds": 21.4
+  },
+  {
+   "world": 2036,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2036: 800 moves in 119 attempts (117 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 804262,
+   "q_min": -147,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1791,
+     1791,
+     2049,
+     1975,
+     1752,
+     1671,
+     1668,
+     1721,
+     1723,
+     1730,
+     1730,
+     1671,
+     1710,
+     1668,
+     2051,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     804262
+    ],
+    "explain_skill": [
+     12938
+    ],
+    "start": [
+     2824,
+     2824
+    ],
+    "save_skill": [
+     49333
+    ]
+   },
+   "seconds": 31.5
+  },
+  {
+   "world": 2037,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 10,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2037: 800 moves in 43 attempts (41 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 791524,
+   "q_min": -223,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1794,
+     2183,
+     1775,
+     1775,
+     1799,
+     1799,
+     1799,
+     1889,
+     1792,
+     1808,
+     1805,
+     2001,
+     1704,
+     1747,
+     2114,
+     1707,
+     1671,
+     1812,
+     1666,
+     1646,
+     1719,
+     1717,
+     1692,
+     1717
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     791524
+    ],
+    "explain_skill": [
+     15276
+    ],
+    "start": [
+     2828,
+     2828
+    ],
+    "save_skill": [
+     49488
+    ]
+   },
+   "seconds": 21.4
+  },
+  {
+   "world": 2038,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 15,
+   "calls": 35,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2038: 800 moves in 29 attempts (26 reached the goal, 0 died).\nlearned route: reaches the goal in 15 moves.",
+   "skill_success": true,
+   "skill_moves": 15,
+   "practice_tokens": 774179,
+   "q_min": -369,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1787,
+     1790,
+     1792,
+     1792,
+     1788,
+     1772,
+     1772,
+     1772,
+     1790,
+     1791,
+     1879,
+     1788,
+     1797,
+     2006,
+     1646,
+     1646,
+     1747,
+     1646,
+     1646,
+     1646,
+     1719,
+     1646,
+     1705,
+     1718,
+     1721,
+     1715
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     774179
+    ],
+    "explain_skill": [
+     15228
+    ],
+    "start": [
+     2834,
+     2834
+    ],
+    "save_skill": [
+     49306
+    ]
+   },
+   "seconds": 38.7
+  },
+  {
+   "world": 2039,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2039: 800 moves in 52 attempts (50 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 780238,
+   "q_min": -258,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1795,
+     1797,
+     2034,
+     1791,
+     1772,
+     1770,
+     1788,
+     1953,
+     1662,
+     1707,
+     1662,
+     1700,
+     1662,
+     1662,
+     1707,
+     1662,
+     1752,
+     1657,
+     1657,
+     1707
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     780238
+    ],
+    "explain_skill": [
+     13523
+    ],
+    "start": [
+     2842,
+     2842
+    ],
+    "save_skill": [
+     49349
+    ]
+   },
+   "seconds": 57.0
+  },
+  {
+   "world": 2040,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2040: 800 moves in 80 attempts (79 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 773903,
+   "q_min": -157,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1799,
+     1972,
+     1799,
+     1981,
+     1707,
+     1707,
+     1707,
+     1707,
+     1707,
+     1738,
+     1738,
+     1671,
+     1700,
+     1700,
+     1752,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     773903
+    ],
+    "explain_skill": [
+     11441
+    ],
+    "start": [
+     2848,
+     2848
+    ],
+    "save_skill": [
+     49343
+    ]
+   },
+   "seconds": 20.8
+  },
+  {
+   "world": 2041,
+   "mechanics": [
+    "oneway",
+    "teleport",
+    "keydoor"
+   ],
+   "opt_len": 16,
+   "calls": 36,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2041: 800 moves in 26 attempts (23 reached the goal, 0 died).\nlearned route: reaches the goal in 16 moves.",
+   "skill_success": true,
+   "skill_moves": 16,
+   "practice_tokens": 789635,
+   "q_min": -382,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1792,
+     2012,
+     1791,
+     1787,
+     1797,
+     2038,
+     1797,
+     1797,
+     1772,
+     1770,
+     1769,
+     1787,
+     1786,
+     1787,
+     1997,
+     1671,
+     1724,
+     1723,
+     1710,
+     1752,
+     1671,
+     1662,
+     1662,
+     1662,
+     1662,
+     1662,
+     1662
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     789635
+    ],
+    "explain_skill": [
+     16400
+    ],
+    "start": [
+     2854,
+     2854
+    ],
+    "save_skill": [
+     49361
+    ]
+   },
+   "seconds": 31.6
+  },
+  {
+   "world": 2042,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 32,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2042: 800 moves in 23 attempts (20 reached the goal, 0 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 770363,
+   "q_min": -190,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1799,
+     1774,
+     1795,
+     1789,
+     1790,
+     1790,
+     1790,
+     1797,
+     1797,
+     1789,
+     2006,
+     1724,
+     1671,
+     1752,
+     1723,
+     1709,
+     1752,
+     1724,
+     1671,
+     1752,
+     1724,
+     1723,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770363
+    ],
+    "explain_skill": [
+     21896
+    ],
+    "start": [
+     2860,
+     2860
+    ],
+    "save_skill": [
+     49397
+    ]
+   },
+   "seconds": 20.9
+  },
+  {
+   "world": 2043,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2043: 800 moves in 84 attempts (82 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 788238,
+   "q_min": -119,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1774,
+     1859,
+     1834,
+     1774,
+     1831,
+     1971,
+     1752,
+     1752,
+     1707,
+     1707,
+     1724,
+     1707,
+     1657,
+     1657,
+     1707,
+     1724,
+     1724,
+     2266
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     788238
+    ],
+    "explain_skill": [
+     15441
+    ],
+    "start": [
+     2866,
+     2866
+    ],
+    "save_skill": [
+     49309
+    ]
+   },
+   "seconds": 37.8
+  },
+  {
+   "world": 2044,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2044: 800 moves in 71 attempts (70 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 779816,
+   "q_min": -153,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1799,
+     1891,
+     1794,
+     1794,
+     1967,
+     1799,
+     1771,
+     1954,
+     1752,
+     1738,
+     1724,
+     1752,
+     1707,
+     1671,
+     1723,
+     1738,
+     1707,
+     1738,
+     1707,
+     1707
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     779816
+    ],
+    "explain_skill": [
+     11455
+    ],
+    "start": [
+     2872,
+     2872
+    ],
+    "save_skill": [
+     49353
+    ]
+   },
+   "seconds": 55.4
+  },
+  {
+   "world": 2045,
+   "mechanics": [
+    "teleport"
+   ],
+   "opt_len": 6,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2045: 800 moves in 87 attempts (86 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 761075,
+   "q_min": -117,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1793,
+     1774,
+     1793,
+     1771,
+     1787,
+     1954,
+     1723,
+     1723,
+     1752,
+     1707,
+     1671,
+     1730,
+     1724,
+     1671,
+     1671,
+     1724,
+     1668,
+     1719
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     761075
+    ],
+    "explain_skill": [
+     10135
+    ],
+    "start": [
+     2878,
+     2878
+    ],
+    "save_skill": [
+     49426
+    ]
+   },
+   "seconds": 20.2
+  },
+  {
+   "world": 2046,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2046: 800 moves in 75 attempts (68 reached the goal, 6 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 767180,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1799,
+     1871,
+     1769,
+     1787,
+     1786,
+     1786,
+     1972,
+     1723,
+     1752,
+     1724,
+     1707,
+     1671,
+     1671,
+     1692
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     767180
+    ],
+    "explain_skill": [
+     12085
+    ],
+    "start": [
+     2884,
+     2884
+    ],
+    "save_skill": [
+     49285
+    ]
+   },
+   "seconds": 30.3
+  },
+  {
+   "world": 2047,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 6,
+   "calls": 26,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2047: 800 moves in 75 attempts (73 reached the goal, 0 died).\nlearned route: reaches the goal in 6 moves.",
+   "skill_success": true,
+   "skill_moves": 6,
+   "practice_tokens": 763776,
+   "q_min": -153,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1845,
+     1774,
+     1799,
+     1799,
+     1981,
+     1752,
+     1723,
+     1709,
+     1671,
+     1752,
+     1723,
+     1724,
+     1724,
+     1671,
+     1671,
+     1724,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     763776
+    ],
+    "explain_skill": [
+     14839
+    ],
+    "start": [
+     2890,
+     2890
+    ],
+    "save_skill": [
+     49419
+    ]
+   },
+   "seconds": 20.1
+  },
+  {
+   "world": 2048,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 26,
+   "calls": 70,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2048: 800 moves in 8 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.",
+   "skill_success": false,
+   "skill_moves": 50,
+   "practice_tokens": 798878,
+   "q_min": -413,
+   "q_max": 0,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1799,
+     1799,
+     1774,
+     1771,
+     1794,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1780,
+     1927,
+     1752,
+     1724,
+     1752,
+     1723,
+     1752,
+     1671,
+     1752,
+     1657,
+     1657,
+     1738,
+     1738,
+     1657
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     798878
+    ],
+    "explain_skill": [
+     30687
+    ],
+    "start": [
+     2896,
+     2896
+    ],
+    "save_skill": [
+     49288
+    ]
+   },
+   "seconds": 42.0
+  },
+  {
+   "world": 2049,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 5,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2049: 800 moves in 124 attempts (123 reached the goal, 0 died).\nlearned route: reaches the goal in 5 moves.",
+   "skill_success": true,
+   "skill_moves": 5,
+   "practice_tokens": 778469,
+   "q_min": -70,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1793,
+     1793,
+     1793,
+     2046,
+     1671,
+     1723,
+     1724,
+     1671,
+     1784,
+     1700,
+     1668,
+     1666,
+     1718,
+     1807,
+     1666,
+     1666
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     778469
+    ],
+    "explain_skill": [
+     8705
+    ],
+    "start": [
+     2902,
+     2902
+    ],
+    "save_skill": [
+     49340
+    ]
+   },
+   "seconds": 54.5
+  },
+  {
+   "world": 2050,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "opt_len": 8,
+   "calls": 21,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2050: 800 moves in 82 attempts (54 reached the goal, 27 died).\nlearned route: reaches the goal in 8 moves.",
+   "skill_success": true,
+   "skill_moves": 8,
+   "practice_tokens": 776644,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1872,
+     2022,
+     1775,
+     1873,
+     1794,
+     1794,
+     1954,
+     1752,
+     1744,
+     1718,
+     1721,
+     1744
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     776644
+    ],
+    "explain_skill": [
+     13937
+    ],
+    "start": [
+     2908,
+     2908
+    ],
+    "save_skill": [
+     49417
+    ]
+   },
+   "seconds": 19.7
+  },
+  {
+   "world": 2051,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "opt_len": 10,
+   "calls": 30,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2051: 800 moves in 33 attempts (29 reached the goal, 0 died).\nlearned route: reaches the goal in 10 moves.",
+   "skill_success": true,
+   "skill_moves": 10,
+   "practice_tokens": 775668,
+   "q_min": -226,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1850,
+     1787,
+     1772,
+     1791,
+     1791,
+     1791,
+     1790,
+     1772,
+     1770,
+     1997,
+     1676,
+     1646,
+     1718,
+     1719,
+     1747,
+     1719,
+     1666,
+     1718,
+     1719,
+     1666,
+     1705,
+     1747
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     775668
+    ],
+    "explain_skill": [
+     17662
+    ],
+    "start": [
+     2912,
+     2912
+    ],
+    "save_skill": [
+     49387
+    ]
+   },
+   "seconds": 31.3
+  },
+  {
+   "world": 2052,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 15,
+   "calls": 35,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2052: 800 moves in 20 attempts (15 reached the goal, 0 died).\nlearned route: reaches the goal in 15 moves.",
+   "skill_success": true,
+   "skill_moves": 15,
+   "practice_tokens": 777202,
+   "q_min": -363,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1793,
+     1791,
+     1791,
+     1788,
+     1797,
+     1772,
+     1772,
+     1797,
+     1772,
+     1772,
+     1770,
+     1786,
+     1788,
+     1788,
+     1997,
+     1671,
+     1724,
+     1657,
+     1752,
+     1724,
+     1752,
+     1723,
+     1723,
+     1724,
+     1671,
+     1724,
+     1752
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     777202
+    ],
+    "explain_skill": [
+     18581
+    ],
+    "start": [
+     2920,
+     2920
+    ],
+    "save_skill": [
+     49386
+    ]
+   },
+   "seconds": 20.8
+  },
+  {
+   "world": 2053,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "opt_len": 12,
+   "calls": 23,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2053: 800 moves in 57 attempts (37 reached the goal, 19 died).\nlearned route: reaches the goal in 12 moves.",
+   "skill_success": true,
+   "skill_moves": 12,
+   "practice_tokens": 756298,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1786,
+     1786,
+     1783,
+     1769,
+     1794,
+     1794,
+     1786,
+     1789,
+     1790,
+     1790,
+     1790,
+     2006,
+     1646,
+     1719,
+     1742
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     756298
+    ],
+    "explain_skill": [
+     12731
+    ],
+    "start": [
+     2924,
+     2924
+    ],
+    "save_skill": [
+     49413
+    ]
+   },
+   "seconds": 39.2
+  },
+  {
+   "world": 2054,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "opt_len": 9,
+   "calls": 29,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2054: 800 moves in 52 attempts (49 reached the goal, 0 died).\nlearned route: reaches the goal in 9 moves.",
+   "skill_success": true,
+   "skill_moves": 9,
+   "practice_tokens": 768863,
+   "q_min": -360,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1792,
+     1774,
+     1801,
+     1774,
+     1771,
+     1769,
+     1794,
+     1826,
+     1972,
+     1664,
+     1664,
+     1752,
+     1752,
+     1724,
+     1671,
+     1738,
+     1738,
+     1738,
+     1657,
+     1723,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768863
+    ],
+    "explain_skill": [
+     12375
+    ],
+    "start": [
+     2932,
+     2932
+    ],
+    "save_skill": [
+     49328
+    ]
+   },
+   "seconds": 54.0
+  },
+  {
+   "world": 2055,
+   "mechanics": [
+    "lava"
+   ],
+   "opt_len": 13,
+   "calls": 25,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2055: 800 moves in 60 attempts (31 reached the goal, 28 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 748469,
+   "q_min": -4096,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1770,
+     1770,
+     1794,
+     1794,
+     1794,
+     1787,
+     1789,
+     1800,
+     1792,
+     1792,
+     1792,
+     1792,
+     2008,
+     1666,
+     1718,
+     1721,
+     1745
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     748469
+    ],
+    "explain_skill": [
+     12656
+    ],
+    "start": [
+     2936,
+     2936
+    ],
+    "save_skill": [
+     49262
+    ]
+   },
+   "seconds": 17.6
+  },
+  {
+   "world": 2056,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 13,
+   "calls": 33,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2056: 800 moves in 11 attempts (4 reached the goal, 0 died).\nlearned route: reaches the goal in 13 moves.",
+   "skill_success": true,
+   "skill_moves": 13,
+   "practice_tokens": 782639,
+   "q_min": -320,
+   "q_max": 4080,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1795,
+     1789,
+     1789,
+     1770,
+     1769,
+     1788,
+     1787,
+     1787,
+     1788,
+     1789,
+     1789,
+     1789,
+     1998,
+     1724,
+     1710,
+     1668,
+     1721,
+     1723,
+     1723,
+     1723,
+     1752,
+     1723,
+     1707,
+     1707,
+     1724
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     782639
+    ],
+    "explain_skill": [
+     18657
+    ],
+    "start": [
+     2944,
+     2944
+    ],
+    "save_skill": [
+     49363
+    ]
+   },
+   "seconds": 31.8
+  },
+  {
+   "world": 2057,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 7,
+   "calls": 27,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2057: 800 moves in 76 attempts (75 reached the goal, 0 died).\nlearned route: reaches the goal in 7 moves.",
+   "skill_success": true,
+   "skill_moves": 7,
+   "practice_tokens": 768088,
+   "q_min": -148,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1775,
+     1889,
+     1775,
+     1799,
+     1774,
+     1771,
+     1979,
+     1724,
+     1723,
+     1671,
+     1723,
+     1671,
+     1700,
+     1671,
+     1700,
+     1671,
+     1752,
+     1724,
+     1700
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     768088
+    ],
+    "explain_skill": [
+     12283
+    ],
+    "start": [
+     2950,
+     2950
+    ],
+    "save_skill": [
+     49323
+    ]
+   },
+   "seconds": 20.3
+  },
+  {
+   "world": 2058,
+   "mechanics": [
+    "keydoor"
+   ],
+   "opt_len": 11,
+   "calls": 31,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2058: 800 moves in 26 attempts (21 reached the goal, 0 died).\nlearned route: reaches the goal in 11 moves.",
+   "skill_success": true,
+   "skill_moves": 11,
+   "practice_tokens": 772920,
+   "q_min": -276,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1771,
+     1766,
+     1787,
+     1788,
+     1789,
+     1789,
+     1791,
+     1790,
+     1788,
+     1787,
+     1980,
+     1730,
+     1723,
+     1724,
+     1671,
+     1668,
+     1666,
+     1646,
+     1646,
+     1744,
+     1718,
+     1720,
+     1667
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     772920
+    ],
+    "explain_skill": [
+     16758
+    ],
+    "start": [
+     2956,
+     2956
+    ],
+    "save_skill": [
+     49335
+    ]
+   },
+   "seconds": 42.1
+  },
+  {
+   "world": 2059,
+   "mechanics": [
+    "ice"
+   ],
+   "opt_len": 4,
+   "calls": 24,
+   "all_match": true,
+   "first_diff": null,
+   "log_equals_mirror_moves": true,
+   "block_match_after_practice": true,
+   "block_match_after_save": true,
+   "practice_summary": "practiced world 2059: 800 moves in 132 attempts (130 reached the goal, 0 died).\nlearned route: reaches the goal in 4 moves.",
+   "skill_success": true,
+   "skill_moves": 4,
+   "practice_tokens": 770911,
+   "q_min": -149,
+   "q_max": 4095,
+   "tokens_by_tool": {
+    "act": [
+     1781,
+     1831,
+     1794,
+     1794,
+     1979,
+     1812,
+     1671,
+     1844,
+     1872,
+     1844,
+     1724,
+     1724,
+     1723,
+     1752,
+     1724,
+     1671,
+     1723
+    ],
+    "unknown": [
+     1303
+    ],
+    "malformed": [
+     799
+    ],
+    "practice": [
+     770911
+    ],
+    "explain_skill": [
+     10604
+    ],
+    "start": [
+     2962,
+     2962
+    ],
+    "save_skill": [
+     49397
+    ]
+   },
+   "seconds": 53.0
+  }
+ ]
+}
