@@ -467,3 +467,27 @@ stronger than the evidence.
 brief §4 limits) and an auto-removal at 17:44Z (4 h). That cap change is the E1 agent's record
 of a user instruction; I have no independent view of it. A final row is due when the pod is
 removed. I'll check for it.
+
+**E3 fixes (`05c8857`, ~21:35 IST): E3-1 to E3-7 resolved.** Verified in code and results:
+- `real_interactions = experience_moves + act_calls` for every condition. The stub table now
+  shows condition 2 at 810 (800 + acts). Condition 2's logs come from the backend's own
+  `practice(log=1)`, with its trace tokens and seconds charged to it.
+- A new condition 3b, `practice_text` (`act(skill)` blocked), gives Qwen-side evidence.
+- The random-glyph bank is now primary: `e3_bridge.json` `bank_files` are the `*.random_glyphs`
+  test, testb and dev.
+- testb (60 worlds) adds one-way n = 48 and lava n = 50. Existing world files are unchanged: the
+  diff touches only the manifests and the testb files.
+- The budget > 20,000 refusal is tested 220/220.
+
+Residual notes:
+- **MINOR · `harness.py:pair_score` still credits a paraphrased firmware line.** The firmware
+  prints `'x' slid 3x`: a quoted glyph plus a rubric word, which is exactly what `pair_score`
+  accepts. `copied_firmware_text` catches only the verbatim `'.' <kind> \d+x` form. The commit
+  says blind grading is primary for real runs, which is the real fix. Report pair_score split by
+  condition, and don't headline it.
+- **Interpretation, not a defect.** Condition 2's log is the learner's own exploration, and late
+  runs in it reach the goal. Qwen in condition 2 can replay the last logged GOAL run, so condition
+  2 may come close to condition 3. That makes the key baseline *stronger*, which is fair. If 3 ≈ 2
+  on real Qwen, report it plainly, as the brief asks.
+- **For E5:** testb (ids 1100–1159) is a new E3 split. E5's disjointness check ("any E3 split")
+  must include it.
