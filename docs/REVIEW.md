@@ -990,3 +990,5 @@ Findings:
     blind grading set includes the pilot's explanations. MINOR: worlds 1000–1004 then appear twice
     in the grading set (pilot and full). Mark the duplicates in the key, and score the full-run
     copies for the table.
+- **Duplicate-grading minor resolved (`ea77114`):** pilot items are now flagged
+  `pilot_duplicate` in the blind key, and only full-run copies get `score_for_tables`.
