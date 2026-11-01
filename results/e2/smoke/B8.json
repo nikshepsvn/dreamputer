@@ -1,0 +1,67 @@
+{
+ "batch": 8,
+ "exec": "fused",
+ "vx": true,
+ "command": "code/e2_batch.py code/build/e2/m1_p10_s1.elf code/build/e2/m1_p10_s2.elf code/build/e2/m1_p10_s3.elf code/build/e2/m1_p10_s4.elf code/build/e2/m1_p10_s5.elf code/build/e2/m1_p10_s6.elf code/build/e2/m1_p10_s7.elf code/build/e2/m1_p10_s8.elf --batch 8 --vx --exec fused --json results/e2_smoke/B8.json",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0",
+ "device": "NVIDIA GeForce RTX 4090",
+ "steps": 245177,
+ "seconds": 152.659,
+ "ms_per_step": 0.6226,
+ "row_tok_per_s": 1606.0,
+ "total_tok_per_s": 12848.4,
+ "useful_tok_per_s": 11130.1,
+ "all_exact": true,
+ "rows": [
+  {
+   "elf": "code/build/e2/m1_p10_s1.elf",
+   "trace_tokens": 185338,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s2.elf",
+   "trace_tokens": 197490,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s3.elf",
+   "trace_tokens": 178968,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s4.elf",
+   "trace_tokens": 245177,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s5.elf",
+   "trace_tokens": 188859,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s6.elf",
+   "trace_tokens": 231201,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s7.elf",
+   "trace_tokens": 231016,
+   "exact": true,
+   "first_mismatch": null
+  },
+  {
+   "elf": "code/build/e2/m1_p10_s8.elf",
+   "trace_tokens": 241065,
+   "exact": true,
+   "first_mismatch": null
+  }
+ ]
+}

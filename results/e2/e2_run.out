@@ -1,0 +1,27 @@
+ckpt done 15:33:29
+1 MiB, 0 %
+=== vx_fused_B1 15:33:29
+ "batch": 1, "ms_per_step": 0.1965, "row_tok_per_s": 5088.3, "useful_tok_per_s": 5088.3, "all_exact": true
+=== vx_triton_B1 15:34:14
+ "batch": 1, "ms_per_step": 0.2321, "row_tok_per_s": 4308.0, "useful_tok_per_s": 4308.0, "all_exact": true
+=== vx_fused_B8 15:35:05
+ "batch": 8, "ms_per_step": 0.365, "row_tok_per_s": 2739.9, "useful_tok_per_s": 18987.9, "all_exact": true
+=== vx_triton_B8 15:36:49
+ "batch": 8, "ms_per_step": 0.3486, "row_tok_per_s": 2868.3, "useful_tok_per_s": 19877.9, "all_exact": true
+=== vx_fused_B32 15:38:28
+ "batch": 32, "ms_per_step": 1.2196, "row_tok_per_s": 820.0, "useful_tok_per_s": 21131.1, "all_exact": true
+=== vx_triton_B32 15:44:24
+ "batch": 32, "ms_per_step": 1.0577, "row_tok_per_s": 945.5, "useful_tok_per_s": 24365.7, "all_exact": true
+=== vx_fused_B64 15:49:38
+ "batch": 64, "ms_per_step": 2.2798, "row_tok_per_s": 438.6, "useful_tok_per_s": 21540.1, "all_exact": true
+=== vx_triton_B64 16:00:36
+ "batch": 64, "ms_per_step": 1.9816, "row_tok_per_s": 504.6, "useful_tok_per_s": 24782.0, "all_exact": true
+=== novx_fused_B1 16:10:18
+ "batch": 1, "ms_per_step": 0.1188, "row_tok_per_s": 8418.6, "useful_tok_per_s": 8418.6, "all_exact": true
+=== novx_fused_B8 16:10:47
+ "batch": 8, "ms_per_step": 0.1902, "row_tok_per_s": 5257.5, "useful_tok_per_s": 36435.5, "all_exact": true
+=== novx_fused_B32 16:11:46
+ "batch": 32, "ms_per_step": 0.5492, "row_tok_per_s": 1820.7, "useful_tok_per_s": 46921.2, "all_exact": true
+=== novx_fused_B64 16:14:41
+ "batch": 64, "ms_per_step": 1.0289, "row_tok_per_s": 971.9, "useful_tok_per_s": 47726.4, "all_exact": true
+ALLDONE 16:20:07

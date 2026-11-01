@@ -1,2 +1,3 @@
 date,provider,gpu,hours,usd,job,notes
-2026-11-01,lium,1xRTX4090 (node zesty-raven-86 / pod eager-eagle-18),1.9,0.65,E1 + E2 (pod still up),"running total as of 15:35Z from `lium spend` (estimated, $0.35/h since 13:44Z). Cap: user first approved 2 h / $2, then raised it to the brief's section-4 limits (<=4 GPU-h per job, <$50 total, <= one 80 GB GPU); Lium TTL cancelled, local fallback removes the pod at 17:44Z (4 GPU-h). Final row added at pod removal."
+2026-11-01,lium,1xRTX4090 (node zesty-raven-86 / pod eager-eagle-18),2.6,0.92,E1 + E2,"13:44Z-16:21Z; `lium rm` reported 2.6 h at $0.35/h = $0.92 (estimated by Lium; balance went from $41.38 to about $40.46). Cap: user first approved 2 h / $2, then raised it to the brief's section-4 limits (<=4 GPU-h per job, <$50 total, <= one 80 GB GPU). Lium TTL was cancelled and replaced by a local fallback removal at 17:44Z, not needed. Pod removed after E2."
+2026-11-01,total,,2.6,0.92,,

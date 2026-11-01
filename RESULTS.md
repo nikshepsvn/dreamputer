@@ -126,3 +126,49 @@ both learners is exact (8×5: 185,338 chip tokens + 202 echoes, 1,087 s; 12×8: 
 - No L4 run (sold out), so speed is compared across GPUs.
 - The checkpoint path was teacher-forced (QwenPU's method), not free-running; free-running was
   done on the executors.
+
+## E2. Batching
+
+B independent learners (lava 8×5, 10 dreams/step, seeds 1..B; cost builds, `EPISODES = solved_ep + 4`;
+ELFs from `code/e2_build.sh`, seed 1 is byte-identical to E1's ELF) run side by side on the executor's
+batch dimension. Each row gets its own snapshot; the batch runs for the longest row's trace, and
+**every row is checked against its own `ref.py` trace up to its HALT**.
+
+Same RTX 4090 pod, torch 2.14.1+cu130, CUDA 13.0, Triton 3.8.0. Commands: `code/e2_run.sh` →
+`python -I code/e2_batch.py ELF×64 --batch B [--vx] --exec {fused,triton}` (exact command in each
+`results/e2/*.json`). The 8-row smoke test (`results/e2/smoke/`) ran while another job shared the
+GPU; its timing is not used.
+
+**Headline = useful tok/s**: tokens up to each row's HALT, divided by wall time. Per-learner =
+useful / B. "Row tok/s" is one row's step rate, including padding after shorter learners halt.
+
+| Circuit | Executor | B | Rows exact | **Useful tok/s** | Per learner | Row tok/s | ms/step | Steps | Wall min | Useful tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| QwenPU vx | fused | 1 | 1/1 | 5,088 | 5,088 | 5,088 | 0.197 | 185,338 | 0.6 | 185,338 |
+| QwenPU vx | fused | 8 | 8/8 | 18,988 | 2,373 | 2,740 | 0.365 | 245,177 | 1.5 | 1,699,114 |
+| QwenPU vx | fused | 32 | 32/32 | 21,131 | 660 | 820 | 1.220 | 264,302 | 5.4 | 6,811,318 |
+| QwenPU vx | fused | 64 | 64/64 | 21,540 | 337 | 439 | 2.280 | 264,302 | 10.0 | 12,979,239 |
+| QwenPU vx | Triton `Executor2` | 1 | 1/1 | 4,308 | 4,308 | 4,308 | 0.232 | 185,338 | 0.7 | 185,338 |
+| QwenPU vx | Triton `Executor2` | 8 | 8/8 | 19,878 | 2,485 | 2,868 | 0.349 | 245,177 | 1.4 | 1,699,114 |
+| QwenPU vx | Triton `Executor2` | 32 | 32/32 | 24,366 | 761 | 946 | 1.058 | 264,302 | 4.7 | 6,811,318 |
+| QwenPU vx | Triton `Executor2` | 64 | 64/64 | **24,782** | 387 | 505 | 1.982 | 264,302 | 8.7 | 12,979,239 |
+| *extra:* Qwenputer, no vx | fused | 1 | 1/1 | 8,419 | 8,419 | 8,419 | 0.119 | 185,338 | 0.4 | 185,338 |
+| *extra:* Qwenputer, no vx | fused | 8 | 8/8 | 36,436 | 4,554 | 5,258 | 0.190 | 245,177 | 0.8 | 1,699,114 |
+| *extra:* Qwenputer, no vx | fused | 32 | 32/32 | 46,921 | 1,466 | 1,821 | 0.549 | 264,302 | 2.4 | 6,811,318 |
+| *extra:* Qwenputer, no vx | fused | 64 | 64/64 | 47,726 | 746 | 972 | 1.029 | 264,302 | 4.5 | 12,979,239 |
+
+**What it shows (no pass bar; informs E3–E5):**
+- **Exact at every B**: 105 of 105 learner rows per circuit/executor set (1+8+32+64), all 12 runs.
+- **Throughput saturates around B = 32.** On QwenPU's circuit, useful tok/s rises 4.6× from B = 1
+  to 8 (Triton) but only 1.2× more by B = 32 and 1.02× by B = 64; step time grows roughly
+  linearly past B = 8, so the GPU is compute- or bandwidth-bound there.
+- **Fused wins at B = 1, Triton `Executor2` wins at B ≥ 8** (24.8k vs 21.5k at B = 64), matching
+  QwenPU's own note that its per-value-head programs scale badly with batch.
+- **64 skills in 8.7 min** (Triton, B = 64) vs about 46 min learning them one at a time at B = 1
+  (64 × 0.72 min), about 5.3× faster in wall time. Each learner is about 11× slower than when alone.
+- **Padding costs 23% at B = 32–64**: useful tokens are 77% of the 64 × 264,302 steps run,
+  because trace lengths vary from 94,565 to 264,302 tokens across the 64 seeds. Refilling finished rows with new learners
+  (as QwenPU's `rvbatch` does for text) would recover most of it.
+- The 11-layer non-vx core is 1.65–1.93× faster than the best vx executor at each B (47.7k
+  useful tok/s at B = 64). If a
+  learner needs no vector ops, running it on that core is the cheaper choice.

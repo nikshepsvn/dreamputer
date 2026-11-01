@@ -1,0 +1,17 @@
+{
+ "batch": 8,
+ "exec": "fused",
+ "vx": true,
+ "command": "code/e2_batch.py code/build/e2/m1_p10_s1.elf code/build/e2/m1_p10_s2.elf code/build/e2/m1_p10_s3.elf code/build/e2/m1_p10_s4.elf code/build/e2/m1_p10_s5.elf code/build/e2/m1_p10_s6.elf code/build/e2/m1_p10_s7.elf code/build/e2/m1_p10_s8.elf code/build/e2/m1_p10_s9.elf code/build/e2/m1_p10_s10.elf code/build/e2/m1_p10_s11.elf code/build/e2/m1_p10_s12.elf code/build/e2/m1_p10_s13.elf code/build/e2/m1_p10_s14.elf code/build/e2/m1_p10_s15.elf code/build/e2/m1_p10_s16.elf code/build/e2/m1_p10_s17.elf code/build/e2/m1_p10_s18.elf code/build/e2/m1_p10_s19.elf code/build/e2/m1_p10_s20.elf code/build/e2/m1_p10_s21.elf code/build/e2/m1_p10_s22.elf code/build/e2/m1_p10_s23.elf code/build/e2/m1_p10_s24.elf code/build/e2/m1_p10_s25.elf code/build/e2/m1_p10_s26.elf code/build/e2/m1_p10_s27.elf code/build/e2/m1_p10_s28.elf code/build/e2/m1_p10_s29.elf code/build/e2/m1_p10_s30.elf code/build/e2/m1_p10_s31.elf code/build/e2/m1_p10_s32.elf code/build/e2/m1_p10_s33.elf code/build/e2/m1_p10_s34.elf code/build/e2/m1_p10_s35.elf code/build/e2/m1_p10_s36.elf code/build/e2/m1_p10_s37.elf code/build/e2/m1_p10_s38.elf code/build/e2/m1_p10_s39.elf code/build/e2/m1_p10_s40.elf code/build/e2/m1_p10_s41.elf code/build/e2/m1_p10_s42.elf code/build/e2/m1_p10_s43.elf code/build/e2/m1_p10_s44.elf code/build/e2/m1_p10_s45.elf code/build/e2/m1_p10_s46.elf code/build/e2/m1_p10_s47.elf code/build/e2/m1_p10_s48.elf code/build/e2/m1_p10_s49.elf code/build/e2/m1_p10_s50.elf code/build/e2/m1_p10_s51.elf code/build/e2/m1_p10_s52.elf code/build/e2/m1_p10_s53.elf code/build/e2/m1_p10_s54.elf code/build/e2/m1_p10_s55.elf code/build/e2/m1_p10_s56.elf code/build/e2/m1_p10_s57.elf code/build/e2/m1_p10_s58.elf code/build/e2/m1_p10_s59.elf code/build/e2/m1_p10_s60.elf code/build/e2/m1_p10_s61.elf code/build/e2/m1_p10_s62.elf code/build/e2/m1_p10_s63.elf code/build/e2/m1_p10_s64.elf --batch 8 --vx --exec fused --json results/e2/vx_fused_B8.json",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0",
+ "device": "NVIDIA GeForce RTX 4090",
+ "steps": 245177,
+ "seconds": 89.484,
+ "ms_per_step": 0.365,
+ "row_tok_per_s": 2739.9,
+ "total_tok_per_s": 21919.2,
+ "useful_tok_per_s": 18987.9,
+ "all_exact": true
+}
