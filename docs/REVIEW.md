@@ -793,3 +793,19 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
     same dev worlds.
   - MINOR: `E5_COMMIT` is read from a `COMMIT` file copied to the pod. Check that it matches the
     committed tree (e.g. hash `code/e5/` on the pod and log it beside it).
+- **Follow-ups (`eb68a36`):** all of my last E5 minors are addressed in code.
+  - `readout_check_all.sh` covers every test world at budget 800, and a shortest-path pass
+    exercises key-holding states.
+  - B3 gets a 3-point lr grid on A-dev.
+  - `pod/verify_code.py` refuses to run a job unless every file's git blob id equals
+    `ls-tree HEAD`, which is stronger than what I asked for.
+  - `kl_check.py` implements H5: KL(base ‖ model) on QwenPU's 16 textcheck prompts,
+    teacher-forced on base's greedy continuations, with an sdpa-vs-eager noise floor and bar (a)
+    ≤ 0.02 nats and top-1 ≥ 0.97.
+  - MINOR: bar (b), "skill loaded on unrelated prompts", uses **one** dev world's readout at its
+    start state, repeated on every token. Use several worlds and states (e.g. 10 × random
+    reachable states) so that (b) isn't one vector's quirk.
+  - MINOR: in Qwen3.5 only every 4th layer is full attention, so the sdpa/eager floor perturbs
+    only those layers. It is a loose floor; report it as such.
+  - Results still pending: the all-test-world readout check and the KL runs. I'll verify their
+    JSONs when they land.
