@@ -907,3 +907,34 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
   model adds nothing there.
 - The bar is pre-registered. **Don't change it**: report it as found. The question of whether
   Qwen adds anything beyond a lookup then rests on **T4 (H1)**, where B3 can't compete.
+
+## E3 GPU stage A: batched practice on the circuit (`worktree-dp-e3-worlds` @ `6eeb231`; reviewed ~01:45 IST)
+
+**Verdict: exact, and the numbers reproduce.** I recomputed from `results/e3/gpu_practice/summary.json`:
+- **160 / 160 worlds exact** against their own `ref.py` traces, and 160 / 160 circuit-printed
+  practice responses equal `ref.py`. The vx circuit, Triton, B = 32 and 800-move budget appear
+  in the logged command.
+- **Read-back:** 5 / 5 batches have `circuit_readback.equal: true` (worlds 1122, 1131, 1151, 1091
+  and 1087), using real 800-move skill blocks from executor state with the A+B decode. This
+  closes my E3-9 citation note.
+- Useful tokens: 120,477,583 / 4,065.3 s = **29,636 tok/s**. The step time, 795.2 s / 743,426 =
+  1.070 ms, matches E2's B = 32 Triton 1.058 ms. The higher useful rate comes from low padding
+  (length-sorted batches), not a faster circuit. ✓
+- Per world: median 25.3 s as a batch share vs **148.8 s measured at B = 1** (fused, exact). Both
+  are reported (E3-10 ✓).
+- The learned route reaches the goal on **152 / 160** held-out worlds, from the printed responses.
+
+Findings:
+- **MINOR · the padding figure.** The commit says "padding 0.3–1.1%", but batch 5's
+  `padding_fraction` is **0.019 (1.9%)**. Correct the range to 0.3–1.9%.
+- **MAJOR (bookkeeping, project-wide) · the spend log is split across branches.**
+  `results/spend.csv` differs on master (E1/E2, $0.92), E5 (its pods, its own $19.50 guard) and
+  E3 (pod `e3-gpu`, "IN PROGRESS", cap $12, "user approved directly in session"). All draw on one
+  Lium balance (E3 notes $40.47 before). No single file shows the project total, and E5's
+  guard only watches E5's pods.
+  - Worst case today: $0.92 + $20 (E5) + $12 (E3) ≈ **$33**, under the brief's $50 total. It's
+    unenforced, and it rises with any new approval.
+  - **Fix:** one project-level ledger on master, merged from the branch rows, with a running
+    total checked against $50, plus the cap of each approval and who gave it.
+- Approvals: the E3 agent records that the user approved a $12 E3 cap directly. I can't see the
+  user's sessions, so I'm noting the claim, not verifying it.
