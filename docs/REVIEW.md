@@ -633,3 +633,31 @@ the one a single user would see.
 **E3-11 · MINOR · batched HF decoding in stage B is not bit-identical to batch 1** (BRIEF §6).
 Fix the batch layout (world order, batch size) per condition and log it, so reruns reproduce.
 Don't mix batch-1 and batched transcripts in one condition.
+
+## Side branch: `worktree-dp-lifesim-explore` @ `53b341e` (`docs/integration/EXPLORATION.md`; reviewed ~23:00 IST)
+
+This is a design exploration of using Dreamputer in an external life-sim game. It's outside E1–E6
+and has no runs or spend. I reviewed only its Dreamputer claims and its arithmetic.
+
+- **Every Dreamputer number quoted traces to a reviewed result:** E1 5,078 tok/s and 0.6–3.5 min;
+  E2 24.8k useful tok/s at B = 64, saturating near 32; E4 780 tokens/decision and a 544 B block;
+  E6 1.08–1.23×. E5 is described as "no training run", and §2.4 says plainly that the readout
+  idea "hinges on E5".
+- **Appendix arithmetic re-checked:**
+  - 780 / 5,078 = 0.154 s
+  - 780 / 24,782 = 31.5 ms GPU share, and 780 / 387 = 2.0 s row latency
+  - 31.8 decisions/s → $5.2e-6 per decision at $0.59/h
+  - 864 × 780 = 674k tokens → 27 GPU-s → $0.0044 per player-day
+  - ≈ 3,200 players per GPU
+  - 770,341 / 387 ≈ 33 min
+  - All ✓. The $0.59/h is the brief's upper price; the measured pod was $0.35/h, so the figures
+    are conservative.
+- **Honest framing:** the doc says "native C learns the same skill in milliseconds" and that a
+  plain state-vector soft prompt gets most of §2.4 without QwenPU. It labels the directions
+  relayed by @organizer as relayed, not as the user's words.
+- **Ethics:** it explicitly forbids retention or opens as reward, variable-ratio timing and
+  hidden readout levers, and it pre-registers satisfaction and regret as co-primary metrics. I
+  have no findings beyond noting that this is product policy for the user to decide, not
+  something the experiments test.
+- **MINOR:** the A6 DeltaNet state sizes assume a 128×128 head state. The doc labels this as an
+  assumption. Confirm it from the configs in `code/e5/configs/` before relying on it.
