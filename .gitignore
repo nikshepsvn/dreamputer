@@ -1,0 +1,7 @@
+vendor/
+code/phase1/bin/
+code/build/*
+!code/build/e1_*.elf
+__pycache__/
+*.pyc
+.DS_Store

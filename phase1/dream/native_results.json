@@ -1,0 +1,3317 @@
+{
+ "0/0": {
+  "maze": "cliff 12x4",
+  "nplan": 0,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 59,
+    "steps_to_solve": 1626,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 2,
+    "solved_ep": 47,
+    "steps_to_solve": 1453,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 3,
+    "solved_ep": 46,
+    "steps_to_solve": 1537,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 4,
+    "solved_ep": 39,
+    "steps_to_solve": 1322,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 5,
+    "solved_ep": 49,
+    "steps_to_solve": 1646,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 6,
+    "solved_ep": 47,
+    "steps_to_solve": 1331,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 7,
+    "solved_ep": 56,
+    "steps_to_solve": 1701,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 8,
+    "solved_ep": 47,
+    "steps_to_solve": 1344,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 9,
+    "solved_ep": 44,
+    "steps_to_solve": 1382,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 10,
+    "solved_ep": 48,
+    "steps_to_solve": 1701,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 11,
+    "solved_ep": 45,
+    "steps_to_solve": 1446,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 12,
+    "solved_ep": 42,
+    "steps_to_solve": 1296,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 13,
+    "solved_ep": 40,
+    "steps_to_solve": 1382,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 14,
+    "solved_ep": 56,
+    "steps_to_solve": 1659,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 15,
+    "solved_ep": 46,
+    "steps_to_solve": 1517,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 16,
+    "solved_ep": 49,
+    "steps_to_solve": 1399,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 39,
+    "steps_to_solve": 1311,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 18,
+    "solved_ep": 45,
+    "steps_to_solve": 1502,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 19,
+    "solved_ep": 41,
+    "steps_to_solve": 1406,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 20,
+    "solved_ep": 52,
+    "steps_to_solve": 1736,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 21,
+    "solved_ep": 46,
+    "steps_to_solve": 1499,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 22,
+    "solved_ep": 44,
+    "steps_to_solve": 1336,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 23,
+    "solved_ep": 48,
+    "steps_to_solve": 1248,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 24,
+    "solved_ep": 51,
+    "steps_to_solve": 1482,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 25,
+    "solved_ep": 36,
+    "steps_to_solve": 1199,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 26,
+    "solved_ep": 41,
+    "steps_to_solve": 1326,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 27,
+    "solved_ep": 46,
+    "steps_to_solve": 1565,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 28,
+    "solved_ep": 41,
+    "steps_to_solve": 1272,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 29,
+    "solved_ep": 44,
+    "steps_to_solve": 1373,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 30,
+    "solved_ep": 37,
+    "steps_to_solve": 1258,
+    "final_ok": true,
+    "final_return": 0.88
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 1402.5,
+  "median_episodes": 46.0,
+  "final_ok": 30
+ },
+ "0/5": {
+  "maze": "cliff 12x4",
+  "nplan": 5,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 23,
+    "steps_to_solve": 525,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 2,
+    "solved_ep": 23,
+    "steps_to_solve": 458,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 3,
+    "solved_ep": 23,
+    "steps_to_solve": 489,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 4,
+    "solved_ep": 27,
+    "steps_to_solve": 507,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 5,
+    "solved_ep": 20,
+    "steps_to_solve": 370,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 6,
+    "solved_ep": 17,
+    "steps_to_solve": 410,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 7,
+    "solved_ep": 20,
+    "steps_to_solve": 381,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 8,
+    "solved_ep": 21,
+    "steps_to_solve": 462,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 9,
+    "solved_ep": 28,
+    "steps_to_solve": 460,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 10,
+    "solved_ep": 17,
+    "steps_to_solve": 434,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 11,
+    "solved_ep": 27,
+    "steps_to_solve": 574,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 12,
+    "solved_ep": 19,
+    "steps_to_solve": 376,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 13,
+    "solved_ep": 22,
+    "steps_to_solve": 522,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 14,
+    "solved_ep": 16,
+    "steps_to_solve": 351,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 15,
+    "solved_ep": 19,
+    "steps_to_solve": 425,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 16,
+    "solved_ep": 23,
+    "steps_to_solve": 469,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 20,
+    "steps_to_solve": 380,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 18,
+    "solved_ep": 23,
+    "steps_to_solve": 492,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 19,
+    "solved_ep": 22,
+    "steps_to_solve": 446,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 20,
+    "solved_ep": 22,
+    "steps_to_solve": 527,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 21,
+    "solved_ep": 20,
+    "steps_to_solve": 431,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 22,
+    "solved_ep": 21,
+    "steps_to_solve": 468,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 23,
+    "solved_ep": 20,
+    "steps_to_solve": 478,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 24,
+    "solved_ep": 20,
+    "steps_to_solve": 445,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 25,
+    "solved_ep": 18,
+    "steps_to_solve": 447,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 26,
+    "solved_ep": 20,
+    "steps_to_solve": 458,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 27,
+    "solved_ep": 22,
+    "steps_to_solve": 434,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 28,
+    "solved_ep": 28,
+    "steps_to_solve": 552,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 29,
+    "solved_ep": 13,
+    "steps_to_solve": 250,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 30,
+    "solved_ep": 10,
+    "steps_to_solve": 207,
+    "final_ok": true,
+    "final_return": 0.84
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 452.5,
+  "median_episodes": 20.5,
+  "final_ok": 30
+ },
+ "0/10": {
+  "maze": "cliff 12x4",
+  "nplan": 10,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 12,
+    "steps_to_solve": 294,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 2,
+    "solved_ep": 14,
+    "steps_to_solve": 328,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 3,
+    "solved_ep": 18,
+    "steps_to_solve": 378,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 4,
+    "solved_ep": 19,
+    "steps_to_solve": 403,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 5,
+    "solved_ep": 17,
+    "steps_to_solve": 260,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 6,
+    "solved_ep": 12,
+    "steps_to_solve": 322,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 7,
+    "solved_ep": 22,
+    "steps_to_solve": 410,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 8,
+    "solved_ep": 19,
+    "steps_to_solve": 338,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 9,
+    "solved_ep": 20,
+    "steps_to_solve": 360,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 10,
+    "solved_ep": 21,
+    "steps_to_solve": 410,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 11,
+    "solved_ep": 16,
+    "steps_to_solve": 277,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 12,
+    "solved_ep": 14,
+    "steps_to_solve": 299,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 13,
+    "solved_ep": 14,
+    "steps_to_solve": 343,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 14,
+    "solved_ep": 21,
+    "steps_to_solve": 410,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 15,
+    "solved_ep": 13,
+    "steps_to_solve": 278,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 16,
+    "solved_ep": 23,
+    "steps_to_solve": 355,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 13,
+    "steps_to_solve": 267,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 18,
+    "solved_ep": 17,
+    "steps_to_solve": 301,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 19,
+    "solved_ep": 20,
+    "steps_to_solve": 390,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 20,
+    "solved_ep": 20,
+    "steps_to_solve": 403,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 21,
+    "solved_ep": 15,
+    "steps_to_solve": 294,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 22,
+    "solved_ep": 18,
+    "steps_to_solve": 425,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 23,
+    "solved_ep": 17,
+    "steps_to_solve": 356,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 24,
+    "solved_ep": 20,
+    "steps_to_solve": 301,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 25,
+    "solved_ep": 20,
+    "steps_to_solve": 370,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 26,
+    "solved_ep": 15,
+    "steps_to_solve": 372,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 27,
+    "solved_ep": 9,
+    "steps_to_solve": 150,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 28,
+    "solved_ep": 15,
+    "steps_to_solve": 266,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 29,
+    "solved_ep": 14,
+    "steps_to_solve": 277,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 30,
+    "solved_ep": 21,
+    "steps_to_solve": 347,
+    "final_ok": true,
+    "final_return": 0.88
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 340.5,
+  "median_episodes": 17.0,
+  "final_ok": 30
+ },
+ "0/20": {
+  "maze": "cliff 12x4",
+  "nplan": 20,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 15,
+    "steps_to_solve": 314,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 2,
+    "solved_ep": 15,
+    "steps_to_solve": 303,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 3,
+    "solved_ep": 12,
+    "steps_to_solve": 289,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 4,
+    "solved_ep": 14,
+    "steps_to_solve": 284,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 5,
+    "solved_ep": 16,
+    "steps_to_solve": 313,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 6,
+    "solved_ep": 12,
+    "steps_to_solve": 204,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 7,
+    "solved_ep": 10,
+    "steps_to_solve": 175,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 8,
+    "solved_ep": 6,
+    "steps_to_solve": 122,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 9,
+    "solved_ep": 9,
+    "steps_to_solve": 187,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 10,
+    "solved_ep": 17,
+    "steps_to_solve": 313,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 11,
+    "solved_ep": 16,
+    "steps_to_solve": 328,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 12,
+    "solved_ep": 11,
+    "steps_to_solve": 204,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 13,
+    "solved_ep": 15,
+    "steps_to_solve": 319,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 14,
+    "solved_ep": 14,
+    "steps_to_solve": 274,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 15,
+    "solved_ep": 16,
+    "steps_to_solve": 288,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 16,
+    "solved_ep": 16,
+    "steps_to_solve": 318,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 19,
+    "steps_to_solve": 306,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 18,
+    "solved_ep": 14,
+    "steps_to_solve": 267,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 19,
+    "solved_ep": 16,
+    "steps_to_solve": 324,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 20,
+    "solved_ep": 16,
+    "steps_to_solve": 288,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 21,
+    "solved_ep": 17,
+    "steps_to_solve": 299,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 22,
+    "solved_ep": 17,
+    "steps_to_solve": 298,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 23,
+    "solved_ep": 13,
+    "steps_to_solve": 241,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 24,
+    "solved_ep": 16,
+    "steps_to_solve": 310,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 25,
+    "solved_ep": 14,
+    "steps_to_solve": 322,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 26,
+    "solved_ep": 17,
+    "steps_to_solve": 337,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 27,
+    "solved_ep": 12,
+    "steps_to_solve": 189,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 28,
+    "solved_ep": 15,
+    "steps_to_solve": 302,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 29,
+    "solved_ep": 14,
+    "steps_to_solve": 294,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 30,
+    "solved_ep": 14,
+    "steps_to_solve": 218,
+    "final_ok": true,
+    "final_return": 0.88
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 296.0,
+  "median_episodes": 15.0,
+  "final_ok": 30
+ },
+ "0/50": {
+  "maze": "cliff 12x4",
+  "nplan": 50,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 18,
+    "steps_to_solve": 305,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 2,
+    "solved_ep": 14,
+    "steps_to_solve": 271,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 3,
+    "solved_ep": 15,
+    "steps_to_solve": 311,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 4,
+    "solved_ep": 14,
+    "steps_to_solve": 278,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 5,
+    "solved_ep": 10,
+    "steps_to_solve": 204,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 6,
+    "solved_ep": 6,
+    "steps_to_solve": 148,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 7,
+    "solved_ep": 19,
+    "steps_to_solve": 302,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 8,
+    "solved_ep": 13,
+    "steps_to_solve": 266,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 9,
+    "solved_ep": 12,
+    "steps_to_solve": 267,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 10,
+    "solved_ep": 9,
+    "steps_to_solve": 154,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 11,
+    "solved_ep": 14,
+    "steps_to_solve": 286,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 12,
+    "solved_ep": 9,
+    "steps_to_solve": 158,
+    "final_ok": true,
+    "final_return": 0.84
+   },
+   {
+    "seed": 13,
+    "solved_ep": 16,
+    "steps_to_solve": 288,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 14,
+    "solved_ep": 10,
+    "steps_to_solve": 183,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 15,
+    "solved_ep": 15,
+    "steps_to_solve": 256,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 16,
+    "solved_ep": 13,
+    "steps_to_solve": 264,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 12,
+    "steps_to_solve": 255,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 18,
+    "solved_ep": 14,
+    "steps_to_solve": 286,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 19,
+    "solved_ep": 4,
+    "steps_to_solve": 82,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 20,
+    "solved_ep": 9,
+    "steps_to_solve": 175,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 21,
+    "solved_ep": 7,
+    "steps_to_solve": 144,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 22,
+    "solved_ep": 13,
+    "steps_to_solve": 253,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 23,
+    "solved_ep": 13,
+    "steps_to_solve": 260,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 24,
+    "solved_ep": 9,
+    "steps_to_solve": 204,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 25,
+    "solved_ep": 10,
+    "steps_to_solve": 218,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 26,
+    "solved_ep": 9,
+    "steps_to_solve": 168,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 27,
+    "solved_ep": 11,
+    "steps_to_solve": 253,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 28,
+    "solved_ep": 8,
+    "steps_to_solve": 181,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 29,
+    "solved_ep": 15,
+    "steps_to_solve": 278,
+    "final_ok": true,
+    "final_return": 0.86
+   },
+   {
+    "seed": 30,
+    "solved_ep": 16,
+    "steps_to_solve": 233,
+    "final_ok": true,
+    "final_return": 0.86
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 254.0,
+  "median_episodes": 12.5,
+  "final_ok": 30
+ },
+ "1/0": {
+  "maze": "lava 8x5",
+  "nplan": 0,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 29,
+    "steps_to_solve": 743,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 2,
+    "solved_ep": 35,
+    "steps_to_solve": 994,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 3,
+    "solved_ep": 30,
+    "steps_to_solve": 758,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 4,
+    "solved_ep": 35,
+    "steps_to_solve": 915,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 5,
+    "solved_ep": 33,
+    "steps_to_solve": 842,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 6,
+    "solved_ep": 30,
+    "steps_to_solve": 812,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 7,
+    "solved_ep": 34,
+    "steps_to_solve": 825,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 8,
+    "solved_ep": 33,
+    "steps_to_solve": 860,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 9,
+    "solved_ep": 28,
+    "steps_to_solve": 810,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 10,
+    "solved_ep": 31,
+    "steps_to_solve": 740,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 11,
+    "solved_ep": 35,
+    "steps_to_solve": 898,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 12,
+    "solved_ep": 31,
+    "steps_to_solve": 788,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 13,
+    "solved_ep": 32,
+    "steps_to_solve": 814,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 14,
+    "solved_ep": 31,
+    "steps_to_solve": 817,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 15,
+    "solved_ep": 24,
+    "steps_to_solve": 637,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 16,
+    "solved_ep": 30,
+    "steps_to_solve": 791,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 17,
+    "solved_ep": 34,
+    "steps_to_solve": 842,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 18,
+    "solved_ep": 30,
+    "steps_to_solve": 886,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 19,
+    "solved_ep": 33,
+    "steps_to_solve": 755,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 20,
+    "solved_ep": 29,
+    "steps_to_solve": 853,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 21,
+    "solved_ep": 32,
+    "steps_to_solve": 772,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 22,
+    "solved_ep": 33,
+    "steps_to_solve": 878,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 23,
+    "solved_ep": 35,
+    "steps_to_solve": 767,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 24,
+    "solved_ep": 40,
+    "steps_to_solve": 921,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 25,
+    "solved_ep": 29,
+    "steps_to_solve": 755,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 26,
+    "solved_ep": 34,
+    "steps_to_solve": 833,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 27,
+    "solved_ep": 38,
+    "steps_to_solve": 929,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 28,
+    "solved_ep": 30,
+    "steps_to_solve": 804,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 29,
+    "solved_ep": 31,
+    "steps_to_solve": 827,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 30,
+    "solved_ep": 39,
+    "steps_to_solve": 986,
+    "final_ok": true,
+    "final_return": 0.9
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 821.0,
+  "median_episodes": 32.0,
+  "final_ok": 30
+ },
+ "1/5": {
+  "maze": "lava 8x5",
+  "nplan": 5,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 13,
+    "steps_to_solve": 268,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 2,
+    "solved_ep": 19,
+    "steps_to_solve": 322,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 3,
+    "solved_ep": 16,
+    "steps_to_solve": 278,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 4,
+    "solved_ep": 12,
+    "steps_to_solve": 184,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 5,
+    "solved_ep": 16,
+    "steps_to_solve": 279,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 6,
+    "solved_ep": 14,
+    "steps_to_solve": 286,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 7,
+    "solved_ep": 13,
+    "steps_to_solve": 245,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 8,
+    "solved_ep": 15,
+    "steps_to_solve": 299,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 9,
+    "solved_ep": 12,
+    "steps_to_solve": 196,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 10,
+    "solved_ep": 13,
+    "steps_to_solve": 243,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 11,
+    "solved_ep": 12,
+    "steps_to_solve": 187,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 12,
+    "solved_ep": 16,
+    "steps_to_solve": 323,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 13,
+    "solved_ep": 14,
+    "steps_to_solve": 226,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 14,
+    "solved_ep": 18,
+    "steps_to_solve": 304,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 15,
+    "solved_ep": 19,
+    "steps_to_solve": 339,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 16,
+    "solved_ep": 15,
+    "steps_to_solve": 284,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 17,
+    "solved_ep": 17,
+    "steps_to_solve": 383,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 18,
+    "solved_ep": 13,
+    "steps_to_solve": 232,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 19,
+    "solved_ep": 13,
+    "steps_to_solve": 219,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 20,
+    "solved_ep": 15,
+    "steps_to_solve": 315,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 21,
+    "solved_ep": 13,
+    "steps_to_solve": 278,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 22,
+    "solved_ep": 15,
+    "steps_to_solve": 245,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 23,
+    "solved_ep": 10,
+    "steps_to_solve": 196,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 24,
+    "solved_ep": 16,
+    "steps_to_solve": 309,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 25,
+    "solved_ep": 12,
+    "steps_to_solve": 260,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 26,
+    "solved_ep": 18,
+    "steps_to_solve": 343,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 27,
+    "solved_ep": 13,
+    "steps_to_solve": 222,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 28,
+    "solved_ep": 15,
+    "steps_to_solve": 337,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 29,
+    "solved_ep": 16,
+    "steps_to_solve": 268,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 30,
+    "solved_ep": 11,
+    "steps_to_solve": 184,
+    "final_ok": true,
+    "final_return": 0.9
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 273.0,
+  "median_episodes": 14.5,
+  "final_ok": 30
+ },
+ "1/10": {
+  "maze": "lava 8x5",
+  "nplan": 10,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 11,
+    "steps_to_solve": 197,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 2,
+    "solved_ep": 12,
+    "steps_to_solve": 207,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 3,
+    "solved_ep": 11,
+    "steps_to_solve": 197,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 4,
+    "solved_ep": 15,
+    "steps_to_solve": 275,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 5,
+    "solved_ep": 10,
+    "steps_to_solve": 198,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 6,
+    "solved_ep": 12,
+    "steps_to_solve": 247,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 7,
+    "solved_ep": 13,
+    "steps_to_solve": 246,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 8,
+    "solved_ep": 16,
+    "steps_to_solve": 272,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 9,
+    "solved_ep": 15,
+    "steps_to_solve": 249,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 10,
+    "solved_ep": 7,
+    "steps_to_solve": 114,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 11,
+    "solved_ep": 15,
+    "steps_to_solve": 286,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 12,
+    "solved_ep": 11,
+    "steps_to_solve": 179,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 13,
+    "solved_ep": 13,
+    "steps_to_solve": 220,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 14,
+    "solved_ep": 13,
+    "steps_to_solve": 254,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 15,
+    "solved_ep": 12,
+    "steps_to_solve": 211,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 16,
+    "solved_ep": 14,
+    "steps_to_solve": 209,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 17,
+    "solved_ep": 14,
+    "steps_to_solve": 205,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 18,
+    "solved_ep": 12,
+    "steps_to_solve": 221,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 19,
+    "solved_ep": 18,
+    "steps_to_solve": 273,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 20,
+    "solved_ep": 11,
+    "steps_to_solve": 211,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 21,
+    "solved_ep": 14,
+    "steps_to_solve": 259,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 22,
+    "solved_ep": 15,
+    "steps_to_solve": 295,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 23,
+    "solved_ep": 12,
+    "steps_to_solve": 236,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 24,
+    "solved_ep": 13,
+    "steps_to_solve": 220,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 25,
+    "solved_ep": 12,
+    "steps_to_solve": 218,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 26,
+    "solved_ep": 11,
+    "steps_to_solve": 242,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 27,
+    "solved_ep": 12,
+    "steps_to_solve": 227,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 28,
+    "solved_ep": 11,
+    "steps_to_solve": 198,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 29,
+    "solved_ep": 12,
+    "steps_to_solve": 197,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 30,
+    "solved_ep": 19,
+    "steps_to_solve": 297,
+    "final_ok": true,
+    "final_return": 0.9
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 220.5,
+  "median_episodes": 12.0,
+  "final_ok": 30
+ },
+ "1/20": {
+  "maze": "lava 8x5",
+  "nplan": 20,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 10,
+    "steps_to_solve": 218,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 2,
+    "solved_ep": 15,
+    "steps_to_solve": 209,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 3,
+    "solved_ep": 12,
+    "steps_to_solve": 175,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 4,
+    "solved_ep": 11,
+    "steps_to_solve": 172,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 5,
+    "solved_ep": 15,
+    "steps_to_solve": 238,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 6,
+    "solved_ep": 8,
+    "steps_to_solve": 135,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 7,
+    "solved_ep": 11,
+    "steps_to_solve": 219,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 8,
+    "solved_ep": 7,
+    "steps_to_solve": 117,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 9,
+    "solved_ep": 12,
+    "steps_to_solve": 201,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 10,
+    "solved_ep": 16,
+    "steps_to_solve": 227,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 11,
+    "solved_ep": 14,
+    "steps_to_solve": 221,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 12,
+    "solved_ep": 13,
+    "steps_to_solve": 217,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 13,
+    "solved_ep": 9,
+    "steps_to_solve": 176,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 14,
+    "solved_ep": 13,
+    "steps_to_solve": 201,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 15,
+    "solved_ep": 12,
+    "steps_to_solve": 204,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 16,
+    "solved_ep": 11,
+    "steps_to_solve": 209,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 17,
+    "solved_ep": 8,
+    "steps_to_solve": 122,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 18,
+    "solved_ep": 14,
+    "steps_to_solve": 239,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 19,
+    "solved_ep": 11,
+    "steps_to_solve": 210,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 20,
+    "solved_ep": 10,
+    "steps_to_solve": 168,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 21,
+    "solved_ep": 6,
+    "steps_to_solve": 84,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 22,
+    "solved_ep": 10,
+    "steps_to_solve": 212,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 23,
+    "solved_ep": 14,
+    "steps_to_solve": 220,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 24,
+    "solved_ep": 10,
+    "steps_to_solve": 180,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 25,
+    "solved_ep": 15,
+    "steps_to_solve": 249,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 26,
+    "solved_ep": 6,
+    "steps_to_solve": 106,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 27,
+    "solved_ep": 9,
+    "steps_to_solve": 144,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 28,
+    "solved_ep": 7,
+    "steps_to_solve": 89,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 29,
+    "solved_ep": 11,
+    "steps_to_solve": 181,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 30,
+    "solved_ep": 10,
+    "steps_to_solve": 167,
+    "final_ok": true,
+    "final_return": 0.9
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 201.0,
+  "median_episodes": 11.0,
+  "final_ok": 30
+ },
+ "1/50": {
+  "maze": "lava 8x5",
+  "nplan": 50,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 11,
+    "steps_to_solve": 185,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 2,
+    "solved_ep": 9,
+    "steps_to_solve": 159,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 3,
+    "solved_ep": 10,
+    "steps_to_solve": 150,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 4,
+    "solved_ep": 11,
+    "steps_to_solve": 164,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 5,
+    "solved_ep": 14,
+    "steps_to_solve": 193,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 6,
+    "solved_ep": 13,
+    "steps_to_solve": 171,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 7,
+    "solved_ep": 13,
+    "steps_to_solve": 175,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 8,
+    "solved_ep": 9,
+    "steps_to_solve": 134,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 9,
+    "solved_ep": 13,
+    "steps_to_solve": 177,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 10,
+    "solved_ep": 9,
+    "steps_to_solve": 144,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 11,
+    "solved_ep": 11,
+    "steps_to_solve": 201,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 12,
+    "solved_ep": 9,
+    "steps_to_solve": 143,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 13,
+    "solved_ep": 11,
+    "steps_to_solve": 160,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 14,
+    "solved_ep": 11,
+    "steps_to_solve": 170,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 15,
+    "solved_ep": 12,
+    "steps_to_solve": 163,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 16,
+    "solved_ep": 11,
+    "steps_to_solve": 153,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 17,
+    "solved_ep": 9,
+    "steps_to_solve": 178,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 18,
+    "solved_ep": 6,
+    "steps_to_solve": 102,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 19,
+    "solved_ep": 11,
+    "steps_to_solve": 175,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 20,
+    "solved_ep": 11,
+    "steps_to_solve": 174,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 21,
+    "solved_ep": 12,
+    "steps_to_solve": 164,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 22,
+    "solved_ep": 11,
+    "steps_to_solve": 181,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 23,
+    "solved_ep": 13,
+    "steps_to_solve": 185,
+    "final_ok": true,
+    "final_return": 0.88
+   },
+   {
+    "seed": 24,
+    "solved_ep": 11,
+    "steps_to_solve": 177,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 25,
+    "solved_ep": 9,
+    "steps_to_solve": 179,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 26,
+    "solved_ep": 9,
+    "steps_to_solve": 144,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 27,
+    "solved_ep": 10,
+    "steps_to_solve": 188,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 28,
+    "solved_ep": 10,
+    "steps_to_solve": 172,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 29,
+    "solved_ep": 16,
+    "steps_to_solve": 217,
+    "final_ok": true,
+    "final_return": 0.9
+   },
+   {
+    "seed": 30,
+    "solved_ep": 12,
+    "steps_to_solve": 184,
+    "final_ok": true,
+    "final_return": 0.9
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 173.0,
+  "median_episodes": 11.0,
+  "final_ok": 30
+ },
+ "2/0": {
+  "maze": "lava 12x8",
+  "nplan": 0,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 106,
+    "steps_to_solve": 4679,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 2,
+    "solved_ep": 87,
+    "steps_to_solve": 3882,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 3,
+    "solved_ep": 94,
+    "steps_to_solve": 4374,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 4,
+    "solved_ep": 89,
+    "steps_to_solve": 4520,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 5,
+    "solved_ep": 85,
+    "steps_to_solve": 3897,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 6,
+    "solved_ep": 89,
+    "steps_to_solve": 4120,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 7,
+    "solved_ep": 106,
+    "steps_to_solve": 4523,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 8,
+    "solved_ep": 104,
+    "steps_to_solve": 4780,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 9,
+    "solved_ep": 100,
+    "steps_to_solve": 4719,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 10,
+    "solved_ep": 108,
+    "steps_to_solve": 4880,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 11,
+    "solved_ep": 115,
+    "steps_to_solve": 4892,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 12,
+    "solved_ep": 113,
+    "steps_to_solve": 4687,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 13,
+    "solved_ep": 85,
+    "steps_to_solve": 4141,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 14,
+    "solved_ep": 91,
+    "steps_to_solve": 4277,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 15,
+    "solved_ep": 116,
+    "steps_to_solve": 4885,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 16,
+    "solved_ep": 90,
+    "steps_to_solve": 3716,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 17,
+    "solved_ep": 93,
+    "steps_to_solve": 4158,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 18,
+    "solved_ep": 95,
+    "steps_to_solve": 4279,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 19,
+    "solved_ep": 113,
+    "steps_to_solve": 4537,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 20,
+    "solved_ep": 86,
+    "steps_to_solve": 4286,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 21,
+    "solved_ep": 103,
+    "steps_to_solve": 4555,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 22,
+    "solved_ep": 99,
+    "steps_to_solve": 4031,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 23,
+    "solved_ep": 98,
+    "steps_to_solve": 4435,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 24,
+    "solved_ep": 99,
+    "steps_to_solve": 4633,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 25,
+    "solved_ep": 104,
+    "steps_to_solve": 4392,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 26,
+    "solved_ep": 97,
+    "steps_to_solve": 4151,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 27,
+    "solved_ep": 86,
+    "steps_to_solve": 4309,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 28,
+    "solved_ep": 98,
+    "steps_to_solve": 4367,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 29,
+    "solved_ep": 92,
+    "steps_to_solve": 4383,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 30,
+    "solved_ep": 92,
+    "steps_to_solve": 4448,
+    "final_ok": true,
+    "final_return": 0.81
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 4387.5,
+  "median_episodes": 97.5,
+  "final_ok": 30
+ },
+ "2/5": {
+  "maze": "lava 12x8",
+  "nplan": 5,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 66,
+    "steps_to_solve": 1730,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 2,
+    "solved_ep": 37,
+    "steps_to_solve": 1168,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 3,
+    "solved_ep": 41,
+    "steps_to_solve": 1081,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 4,
+    "solved_ep": 37,
+    "steps_to_solve": 1016,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 5,
+    "solved_ep": 61,
+    "steps_to_solve": 1613,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 6,
+    "solved_ep": 57,
+    "steps_to_solve": 1786,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 7,
+    "solved_ep": 43,
+    "steps_to_solve": 1250,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 8,
+    "solved_ep": 42,
+    "steps_to_solve": 1198,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 9,
+    "solved_ep": 45,
+    "steps_to_solve": 1330,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 10,
+    "solved_ep": 47,
+    "steps_to_solve": 1344,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 11,
+    "solved_ep": 39,
+    "steps_to_solve": 1078,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 12,
+    "solved_ep": 64,
+    "steps_to_solve": 1739,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 13,
+    "solved_ep": 42,
+    "steps_to_solve": 1361,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 14,
+    "solved_ep": 51,
+    "steps_to_solve": 1356,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 15,
+    "solved_ep": 49,
+    "steps_to_solve": 1501,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 16,
+    "solved_ep": 39,
+    "steps_to_solve": 1215,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 17,
+    "solved_ep": 69,
+    "steps_to_solve": 1848,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 18,
+    "solved_ep": 42,
+    "steps_to_solve": 1074,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 19,
+    "solved_ep": 41,
+    "steps_to_solve": 1205,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 20,
+    "solved_ep": 49,
+    "steps_to_solve": 1373,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 21,
+    "solved_ep": 57,
+    "steps_to_solve": 1449,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 22,
+    "solved_ep": 54,
+    "steps_to_solve": 1492,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 23,
+    "solved_ep": 47,
+    "steps_to_solve": 1286,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 24,
+    "solved_ep": 59,
+    "steps_to_solve": 1906,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 25,
+    "solved_ep": 56,
+    "steps_to_solve": 1387,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 26,
+    "solved_ep": 36,
+    "steps_to_solve": 1095,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 27,
+    "solved_ep": 52,
+    "steps_to_solve": 1525,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 28,
+    "solved_ep": 55,
+    "steps_to_solve": 1389,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 29,
+    "solved_ep": 43,
+    "steps_to_solve": 1259,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 30,
+    "solved_ep": 52,
+    "steps_to_solve": 1299,
+    "final_ok": true,
+    "final_return": 0.81
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 1350.0,
+  "median_episodes": 48.0,
+  "final_ok": 30
+ },
+ "2/10": {
+  "maze": "lava 12x8",
+  "nplan": 10,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 37,
+    "steps_to_solve": 1064,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 2,
+    "solved_ep": 42,
+    "steps_to_solve": 1111,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 3,
+    "solved_ep": 44,
+    "steps_to_solve": 1198,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 4,
+    "solved_ep": 46,
+    "steps_to_solve": 1209,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 5,
+    "solved_ep": 37,
+    "steps_to_solve": 1025,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 6,
+    "solved_ep": 53,
+    "steps_to_solve": 1326,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 7,
+    "solved_ep": 46,
+    "steps_to_solve": 1014,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 8,
+    "solved_ep": 41,
+    "steps_to_solve": 1218,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 9,
+    "solved_ep": 53,
+    "steps_to_solve": 1481,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 10,
+    "solved_ep": 39,
+    "steps_to_solve": 1059,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 11,
+    "solved_ep": 33,
+    "steps_to_solve": 858,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 12,
+    "solved_ep": 34,
+    "steps_to_solve": 937,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 13,
+    "solved_ep": 45,
+    "steps_to_solve": 1140,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 14,
+    "solved_ep": 35,
+    "steps_to_solve": 1080,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 15,
+    "solved_ep": 45,
+    "steps_to_solve": 1131,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 16,
+    "solved_ep": 42,
+    "steps_to_solve": 1199,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 17,
+    "solved_ep": 39,
+    "steps_to_solve": 966,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 18,
+    "solved_ep": 33,
+    "steps_to_solve": 966,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 19,
+    "solved_ep": 39,
+    "steps_to_solve": 998,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 20,
+    "solved_ep": 43,
+    "steps_to_solve": 944,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 21,
+    "solved_ep": 46,
+    "steps_to_solve": 1211,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 22,
+    "solved_ep": 29,
+    "steps_to_solve": 766,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 23,
+    "solved_ep": 40,
+    "steps_to_solve": 1162,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 24,
+    "solved_ep": 30,
+    "steps_to_solve": 870,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 25,
+    "solved_ep": 39,
+    "steps_to_solve": 1001,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 26,
+    "solved_ep": 34,
+    "steps_to_solve": 816,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 27,
+    "solved_ep": 41,
+    "steps_to_solve": 1054,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 28,
+    "solved_ep": 52,
+    "steps_to_solve": 1424,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 29,
+    "solved_ep": 30,
+    "steps_to_solve": 796,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 30,
+    "solved_ep": 43,
+    "steps_to_solve": 1151,
+    "final_ok": true,
+    "final_return": 0.81
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 1061.5,
+  "median_episodes": 40.5,
+  "final_ok": 30
+ },
+ "2/20": {
+  "maze": "lava 12x8",
+  "nplan": 20,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 49,
+    "steps_to_solve": 1091,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 2,
+    "solved_ep": 25,
+    "steps_to_solve": 527,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 3,
+    "solved_ep": 28,
+    "steps_to_solve": 717,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 4,
+    "solved_ep": 31,
+    "steps_to_solve": 802,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 5,
+    "solved_ep": 38,
+    "steps_to_solve": 868,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 6,
+    "solved_ep": 34,
+    "steps_to_solve": 776,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 7,
+    "solved_ep": 36,
+    "steps_to_solve": 906,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 8,
+    "solved_ep": 24,
+    "steps_to_solve": 583,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 9,
+    "solved_ep": 35,
+    "steps_to_solve": 828,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 10,
+    "solved_ep": 36,
+    "steps_to_solve": 867,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 11,
+    "solved_ep": 32,
+    "steps_to_solve": 830,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 12,
+    "solved_ep": 44,
+    "steps_to_solve": 924,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 13,
+    "solved_ep": 31,
+    "steps_to_solve": 751,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 14,
+    "solved_ep": 36,
+    "steps_to_solve": 925,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 15,
+    "solved_ep": 32,
+    "steps_to_solve": 639,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 16,
+    "solved_ep": 36,
+    "steps_to_solve": 818,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 17,
+    "solved_ep": 28,
+    "steps_to_solve": 615,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 18,
+    "solved_ep": 39,
+    "steps_to_solve": 956,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 19,
+    "solved_ep": 34,
+    "steps_to_solve": 809,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 20,
+    "solved_ep": 46,
+    "steps_to_solve": 1113,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 21,
+    "solved_ep": 39,
+    "steps_to_solve": 999,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 22,
+    "solved_ep": 37,
+    "steps_to_solve": 912,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 23,
+    "solved_ep": 35,
+    "steps_to_solve": 740,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 24,
+    "solved_ep": 39,
+    "steps_to_solve": 818,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 25,
+    "solved_ep": 21,
+    "steps_to_solve": 575,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 26,
+    "solved_ep": 34,
+    "steps_to_solve": 873,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 27,
+    "solved_ep": 33,
+    "steps_to_solve": 880,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 28,
+    "solved_ep": 31,
+    "steps_to_solve": 782,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 29,
+    "solved_ep": 46,
+    "steps_to_solve": 1104,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 30,
+    "solved_ep": 34,
+    "steps_to_solve": 794,
+    "final_ok": true,
+    "final_return": 0.81
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 823.0,
+  "median_episodes": 34.5,
+  "final_ok": 30
+ },
+ "2/50": {
+  "maze": "lava 12x8",
+  "nplan": 50,
+  "runs": [
+   {
+    "seed": 1,
+    "solved_ep": 34,
+    "steps_to_solve": 734,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 2,
+    "solved_ep": 27,
+    "steps_to_solve": 515,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 3,
+    "solved_ep": 37,
+    "steps_to_solve": 900,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 4,
+    "solved_ep": 31,
+    "steps_to_solve": 742,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 5,
+    "solved_ep": 31,
+    "steps_to_solve": 647,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 6,
+    "solved_ep": 36,
+    "steps_to_solve": 814,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 7,
+    "solved_ep": 34,
+    "steps_to_solve": 727,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 8,
+    "solved_ep": 37,
+    "steps_to_solve": 769,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 9,
+    "solved_ep": 29,
+    "steps_to_solve": 721,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 10,
+    "solved_ep": 33,
+    "steps_to_solve": 749,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 11,
+    "solved_ep": 39,
+    "steps_to_solve": 912,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 12,
+    "solved_ep": 36,
+    "steps_to_solve": 799,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 13,
+    "solved_ep": 35,
+    "steps_to_solve": 801,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 14,
+    "solved_ep": 24,
+    "steps_to_solve": 595,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 15,
+    "solved_ep": 34,
+    "steps_to_solve": 766,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 16,
+    "solved_ep": 27,
+    "steps_to_solve": 563,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 17,
+    "solved_ep": 32,
+    "steps_to_solve": 724,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 18,
+    "solved_ep": 35,
+    "steps_to_solve": 741,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 19,
+    "solved_ep": 36,
+    "steps_to_solve": 805,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 20,
+    "solved_ep": 29,
+    "steps_to_solve": 710,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 21,
+    "solved_ep": 33,
+    "steps_to_solve": 775,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 22,
+    "solved_ep": 40,
+    "steps_to_solve": 894,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 23,
+    "solved_ep": 40,
+    "steps_to_solve": 860,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 24,
+    "solved_ep": 33,
+    "steps_to_solve": 834,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 25,
+    "solved_ep": 43,
+    "steps_to_solve": 952,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 26,
+    "solved_ep": 30,
+    "steps_to_solve": 676,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 27,
+    "solved_ep": 28,
+    "steps_to_solve": 693,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 28,
+    "solved_ep": 23,
+    "steps_to_solve": 485,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 29,
+    "solved_ep": 30,
+    "steps_to_solve": 657,
+    "final_ok": true,
+    "final_return": 0.81
+   },
+   {
+    "seed": 30,
+    "solved_ep": 31,
+    "steps_to_solve": 745,
+    "final_ok": true,
+    "final_return": 0.81
+   }
+  ],
+  "solved": 30,
+  "n": 30,
+  "median_steps": 743.5,
+  "median_episodes": 33.0,
+  "final_ok": 30
+ }
+}

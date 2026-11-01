@@ -1,0 +1,1041 @@
+{
+ "runs": {
+  "0/0": [
+   {
+    "seed": 1,
+    "episodes": 63,
+    "tokens": 252346,
+    "instructions": 177301,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 51,
+    "tokens": 229968,
+    "instructions": 161635,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 50,
+    "tokens": 242423,
+    "instructions": 170381,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 43,
+    "tokens": 212061,
+    "instructions": 149092,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 53,
+    "tokens": 260072,
+    "instructions": 182892,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 51,
+    "tokens": 212911,
+    "instructions": 149624,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 60,
+    "tokens": 270912,
+    "instructions": 190541,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 51,
+    "tokens": 213525,
+    "instructions": 150053,
+    "ok": true
+   }
+  ],
+  "0/5": [
+   {
+    "seed": 1,
+    "episodes": 27,
+    "tokens": 285232,
+    "instructions": 169446,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 27,
+    "tokens": 260438,
+    "instructions": 154608,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 27,
+    "tokens": 259573,
+    "instructions": 154602,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 31,
+    "tokens": 279707,
+    "instructions": 166096,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 24,
+    "tokens": 220451,
+    "instructions": 130928,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 21,
+    "tokens": 229535,
+    "instructions": 137027,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 24,
+    "tokens": 219759,
+    "instructions": 130416,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 25,
+    "tokens": 259912,
+    "instructions": 154545,
+    "ok": true
+   }
+  ],
+  "0/10": [
+   {
+    "seed": 1,
+    "episodes": 16,
+    "tokens": 298342,
+    "instructions": 169288,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 18,
+    "tokens": 323488,
+    "instructions": 186074,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 22,
+    "tokens": 352365,
+    "instructions": 201161,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 23,
+    "tokens": 391860,
+    "instructions": 224535,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 21,
+    "tokens": 260300,
+    "instructions": 150946,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 16,
+    "tokens": 321783,
+    "instructions": 183546,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 26,
+    "tokens": 387068,
+    "instructions": 222023,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 23,
+    "tokens": 319971,
+    "instructions": 182563,
+    "ok": true
+   }
+  ],
+  "0/20": [
+   {
+    "seed": 1,
+    "episodes": 19,
+    "tokens": 514428,
+    "instructions": 295904,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 19,
+    "tokens": 491125,
+    "instructions": 282411,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 16,
+    "tokens": 478602,
+    "instructions": 273343,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 18,
+    "tokens": 486519,
+    "instructions": 281073,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 20,
+    "tokens": 530101,
+    "instructions": 303424,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 16,
+    "tokens": 376834,
+    "instructions": 218236,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 14,
+    "tokens": 339596,
+    "instructions": 196410,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 10,
+    "tokens": 268694,
+    "instructions": 157236,
+    "ok": true
+   }
+  ],
+  "0/50": [
+   {
+    "seed": 1,
+    "episodes": 22,
+    "tokens": 1142489,
+    "instructions": 651465,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 18,
+    "tokens": 984397,
+    "instructions": 559955,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 19,
+    "tokens": 1190919,
+    "instructions": 677558,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 18,
+    "tokens": 1076518,
+    "instructions": 617984,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 14,
+    "tokens": 780464,
+    "instructions": 450650,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 10,
+    "tokens": 665461,
+    "instructions": 385143,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 23,
+    "tokens": 1076740,
+    "instructions": 615311,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 17,
+    "tokens": 1051826,
+    "instructions": 603210,
+    "ok": true
+   }
+  ],
+  "1/0": [
+   {
+    "seed": 1,
+    "episodes": 33,
+    "tokens": 120115,
+    "instructions": 84008,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 39,
+    "tokens": 158216,
+    "instructions": 110444,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 34,
+    "tokens": 121060,
+    "instructions": 84595,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 39,
+    "tokens": 144631,
+    "instructions": 101020,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 37,
+    "tokens": 135058,
+    "instructions": 94306,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 34,
+    "tokens": 129452,
+    "instructions": 90466,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 38,
+    "tokens": 132204,
+    "instructions": 92191,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 37,
+    "tokens": 137627,
+    "instructions": 96139,
+    "ok": true
+   }
+  ],
+  "1/5": [
+   {
+    "seed": 1,
+    "episodes": 17,
+    "tokens": 161461,
+    "instructions": 96205,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 23,
+    "tokens": 181252,
+    "instructions": 107091,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 20,
+    "tokens": 159690,
+    "instructions": 94636,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 16,
+    "tokens": 112812,
+    "instructions": 67274,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 20,
+    "tokens": 159001,
+    "instructions": 94374,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 18,
+    "tokens": 163056,
+    "instructions": 96824,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 17,
+    "tokens": 144474,
+    "instructions": 85320,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 19,
+    "tokens": 171322,
+    "instructions": 101548,
+    "ok": true
+   }
+  ],
+  "1/10": [
+   {
+    "seed": 1,
+    "episodes": 15,
+    "tokens": 197852,
+    "instructions": 112207,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 16,
+    "tokens": 210896,
+    "instructions": 120562,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 15,
+    "tokens": 191054,
+    "instructions": 109068,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 19,
+    "tokens": 261750,
+    "instructions": 149417,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 14,
+    "tokens": 201663,
+    "instructions": 115781,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 16,
+    "tokens": 246862,
+    "instructions": 142216,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 17,
+    "tokens": 246532,
+    "instructions": 140564,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 20,
+    "tokens": 257495,
+    "instructions": 146801,
+    "ok": true
+   }
+  ],
+  "1/20": [
+   {
+    "seed": 1,
+    "episodes": 14,
+    "tokens": 361229,
+    "instructions": 206427,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 19,
+    "tokens": 355122,
+    "instructions": 204090,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 16,
+    "tokens": 298528,
+    "instructions": 171586,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 15,
+    "tokens": 303724,
+    "instructions": 174760,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 19,
+    "tokens": 382005,
+    "instructions": 220641,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 12,
+    "tokens": 251739,
+    "instructions": 146387,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 15,
+    "tokens": 357707,
+    "instructions": 205955,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 11,
+    "tokens": 274586,
+    "instructions": 160321,
+    "ok": true
+   }
+  ],
+  "1/50": [
+   {
+    "seed": 1,
+    "episodes": 15,
+    "tokens": 752190,
+    "instructions": 427983,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 13,
+    "tokens": 682735,
+    "instructions": 389306,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 14,
+    "tokens": 691468,
+    "instructions": 394411,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 15,
+    "tokens": 658925,
+    "instructions": 375076,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 18,
+    "tokens": 762174,
+    "instructions": 436862,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 17,
+    "tokens": 687380,
+    "instructions": 391842,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 17,
+    "tokens": 706457,
+    "instructions": 404182,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 13,
+    "tokens": 615142,
+    "instructions": 355193,
+    "ok": true
+   }
+  ],
+  "2/0": [
+   {
+    "seed": 1,
+    "episodes": 110,
+    "tokens": 736902,
+    "instructions": 515696,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 91,
+    "tokens": 615167,
+    "instructions": 430634,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 98,
+    "tokens": 690506,
+    "instructions": 483304,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 93,
+    "tokens": 714805,
+    "instructions": 500504,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 89,
+    "tokens": 618774,
+    "instructions": 433355,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 93,
+    "tokens": 653991,
+    "instructions": 457881,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 110,
+    "tokens": 712928,
+    "instructions": 498594,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 108,
+    "tokens": 755112,
+    "instructions": 528559,
+    "ok": true
+   }
+  ],
+  "2/5": [
+   {
+    "seed": 1,
+    "episodes": 70,
+    "tokens": 904275,
+    "instructions": 535347,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 41,
+    "tokens": 633873,
+    "instructions": 375702,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 45,
+    "tokens": 595107,
+    "instructions": 351633,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 41,
+    "tokens": 556518,
+    "instructions": 329966,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 65,
+    "tokens": 845346,
+    "instructions": 500158,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 61,
+    "tokens": 927669,
+    "instructions": 547148,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 47,
+    "tokens": 675830,
+    "instructions": 399282,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 46,
+    "tokens": 651588,
+    "instructions": 384553,
+    "ok": true
+   }
+  ],
+  "2/10": [
+   {
+    "seed": 1,
+    "episodes": 41,
+    "tokens": 959934,
+    "instructions": 548184,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 46,
+    "tokens": 992780,
+    "instructions": 563257,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 48,
+    "tokens": 1061665,
+    "instructions": 603897,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 50,
+    "tokens": 1060822,
+    "instructions": 604029,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 41,
+    "tokens": 948088,
+    "instructions": 539965,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 57,
+    "tokens": 1163057,
+    "instructions": 660789,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 50,
+    "tokens": 909040,
+    "instructions": 516562,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 45,
+    "tokens": 1082724,
+    "instructions": 614476,
+    "ok": true
+   }
+  ],
+  "2/20": [
+   {
+    "seed": 1,
+    "episodes": 53,
+    "tokens": 1622876,
+    "instructions": 928382,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 29,
+    "tokens": 874228,
+    "instructions": 501334,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 32,
+    "tokens": 1146897,
+    "instructions": 657169,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 35,
+    "tokens": 1225143,
+    "instructions": 700072,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 42,
+    "tokens": 1327929,
+    "instructions": 758026,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 38,
+    "tokens": 1204307,
+    "instructions": 685321,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 40,
+    "tokens": 1412112,
+    "instructions": 807309,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 28,
+    "tokens": 954762,
+    "instructions": 544819,
+    "ok": true
+   }
+  ],
+  "2/50": [
+   {
+    "seed": 1,
+    "episodes": 38,
+    "tokens": 2623780,
+    "instructions": 1490133,
+    "ok": true
+   },
+   {
+    "seed": 2,
+    "episodes": 31,
+    "tokens": 1915778,
+    "instructions": 1090200,
+    "ok": true
+   },
+   {
+    "seed": 3,
+    "episodes": 41,
+    "tokens": 3130358,
+    "instructions": 1779778,
+    "ok": true
+   },
+   {
+    "seed": 4,
+    "episodes": 35,
+    "tokens": 2577973,
+    "instructions": 1462924,
+    "ok": true
+   },
+   {
+    "seed": 5,
+    "episodes": 35,
+    "tokens": 2338405,
+    "instructions": 1328041,
+    "ok": true
+   },
+   {
+    "seed": 6,
+    "episodes": 40,
+    "tokens": 2787400,
+    "instructions": 1581185,
+    "ok": true
+   },
+   {
+    "seed": 7,
+    "episodes": 38,
+    "tokens": 2588999,
+    "instructions": 1469157,
+    "ok": true
+   },
+   {
+    "seed": 8,
+    "episodes": 41,
+    "tokens": 2704174,
+    "instructions": 1536320,
+    "ok": true
+   }
+  ]
+ },
+ "summary": {
+  "0/0": {
+   "world": "cliff 12x4",
+   "dreams": 0,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 236195.5,
+   "max_tokens": 270912,
+   "median_instructions": 166008.0,
+   "median_minutes_at_3300": 1.1929065656565656,
+   "median_minutes_at_5500": 0.7157439393939394
+  },
+  "0/5": {
+   "world": "cliff 12x4",
+   "dreams": 5,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 259742.5,
+   "max_tokens": 285232,
+   "median_instructions": 154573.5,
+   "median_minutes_at_3300": 1.3118308080808079,
+   "median_minutes_at_5500": 0.7870984848484849
+  },
+  "0/10": {
+   "world": "cliff 12x4",
+   "dreams": 10,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 322635.5,
+   "max_tokens": 391860,
+   "median_instructions": 184810.0,
+   "median_minutes_at_3300": 1.6294722222222222,
+   "median_minutes_at_5500": 0.9776833333333333
+  },
+  "0/20": {
+   "world": "cliff 12x4",
+   "dreams": 20,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 482560.5,
+   "max_tokens": 530101,
+   "median_instructions": 277208.0,
+   "median_minutes_at_3300": 2.437174242424242,
+   "median_minutes_at_5500": 1.4623045454545456
+  },
+  "0/50": {
+   "world": "cliff 12x4",
+   "dreams": 50,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 1064172.0,
+   "max_tokens": 1190919,
+   "median_instructions": 609260.5,
+   "median_minutes_at_3300": 5.374606060606061,
+   "median_minutes_at_5500": 3.2247636363636363
+  },
+  "1/0": {
+   "world": "lava 8x5",
+   "dreams": 0,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 133631.0,
+   "max_tokens": 158216,
+   "median_instructions": 93248.5,
+   "median_minutes_at_3300": 0.6749040404040404,
+   "median_minutes_at_5500": 0.40494242424242427
+  },
+  "1/5": {
+   "world": "lava 8x5",
+   "dreams": 5,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 160575.5,
+   "max_tokens": 181252,
+   "median_instructions": 95420.5,
+   "median_minutes_at_3300": 0.8109873737373737,
+   "median_minutes_at_5500": 0.4865924242424242
+  },
+  "1/10": {
+   "world": "lava 8x5",
+   "dreams": 10,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 228714.0,
+   "max_tokens": 261750,
+   "median_instructions": 130563.0,
+   "median_minutes_at_3300": 1.1551212121212122,
+   "median_minutes_at_5500": 0.6930727272727272
+  },
+  "1/20": {
+   "world": "lava 8x5",
+   "dreams": 20,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 329423.0,
+   "max_tokens": 382005,
+   "median_instructions": 189425.0,
+   "median_minutes_at_3300": 1.6637525252525254,
+   "median_minutes_at_5500": 0.9982515151515152
+  },
+  "1/50": {
+   "world": "lava 8x5",
+   "dreams": 50,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 689424.0,
+   "max_tokens": 762174,
+   "median_instructions": 393126.5,
+   "median_minutes_at_3300": 3.4819393939393937,
+   "median_minutes_at_5500": 2.089163636363636
+  },
+  "2/0": {
+   "world": "lava 12x8",
+   "dreams": 0,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 701717.0,
+   "max_tokens": 755112,
+   "median_instructions": 490949.0,
+   "median_minutes_at_3300": 3.5440252525252527,
+   "median_minutes_at_5500": 2.1264151515151517
+  },
+  "2/5": {
+   "world": "lava 12x8",
+   "dreams": 5,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 663709.0,
+   "max_tokens": 927669,
+   "median_instructions": 391917.5,
+   "median_minutes_at_3300": 3.3520656565656566,
+   "median_minutes_at_5500": 2.0112393939393938
+  },
+  "2/10": {
+   "world": "lava 12x8",
+   "dreams": 10,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 1026801.0,
+   "max_tokens": 1163057,
+   "median_instructions": 583577.0,
+   "median_minutes_at_3300": 5.185863636363636,
+   "median_minutes_at_5500": 3.111518181818182
+  },
+  "2/20": {
+   "world": "lava 12x8",
+   "dreams": 20,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 1214725.0,
+   "max_tokens": 1622876,
+   "median_instructions": 692696.5,
+   "median_minutes_at_3300": 6.134974747474748,
+   "median_minutes_at_5500": 3.680984848484848
+  },
+  "2/50": {
+   "world": "lava 12x8",
+   "dreams": 50,
+   "n": 8,
+   "all_ok": true,
+   "median_tokens": 2606389.5,
+   "max_tokens": 3130358,
+   "median_instructions": 1479645.0,
+   "median_minutes_at_3300": 13.163583333333333,
+   "median_minutes_at_5500": 7.89815
+  }
+ }
+}
