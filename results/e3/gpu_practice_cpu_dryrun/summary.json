@@ -1,0 +1,70 @@
+{
+ "summary": {
+  "command": "code/e3/gpu_practice.py --worlds 1000,1001 --budget 3 --batch 2 --device cpu --exec eager --vx --chunk 5000 --jobs 2 --out results/e3/gpu_practice_cpu_dryrun",
+  "budget": 3,
+  "dreams": 10,
+  "seed": 1,
+  "batch": 2,
+  "exec": "eager",
+  "vx": true,
+  "device": "cpu",
+  "torch": "2.14.1",
+  "gpu": "cpu",
+  "build": {
+   "elf": "e3_bridge.elf",
+   "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+   "build_id": "0x8e5d2b4f",
+   "bank_hash": "0x97e645ec",
+   "skill_addr": 12288,
+   "stage_addr": 17408,
+   "skill_bytes": 4840,
+   "skill_version": 1,
+   "text": 26352,
+   "rodata": 27458,
+   "bss": 1792,
+   "bank_files": [
+    "test.random_glyphs.jsonl",
+    "testb.random_glyphs.jsonl",
+    "dev.random_glyphs.jsonl"
+   ]
+  },
+  "worlds": 2,
+  "all_exact": true,
+  "all_outputs_match": true,
+  "useful_tokens": 106469,
+  "gpu_seconds_total": 2765.9,
+  "batches": [
+   {
+    "rows": 2,
+    "steps": 53551,
+    "seconds": 2765.88,
+    "useful_tokens": 106469,
+    "useful_tok_per_s": 38.5,
+    "padding_fraction": 0.0059
+   }
+  ],
+  "skill_block_source": "ref.py machine after a trace the circuit matched exactly"
+ },
+ "rows": [
+  {
+   "trace_tokens": 52918,
+   "exact": true,
+   "first_mismatch": null,
+   "output_from_circuit": "practiced world 1001: 3 moves in 1 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.\n",
+   "world": 1001,
+   "gpu_seconds": 1374.718,
+   "output_matches_ref": true,
+   "practice_response": "practiced world 1001: 3 moves in 1 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.\n"
+  },
+  {
+   "trace_tokens": 53551,
+   "exact": true,
+   "first_mismatch": null,
+   "output_from_circuit": "practiced world 1000: 3 moves in 1 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.\n",
+   "world": 1000,
+   "gpu_seconds": 1391.162,
+   "output_matches_ref": true,
+   "practice_response": "practiced world 1000: 3 moves in 1 attempts (0 reached the goal, 0 died).\nlearned route: does not reach the goal yet.\n"
+  }
+ ]
+}

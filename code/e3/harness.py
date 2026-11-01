@@ -551,6 +551,8 @@ class Episode:
     seconds: float = 0.0
     experience_seconds: float = 0.0
     total_seconds: float = 0.0
+    practice_gpu_seconds: float | None = None  # GPU stage A share for this world's practice
+    #   (charged to 2, 3, 3b: the same practice run; for 4 it is the inherited cost)
     explanation: str = ""
     explain: dict = field(default_factory=dict)        # keyword recall (weak)
     explain_pairs: dict = field(default_factory=dict)  # symbol -> mechanic recall
@@ -767,6 +769,7 @@ def summarize(eps: list[Episode], worlds: dict[int, WL.World]) -> dict:
             "median_text_decode_tokens": _med(x.text_decode_tokens for x in e),
             "median_total_trace_tokens": _med(x.total_trace_tokens for x in e),
             "median_total_seconds": _med(x.total_seconds for x in e),
+            "median_practice_gpu_seconds": _med(x.practice_gpu_seconds for x in e),
             "explain_keyword_recall_mean": round(sum(x.explain["recall"] for x in e) / n, 3),
             "explain_pair_recall_mean": round(sum(x.explain_pairs["recall"] for x in e) / n, 3),
             "explain_copied_firmware_text": sum(x.explain_pairs["copied_firmware_text"] for x in e),
@@ -790,6 +793,19 @@ def write_blind(eps: list[Episode], worlds: dict[int, WL.World], out: Path, seed
             fk.write(json.dumps({"item": item, "world": e.world, "condition": e.condition,
                                  "mechanics": world_glyphs(w)}) + "\n")
     return len(items)
+
+
+def attach_gpu_costs(eps: list[Episode], path: Path) -> int:
+    """Charge each world's measured GPU practice time (gpu_practice.py) to the conditions whose
+    experience is that practice: 2 (its logs), 3, 3b; record it as inherited for 4."""
+    rows = {r["world"]: r for r in json.loads(path.read_text())["rows"] if r["exact"]}
+    n = 0
+    for e in eps:
+        r = rows.get(e.world)
+        if r and e.condition in ("text_exp", "practice", "practice_text", "restored"):
+            e.practice_gpu_seconds = r["gpu_seconds"]
+            n += 1
+    return n
 
 
 def make_models(args) -> Callable:
@@ -819,6 +835,8 @@ def main() -> None:
                     help="default: code/e3/build (random glyphs) or code/e3/build_plain")
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "harness_stub"))
     ap.add_argument("--sleep-export", type=int, default=0, help="train worlds to export for 5")
+    ap.add_argument("--practice-costs", default=None,
+                    help="gpu_practice.py summary.json: charge measured GPU practice seconds")
     args = ap.parse_args()
     suffix = ".random_glyphs" if args.glyphs == "random" else ""
     build_dir = Path(args.build or HERE / ("build" if args.glyphs == "random" else "build_plain"))
@@ -836,12 +854,14 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     eps: list[Episode] = []
     t0 = time.time()
-    with tempfile.TemporaryDirectory() as td, (out / "episodes.jsonl").open("w") as f:
+    with tempfile.TemporaryDirectory() as td:
         for w in ws:
-            for ep in run_world(w, build, make_backend, model_factory, args.budget,
-                                args.attempts, Path(td)):
-                eps.append(ep)
-                f.write(json.dumps(ep.__dict__) + "\n")
+            eps += run_world(w, build, make_backend, model_factory, args.budget, args.attempts,
+                             Path(td))
+    gpu_attached = attach_gpu_costs(eps, Path(args.practice_costs)) if args.practice_costs else 0
+    with (out / "episodes.jsonl").open("w") as f:
+        for ep in eps:
+            f.write(json.dumps(ep.__dict__) + "\n")
     worlds = {w.wid: w for w in ws}
     summary = {"command": " ".join(sys.argv), "model": args.model, "backend": args.backend,
                "splits": want, "glyphs": args.glyphs, "worlds": len(ws), "budget": args.budget,
@@ -849,6 +869,7 @@ def main() -> None:
                "text_token_count": "chars/4 approximation" if args.model == "stub" else "tokenizer",
                "seconds": round(time.time() - t0, 1), "conditions": summarize(eps, worlds),
                "blind_explanations": write_blind(eps, worlds, out),
+               "gpu_practice_costs_attached": gpu_attached,
                "sleep": "not run (needs GPU LoRA)"}
     if args.sleep_export:
         summary["sleep_export"] = export_sleep_data(out / "sleep_train.jsonl", args.budget,
