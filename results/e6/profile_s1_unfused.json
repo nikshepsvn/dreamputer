@@ -1,0 +1,470 @@
+{
+ "cliff 12x4/0": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m0_p0_s1_f0.elf",
+  "tokens": 247696,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "main": {
+    "tokens": 245697,
+    "instructions": 172448
+   },
+   "show_policy": {
+    "tokens": 1273,
+    "instructions": 1109
+   },
+   "evaluate": {
+    "tokens": 720,
+    "instructions": 664
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "cliff 12x4/5": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m0_p5_s1_f0.elf",
+  "tokens": 272263,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 178911,
+    "instructions": 97152
+   },
+   "main": {
+    "tokens": 91357,
+    "instructions": 63778
+   },
+   "show_policy": {
+    "tokens": 1273,
+    "instructions": 1109
+   },
+   "evaluate": {
+    "tokens": 716,
+    "instructions": 663
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "cliff 12x4/10": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m0_p10_s1_f0.elf",
+  "tokens": 279764,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 219212,
+    "instructions": 117380
+   },
+   "main": {
+    "tokens": 58557,
+    "instructions": 40682
+   },
+   "show_policy": {
+    "tokens": 1272,
+    "instructions": 1108
+   },
+   "evaluate": {
+    "tokens": 717,
+    "instructions": 664
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "cliff 12x4/20": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m0_p20_s1_f0.elf",
+  "tokens": 513169,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 451552,
+    "instructions": 251849
+   },
+   "main": {
+    "tokens": 59618,
+    "instructions": 41466
+   },
+   "show_policy": {
+    "tokens": 1276,
+    "instructions": 1112
+   },
+   "evaluate": {
+    "tokens": 717,
+    "instructions": 664
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "cliff 12x4/50": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m0_p50_s1_f0.elf",
+  "tokens": 1141220,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 1080491,
+    "instructions": 607800
+   },
+   "main": {
+    "tokens": 58729,
+    "instructions": 41072
+   },
+   "show_policy": {
+    "tokens": 1277,
+    "instructions": 1113
+   },
+   "evaluate": {
+    "tokens": 717,
+    "instructions": 664
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 8x5/0": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m1_p0_s1_f0.elf",
+  "tokens": 117835,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "main": {
+    "tokens": 116144,
+    "instructions": 80998
+   },
+   "show_policy": {
+    "tokens": 1120,
+    "instructions": 971
+   },
+   "evaluate": {
+    "tokens": 565,
+    "instructions": 526
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 8x5/5": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m1_p5_s1_f0.elf",
+  "tokens": 154008,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 100930,
+    "instructions": 55121
+   },
+   "main": {
+    "tokens": 51300,
+    "instructions": 35618
+   },
+   "show_policy": {
+    "tokens": 1112,
+    "instructions": 963
+   },
+   "evaluate": {
+    "tokens": 660,
+    "instructions": 615
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 8x5/10": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m1_p10_s1_f0.elf",
+  "tokens": 185339,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 145241,
+    "instructions": 77856
+   },
+   "main": {
+    "tokens": 38409,
+    "instructions": 26486
+   },
+   "show_policy": {
+    "tokens": 1118,
+    "instructions": 969
+   },
+   "evaluate": {
+    "tokens": 565,
+    "instructions": 526
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 8x5/20": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m1_p20_s1_f0.elf",
+  "tokens": 360338,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 317093,
+    "instructions": 175654
+   },
+   "main": {
+    "tokens": 41559,
+    "instructions": 28701
+   },
+   "show_policy": {
+    "tokens": 1115,
+    "instructions": 966
+   },
+   "evaluate": {
+    "tokens": 565,
+    "instructions": 526
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 8x5/50": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m1_p50_s1_f0.elf",
+  "tokens": 751339,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 711522,
+    "instructions": 399526
+   },
+   "main": {
+    "tokens": 38130,
+    "instructions": 26414
+   },
+   "show_policy": {
+    "tokens": 1116,
+    "instructions": 967
+   },
+   "evaluate": {
+    "tokens": 565,
+    "instructions": 526
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 12x8/0": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m2_p0_s1_f0.elf",
+  "tokens": 723848,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "main": {
+    "tokens": 720430,
+    "instructions": 503972
+   },
+   "show_policy": {
+    "tokens": 2339,
+    "instructions": 2031
+   },
+   "evaluate": {
+    "tokens": 1073,
+    "instructions": 1000
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 12x8/5": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m2_p5_s1_f0.elf",
+  "tokens": 857108,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 564424,
+    "instructions": 305404
+   },
+   "main": {
+    "tokens": 289258,
+    "instructions": 202499
+   },
+   "show_policy": {
+    "tokens": 2347,
+    "instructions": 2039
+   },
+   "evaluate": {
+    "tokens": 1073,
+    "instructions": 999
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 12x8/10": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m2_p10_s1_f0.elf",
+  "tokens": 891581,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 701793,
+    "instructions": 380378
+   },
+   "main": {
+    "tokens": 186351,
+    "instructions": 130101
+   },
+   "show_policy": {
+    "tokens": 2358,
+    "instructions": 2050
+   },
+   "evaluate": {
+    "tokens": 1073,
+    "instructions": 999
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 12x8/20": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m2_p20_s1_f0.elf",
+  "tokens": 1619315,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 1427762,
+    "instructions": 791409
+   },
+   "main": {
+    "tokens": 188128,
+    "instructions": 131583
+   },
+   "show_policy": {
+    "tokens": 2348,
+    "instructions": 2040
+   },
+   "evaluate": {
+    "tokens": 1071,
+    "instructions": 997
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ },
+ "lava 12x8/50": {
+  "elf": "/Users/nikshepsvn/Code/dreamputer/.claude/worktrees/dp-e6/code/e6/bin/td_m2_p50_s1_f0.elf",
+  "tokens": 2621168,
+  "td_ops": 0,
+  "td_terminal": 0,
+  "by_function": {
+   "dream": {
+    "tokens": 2483729,
+    "instructions": 1391385
+   },
+   "main": {
+    "tokens": 133896,
+    "instructions": 93881
+   },
+   "show_policy": {
+    "tokens": 2359,
+    "instructions": 2051
+   },
+   "evaluate": {
+    "tokens": 1178,
+    "instructions": 1098
+   },
+   "?": {
+    "tokens": 3,
+    "instructions": 3
+   },
+   "_start": {
+    "tokens": 2,
+    "instructions": 1
+   }
+  }
+ }
+}
