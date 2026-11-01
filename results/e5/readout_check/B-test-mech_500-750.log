@@ -1,0 +1,272 @@
+/var/folders/rp/rqbsrtr91dg3f3cd5sf3z6jw0000gn/T/e5_rdo_4q1d3jbx/bank.h: 250 worlds, 30000 bytes, BANK_HASH 0xf79a439f
+{"split": "B-test-mech", "wid": 230500, "bank_id": 1, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 824154}
+{"split": "B-test-mech", "wid": 230501, "bank_id": 2, "mechanics": ["ice", "oneway", "lava"], "calls": 36, "mismatched_words": 0, "trace_tokens": 809721}
+{"split": "B-test-mech", "wid": 230502, "bank_id": 3, "mechanics": ["ice", "oneway"], "calls": 30, "mismatched_words": 0, "trace_tokens": 815720}
+{"split": "B-test-mech", "wid": 230503, "bank_id": 4, "mechanics": ["ice", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 819945}
+{"split": "B-test-mech", "wid": 230504, "bank_id": 5, "mechanics": ["ice", "oneway", "keydoor"], "calls": 40, "mismatched_words": 0, "trace_tokens": 834998}
+{"split": "B-test-mech", "wid": 230505, "bank_id": 6, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 806943}
+{"split": "B-test-mech", "wid": 230506, "bank_id": 7, "mechanics": ["ice", "oneway"], "calls": 35, "mismatched_words": 0, "trace_tokens": 833588}
+{"split": "B-test-mech", "wid": 230507, "bank_id": 8, "mechanics": ["ice", "oneway", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 806012}
+{"split": "B-test-mech", "wid": 230508, "bank_id": 9, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 815480}
+{"split": "B-test-mech", "wid": 230509, "bank_id": 10, "mechanics": ["ice", "oneway", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 843157}
+{"split": "B-test-mech", "wid": 230510, "bank_id": 11, "mechanics": ["ice"], "calls": 33, "mismatched_words": 0, "trace_tokens": 824181}
+{"split": "B-test-mech", "wid": 230511, "bank_id": 12, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 804233}
+{"split": "B-test-mech", "wid": 230512, "bank_id": 13, "mechanics": ["ice", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 802695}
+{"split": "B-test-mech", "wid": 230513, "bank_id": 14, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 826245}
+{"split": "B-test-mech", "wid": 230514, "bank_id": 15, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 826451}
+{"split": "B-test-mech", "wid": 230515, "bank_id": 16, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 820619}
+{"split": "B-test-mech", "wid": 230516, "bank_id": 17, "mechanics": ["ice", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 825892}
+{"split": "B-test-mech", "wid": 230517, "bank_id": 18, "mechanics": ["ice", "oneway"], "calls": 34, "mismatched_words": 0, "trace_tokens": 827479}
+{"split": "B-test-mech", "wid": 230518, "bank_id": 19, "mechanics": ["ice", "oneway", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 824516}
+{"split": "B-test-mech", "wid": 230519, "bank_id": 20, "mechanics": ["ice", "oneway", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 825461}
+{"split": "B-test-mech", "wid": 230520, "bank_id": 21, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 814119}
+{"split": "B-test-mech", "wid": 230521, "bank_id": 22, "mechanics": ["ice", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 815701}
+{"split": "B-test-mech", "wid": 230522, "bank_id": 23, "mechanics": ["ice", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 792430}
+{"split": "B-test-mech", "wid": 230523, "bank_id": 24, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 835819}
+{"split": "B-test-mech", "wid": 230524, "bank_id": 25, "mechanics": ["ice", "teleport"], "calls": 26, "mismatched_words": 0, "trace_tokens": 850753}
+{"split": "B-test-mech", "wid": 230525, "bank_id": 26, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 815470}
+{"split": "B-test-mech", "wid": 230526, "bank_id": 27, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 811259}
+{"split": "B-test-mech", "wid": 230527, "bank_id": 28, "mechanics": ["ice", "teleport", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 845318}
+{"split": "B-test-mech", "wid": 230528, "bank_id": 29, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 790394}
+{"split": "B-test-mech", "wid": 230529, "bank_id": 30, "mechanics": ["ice", "oneway"], "calls": 30, "mismatched_words": 0, "trace_tokens": 821601}
+{"split": "B-test-mech", "wid": 230530, "bank_id": 31, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 804778}
+{"split": "B-test-mech", "wid": 230531, "bank_id": 32, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 814064}
+{"split": "B-test-mech", "wid": 230532, "bank_id": 33, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 799613}
+{"split": "B-test-mech", "wid": 230533, "bank_id": 34, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 827218}
+{"split": "B-test-mech", "wid": 230534, "bank_id": 35, "mechanics": ["ice", "teleport"], "calls": 27, "mismatched_words": 0, "trace_tokens": 817591}
+{"split": "B-test-mech", "wid": 230535, "bank_id": 36, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 807403}
+{"split": "B-test-mech", "wid": 230536, "bank_id": 37, "mechanics": ["ice", "oneway"], "calls": 34, "mismatched_words": 0, "trace_tokens": 825105}
+{"split": "B-test-mech", "wid": 230537, "bank_id": 38, "mechanics": ["ice", "lava", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 816927}
+{"split": "B-test-mech", "wid": 230538, "bank_id": 39, "mechanics": ["ice", "oneway", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 832052}
+{"split": "B-test-mech", "wid": 230539, "bank_id": 40, "mechanics": ["ice", "oneway", "teleport"], "calls": 33, "mismatched_words": 0, "trace_tokens": 824647}
+{"split": "B-test-mech", "wid": 230540, "bank_id": 41, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 815363}
+{"split": "B-test-mech", "wid": 230541, "bank_id": 42, "mechanics": ["ice", "oneway", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 826110}
+{"split": "B-test-mech", "wid": 230542, "bank_id": 43, "mechanics": ["ice", "teleport", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 823498}
+{"split": "B-test-mech", "wid": 230543, "bank_id": 44, "mechanics": ["ice", "oneway", "teleport"], "calls": 32, "mismatched_words": 0, "trace_tokens": 828845}
+{"split": "B-test-mech", "wid": 230544, "bank_id": 45, "mechanics": ["ice", "oneway", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 809176}
+{"split": "B-test-mech", "wid": 230545, "bank_id": 46, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 814904}
+{"split": "B-test-mech", "wid": 230546, "bank_id": 47, "mechanics": ["ice", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 831965}
+{"split": "B-test-mech", "wid": 230547, "bank_id": 48, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 819543}
+{"split": "B-test-mech", "wid": 230548, "bank_id": 49, "mechanics": ["ice", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 804242}
+{"split": "B-test-mech", "wid": 230549, "bank_id": 50, "mechanics": ["ice", "oneway"], "calls": 30, "mismatched_words": 0, "trace_tokens": 814965}
+{"split": "B-test-mech", "wid": 230550, "bank_id": 51, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 820491}
+{"split": "B-test-mech", "wid": 230551, "bank_id": 52, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 804513}
+{"split": "B-test-mech", "wid": 230552, "bank_id": 53, "mechanics": ["ice", "keydoor"], "calls": 31, "mismatched_words": 0, "trace_tokens": 815950}
+{"split": "B-test-mech", "wid": 230553, "bank_id": 54, "mechanics": ["ice", "oneway"], "calls": 35, "mismatched_words": 0, "trace_tokens": 823661}
+{"split": "B-test-mech", "wid": 230554, "bank_id": 55, "mechanics": ["ice", "oneway", "teleport"], "calls": 34, "mismatched_words": 0, "trace_tokens": 853057}
+{"split": "B-test-mech", "wid": 230555, "bank_id": 56, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 807627}
+{"split": "B-test-mech", "wid": 230556, "bank_id": 57, "mechanics": ["ice", "oneway", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 805280}
+{"split": "B-test-mech", "wid": 230557, "bank_id": 58, "mechanics": ["ice", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 816497}
+{"split": "B-test-mech", "wid": 230558, "bank_id": 59, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 867254}
+{"split": "B-test-mech", "wid": 230559, "bank_id": 60, "mechanics": ["ice", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 800867}
+{"split": "B-test-mech", "wid": 230560, "bank_id": 61, "mechanics": ["ice"], "calls": 31, "mismatched_words": 0, "trace_tokens": 816229}
+{"split": "B-test-mech", "wid": 230561, "bank_id": 62, "mechanics": ["ice", "oneway"], "calls": 36, "mismatched_words": 0, "trace_tokens": 828004}
+{"split": "B-test-mech", "wid": 230562, "bank_id": 63, "mechanics": ["ice", "lava"], "calls": 26, "mismatched_words": 0, "trace_tokens": 799557}
+{"split": "B-test-mech", "wid": 230563, "bank_id": 64, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 822854}
+{"split": "B-test-mech", "wid": 230564, "bank_id": 65, "mechanics": ["ice", "oneway"], "calls": 34, "mismatched_words": 0, "trace_tokens": 820270}
+{"split": "B-test-mech", "wid": 230565, "bank_id": 66, "mechanics": ["ice"], "calls": 31, "mismatched_words": 0, "trace_tokens": 812069}
+{"split": "B-test-mech", "wid": 230566, "bank_id": 67, "mechanics": ["ice", "oneway", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 811003}
+{"split": "B-test-mech", "wid": 230567, "bank_id": 68, "mechanics": ["ice", "oneway", "keydoor"], "calls": 38, "mismatched_words": 0, "trace_tokens": 825803}
+{"split": "B-test-mech", "wid": 230568, "bank_id": 69, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 819533}
+{"split": "B-test-mech", "wid": 230569, "bank_id": 70, "mechanics": ["ice", "teleport", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 843125}
+{"split": "B-test-mech", "wid": 230570, "bank_id": 71, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 805232}
+{"split": "B-test-mech", "wid": 230571, "bank_id": 72, "mechanics": ["ice", "oneway"], "calls": 30, "mismatched_words": 0, "trace_tokens": 819004}
+{"split": "B-test-mech", "wid": 230572, "bank_id": 73, "mechanics": ["ice", "oneway", "keydoor"], "calls": 43, "mismatched_words": 0, "trace_tokens": 854667}
+{"split": "B-test-mech", "wid": 230573, "bank_id": 74, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 858040}
+{"split": "B-test-mech", "wid": 230574, "bank_id": 75, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 827964}
+{"split": "B-test-mech", "wid": 230575, "bank_id": 76, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 803014}
+{"split": "B-test-mech", "wid": 230576, "bank_id": 77, "mechanics": ["ice", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 828426}
+{"split": "B-test-mech", "wid": 230577, "bank_id": 78, "mechanics": ["ice", "lava"], "calls": 26, "mismatched_words": 0, "trace_tokens": 822784}
+{"split": "B-test-mech", "wid": 230578, "bank_id": 79, "mechanics": ["ice", "lava", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 828550}
+{"split": "B-test-mech", "wid": 230579, "bank_id": 80, "mechanics": ["ice", "keydoor"], "calls": 39, "mismatched_words": 0, "trace_tokens": 842980}
+{"split": "B-test-mech", "wid": 230580, "bank_id": 81, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 804994}
+{"split": "B-test-mech", "wid": 230581, "bank_id": 82, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 841438}
+{"split": "B-test-mech", "wid": 230582, "bank_id": 83, "mechanics": ["ice", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 787834}
+{"split": "B-test-mech", "wid": 230583, "bank_id": 84, "mechanics": ["ice", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 791382}
+{"split": "B-test-mech", "wid": 230584, "bank_id": 85, "mechanics": ["ice", "lava"], "calls": 36, "mismatched_words": 0, "trace_tokens": 817191}
+{"split": "B-test-mech", "wid": 230585, "bank_id": 86, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 799983}
+{"split": "B-test-mech", "wid": 230586, "bank_id": 87, "mechanics": ["ice", "oneway"], "calls": 33, "mismatched_words": 0, "trace_tokens": 826107}
+{"split": "B-test-mech", "wid": 230587, "bank_id": 88, "mechanics": ["ice", "keydoor"], "calls": 38, "mismatched_words": 0, "trace_tokens": 834549}
+{"split": "B-test-mech", "wid": 230588, "bank_id": 89, "mechanics": ["ice", "lava", "keydoor"], "calls": 47, "mismatched_words": 0, "trace_tokens": 852819}
+{"split": "B-test-mech", "wid": 230589, "bank_id": 90, "mechanics": ["ice", "lava"], "calls": 29, "mismatched_words": 0, "trace_tokens": 784952}
+{"split": "B-test-mech", "wid": 230590, "bank_id": 91, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 810978}
+{"split": "B-test-mech", "wid": 230591, "bank_id": 92, "mechanics": ["ice", "oneway", "keydoor"], "calls": 39, "mismatched_words": 0, "trace_tokens": 846093}
+{"split": "B-test-mech", "wid": 230592, "bank_id": 93, "mechanics": ["ice", "oneway"], "calls": 39, "mismatched_words": 0, "trace_tokens": 833608}
+{"split": "B-test-mech", "wid": 230593, "bank_id": 94, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 825531}
+{"split": "B-test-mech", "wid": 230594, "bank_id": 95, "mechanics": ["ice", "oneway", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 848772}
+{"split": "B-test-mech", "wid": 230595, "bank_id": 96, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 810558}
+{"split": "B-test-mech", "wid": 230596, "bank_id": 97, "mechanics": ["ice", "lava", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 816433}
+{"split": "B-test-mech", "wid": 230597, "bank_id": 98, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 827249}
+{"split": "B-test-mech", "wid": 230598, "bank_id": 99, "mechanics": ["ice", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 807588}
+{"split": "B-test-mech", "wid": 230599, "bank_id": 100, "mechanics": ["ice", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 811479}
+{"split": "B-test-mech", "wid": 230600, "bank_id": 101, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 812795}
+{"split": "B-test-mech", "wid": 230601, "bank_id": 102, "mechanics": ["ice", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 826564}
+{"split": "B-test-mech", "wid": 230602, "bank_id": 103, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 811288}
+{"split": "B-test-mech", "wid": 230603, "bank_id": 104, "mechanics": ["ice", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 832013}
+{"split": "B-test-mech", "wid": 230604, "bank_id": 105, "mechanics": ["ice", "oneway"], "calls": 26, "mismatched_words": 0, "trace_tokens": 821126}
+{"split": "B-test-mech", "wid": 230605, "bank_id": 106, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 814318}
+{"split": "B-test-mech", "wid": 230606, "bank_id": 107, "mechanics": ["ice", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 821548}
+{"split": "B-test-mech", "wid": 230607, "bank_id": 108, "mechanics": ["ice", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 833060}
+{"split": "B-test-mech", "wid": 230608, "bank_id": 109, "mechanics": ["ice", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 804228}
+{"split": "B-test-mech", "wid": 230609, "bank_id": 110, "mechanics": ["ice", "lava", "keydoor"], "calls": 40, "mismatched_words": 0, "trace_tokens": 835038}
+{"split": "B-test-mech", "wid": 230610, "bank_id": 111, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 819471}
+{"split": "B-test-mech", "wid": 230611, "bank_id": 112, "mechanics": ["ice", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 823335}
+{"split": "B-test-mech", "wid": 230612, "bank_id": 113, "mechanics": ["ice", "teleport", "keydoor"], "calls": 39, "mismatched_words": 0, "trace_tokens": 863888}
+{"split": "B-test-mech", "wid": 230613, "bank_id": 114, "mechanics": ["ice", "oneway"], "calls": 34, "mismatched_words": 0, "trace_tokens": 823128}
+{"split": "B-test-mech", "wid": 230614, "bank_id": 115, "mechanics": ["ice", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 827981}
+{"split": "B-test-mech", "wid": 230615, "bank_id": 116, "mechanics": ["ice"], "calls": 32, "mismatched_words": 0, "trace_tokens": 823351}
+{"split": "B-test-mech", "wid": 230616, "bank_id": 117, "mechanics": ["ice", "oneway"], "calls": 28, "mismatched_words": 0, "trace_tokens": 809311}
+{"split": "B-test-mech", "wid": 230617, "bank_id": 118, "mechanics": ["ice", "teleport", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 844357}
+{"split": "B-test-mech", "wid": 230618, "bank_id": 119, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 807822}
+{"split": "B-test-mech", "wid": 230619, "bank_id": 120, "mechanics": ["ice", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 845587}
+{"split": "B-test-mech", "wid": 230620, "bank_id": 121, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 812961}
+{"split": "B-test-mech", "wid": 230621, "bank_id": 122, "mechanics": ["ice", "keydoor"], "calls": 40, "mismatched_words": 0, "trace_tokens": 852450}
+{"split": "B-test-mech", "wid": 230622, "bank_id": 123, "mechanics": ["ice", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 841656}
+{"split": "B-test-mech", "wid": 230623, "bank_id": 124, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 816676}
+{"split": "B-test-mech", "wid": 230624, "bank_id": 125, "mechanics": ["ice", "oneway"], "calls": 28, "mismatched_words": 0, "trace_tokens": 817805}
+{"split": "B-test-mech", "wid": 230625, "bank_id": 126, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 812578}
+{"split": "B-test-mech", "wid": 230626, "bank_id": 127, "mechanics": ["ice", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 830011}
+{"split": "B-test-mech", "wid": 230627, "bank_id": 128, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 808607}
+{"split": "B-test-mech", "wid": 230628, "bank_id": 129, "mechanics": ["ice", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 805209}
+{"split": "B-test-mech", "wid": 230629, "bank_id": 130, "mechanics": ["ice", "oneway", "keydoor"], "calls": 41, "mismatched_words": 0, "trace_tokens": 853995}
+{"split": "B-test-mech", "wid": 230630, "bank_id": 131, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 806114}
+{"split": "B-test-mech", "wid": 230631, "bank_id": 132, "mechanics": ["ice", "teleport", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 846005}
+{"split": "B-test-mech", "wid": 230632, "bank_id": 133, "mechanics": ["ice", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 792017}
+{"split": "B-test-mech", "wid": 230633, "bank_id": 134, "mechanics": ["ice", "teleport", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 854098}
+{"split": "B-test-mech", "wid": 230634, "bank_id": 135, "mechanics": ["ice", "teleport"], "calls": 26, "mismatched_words": 0, "trace_tokens": 853061}
+{"split": "B-test-mech", "wid": 230635, "bank_id": 136, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 819450}
+{"split": "B-test-mech", "wid": 230636, "bank_id": 137, "mechanics": ["ice", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 820730}
+{"split": "B-test-mech", "wid": 230637, "bank_id": 138, "mechanics": ["ice", "teleport", "keydoor"], "calls": 34, "mismatched_words": 0, "trace_tokens": 824444}
+{"split": "B-test-mech", "wid": 230638, "bank_id": 139, "mechanics": ["ice", "teleport", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 812109}
+{"split": "B-test-mech", "wid": 230639, "bank_id": 140, "mechanics": ["ice", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 803448}
+{"split": "B-test-mech", "wid": 230640, "bank_id": 141, "mechanics": ["ice"], "calls": 33, "mismatched_words": 0, "trace_tokens": 819941}
+{"split": "B-test-mech", "wid": 230641, "bank_id": 142, "mechanics": ["ice", "oneway"], "calls": 26, "mismatched_words": 0, "trace_tokens": 817908}
+{"split": "B-test-mech", "wid": 230642, "bank_id": 143, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 815846}
+{"split": "B-test-mech", "wid": 230643, "bank_id": 144, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 845984}
+{"split": "B-test-mech", "wid": 230644, "bank_id": 145, "mechanics": ["ice", "oneway"], "calls": 30, "mismatched_words": 0, "trace_tokens": 826327}
+{"split": "B-test-mech", "wid": 230645, "bank_id": 146, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 816116}
+{"split": "B-test-mech", "wid": 230646, "bank_id": 147, "mechanics": ["ice", "teleport", "keydoor"], "calls": 34, "mismatched_words": 0, "trace_tokens": 838688}
+{"split": "B-test-mech", "wid": 230647, "bank_id": 148, "mechanics": ["ice", "oneway"], "calls": 34, "mismatched_words": 0, "trace_tokens": 822202}
+{"split": "B-test-mech", "wid": 230648, "bank_id": 149, "mechanics": ["ice", "teleport", "lava"], "calls": 35, "mismatched_words": 0, "trace_tokens": 850994}
+{"split": "B-test-mech", "wid": 230649, "bank_id": 150, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 868668}
+{"split": "B-test-mech", "wid": 230650, "bank_id": 151, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 811819}
+{"split": "B-test-mech", "wid": 230651, "bank_id": 152, "mechanics": ["ice", "oneway"], "calls": 26, "mismatched_words": 0, "trace_tokens": 821365}
+{"split": "B-test-mech", "wid": 230652, "bank_id": 153, "mechanics": ["ice", "oneway", "lava"], "calls": 38, "mismatched_words": 0, "trace_tokens": 838817}
+{"split": "B-test-mech", "wid": 230653, "bank_id": 154, "mechanics": ["ice", "oneway", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 834220}
+{"split": "B-test-mech", "wid": 230654, "bank_id": 155, "mechanics": ["ice", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 841976}
+{"split": "B-test-mech", "wid": 230655, "bank_id": 156, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 812992}
+{"split": "B-test-mech", "wid": 230656, "bank_id": 157, "mechanics": ["ice", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 819552}
+{"split": "B-test-mech", "wid": 230657, "bank_id": 158, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 814188}
+{"split": "B-test-mech", "wid": 230658, "bank_id": 159, "mechanics": ["ice", "teleport", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 830862}
+{"split": "B-test-mech", "wid": 230659, "bank_id": 160, "mechanics": ["ice", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 827507}
+{"split": "B-test-mech", "wid": 230660, "bank_id": 161, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 809110}
+{"split": "B-test-mech", "wid": 230661, "bank_id": 162, "mechanics": ["ice", "lava"], "calls": 26, "mismatched_words": 0, "trace_tokens": 806915}
+{"split": "B-test-mech", "wid": 230662, "bank_id": 163, "mechanics": ["ice", "oneway", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 816790}
+{"split": "B-test-mech", "wid": 230663, "bank_id": 164, "mechanics": ["ice", "teleport", "keydoor"], "calls": 38, "mismatched_words": 0, "trace_tokens": 868896}
+{"split": "B-test-mech", "wid": 230664, "bank_id": 165, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 839340}
+{"split": "B-test-mech", "wid": 230665, "bank_id": 166, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 818891}
+{"split": "B-test-mech", "wid": 230666, "bank_id": 167, "mechanics": ["ice", "lava", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 823344}
+{"split": "B-test-mech", "wid": 230667, "bank_id": 168, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 854081}
+{"split": "B-test-mech", "wid": 230668, "bank_id": 169, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 827416}
+{"split": "B-test-mech", "wid": 230669, "bank_id": 170, "mechanics": ["ice", "oneway", "teleport"], "calls": 34, "mismatched_words": 0, "trace_tokens": 832141}
+{"split": "B-test-mech", "wid": 230670, "bank_id": 171, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 817795}
+{"split": "B-test-mech", "wid": 230671, "bank_id": 172, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 821745}
+{"split": "B-test-mech", "wid": 230672, "bank_id": 173, "mechanics": ["ice", "teleport", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 845314}
+{"split": "B-test-mech", "wid": 230673, "bank_id": 174, "mechanics": ["ice", "oneway", "keydoor"], "calls": 48, "mismatched_words": 0, "trace_tokens": 866403}
+{"split": "B-test-mech", "wid": 230674, "bank_id": 175, "mechanics": ["ice", "oneway"], "calls": 33, "mismatched_words": 0, "trace_tokens": 824852}
+{"split": "B-test-mech", "wid": 230675, "bank_id": 176, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 819660}
+{"split": "B-test-mech", "wid": 230676, "bank_id": 177, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 828021}
+{"split": "B-test-mech", "wid": 230677, "bank_id": 178, "mechanics": ["ice", "keydoor"], "calls": 36, "mismatched_words": 0, "trace_tokens": 832044}
+{"split": "B-test-mech", "wid": 230678, "bank_id": 179, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 803902}
+{"split": "B-test-mech", "wid": 230679, "bank_id": 180, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 816403}
+{"split": "B-test-mech", "wid": 230680, "bank_id": 181, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 818527}
+{"split": "B-test-mech", "wid": 230681, "bank_id": 182, "mechanics": ["ice", "oneway", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 835239}
+{"split": "B-test-mech", "wid": 230682, "bank_id": 183, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 859363}
+{"split": "B-test-mech", "wid": 230683, "bank_id": 184, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 812143}
+{"split": "B-test-mech", "wid": 230684, "bank_id": 185, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 799758}
+{"split": "B-test-mech", "wid": 230685, "bank_id": 186, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 820098}
+{"split": "B-test-mech", "wid": 230686, "bank_id": 187, "mechanics": ["ice", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 852497}
+{"split": "B-test-mech", "wid": 230687, "bank_id": 188, "mechanics": ["ice", "teleport", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 861228}
+{"split": "B-test-mech", "wid": 230688, "bank_id": 189, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 903483}
+{"split": "B-test-mech", "wid": 230689, "bank_id": 190, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 815883}
+{"split": "B-test-mech", "wid": 230690, "bank_id": 191, "mechanics": ["ice"], "calls": 26, "mismatched_words": 0, "trace_tokens": 819446}
+{"split": "B-test-mech", "wid": 230691, "bank_id": 192, "mechanics": ["ice", "oneway", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 823032}
+{"split": "B-test-mech", "wid": 230692, "bank_id": 193, "mechanics": ["ice", "keydoor"], "calls": 35, "mismatched_words": 0, "trace_tokens": 822524}
+{"split": "B-test-mech", "wid": 230693, "bank_id": 194, "mechanics": ["ice", "oneway", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 808155}
+{"split": "B-test-mech", "wid": 230694, "bank_id": 195, "mechanics": ["ice", "oneway", "teleport"], "calls": 31, "mismatched_words": 0, "trace_tokens": 839604}
+{"split": "B-test-mech", "wid": 230695, "bank_id": 196, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 812802}
+{"split": "B-test-mech", "wid": 230696, "bank_id": 197, "mechanics": ["ice", "oneway", "teleport"], "calls": 34, "mismatched_words": 0, "trace_tokens": 840735}
+{"split": "B-test-mech", "wid": 230697, "bank_id": 198, "mechanics": ["ice", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 820423}
+{"split": "B-test-mech", "wid": 230698, "bank_id": 199, "mechanics": ["ice", "oneway"], "calls": 35, "mismatched_words": 0, "trace_tokens": 825940}
+{"split": "B-test-mech", "wid": 230699, "bank_id": 200, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 821253}
+{"split": "B-test-mech", "wid": 230700, "bank_id": 201, "mechanics": ["ice"], "calls": 32, "mismatched_words": 0, "trace_tokens": 826603}
+{"split": "B-test-mech", "wid": 230701, "bank_id": 202, "mechanics": ["ice", "teleport", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 835957}
+{"split": "B-test-mech", "wid": 230702, "bank_id": 203, "mechanics": ["ice", "oneway", "keydoor"], "calls": 34, "mismatched_words": 0, "trace_tokens": 836919}
+{"split": "B-test-mech", "wid": 230703, "bank_id": 204, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 827590}
+{"split": "B-test-mech", "wid": 230704, "bank_id": 205, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 825615}
+{"split": "B-test-mech", "wid": 230705, "bank_id": 206, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 810320}
+{"split": "B-test-mech", "wid": 230706, "bank_id": 207, "mechanics": ["ice", "teleport", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 829791}
+{"split": "B-test-mech", "wid": 230707, "bank_id": 208, "mechanics": ["ice", "lava"], "calls": 34, "mismatched_words": 0, "trace_tokens": 813916}
+{"split": "B-test-mech", "wid": 230708, "bank_id": 209, "mechanics": ["ice", "oneway", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 827618}
+{"split": "B-test-mech", "wid": 230709, "bank_id": 210, "mechanics": ["ice", "oneway"], "calls": 33, "mismatched_words": 0, "trace_tokens": 830810}
+{"split": "B-test-mech", "wid": 230710, "bank_id": 211, "mechanics": ["ice"], "calls": 29, "mismatched_words": 0, "trace_tokens": 813318}
+{"split": "B-test-mech", "wid": 230711, "bank_id": 212, "mechanics": ["ice", "teleport"], "calls": 26, "mismatched_words": 0, "trace_tokens": 840467}
+{"split": "B-test-mech", "wid": 230712, "bank_id": 213, "mechanics": ["ice", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 843064}
+{"split": "B-test-mech", "wid": 230713, "bank_id": 214, "mechanics": ["ice", "oneway"], "calls": 26, "mismatched_words": 0, "trace_tokens": 813700}
+{"split": "B-test-mech", "wid": 230714, "bank_id": 215, "mechanics": ["ice", "keydoor"], "calls": 32, "mismatched_words": 0, "trace_tokens": 818245}
+{"split": "B-test-mech", "wid": 230715, "bank_id": 216, "mechanics": ["ice"], "calls": 31, "mismatched_words": 0, "trace_tokens": 818019}
+{"split": "B-test-mech", "wid": 230716, "bank_id": 217, "mechanics": ["ice", "keydoor"], "calls": 44, "mismatched_words": 0, "trace_tokens": 876636}
+{"split": "B-test-mech", "wid": 230717, "bank_id": 218, "mechanics": ["ice", "teleport", "keydoor"], "calls": 38, "mismatched_words": 0, "trace_tokens": 857393}
+{"split": "B-test-mech", "wid": 230718, "bank_id": 219, "mechanics": ["ice", "teleport", "lava"], "calls": 28, "mismatched_words": 0, "trace_tokens": 812255}
+{"split": "B-test-mech", "wid": 230719, "bank_id": 220, "mechanics": ["ice", "oneway"], "calls": 35, "mismatched_words": 0, "trace_tokens": 829733}
+{"split": "B-test-mech", "wid": 230720, "bank_id": 221, "mechanics": ["ice"], "calls": 32, "mismatched_words": 0, "trace_tokens": 824460}
+{"split": "B-test-mech", "wid": 230721, "bank_id": 222, "mechanics": ["ice", "teleport"], "calls": 27, "mismatched_words": 0, "trace_tokens": 815651}
+{"split": "B-test-mech", "wid": 230722, "bank_id": 223, "mechanics": ["ice", "teleport", "lava"], "calls": 26, "mismatched_words": 0, "trace_tokens": 824727}
+{"split": "B-test-mech", "wid": 230723, "bank_id": 224, "mechanics": ["ice", "oneway", "keydoor"], "calls": 42, "mismatched_words": 0, "trace_tokens": 852814}
+{"split": "B-test-mech", "wid": 230724, "bank_id": 225, "mechanics": ["ice", "teleport", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 834466}
+{"split": "B-test-mech", "wid": 230725, "bank_id": 226, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 805408}
+{"split": "B-test-mech", "wid": 230726, "bank_id": 227, "mechanics": ["ice", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 799400}
+{"split": "B-test-mech", "wid": 230727, "bank_id": 228, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 817295}
+{"split": "B-test-mech", "wid": 230728, "bank_id": 229, "mechanics": ["ice", "teleport"], "calls": 28, "mismatched_words": 0, "trace_tokens": 837419}
+{"split": "B-test-mech", "wid": 230729, "bank_id": 230, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 827603}
+{"split": "B-test-mech", "wid": 230730, "bank_id": 231, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 816903}
+{"split": "B-test-mech", "wid": 230731, "bank_id": 232, "mechanics": ["ice", "teleport", "keydoor"], "calls": 39, "mismatched_words": 0, "trace_tokens": 867739}
+{"split": "B-test-mech", "wid": 230732, "bank_id": 233, "mechanics": ["ice", "teleport"], "calls": 27, "mismatched_words": 0, "trace_tokens": 819799}
+{"split": "B-test-mech", "wid": 230733, "bank_id": 234, "mechanics": ["ice", "lava"], "calls": 31, "mismatched_words": 0, "trace_tokens": 811928}
+{"split": "B-test-mech", "wid": 230734, "bank_id": 235, "mechanics": ["ice", "oneway"], "calls": 28, "mismatched_words": 0, "trace_tokens": 826843}
+{"split": "B-test-mech", "wid": 230735, "bank_id": 236, "mechanics": ["ice"], "calls": 28, "mismatched_words": 0, "trace_tokens": 815201}
+{"split": "B-test-mech", "wid": 230736, "bank_id": 237, "mechanics": ["ice", "teleport"], "calls": 30, "mismatched_words": 0, "trace_tokens": 851155}
+{"split": "B-test-mech", "wid": 230737, "bank_id": 238, "mechanics": ["ice", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 816410}
+{"split": "B-test-mech", "wid": 230738, "bank_id": 239, "mechanics": ["ice", "keydoor"], "calls": 38, "mismatched_words": 0, "trace_tokens": 864456}
+{"split": "B-test-mech", "wid": 230739, "bank_id": 240, "mechanics": ["ice", "teleport", "lava"], "calls": 30, "mismatched_words": 0, "trace_tokens": 824812}
+{"split": "B-test-mech", "wid": 230740, "bank_id": 241, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 836356}
+{"split": "B-test-mech", "wid": 230741, "bank_id": 242, "mechanics": ["ice", "teleport", "lava"], "calls": 32, "mismatched_words": 0, "trace_tokens": 834252}
+{"split": "B-test-mech", "wid": 230742, "bank_id": 243, "mechanics": ["ice", "oneway"], "calls": 31, "mismatched_words": 0, "trace_tokens": 811845}
+{"split": "B-test-mech", "wid": 230743, "bank_id": 244, "mechanics": ["ice", "oneway", "keydoor"], "calls": 33, "mismatched_words": 0, "trace_tokens": 819403}
+{"split": "B-test-mech", "wid": 230744, "bank_id": 245, "mechanics": ["ice", "lava", "keydoor"], "calls": 30, "mismatched_words": 0, "trace_tokens": 820464}
+{"split": "B-test-mech", "wid": 230745, "bank_id": 246, "mechanics": ["ice"], "calls": 30, "mismatched_words": 0, "trace_tokens": 817762}
+{"split": "B-test-mech", "wid": 230746, "bank_id": 247, "mechanics": ["ice", "keydoor"], "calls": 37, "mismatched_words": 0, "trace_tokens": 843833}
+{"split": "B-test-mech", "wid": 230747, "bank_id": 248, "mechanics": ["ice", "lava"], "calls": 33, "mismatched_words": 0, "trace_tokens": 813148}
+{"split": "B-test-mech", "wid": 230748, "bank_id": 249, "mechanics": ["ice", "oneway"], "calls": 32, "mismatched_words": 0, "trace_tokens": 826142}
+{"split": "B-test-mech", "wid": 230749, "bank_id": 250, "mechanics": ["ice", "keydoor"], "calls": 34, "mismatched_words": 0, "trace_tokens": 829020}
+{
+ "elf_sha256": "b31ffd3147afcc143839e8696b8e32b48f81886aa3e182202092124e8aebda56",
+ "budget": 800,
+ "calls": 7980,
+ "words_compared": 271320,
+ "nonzero_words_compared": 148597,
+ "calls_with_skill": 6980,
+ "key_state_readouts": 1067,
+ "mismatches": 0,
+ "first_mismatch": null,
+ "seconds": 724.2,
+ "argv": [
+  "code/e5/readout_check.py",
+  "--splits",
+  "B-test-mech:500-750",
+  "--budget",
+  "800",
+  "--json",
+  "results/e5/readout_check/B-test-mech_500-750.json"
+ ]
+}
