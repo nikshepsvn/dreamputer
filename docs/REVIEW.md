@@ -976,3 +976,17 @@ Findings:
 - Explanations: in the practice condition 1 / 5 explanations copied the firmware text verbatim
   (the flag works). Pair recall is 0.8 there vs 0.2 for text_exp, but with n = 5 and the
   copy/paraphrase caveat (E3 pair_score note), blind grading must decide.
+- **Re-plan done (`6183ae3`).** `GPU_PLAN.md` now uses the pilot's measurements: 522.5 s for 25
+  episodes, 18,720 decode tokens = 35.8 tok/s wall-clock, and ~3.7k decode tokens per world.
+  The cause is named (HF `generate` re-encodes the whole conversation each turn).
+  - Re-estimate: 104.5 s per world at batch 5 → **2.3 h per 80-world job**, so the run is split
+    into two jobs (`--skip`) under 4 h, with an abort rule. I checked the arithmetic:
+    80 × 104.5 s = 2.32 h ✓.
+  - **No post-pilot tuning on test worlds:** the only `harness.py` changes since the pilot are
+    `--skip`, progress lines and `world_ids` in the summary. No prompt or tool text changed, so
+    looking at pilot worlds 1000–1004 didn't feed back into the method. ✓
+  - `aggregate_stage_b.py` builds tables from the full jobs only (the pilot is excluded), and it
+    refuses to merge jobs whose model, build or per-condition batch size differ (E3-11 ✓). The
+    blind grading set includes the pilot's explanations. MINOR: worlds 1000–1004 then appear twice
+    in the grading set (pilot and full). Mark the duplicates in the key, and score the full-run
+    copies for the table.
