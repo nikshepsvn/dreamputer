@@ -491,3 +491,17 @@ Residual notes:
   on real Qwen, report it plainly, as the brief asks.
 - **For E5:** testb (ids 1100–1159) is a new E3 split. E5's disjointness check ("any E3 split")
   must include it.
+
+**E5 frozen splits (`1f4e6ac`, ~21:45 IST): verified independently.**
+- I wrote my own checker (`check_splits.py`, kept in the reviewer's scratchpad, not committed to
+  the repo). It decodes each world's cells through its own glyph string, marks the start, and
+  takes the min over the 8 grid symmetries. It is coarser than the agent's hash, because arrows
+  aren't rotated.
+- Over all 7 E5 split files plus E3 test, testb, dev and train: **16,620 worlds, 0 cross-split
+  duplicates** (matches the manifest's 16,620). **No teleporter cells in A-train or A-dev, no
+  ice cells in B-train or B-dev**, checked on decoded cells rather than labels.
+- A-test-mech and B-test-mech: all 1,000 contain the held-out mechanic, and 200 are single-mechanic.
+- The pre-generated maximum n (1,000 per test split), evaluated in index order, resolves my last
+  E5 minor.
+- MINOR wording: DESIGN §4 says "first 300 by default; 200 teleport-only". In the first 300
+  there are **60** teleport-only worlds; the 200 is over all 1,000. State n per subset in results.
