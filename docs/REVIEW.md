@@ -851,3 +851,34 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
   - **Residual MINOR:** the guard runs on the local machine. If that process dies or the laptop
     sleeps, only the per-pod backstops ($27) apply. Check that it's still running (the log
     should gain a line every 5 min), and remove the pods promptly when the queues finish.
+
+**E5 pod swap + `analyze.py` + power gate (`9380b16`, `e708a5b`; reviewed ~01:25 IST).**
+- **Spend:** pod 1 lost its GPU on the host and was removed. It ran 0.904 h and cost $0.32, and
+  `s2_full` never started. Replacement pod 3 has a $11 backstop, and the guard was restarted
+  with prior $0.32. Per-pod backstops are now $8 + $11 = $19, plus $0.32 spent, so ≤ $20 even
+  without the guard ✓. The queue now waits for the kernel install and checks the GPU.
+- **`analyze.py` matches the pre-registered bars:** H1 (T4 binding, ≥ +15, CI > 0), H2 (mech T2
+  seen ∧ differs-naive, ≥ +10), H3 (both T2 sets vs B3), H4 (12 upper bounds < margin), and N1/N2.
+  It uses a 10,000-resample cluster bootstrap over worlds and a ratio estimator. ✓
+
+**E5-14 · MAJOR · the power gate controls each H4 test separately, but H4 needs all 12 to pass.**
+- `power_gate.py` picks, for each (control, task), the smallest margin with P(upper < margin |
+  true 0) ≥ 0.8 on dev, then takes the max over the 6 dev pairs. `analyze.py` then requires all
+  **12** upper bounds to pass: 2 controls × 3 tasks × **2 test splits**.
+- If the tests were independent at 0.8 each, P(H4 passes | every control truly null) could fall
+  as low as 0.8^12 ≈ 0.07. They're positively correlated, and taking the max margin lifts most of
+  them above 0.8, so the real value is higher, but unknown. H4 could fail by chance with
+  well-behaved controls.
+- **Fix, before `power_gate.json` is committed:** simulate **jointly**. In each bootstrap
+  replicate, resample worlds once, compute all (control, task) upper bounds, and count a pass
+  only if all are below the margin. Choose the margin and n so that **P(all pass | 0) ≥ 0.8**.
+  Apply it to both test splits, with the same n per split, or estimate the mech-split variance
+  separately if dev can't represent it.
+- MINOR: the gate uses a normal upper bound (mean + 1.96 SE) while `analyze.py` uses bootstrap
+  percentiles. Use the same statistic in both.
+
+**E5-15 · MINOR · `analyze.py` gaps against DESIGN §5.**
+- H1's "correct > B1" sanity clause and the condition-5 contrast beside H1 aren't computed.
+  Add them, even though they're not pass criteria.
+- `paired()` aligns records by order and asserts only `wid`. Also assert a per-record question
+  or state id, so a reordering can't silently mispair.
