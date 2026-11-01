@@ -4,6 +4,8 @@
 # and its dev evaluation. Every training job is < 4 GPU-h (train.py checkpoints at 3.5 h).
 set -u
 cd /root/dp
+until grep -q ALL_DONE /root/install.log 2>/dev/null; do sleep 30; done
+nvidia-smi > /dev/null || { echo "no GPU" >> runs/jobs.status; exit 1; }
 J="bash code/e5/pod/job.sh"
 lr() { python -c "import json;d=json.load(open('$1'));print(d['lr_lora'], d['lr_proj'])"; }
 read LL LP < <(lr results/e5/gpu/sweep_s2/selection.json)
