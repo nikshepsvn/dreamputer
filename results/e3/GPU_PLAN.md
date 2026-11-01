@@ -88,10 +88,24 @@ every chip token run on the compiled layers is checked against `ref.py`.
   real Qwen tokenizer, so ~1M prefill tokens over 160 worlds for condition 2 alone (conditions
   1, 3, 3b and 4: ~0.5–0.7k each). That is small next to decoding, but it's counted per episode
   (`text_prefill_tokens`) and goes in the cost table.
-- **Throughput, unmeasured:** single-stream HF decode is likely tens of tok/s, which would make a
-  serial run ~10–40 h. That is too long, so stage B batches across worlds with the lockstep driver
-  (`harness.py --batch-size N`, written and CPU-tested). At an assumed 300–800 tok/s batched, the
-  run takes **~0.3–3.7 h**.
+- **Throughput, planned:** an assumed 300–800 tok/s batched, ~0.3–3.7 h (written before the
+  pilot). **Measured in the pilot** (`results/e3/stageB_pilot`, 5 worlds, batch 5, fla kernels
+  in use; RTX 4090):
+
+  | Quantity | Pilot measurement |
+  |---|---|
+  | Wall time | 522.5 s for 25 episodes |
+  | Decode | 18,720 tokens, so **35.8 tok/s** at batch 5 (wall-clock, including prefill and tools) |
+  | Prefill (incremental) | 54,345 tokens over 289 assistant turns |
+
+  - **Why decode is ~10× below plan:** each turn re-encodes the whole conversation (HF
+    `generate` keeps no cache across turns). Decode volume is small: ~3.7k tokens per world, so
+    ~0.6M over 160 worlds, below the planned 0.8–4M.
+  - **Re-estimate from measurements:** 104.5 s per world at batch 5, so **2.3 h per 80-world job
+    even with no batching gain**, under the 4 h limit. Batch 16 should be faster; its speed is
+    measured from job 1's wall time (the harness of job 1 logs nothing mid-run; job 2 logs per
+    chunk). The pod's TTL removes it at 23:36Z regardless.
+  - **Abort rule:** if a job projects over 4 h, stop it and re-split.
 - **Fixed, logged batch layout (E3-11):** batched decoding isn't bit-identical to batch 1. Each
   condition runs over the worlds in id order, in fixed chunks of `--batch-size`. Every episode
   records its `[chunk, row]`, and the summary logs the chunks plus the model setup (left

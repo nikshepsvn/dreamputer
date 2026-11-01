@@ -814,6 +814,10 @@ def run_condition(cond: str, ws: list[WL.World], build: dict, make_backend: Call
             runs.append(run)
             models.append(model)
         secs = run_lockstep(runs, models)
+        dec = sum(r.ep.text_decode_tokens for r in runs)
+        print(json.dumps({"progress": cond, "chunk": bi, "of": len(chunks), "episodes": len(runs),
+                          "seconds": round(secs, 1), "decode_tokens": dec,
+                          "decode_tok_per_s": round(dec / max(secs, 1e-9), 1)}), flush=True)
         for row, (w, run) in enumerate(zip(chunk, runs)):
             ep = run.ep
             ep.batch_slot = [bi, row]
@@ -979,6 +983,7 @@ def main() -> None:
     ap.add_argument("--splits", default="test,testb", help="held-out splits to play")
     ap.add_argument("--glyphs", default="random", choices=("random", "plain"))
     ap.add_argument("--worlds", type=int, default=0, help="first N worlds (0 = all)")
+    ap.add_argument("--skip", type=int, default=0, help="skip the first K worlds (to split jobs)")
     ap.add_argument("--budget", type=int, default=800)
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=1,
@@ -997,6 +1002,7 @@ def main() -> None:
     want = args.splits.split(",")
     assert not {"dev", "train"} & set(want), "play held-out splits only"
     ws = [w for w in bank if w.split in want]
+    ws = ws[args.skip:]
     ws = ws[: args.worlds] if args.worlds else ws
     make_backend: Callable[[], ToolBackend] = (
         (lambda: MirrorBackend(bank, build)) if args.backend == "mirror"
@@ -1013,7 +1019,8 @@ def main() -> None:
             f.write(json.dumps(ep.__dict__) + "\n")
     worlds = {w.wid: w for w in ws}
     summary = {"command": " ".join(sys.argv), "model": args.model, "backend": args.backend,
-               "splits": want, "glyphs": args.glyphs, "worlds": len(ws), "budget": args.budget,
+               "splits": want, "glyphs": args.glyphs, "worlds": len(ws),
+               "world_ids": [w.wid for w in ws], "budget": args.budget,
                "dreams": 10, "practice_seed": 1, "attempts": args.attempts, "build": build,
                "text_token_count": "chars/4 approximation" if args.model == "stub" else "tokenizer",
                "seconds": round(time.time() - t0, 1), "conditions": summarize(eps, worlds),
