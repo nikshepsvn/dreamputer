@@ -1,5 +1,9 @@
 """Power for E5's "does not help" bar (review E5-2): a pre-training simulation, not a result.
 
+WITHDRAWN AS EVIDENCE (review E5-8): independent per-decision noise and 80% pair coupling give
+~10% discordance and zero within-world ICC of the paired difference, which is optimistic. The
+real margin comes from the dev-based power gate in docs/e5/DESIGN.md §5.
+
 Model: n worlds x m decisions per world. Each world has a latent difficulty; a decision is correct
 with prob sigmoid(base + world effect) under *none*, and under *wrong* with an added true effect
 delta (in probability points, applied by shifting the logit). Paired: same worlds, same decisions;

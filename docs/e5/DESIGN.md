@@ -21,6 +21,7 @@ not a "cartridge": Hazy Research's *Cartridges* owns that term.
 | Trained | P: K → 256 → d (bias-free, SiLU, zero-initialised output) added to the residual at 3 layers, ≈0.8M params on 0.8B. Then P + LoRA r = 16 on all 150 linear maps, ≈10.2M on 0.8B (§3) |
 | Data | ~6,000 E3-generator worlds with **per-world random glyphs**. Two practiced skills per world. One mechanic held out entirely (teleporters; second fold: ice) (§4) |
 | Tests | 300 held-out worlds + 300 held-out-mechanic worlds × {none, correct, wrong, shuffled, as text}, plus base-Qwen, computer-only, readout-only-MLP and experience-as-text baselines. Headline bars on T4 compose, T2 on held-out-mechanic pairs, and beating the readout-only MLP, not on T1 (§5) |
+| Gates | (1) frozen split manifest committed before the first training job (§6.1); (2) fla kernels + 100-step timing run before the first full job (§8); (3) dev-based power gate committed before any test evaluation (§5) |
 | Cost (estimate) | 0.8B phase ≈ 16.5–30 GPU-h on one 24 GB GPU (≈ $6–18; cap requested $20). 2B phase ≈ 33–54 GPU-h (≈ $11–32), approved separately. Ask before each phase (§8) |
 
 ## 1. Architecture facts that drive the design
@@ -267,15 +268,24 @@ paired conditions.
 Headline (all must hold):
 
 - **H1 · T4 compose, constraint-binding subset** (episodes where the learner's greedy route
-  crosses the forbidden cell), held-out worlds: success correct − none ≥ +15 points, CI above 0,
-  **and** correct − B1 (computer alone) CI above 0.
-- **H2 · T2 on held-out-mechanic (s, a) pairs whose true outcome differs from the naive rules**
-  (decoding them needs dx/dy, v4–11, not Q): accuracy correct − none ≥ +10 points, CI above 0.
-- **H3 · Qwen adds something beyond a lookup:** correct beats B3 (readout-only MLP, with the same
-  map / position inputs as features) on T2 + T4 combined, CI above 0.
+  crosses the forbidden cell), held-out worlds: success correct − none ≥ +15 points, CI above 0.
+  correct vs condition 5 is reported beside it. *correct > B1 (computer alone) is also required
+  but is near-automatic, because B1 ≈ 0 on this subset by definition. It is a sanity check, not
+  evidence.*
+- **H2 · T2 on held-out-mechanic (s, a) pairs the learner has *seen* whose true outcome differs
+  from the naive rules** (decoding them needs dx/dy, v4–11, not Q): accuracy correct − none ≥ +10
+  points, CI above 0. Unseen pairs carry no outcome information in the readout. They are
+  reported separately and serve as the §6.5 leakage detector.
+- **H3 · Qwen adds something beyond a lookup, judged on T2 only** (the same pair set as H2, plus
+  the held-out-worlds T2 set, each reported): correct beats B3 (readout-only MLP with the same
+  map / position features), CI above 0. On T2, B3 is a real competitor. On T4 it cannot read the
+  text constraint, so T4 vs B3 is reported only for a B3 that is given the forbidden cell as an
+  input feature, and it is not part of the bar.
 - **H4 · Controls do not help:** wrong − none and shuffled − none each have an upper CI bound
-  below **+3 points**, per-decision, on T1 + T2 (power in the next paragraph). Wrong uses
-  header-valid blocks (condition 3).
+  below the **pre-registered margin, on T1, T2 and T4 each**, per-decision (per-episode for T4).
+  The margin is provisionally +3 points; its final value, or the number of test worlds, is
+  fixed by the dev-based power gate below, before any test evaluation. Wrong uses header-valid
+  blocks (condition 3).
 - **H5 · Text fidelity** holds (§7).
 
 Necessary but not headline:
@@ -284,20 +294,36 @@ Necessary but not headline:
 - **N2 · T1 held-out mechanic:** correct − none CI above 0 (reported on the teleport-only subset
   too). It shows nothing broke on the new mechanic, not that the model generalised.
 
-*Power for H4* (`code/e5/power.py` → `results/e5/power_bar2.json`; a simulation under stated
-assumptions, not a measurement). Setup: 300 worlds, logit-normal world and decision effects,
-paired decisions, 200 replicates, seed 5.
+**Power gate for H4. This gates every test evaluation** (review E5-2, E5-8). My earlier simulation
+(`code/e5/power.py`, `results/e5/power_bar2.json`) is **withdrawn as evidence**. It drew
+independent noise for every decision and coupled 80% of the pairs. That gives roughly 10%
+discordance and zero within-world correlation of the paired difference, so 20 decisions per
+world counted as 20 independent samples. Real T1 is closed-loop, and a wrong readout perturbs
+every token, so both quantities will be higher. The review's normal approximation for 300 × 20
+decisions shows why this matters:
 
-| Statistic | Margin | P(pass) if true effect 0 | P(pass) if true effect +5 |
-|---|---|---|---|
-| 1 decision per world | +5 | 0.86 | 0.015 |
-| 1 decision per world | +3 | 0.475 | 0.00 |
-| 20 decisions per world | +5 | 1.00 | 0.045 |
-| **20 decisions per world** | **+3** | **1.00** | **0.00** |
+| Discordance | ICC of the paired difference | Upper 95% bound at true effect 0 |
+|---|---|---|
+| 10% | 0 | +0.8 pt |
+| 30% | 0 | +1.4 |
+| 30% | 0.3 | +3.6 |
+| 30% | 0.5 | +4.5 |
 
-Hence the per-decision statistic and a +3 margin. The simulation will be re-run with the dev-set
-variance before the test sets are touched. If it changes the conclusion, the margin is re-set
-then, before any test data is seen.
+Procedure, after training and on **e5-dev only**:
+
+1. Evaluate none, wrong and shuffled with the final checkpoint on all 200 dev worlds, for T1, T2
+   and T4.
+2. Per task, estimate the **discordance rate and the within-world ICC of the paired
+   wrong − none and shuffled − none differences**, and the decisions per world.
+3. Compute, by a cluster-bootstrap simulation that resamples dev worlds with ≥ 2,000 resamples,
+   the expected upper bound at a true effect of 0 for the planned test n.
+4. Fix the margin as the smallest value with P(pass | true 0) ≥ 0.8. If that margin exceeds
+   +5 points, increase the number of test worlds instead (generated from the same frozen
+   generator, up to 1,000 per test split) until it does not.
+5. Commit the margin, test n and the dev estimates (`results/e5/power_gate.json`) before the first
+   test evaluation. The test-eval log (§6.1b) must start after that commit.
+
+The real analysis uses 10,000 bootstrap resamples.
 
 **Primary contrast: condition 5** (the same 32 values as text, with its own equally tuned LoRA).
 It has no pass bar, but it decides the interpretation. If text ≈ readout, the injection works but
@@ -318,8 +344,8 @@ CPU-precomputed readouts.
 
 ## 6. Leakage checks
 
-1. **Disjoint worlds, frozen splits.** Before the first training job, generate all four E5 splits
-   with a frozen E3 `GEN_VERSION`. Commit a manifest: world ids, layout hashes over all 8
+1. **Disjoint worlds, frozen splits (gate for the first training job).** Before the first
+   training job, generate all four E5 splits with a frozen E3 `GEN_VERSION`. Commit a manifest: world ids, layout hashes over all 8
    symmetries, per-world glyph seeds, and the sha256 of every split file. Assert that no hash
    overlaps any other E5 split **or any E3 split, E3's test split in particular** (E3 prompts show
    those maps). Duplicates abort. Training reads splits only through the manifest, so a hash
