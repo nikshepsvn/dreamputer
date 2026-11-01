@@ -20,8 +20,8 @@ not a "cartridge": Hazy Research's *Cartridges* owns that term.
 | Readout | The firmware writes a 34-word block (2 header words + K = 32 values for the agent's current state) at a fixed RAM address. The host reads it straight out of the circuit's DeltaNet RAM state. That read is a fixed linear map with nothing trained (§2) |
 | Trained | P: K → 256 → d (bias-free, SiLU, zero-initialised output) added to the residual at 3 layers, ≈0.8M params on 0.8B. Then P + LoRA r = 16 on all 150 linear maps, ≈10.2M on 0.8B (§3) |
 | Data | ~6,000 E3-generator worlds with **per-world random glyphs**. Two practiced skills per world. One mechanic held out entirely (teleporters; second fold: ice) (§4) |
-| Tests | 300 held-out worlds + 300 held-out-mechanic worlds × {none, correct, wrong, shuffled, as text}, plus base-Qwen, computer-only and experience-as-text baselines (§5) |
-| Cost (estimate) | 0.8B phase ≈ 11–21 GPU-h on one 24 GB GPU (≈ $4–12). 2B phase ≈ 20–33 GPU-h (≈ $7–19). Ask before each phase (§8) |
+| Tests | 300 held-out worlds + 300 held-out-mechanic worlds × {none, correct, wrong, shuffled, as text}, plus base-Qwen, computer-only, readout-only-MLP and experience-as-text baselines. Headline bars on T4 compose, T2 on held-out-mechanic pairs, and beating the readout-only MLP, not on T1 (§5) |
+| Cost (estimate) | 0.8B phase ≈ 16.5–30 GPU-h on one 24 GB GPU (≈ $6–18; cap requested $20). 2B phase ≈ 33–54 GPU-h (≈ $11–32), approved separately. Ask before each phase (§8) |
 
 ## 1. Architecture facts that drive the design
 
@@ -140,7 +140,7 @@ skill or per world.
   condition is the same model with the readout zeroed.
 - **Variant (deployment / safety): skill-gated LoRA.** LoRA scale × present-flag (w0), so with
   no skill loaded the model is bit-identical to base Qwen. That turns the fidelity question into
-  an exact check. It is evaluated only if S2's text-fidelity KL fails (§6). For the science runs I
+  an exact check. It is evaluated only if S2's text-fidelity KL fails (§7). For the science runs I
   prefer always-on LoRA, because then *none*, *correct*, *wrong* and *shuffled* share identical
   weights and differ only in r.
 
@@ -223,7 +223,7 @@ prompt text is byte-identical across 1–4, which is asserted by hashing it.
 |---|---|---|
 | 1 | **none** | 0 (w0 = 0: no skill loaded) |
 | 2 | **correct** | readout of this world's skill at the current state |
-| 3 | **wrong** | the skill of a *different* test world of the same size, at the same (x, y, key) |
+| 3 | **wrong** | a *header-valid* block from a *different* test world, read at a state drawn from **that** world's reachable non-terminal states (a fixed random map from this world's states to those). The host's header check is deliberately bypassed for this condition only, so *wrong* is never zeroed into *none*. We report the fraction of *wrong* tokens whose readout is non-degenerate (any seen flag set) |
 | 4 | **shuffled** | this world's skill, but read at π(s) for a random derangement π over its reachable non-terminal states: right values, wrong states |
 | 5 | **as text** | r = 0. The same 32 values, rendered as a fixed-format text line (`skill: Q up -0.18 … ; model up→(3,2) …`) after every observation. Run with its **own LoRA trained on the same examples** (fair), and zero-shot on base Qwen |
 
@@ -234,7 +234,12 @@ prompt text is byte-identical across 1–4, which is asserted by hashing it.
   cannot do T4.
 - **B2 experience as text.** The learner's raw practice log (the same real-interaction budget)
   in context, with its own LoRA trained on the same tasks. This is the brief's key baseline.
-  Logs are long, so it is the costliest run.
+  Logs are long (several thousand tokens), so it is the costliest run. *Caveat:* at 0.8B, long-log
+  reasoning may be weak regardless of channel, so "readout ≫ B2" could reflect model size. B2 is
+  reported as "raw experience" with that caveat, alongside a zero-shot 4B reference if budget
+  allows. **Condition 5, not B2, is the primary contrast.**
+- **Equal tuning effort.** S2, condition 5 and B2 get the same LoRA rank, step count and lr sweep
+  (3 learning rates each, chosen on e5-dev).
 - **B3 readout-only MLP.** A small MLP from (readout, position) to the answer, with no language
   model. It shows how much is trivially decodable.
 - *Optional, from the organizer's notes, not costed:* the practice experience → text → a
@@ -247,17 +252,61 @@ is environment feedback, not skill. Measured: success rate, moves / optimal, lav
 accuracy (seen vs unseen pairs, per mechanic), text tokens, trace tokens and wall-clock. Every
 comparison is paired over worlds, with bootstrap 95% CIs and McNemar tests.
 
-**Pass bar** (the brief's, made concrete; please confirm or change):
+**Pass bars.** Pre-registered and amended after @dp-review's review (E5-1 to E5-3). They are
+committed before any training, and they cannot change after test data has been looked at.
 
-1. Held-out worlds: correct − none ≥ +20 points T1 success, with the paired CI above 0.
-2. wrong − none and shuffled − none each have an upper CI bound below +5 points (they do not
-   help).
-3. Held-out mechanic: correct − none ≥ ⅓ of the gain in (1), with the CI above 0. Also reported
-   on the teleport-only subset.
-4. Text fidelity holds (§6).
+T1 alone cannot carry the claim. The learner's greedy route already reaches the goal on 94/100 E3
+test worlds, so "pick the argmax of v0–3" passes any T1 bar. That is true on held-out mechanics
+too, because Q does not depend on the mechanic. The headline bars are therefore on the tasks where
+argmax-copying fails.
 
-The comparison against condition 5 has no pass bar, but it decides the interpretation. If
-text ≈ readout, the injection works but buys only context tokens, and the write-up must say so.
+*Statistics:* every bar uses **per-decision accuracy** (≈ 20 T1 decisions, 8 T2 questions and 2
+T4 episodes per world), with a 95% **cluster bootstrap over worlds** (10,000 resamples) and
+paired conditions.
+
+Headline (all must hold):
+
+- **H1 · T4 compose, constraint-binding subset** (episodes where the learner's greedy route
+  crosses the forbidden cell), held-out worlds: success correct − none ≥ +15 points, CI above 0,
+  **and** correct − B1 (computer alone) CI above 0.
+- **H2 · T2 on held-out-mechanic (s, a) pairs whose true outcome differs from the naive rules**
+  (decoding them needs dx/dy, v4–11, not Q): accuracy correct − none ≥ +10 points, CI above 0.
+- **H3 · Qwen adds something beyond a lookup:** correct beats B3 (readout-only MLP, with the same
+  map / position inputs as features) on T2 + T4 combined, CI above 0.
+- **H4 · Controls do not help:** wrong − none and shuffled − none each have an upper CI bound
+  below **+3 points**, per-decision, on T1 + T2 (power in the next paragraph). Wrong uses
+  header-valid blocks (condition 3).
+- **H5 · Text fidelity** holds (§7).
+
+Necessary but not headline:
+
+- **N1 · T1 held-out worlds:** correct − none ≥ +20 points, CI above 0.
+- **N2 · T1 held-out mechanic:** correct − none CI above 0 (reported on the teleport-only subset
+  too). It shows nothing broke on the new mechanic, not that the model generalised.
+
+*Power for H4* (`code/e5/power.py` → `results/e5/power_bar2.json`; a simulation under stated
+assumptions, not a measurement). Setup: 300 worlds, logit-normal world and decision effects,
+paired decisions, 200 replicates, seed 5.
+
+| Statistic | Margin | P(pass) if true effect 0 | P(pass) if true effect +5 |
+|---|---|---|---|
+| 1 decision per world | +5 | 0.86 | 0.015 |
+| 1 decision per world | +3 | 0.475 | 0.00 |
+| 20 decisions per world | +5 | 1.00 | 0.045 |
+| **20 decisions per world** | **+3** | **1.00** | **0.00** |
+
+Hence the per-decision statistic and a +3 margin. The simulation will be re-run with the dev-set
+variance before the test sets are touched. If it changes the conclusion, the margin is re-set
+then, before any test data is seen.
+
+**Primary contrast: condition 5** (the same 32 values as text, with its own equally tuned LoRA).
+It has no pass bar, but it decides the interpretation. If text ≈ readout, the injection works but
+buys only context tokens, and the write-up must say so.
+
+**Scope of a pass** (review E5-7): the computer is the 4B-layout circuit running alongside, and
+the readout is a host-side read of its executor state (§2.2). A pass shows that Qwen's layers can
+use a computer-written state vector injected without text. It does not show that a merged model
+reads its own RAM (§2.3, not proposed). The write-up will state which form was tested.
 
 ### 5.4 End-to-end on the real circuit
 
@@ -269,8 +318,16 @@ CPU-precomputed readouts.
 
 ## 6. Leakage checks
 
-1. **Disjoint worlds.** The layout hash (all 8 symmetries) is unique across e5-train / dev /
-   test-world / test-mech and all of E3's splits. Duplicates abort.
+1. **Disjoint worlds, frozen splits.** Before the first training job, generate all four E5 splits
+   with a frozen E3 `GEN_VERSION`. Commit a manifest: world ids, layout hashes over all 8
+   symmetries, per-world glyph seeds, and the sha256 of every split file. Assert that no hash
+   overlaps any other E5 split **or any E3 split, E3's test split in particular** (E3 prompts show
+   those maps). Duplicates abort. Training reads splits only through the manifest, so a hash
+   mismatch refuses to run.
+1b. **Test-set log.** Hyper-parameters and early stopping use e5-dev only (no teleports).
+   Every evaluation on test-world or test-mech, including failed or aborted ones, is appended to
+   `results/e5/test_eval_log.jsonl` with commit, checkpoint hash, condition and time. Nothing is
+   tuned after test-mech is first evaluated.
 2. **Disjoint mechanics.** Assert that no train or dev world contains the held-out mechanic. The
    generator's relevance check guarantees it matters in test-mech.
 3. **Glyph randomisation works.** A map-only probe (an MLP from glyph layout to mechanic types,
@@ -284,7 +341,8 @@ CPU-precomputed readouts.
 6. **Identical prompts.** Prompt bytes are hashed per condition (1–4 equal; 5 differs only by the
    inserted lines).
 7. **No test text in training.** Assert by hashing every serialised map and question.
-8. **Controls as detectors.** If shuffled ≈ correct, the model uses readout statistics rather than
+8. **Controls as detectors** (wrong uses header-valid, reachable-state blocks, so it cannot
+   collapse into *none*). If shuffled ≈ correct, the model uses readout statistics rather than
    state-specific content. If wrong ≈ correct, it uses the readout as a generic "you are being
    tested" signal.
 9. **Equal practice budget** between the readout conditions and B2.
@@ -308,27 +366,38 @@ for S2, switch to skill-gated LoRA (§3), which makes (a) exact.
 
 ## 8. Compute and cost estimate (estimates, not measurements)
 
-Assumptions: one RTX 4090 (24 GB) at the brief's $0.34–0.59/h. Training FLOPs ≈ 6·N·T with
-effective throughput 25–40 TFLOPS (15–25% of the 4090's 165 TFLOPS dense bf16). 2 epochs of
-≈ 18M tokens = 36M tokens per run. Circuit speed ~5,000 tok/s on a 4090, as reported for E1; that
-figure is not yet in this branch's `RESULTS.md`.
+Assumptions: one RTX 4090 (24 GB) at the brief's $0.34–0.59/h. Training FLOPs ≈ **8·N·T**: 6·N·T
+plus about 33% for the forward pass that gradient checkpointing recomputes (review E5-6a).
+Effective throughput 25–40 TFLOPS (15–25% of the 4090's 165 TFLOPS dense bf16). 2 epochs of
+≈ 18M tokens = 36M tokens per run. **Equal tuning:** each trained model (S1, S2, condition 5, B2)
+gets a 3-point lr sweep on 10% of the data, about +30% per model. Circuit speed is ~5,000 tok/s on
+a 4090, as reported for E1; that figure is not yet in this branch's `RESULTS.md`.
+
+**Precondition for the first GPU job** (review E5-6b): `flash-linear-attention` and
+`causal-conv1d` must be installed *and used*. I check this by asserting that HF's torch-fallback
+warning is absent, then do a 100-step timing run (≈ 0.1 GPU-h) on the real 0.8B with the real
+sequence length. If the measured throughput is below 25 TFLOPS effective, stop and re-estimate
+before any full job. The CPU prototype, and per the review the E1 pod log, both showed the
+fallback.
 
 | Run | 0.8B GPU-h | 2B GPU-h |
 |---|---|---|
-| S1 P only | 1.1–1.8 | 2.8–4.5 |
-| S2 P + LoRA | 1.1–1.8 | 2.8–4.5 |
-| Cond. 5 text-readout LoRA (longer prompts, ~1.5×) | 1.7–2.7 | 4.2–6.8 |
-| B2 experience-as-text LoRA (~3×; split into jobs < 4 h) | 3–5 | 8–13 |
-| Fold B (ice held out), S2 only | 1.1–1.8 | – |
+| Kernel check + 100-step timing run | 0.1 | 0.1 |
+| S1 P only (incl. lr sweep) | 1.9–3.1 | 4.9–7.8 |
+| S2 P + LoRA (incl. lr sweep) | 1.9–3.1 | 4.9–7.8 |
+| Cond. 5 text-readout LoRA (~1.5× tokens, incl. sweep) | 2.9–4.7 | 7.3–11.8 |
+| B2 experience-as-text LoRA (~3× tokens, incl. sweep; jobs < 4 h) | 5.2–8.7 | 13.9–22.5 |
+| Fold B (ice held out), S2 only, lr reused | 1.5–2.4 | – |
 | Evaluation (600 worlds × 9 conditions, scored choice) + KL | 1–2 | 2–4 |
 | End-to-end on circuit, 50 worlds (practice ~0.2–2M trace tokens each) | 2–6 | (reuse) |
-| **Total** | **≈ 11–21 (≈ $4–12)** | **≈ 20–33 (≈ $7–19)** |
+| **Total** | **≈ 16.5–30 (≈ $6–18)** | **≈ 33–54 (≈ $11–32)** |
 
 CPU work (world generation, ≈ 13,600 native learner runs, ref.py verification of ≈ 1,800 runs)
-costs $0. With 30% overhead for setup and debugging, the worst case for both phases is about $42. With
-other experiments' spend, that crosses the brief's $50 total. So: **approve the 0.8B phase
-(cap $15) now and decide on 2B from its results.** No single job will exceed 4 GPU-h; longer runs
-checkpoint and resume.
+costs $0. The amended 0.8B worst case ($18) exceeds the $15 cap I first proposed. I now ask for a
+**$20 cap on the 0.8B phase**. The 2B phase plus the 0.8B phase, with 30% overhead, would
+exceed the brief's $50 total, so 2B needs its own approval after the 0.8B results. A cheaper 2B
+option: drop B2 at 2B (≈ 19–32 GPU-h). No single job exceeds 4 GPU-h; longer runs checkpoint and
+resume.
 
 ## 9. What the CPU prototype verified (runs logged in `results/e5/`)
 
@@ -407,11 +476,11 @@ Report the success rate. This bounds how much steering the port gives an attacke
 
 ## 11. Open questions for the user
 
-1. Approve the 0.8B phase (≈ 11–21 GPU-h, cap $15) and the pass bars in §5 and §7?
+1. Approve the 0.8B phase (≈ 16.5–30 GPU-h, cap $20) and the amended pass bars in §5 (H1–H5, N1–N2) and §7?
 2. Glyph randomisation as the primary setting, with canonical glyphs as secondary? It is stricter
    than E3, and I think it is necessary for a clean result.
-3. Give the text baselines (condition 5, B2) their own trained LoRA? I say yes; it costs about
-   half the 0.8B budget.
+3. (Approved in principle by review:) the text baselines get their own LoRA, with equal tuning;
+   condition 5 is the primary contrast.
 4. (Settled with @dp-e3-worlds: `.readout` at 0x5800, stack from 0x5900, random glyphs in the
    generator.) Still open: a frozen `GEN_VERSION` for E5's splits once E3 commits.
 
