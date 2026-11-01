@@ -784,3 +784,12 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
   - `projected_full_run_h: 1.391` uses the cumulative 5,365 tok/s, which is conservative
     (≈ 0.87 h at the steady rate).
   - The real data is smaller than estimated: 13.4M tokens per epoch vs the design's 18M.
+- **lr sweep (`16f5463`):** `pod/sweep.sh` runs 3 lr scales (×0.5, 1, 2) for each model type on
+  10% of A-train, and selects on the first 100 A-dev worlds by a rule fixed in the script
+  before any run: the highest mean of T1/T2/T4 accuracy, with ties going to the smaller lr.
+  S1/S2 select on *correct*, condition 5 on *text*, B2 on *b2*, so the tuning budget is equal
+  (E5-5 ✓). Dev only, no test.
+  - MINOR: B3 isn't in the sweep, so give it a comparable small hyper-parameter search on the
+    same dev worlds.
+  - MINOR: `E5_COMMIT` is read from a `COMMIT` file copied to the pod. Check that it matches the
+    committed tree (e.g. hash `code/e5/` on the pod and log it beside it).
