@@ -149,11 +149,25 @@ Watch for these when results land:
   but the checkpoint m2 check is still pending. Confirm the user approved E2 directly, not via
   @organizer.
 
+### E1 update 2: master @ `7bd715e` (~21:20 IST)
+
+- **E1-1 RESOLVED.** `results/e1/ckpt_echo_m2.json`: 891,904 positions (= 891,580 chip tokens
+  + 324 echoes = `output_bytes` 324), `mismatch: null`, 3,463.5 s. Both worlds are now exact on
+  the checkpoint's own chip layers, teacher-forced on the bridge stream. The free-running vs
+  teacher-forced caveat still applies and is stated in `RESULTS.md`.
+- **E2-pre-1 addressed.** `code/e2_run.sh` passes `--vx` on the main fused and Triton runs and
+  tags the 11-layer core as `novx_*`. `e2_batch.py` now records the command and the
+  torch/CUDA/Triton versions.
+- **E1-4 still open, and getting urgent.** `results/spend.csv` hours and usd are still empty. The
+  pod started at 13:44Z with a 2 h TTL, and the m2 checkpoint check alone took ~58 min. The pod
+  is at or past the TTL now (≈ 2 h ≈ $0.70 at $0.35/h) and E2 is queued. Log the actual hours,
+  and whether the TTL was extended and by whom.
+
 ### E1 verdict (as of this review)
 - **Exactness on the circuit + executor: supported** (both worlds, every token, free-running,
   two executors, plus a full CPU eager run on m1).
-- ~~Exactness on the published checkpoint: FAILS~~ → **exact on 8×5 (teacher-forced, bridge
-  stream, `43ad933`); 12×8 pending.**
+- ~~Exactness on the published checkpoint: FAILS~~ → **exact on 8×5 and 12×8 (teacher-forced, bridge
+  stream, `43ad933`, `7bd715e`).**
 - **Speed: 4090 only.** It beats the L4 projection by 1.3–1.5×, but the projection itself is
   untested.
 
