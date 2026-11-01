@@ -705,3 +705,7 @@ Minor notes:
   repeats the same "full E3 run" phrasing.
 - **A useful measured correction:** condition 2's prompt is **5.8–6.7k real tokens** (Qwen
   tokenizer), not the stub's ~3k chars/4. Use the real count in the cost table.
+- **Both minor notes resolved (`f3bc857`):** the read-back self-test is now described as the
+  budget-3 dry run, not an 800-move practice, and 800-move read-backs are deferred to stage A's
+  `circuit_readback`. The real-tokenizer prefill (5.8–6.7k for condition 2) replaces chars/4 in
+  the cost text, and the stub tables are labelled as undercounting.
