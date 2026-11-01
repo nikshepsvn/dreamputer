@@ -12,8 +12,11 @@ cost shares, and the labeled skill file for each world.
 Per world: exact (and the first mismatch if not), trace tokens, the practice response decoded
 from the circuit's own BYTE tokens (must equal ref.py's and the bridge mirror's), the skill
 block (taken from the ref.py machine after a trace the circuit matched token for token; the
-trace fixes every store, so the state is the same), and gpu_seconds = the batch's wall time ×
-this row's share of the batch's useful tokens.
+trace fixes every store, so the state is the same), and two costs: gpu_seconds = the batch's
+wall time × this row's share of the batch's useful tokens, and gpu_seconds_alone = the trace ×
+the B = 1 rate measured on --alone worlds (what one user running one practice would see).
+Read-back (review E3-9): after each batch, the longest row's skill block is read straight out of
+the executor's DeltaNet state (circuit_tap.py) and compared with ref.py's.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import circuit_tap as TAP  # noqa: E402
 import mirror as M  # noqa: E402
 import skillfile as SF  # noqa: E402
 import worlds as WL  # noqa: E402
@@ -76,7 +80,7 @@ def make_runner(c, batch: int, mode: str, device: str):
     return fastexec.FreeRun(c, batch, device, compile_=False, v2=mode == "triton")
 
 
-def run_batch(c, refs: list[dict], args) -> tuple[np.ndarray, float]:
+def run_batch(c, refs: list[dict], args):
     import torch
     fr = make_runner(c, len(refs), args.exec, args.device)
     from chipformer.rv import core
@@ -95,7 +99,34 @@ def run_batch(c, refs: list[dict], args) -> tuple[np.ndarray, float]:
         print(f"  {done:,}/{n:,} steps", flush=True)
     if args.device != "cpu":
         torch.cuda.synchronize()
-    return np.concatenate(parts, 1), time.time() - t0
+    return np.concatenate(parts, 1), time.time() - t0, fr
+
+
+def readback(fr, c, group: list[dict]) -> dict:
+    """The longest row (it halts on the batch's last step: no padding steps after its HALT)."""
+    i = max(range(len(group)), key=lambda k: len(group[k]["trace"]))
+    try:
+        got = TAP.tap_bytes(fr.ex, c, 0x3000, M.SKILL_BYTES, row=i)
+        ok = got == group[i]["block"]
+    except (ValueError, KeyError, AttributeError) as e:  # e.g. an executor without st["S"]
+        return {"world": group[i]["world"], "equal": False, "error": repr(e)}
+    return {"world": group[i]["world"], "equal": ok}
+
+
+def calibrate_alone(c, group: list[dict], args) -> dict:
+    """B = 1 runs (the fastest B = 1 executor in E2 is fused) on a few worlds: the cost one user
+    would see for one practice. Checked for exactness like every row."""
+    import copy
+    a1 = copy.copy(args)
+    a1.exec = args.alone_exec
+    runs = []
+    for r in group:
+        got, secs, _ = run_batch(c, [r], a1)
+        runs.append({"world": r["world"], "seconds": round(secs, 3),
+                     "trace_tokens": len(r["trace"]) - 1, "exact": check_row(got[0], r)["exact"]})
+    tok = sum(x["trace_tokens"] for x in runs)
+    return {"exec": a1.exec, "runs": runs, "all_exact": all(x["exact"] for x in runs),
+            "seconds_per_token": sum(x["seconds"] for x in runs) / tok}
 
 
 def check_row(got: np.ndarray, r: dict) -> dict:
@@ -119,6 +150,8 @@ def main() -> None:
     ap.add_argument("--chunk", type=int, default=20000)
     ap.add_argument("--build", default=str(HERE / "build"))
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--alone", type=int, default=2, help="worlds to also run at B = 1")
+    ap.add_argument("--alone-exec", default="fused", choices=("triton", "fused", "eager"))
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "gpu_practice"))
     args = ap.parse_args()
     out, build_dir = Path(args.out), Path(args.build)
@@ -149,12 +182,14 @@ def main() -> None:
     rows, batches = [], []
     for b0 in range(0, len(refs), args.batch):
         group = refs[b0:b0 + args.batch]
-        got, secs = run_batch(c, group, args)
+        got, secs, fr = run_batch(c, group, args)
+        rb = readback(fr, c, group)
         useful = sum(len(r["trace"]) - 1 for r in group)
         steps = got.shape[1]
         batches.append({"rows": len(group), "steps": steps, "seconds": round(secs, 3),
                         "useful_tokens": useful, "useful_tok_per_s": round(useful / secs, 1),
-                        "padding_fraction": round(1 - useful / (len(group) * steps), 4)})
+                        "padding_fraction": round(1 - useful / (len(group) * steps), 4),
+                        "circuit_readback": rb})
         for i, r in enumerate(group):
             res = check_row(got[i], r)
             share = (len(r["trace"]) - 1) / useful
@@ -169,6 +204,10 @@ def main() -> None:
                 SF.save(out / "skills" / f"w{w.wid}.skill", k.to_bytes(), f"w{w.wid}", w, build)
             rows.append(res)
         print(json.dumps(batches[-1]), flush=True)
+    alone = calibrate_alone(c, refs[: args.alone], args) if args.alone else None
+    for r in rows:
+        if alone:
+            r["gpu_seconds_alone"] = round(r["trace_tokens"] * alone["seconds_per_token"], 3)
     import torch
     summary = {"command": " ".join(sys.argv), "budget": args.budget, "dreams": 10, "seed": 1,
                "batch": args.batch, "exec": args.exec, "vx": args.vx, "device": args.device,
@@ -178,11 +217,14 @@ def main() -> None:
                "all_outputs_match": all(r["output_matches_ref"] for r in rows),
                "useful_tokens": sum(b["useful_tokens"] for b in batches),
                "gpu_seconds_total": round(sum(b["seconds"] for b in batches), 1),
-               "batches": batches,
+               "batches": batches, "alone_calibration": alone,
+               "all_readbacks_equal": all(b["circuit_readback"]["equal"] for b in batches),
+               "cost_note": "gpu_seconds = share of a batch of --batch rows; gpu_seconds_alone = "
+                            "trace x measured B=1 rate: report both",
                "skill_block_source": "ref.py machine after a trace the circuit matched exactly"}
     (out / "summary.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
-    if not summary["all_exact"]:
+    if not summary["all_exact"] or (alone and not alone["all_exact"]):
         print("MISMATCH: stop and report (BRIEF 4.2)")
         sys.exit(1)
 

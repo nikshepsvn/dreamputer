@@ -4,6 +4,19 @@ Runs on Divyansh Agrawal's QwenPU / Qwenputer (MIT code, Apache-2.0 weights). In
 (`worktree-dp-e3-worlds`), E1/E2 results on master (`6265e4a`, `results/e2`, `code/e2_batch.py`).
 **Nothing here has been run on a GPU.** Every time below is an estimate, and the basis is stated.
 
+## Scope: what runs on the circuit (review E3-8; state this in the write-up)
+
+| Part | Where it runs | Exactness evidence |
+|---|---|---|
+| Practice (800 moves of Dyna-Q: the skill) | **QwenPU's compiled circuit, executor** (stage A) | every token vs `ref.py`, every row; plus a direct read-back of a skill block from the circuit's state |
+| Interaction tools (start, act, explain_skill, save/load_skill) in conditions 1–4 | **CPU**: bit-exact mirror, live | every call replayed on `ref.py` (`replay_ref.py`), byte for byte |
+| Qwen's text | Qwen3.5-4B in transformers ("alongside"), not the merged checkpoint | n/a (text); batch layout fixed and logged |
+| Whole episode inside the model (tools in-circuit via the text bridge) | **only stage C (optional)**: `RvChat` + merged checkpoint | `RvChat.generate(lock=Session)` vs `ref.py` |
+
+So, unless stage C is done, the E3 result says: "practice executed on the compiled circuit (exact);
+interaction tools on `ref.py` / its bit-exact mirror; Qwen alongside." It must not imply the episode
+ran inside the model.
+
 ## What the GPU stage must produce
 
 The E3 table on the 160 held-out worlds (test 1000–1099 + testb 1100–1159, random glyphs, k = 3),
@@ -38,6 +51,20 @@ every chip token run on the compiled layers is checked against `ref.py`.
   ~14 min, so one failure costs little. Run it as **one job of ~1.5 h**, including circuit build,
   capture, `ref.py` traces on the pod CPU (~1–3 min with 8 cores) and margin.
 - **Stop rule:** any inexact row → stop and report (BRIEF §4.2, §9).
+- **Direct read-back (E3-9):** after each batch, the longest row's 4,840-byte skill block is read
+  straight out of the executor's DeltaNet state (`circuit_tap.py`, E5's mapping) and compared with
+  `ref.py`'s. Recorded as `circuit_readback` per batch. It runs on the longest row because that row
+  halts on the batch's last step, so no padding steps run after its HALT. CPU self-test: on a full practice run (vx circuit, eager,
+  53,551 tokens, exact), the read-back equals `ref.py` on **all 8,192 RAM words, including the whole
+  skill block** (`circuit_tap_selftest.json`). This needs both value blocks of each RAM row: columns
+  2–33 (words written by `sw`) plus 34–65 (words merged by `sb`/`sh`; the Q values are halfwords).
+  Reading block A only (E5's prototype mapping) gets 15 words wrong, 6 in the skill block
+  (`circuit_tap_selftest_blockA_only.json`). Stage C's save/load hooks must use the same decoding.
+- **Two costs per world (E3-10):** `gpu_seconds` = share of a B = 32 batch (estimate ≈ 1.14 h ×
+  3600 / 160 ≈ **26 s/world**), and `gpu_seconds_alone` = trace × the B = 1 rate measured on 2
+  worlds (`--alone 2`, fused executor; estimate ≈ 770k × 0.197 ms ≈ **2.5 min/world**, ~5 min of
+  extra GPU). Both go into the results (`harness.py --practice-costs`); the table says which is
+  which. The B = 1 figure is what one user running one practice would see.
 - **Before renting:** a CPU dry run of exactly this script (2 worlds, budget 3, B = 2, eager executor,
   vx circuit). Result below.
 
@@ -55,9 +82,20 @@ every chip token run on the compiled layers is checked against `ref.py`.
   **0.8–4M decode tokens** over 160 worlds. Condition 2's log prefill is ~3k tokens per world
   (stub count), which is negligible compute.
 - **Throughput, unmeasured:** single-stream HF decode is likely tens of tok/s, which would make a
-  serial run ~10–40 h. That is too long, so stage B **must batch across worlds**: a lockstep driver
-  that steps many episodes' next turns in one padded `generate`. This driver is **not written yet**.
-  At an assumed 300–800 tok/s batched, the run takes **~0.3–3.7 h**.
+  serial run ~10–40 h. That is too long, so stage B batches across worlds with the lockstep driver
+  (`harness.py --batch-size N`, written and CPU-tested). At an assumed 300–800 tok/s batched, the
+  run takes **~0.3–3.7 h**.
+- **Fixed, logged batch layout (E3-11):** batched decoding isn't bit-identical to batch 1. Each
+  condition runs over the worlds in id order, in fixed chunks of `--batch-size`. Every episode
+  records its `[chunk, row]`, and the summary logs the chunks plus the model setup (left
+  padding, dtype, greedy, max_new_tokens, torch/transformers versions). Batch-1 and batched
+  transcripts are never mixed within a condition; a rerun with the same layout reproduces.
+  - CPU test with a tiny random-weight Qwen2.5 (5 MB): the same layout twice gave identical
+    transcripts.
+  - With the stub, batch 1 and batch 5 give identical transcripts (60/60), as they should for a
+    deterministic stub.
+- Condition 2's prompt is ~5.8–6.7k tokens with a real Qwen tokenizer (measured in the tiny-model
+  test), not the ~3k of the stub's chars/4.
 - **Pilot first:** 5 worlds × 5 conditions, ~30 min. It measures tok/s, turns and wall-clock, and
   checks Qwen's tool-call format. Then scale or re-plan. If the batched run is projected above 4 h,
   split it into jobs under 4 h each.
@@ -90,8 +128,11 @@ before the next.
 
 1. ✅ Practice ELFs plus `gpu_practice.py`; CPU dry run (below).
 2. ✅ `harness.py --practice-costs` to attach the stage-A GPU seconds.
-3. ☐ Batched (lockstep) Qwen driver for stage B.
-4. ☐ `replay_ref.py`: replay the stage-B transcripts' tool calls on `ref.py`, byte for byte.
+3. ✅ Batched (lockstep) Qwen driver: `harness.py --batch-size N`, fixed/logged layout.
+4. ✅ `replay_ref.py`: every logged tool call replayed on `ref.py`, byte for byte. A negative
+   control (one altered response) is caught.
+6. ✅ Circuit read-back of the skill block (`circuit_tap.py`), wired into `gpu_practice.py`.
+7. ✅ Two cost columns per world (batch share and B = 1), wired through `harness.py`.
 5. ☐ (Stage C) RvChat save/load hooks.
 
 ## CPU dry run of stage A (done)

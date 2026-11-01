@@ -1,0 +1,31 @@
+{
+ "elf": "results/e3/gpu_practice_cpu_dryrun/elf/practice_w1000_b3.elf",
+ "vx": true,
+ "records": 0,
+ "steps": 53551,
+ "exact": true,
+ "first_mismatch": null,
+ "ram_words": 8192,
+ "nonzero_ram_words": 54,
+ "nonzero_skill_block_words": 19,
+ "halted": true,
+ "tap_equals_ref_ram": false,
+ "differing_words": [
+  3073,
+  3078,
+  3080,
+  3106,
+  3120,
+  3123,
+  3494,
+  3501,
+  3502,
+  3694,
+  3701,
+  3702,
+  3882,
+  3883,
+  8172
+ ],
+ "seconds": 1618.2
+}

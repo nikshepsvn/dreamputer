@@ -1,0 +1,11 @@
+{
+ "command": "code/e3/replay_ref.py results/e3/harness_stub_mirror --jobs 4",
+ "run": "results/e3/harness_stub_mirror",
+ "build_id": "0x8e5d2b4f",
+ "worlds": 160,
+ "episodes": 800,
+ "calls_replayed": 28524,
+ "worlds_all_match": 160,
+ "seconds": 779.8,
+ "mismatches": []
+}

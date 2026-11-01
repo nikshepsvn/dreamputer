@@ -41,6 +41,7 @@ Models: `stub` (scripted, for testing the harness; NOT a result about Qwen), `hf
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -499,30 +500,54 @@ class StubModel:
 
 
 class HFModel:
-    """A transformers chat model with tool calls (Qwen3.5 template). For the GPU stage; on the
-    compiled QwenPU checkpoint use chipformer.rv.chat.RvChat instead, which runs the tools inside
-    the model (see README)."""
+    """A transformers chat model with tool calls (Qwen3.5 template), for the GPU stage B
+    ("alongside": tools on the CPU). generate_batch() steps many episodes' next turns in one
+    left-padded generate; greedy. Batched decoding is not bit-identical to batch 1 (BRIEF §6),
+    so the batch layout is fixed per condition and logged (run_all). For the merged QwenPU
+    checkpoint with tools inside the model, use chipformer.rv.chat.RvChat (stage C)."""
 
-    def __init__(self, path: str, max_new: int = 400) -> None:
+    def __init__(self, path: str, max_new: int = 400, device: str | None = None) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
+        self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.tok = AutoTokenizer.from_pretrained(path)
-        self.model = AutoModelForCausalLM.from_pretrained(path, dtype="auto").eval()
+        self.tok.padding_side = "left"
+        if self.tok.pad_token is None:
+            self.tok.pad_token = self.tok.eos_token
+        self.model = AutoModelForCausalLM.from_pretrained(path, dtype="auto").to(self.dev).eval()
         self.name = f"hf:{path}"
         self.max_new = max_new
+
+    def layout(self) -> dict:
+        import transformers
+        return {"padding_side": "left", "dtype": str(self.model.dtype), "device": self.dev,
+                "do_sample": False, "max_new_tokens": self.max_new,
+                "torch": self.torch.__version__, "transformers": transformers.__version__}
 
     def count_tokens(self, text: str) -> int:
         return len(self.tok(text, add_special_tokens=False)["input_ids"])
 
-    def generate(self, messages: list[dict], tools: list[dict]) -> str:
-        ids = self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True,
-                                           return_tensors="pt", enable_thinking=False)
-        with self.torch.no_grad():
-            out = self.model.generate(ids, max_new_tokens=self.max_new, do_sample=False)
-        text = self.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False)
+    def _prompt(self, messages: list[dict], tools: list[dict]) -> str:
+        return self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True,
+                                            tokenize=False, enable_thinking=False)
+
+    @staticmethod
+    def _cut(text: str) -> str:
         cut = text.find("</tool_call>")  # one tool call per turn
         return text[:cut + len("</tool_call>")] if cut >= 0 else text.split("<|im_end|>")[0]
+
+    def generate_batch(self, batch: list[list[dict]], tools: list[dict]) -> list[str]:
+        enc = self.tok([self._prompt(m, tools) for m in batch], return_tensors="pt",
+                       padding=True, add_special_tokens=False).to(self.dev)
+        with self.torch.no_grad():
+            out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+                                      pad_token_id=self.tok.pad_token_id)
+        n = enc["input_ids"].shape[1]
+        return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
+
+    def generate(self, messages: list[dict], tools: list[dict]) -> str:
+        return self.generate_batch([messages], tools)[0]
 
 
 # ---------- an episode: one model, one world, one condition ----------
@@ -551,13 +576,18 @@ class Episode:
     seconds: float = 0.0
     experience_seconds: float = 0.0
     total_seconds: float = 0.0
-    practice_gpu_seconds: float | None = None  # GPU stage A share for this world's practice
+    practice_gpu_seconds: float | None = None  # this world's share of a stage-A batch
+    practice_gpu_seconds_alone: float | None = None  # the same practice at B = 1 (measured rate)
     #   (charged to 2, 3, 3b: the same practice run; for 4 it is the inherited cost)
     explanation: str = ""
     explain: dict = field(default_factory=dict)        # keyword recall (weak)
     explain_pairs: dict = field(default_factory=dict)  # symbol -> mechanic recall
     firmware_explanation: str = ""                     # explain_skill's own text (3, 3b, 4)
     firmware_explain_pairs: dict = field(default_factory=dict)
+    batch_slot: list[int] | None = None  # [batch index, row] in this condition's fixed layout
+    tool_log: list[list[str]] = field(default_factory=list)  # [body, response] that reached the tools
+    experience_call: list[str] | None = None  # 2: [body, response] of the practice(log=1) call
+    staged_skill_sha256: str | None = None    # 4: the block staged before the episode
     transcript: list[dict] = field(default_factory=list)
     error: str | None = None
 
@@ -571,46 +601,93 @@ def _respond(ep: Episode, backend: ToolBackend, cond: str, tc: tuple[str, dict, 
     if name == "start" and ep.attempts >= ep.attempts_allowed:
         return "no attempts left.\n"
     resp = backend.call(body)
+    ep.tool_log.append([body, resp])
     _account(ep, name, resp)
     if name == "explain_skill" and not ep.firmware_explanation:
         ep.firmware_explanation = resp
     return resp
 
 
+class EpisodeRun:
+    """One episode as a state machine: next_messages() -> the model's text -> feed(). The serial
+    and the batched drivers both use it, so they share every rule."""
+
+    def __init__(self, model_name: str, count: Callable[[str], int], backend: ToolBackend,
+                 w: WL.World, cond: str, budget: int, attempts: int, logs: str = "",
+                 max_turns: int = 400) -> None:
+        self.ep = Episode(w.wid, cond, model_name, type(backend).__name__, budget, attempts)
+        self.w, self.cond, self.backend, self.count = w, cond, backend, count
+        self.tools = [TOOLS[t] for t in COND_TOOLS[cond]]
+        self.msgs = [{"role": "system", "content": SYSTEM},
+                     {"role": "user", "content": task_prompt(w, cond, budget, attempts, logs)}]
+        self.turns_left, self.explaining, self.done = max_turns, False, False
+        self.secs, self.tr0 = 0.0, backend.trace_tokens
+
+    def next_messages(self) -> list[dict]:
+        self.ep.text_prefill_tokens += sum(self.count(m["content"]) for m in self.msgs[-2:])
+        return self.msgs
+
+    def feed(self, out: str) -> None:
+        t0 = time.time()
+        ep = self.ep
+        ep.text_decode_tokens += self.count(out)
+        self.msgs.append({"role": "assistant", "content": out})
+        if self.explaining:
+            self._finish(out)
+        else:
+            tc = parse_tool_call(out)
+            self.turns_left -= 1
+            if tc is not None:
+                self.msgs.append({"role": "tool", "content": _respond(ep, self.backend, self.cond, tc)})
+            if tc is None or self.turns_left <= 0:
+                if tc is not None:
+                    ep.error = "turn limit"
+                self.msgs.append({"role": "user", "content": EXPLAIN_Q})
+                self.explaining = True
+        self.secs += time.time() - t0
+
+    def _finish(self, explanation: str) -> None:
+        ep, w = self.ep, self.w
+        ep.explanation = explanation
+        ep.explain = explain_score(explanation, w.mechanics)
+        ep.explain_pairs = pair_score(explanation, w)
+        if ep.firmware_explanation:
+            ep.firmware_explain_pairs = pair_score(ep.firmware_explanation, w)
+        tr1 = self.backend.trace_tokens
+        if self.tr0 is not None and tr1 is not None:
+            ep.trace_tokens = tr1 - self.tr0
+        ep.transcript = self.msgs
+        self.done = True
+
+
 def run_episode(model: Model, backend: ToolBackend, w: WL.World, cond: str, budget: int,
                 attempts: int, logs: str = "", max_turns: int = 400) -> Episode:
-    ep = Episode(w.wid, cond, model.name, type(backend).__name__, budget, attempts)
-    tools = [TOOLS[t] for t in COND_TOOLS[cond]]
-    msgs = [{"role": "system", "content": SYSTEM},
-            {"role": "user", "content": task_prompt(w, cond, budget, attempts, logs)}]
+    run = EpisodeRun(model.name, model.count_tokens, backend, w, cond, budget, attempts, logs,
+                     max_turns)
     t0 = time.time()
-    tr0 = backend.trace_tokens
-    for _ in range(max_turns):
-        ep.text_prefill_tokens += sum(model.count_tokens(m["content"]) for m in msgs[-2:])
-        out = model.generate(msgs, tools)
-        ep.text_decode_tokens += model.count_tokens(out)
-        msgs.append({"role": "assistant", "content": out})
-        tc = parse_tool_call(out)
-        if tc is None:
+    while not run.done:
+        run.feed(model.generate(run.next_messages(), run.tools))
+    run.ep.seconds = round(time.time() - t0, 3)
+    return run.ep
+
+
+def run_lockstep(runs: list[EpisodeRun], models: list) -> float:
+    """Episodes of one condition in lockstep: each round, every unfinished episode's next turn
+    in one generate_batch (if all share one batching model) or one by one. Returns seconds."""
+    t0 = time.time()
+    shared = models[0] if all(m is models[0] for m in models) else None
+    while True:
+        active = [i for i, r in enumerate(runs) if not r.done]
+        if not active:
             break
-        msgs.append({"role": "tool", "content": _respond(ep, backend, cond, tc)})
-    else:
-        ep.error = "turn limit"
-    msgs.append({"role": "user", "content": EXPLAIN_Q})
-    ep.text_prefill_tokens += model.count_tokens(EXPLAIN_Q)
-    ep.explanation = model.generate(msgs, tools)
-    ep.text_decode_tokens += model.count_tokens(ep.explanation)
-    msgs.append({"role": "assistant", "content": ep.explanation})
-    ep.explain = explain_score(ep.explanation, w.mechanics)
-    ep.explain_pairs = pair_score(ep.explanation, w)
-    if ep.firmware_explanation:
-        ep.firmware_explain_pairs = pair_score(ep.firmware_explanation, w)
-    ep.seconds = round(time.time() - t0, 3)
-    tr1 = backend.trace_tokens
-    if tr0 is not None and tr1 is not None:
-        ep.trace_tokens = tr1 - tr0
-    ep.transcript = msgs
-    return ep
+        prompts = [runs[i].next_messages() for i in active]
+        if shared is not None and hasattr(shared, "generate_batch"):
+            outs = shared.generate_batch(prompts, runs[active[0]].tools)
+        else:
+            outs = [models[i].generate(p, runs[i].tools) for i, p in zip(active, prompts)]
+        for i, o in zip(active, outs):
+            runs[i].feed(o)
+    return time.time() - t0
 
 
 def finish_costs(ep: Episode, exp_moves: int = 0, exp_trace: int | None = None,
@@ -643,18 +720,26 @@ def _account(ep: Episode, name: str, resp: str) -> None:
         ep.experience_moves += int(m.group(1)) if m else 0
 
 
-# ---------- a world through every condition ----------
+# ---------- every condition over the worlds, in a fixed and logged layout ----------
+
+@dataclass
+class Experience:
+    logs: str
+    moves: int
+    trace: int | None
+    seconds: float
+    call: list[str]
+
 
 def produce_experience(w: WL.World, make_backend: Callable[[], ToolBackend],
-                       budget: int) -> tuple[str, int, int | None, float]:
+                       budget: int) -> Experience:
     """Condition 2's logs, made the way 3 gathers its experience: the backend's own
     practice(log=1) with the same seed, timed and trace-counted. The firmware prints the moves;
-    the positions are re-derived with the spec and checked against the mirror's log.
-    Returns (log text, moves, trace tokens or None, seconds)."""
+    the positions are re-derived with the spec and checked against the mirror's log."""
     be = make_backend()
     tr0, t0 = be.trace_tokens, time.time()
-    out = be.call(M.tool_call_text("practice", world_id=w.wid, budget=budget, dreams=10, seed=1,
-                                   log=1))
+    body = M.tool_call_text("practice", world_id=w.wid, budget=budget, dreams=10, seed=1, log=1)
+    out = be.call(body)
     secs = time.time() - t0
     tr1 = be.trace_tokens
     trace = None if tr0 is None or tr1 is None else tr1 - tr0
@@ -671,35 +756,66 @@ def produce_experience(w: WL.World, make_backend: Callable[[], ToolBackend],
     probe.select(w)
     probe.practice(budget, 10, 1, 0)
     assert log == probe.log, "experience log differs from the spec"
-    return experience_log(w, log), len(log), trace, secs
+    return Experience(experience_log(w, log), len(log), trace, secs, [body, out])
 
 
-def run_world(w: WL.World, build: dict, make_backend: Callable[[], ToolBackend],
-              model_factory: Callable, budget: int, attempts: int, skill_dir: Path) -> list[Episode]:
-    eps = []
-    logs, n_exp, exp_trace, exp_secs = produce_experience(w, make_backend, budget)
-    for cond in ("alone", "text_exp", "practice", "practice_text"):
-        model, be = model_factory(w, cond), make_backend()
-        ep = run_episode(model, be, w, cond, budget, attempts, logs if cond == "text_exp" else "")
-        if cond == "text_exp":
-            finish_costs(ep, n_exp, exp_trace, exp_secs)
-        else:
-            finish_costs(ep)
-        eps.append(ep)
-        if cond == "practice":
-            out = be.call(M.tool_call_text("save_skill", name=f"w{w.wid}"))  # the host saves it
-            if out.startswith("saved"):
-                SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
-    model, be = model_factory(w, "restored"), make_backend()  # a fresh machine
-    path = skill_dir / f"w{w.wid}.skill"
-    inherited = 0
-    if path.exists():
-        block = SF.load(path, f"w{w.wid}", w, build)
-        be.stage(block)
-        inherited = M.Skill.from_bytes(block).budget
-    eps.append(finish_costs(run_episode(model, be, w, "restored", budget, attempts),
-                            inherited=inherited))
+def run_condition(cond: str, ws: list[WL.World], build: dict, make_backend: Callable,
+                  model_factory: Callable, args, skill_dir: Path, exps: dict[int, Experience],
+                  layout: dict) -> list[Episode]:
+    """One condition over the worlds in id order, in fixed chunks of --batch-size."""
+    order = sorted(ws, key=lambda w: w.wid)
+    chunks = [order[i:i + args.batch_size] for i in range(0, len(order), args.batch_size)]
+    layout[cond] = {"batch_size": args.batch_size, "chunks": [[w.wid for w in c] for c in chunks]}
+    eps: list[Episode] = []
+    for bi, chunk in enumerate(chunks):
+        runs, models = [], []
+        for w in chunk:
+            model, be = model_factory(w, cond), make_backend()
+            staged = None
+            if cond == "restored":
+                path = skill_dir / f"w{w.wid}.skill"
+                if path.exists():
+                    staged = SF.load(path, f"w{w.wid}", w, build)
+                    be.stage(staged)
+            logs = exps[w.wid].logs if cond == "text_exp" else ""
+            run = EpisodeRun(model.name, model.count_tokens, be, w, cond, args.budget,
+                             args.attempts, logs)
+            if staged is not None:
+                run.ep.staged_skill_sha256 = hashlib.sha256(staged).hexdigest()
+                run.ep.inherited_experience_moves = M.Skill.from_bytes(staged).budget
+            runs.append(run)
+            models.append(model)
+        secs = run_lockstep(runs, models)
+        for row, (w, run) in enumerate(zip(chunk, runs)):
+            ep = run.ep
+            ep.batch_slot = [bi, row]
+            # wall time: the chunk's text time shared evenly + this episode's own tool time
+            ep.seconds = round((secs - sum(r.secs for r in runs)) / len(runs) + run.secs, 3)
+            if cond == "text_exp":
+                x = exps[w.wid]
+                finish_costs(ep, x.moves, x.trace, x.seconds)
+                ep.experience_call = x.call
+            else:
+                finish_costs(ep, inherited=ep.inherited_experience_moves)
+            if cond == "practice":  # the host saves the skill for condition 4
+                be = run.backend
+                out = be.call(M.tool_call_text("save_skill", name=f"w{w.wid}"))
+                ep.tool_log.append([M.tool_call_text("save_skill", name=f"w{w.wid}"), out])
+                if out.startswith("saved"):
+                    SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
+            eps.append(ep)
     return eps
+
+
+def run_all(ws: list[WL.World], build: dict, make_backend: Callable, model_factory: Callable,
+            args, skill_dir: Path) -> tuple[list[Episode], dict]:
+    layout: dict = {}
+    exps = {w.wid: produce_experience(w, make_backend, args.budget) for w in ws}
+    eps: list[Episode] = []
+    for cond in CONDITIONS:  # 4 after 3: it restores 3's saved skills
+        eps += run_condition(cond, ws, build, make_backend, model_factory, args, skill_dir,
+                             exps, layout)
+    return eps, layout
 
 
 def export_sleep_data(out: Path, budget: int, n: int) -> dict:
@@ -769,7 +885,8 @@ def summarize(eps: list[Episode], worlds: dict[int, WL.World]) -> dict:
             "median_text_decode_tokens": _med(x.text_decode_tokens for x in e),
             "median_total_trace_tokens": _med(x.total_trace_tokens for x in e),
             "median_total_seconds": _med(x.total_seconds for x in e),
-            "median_practice_gpu_seconds": _med(x.practice_gpu_seconds for x in e),
+            "median_practice_gpu_seconds_batch_share": _med(x.practice_gpu_seconds for x in e),
+            "median_practice_gpu_seconds_alone": _med(x.practice_gpu_seconds_alone for x in e),
             "explain_keyword_recall_mean": round(sum(x.explain["recall"] for x in e) / n, 3),
             "explain_pair_recall_mean": round(sum(x.explain_pairs["recall"] for x in e) / n, 3),
             "explain_copied_firmware_text": sum(x.explain_pairs["copied_firmware_text"] for x in e),
@@ -804,6 +921,7 @@ def attach_gpu_costs(eps: list[Episode], path: Path) -> int:
         r = rows.get(e.world)
         if r and e.condition in ("text_exp", "practice", "practice_text", "restored"):
             e.practice_gpu_seconds = r["gpu_seconds"]
+            e.practice_gpu_seconds_alone = r.get("gpu_seconds_alone")
             n += 1
     return n
 
@@ -818,7 +936,11 @@ def make_models(args) -> Callable:
         return stub_factory
     if args.model.startswith("hf:"):
         hf = HFModel(args.model[3:])
-        return lambda w, cond: hf
+
+        def hf_factory(w: WL.World, cond: str) -> HFModel:
+            return hf
+        hf_factory.layout = hf.layout  # type: ignore[attr-defined]
+        return hf_factory
     raise SystemExit(f"unknown model {args.model}")
 
 
@@ -831,6 +953,8 @@ def main() -> None:
     ap.add_argument("--worlds", type=int, default=0, help="first N worlds (0 = all)")
     ap.add_argument("--budget", type=int, default=800)
     ap.add_argument("--attempts", type=int, default=3)
+    ap.add_argument("--batch-size", type=int, default=1,
+                    help="episodes per lockstep batch (fixed, logged layout per condition)")
     ap.add_argument("--build", default=None,
                     help="default: code/e3/build (random glyphs) or code/e3/build_plain")
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "harness_stub"))
@@ -852,12 +976,9 @@ def main() -> None:
     model_factory = make_models(args)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    eps: list[Episode] = []
     t0 = time.time()
     with tempfile.TemporaryDirectory() as td:
-        for w in ws:
-            eps += run_world(w, build, make_backend, model_factory, args.budget, args.attempts,
-                             Path(td))
+        eps, layout = run_all(ws, build, make_backend, model_factory, args, Path(td))
     gpu_attached = attach_gpu_costs(eps, Path(args.practice_costs)) if args.practice_costs else 0
     with (out / "episodes.jsonl").open("w") as f:
         for ep in eps:
@@ -870,6 +991,8 @@ def main() -> None:
                "seconds": round(time.time() - t0, 1), "conditions": summarize(eps, worlds),
                "blind_explanations": write_blind(eps, worlds, out),
                "gpu_practice_costs_attached": gpu_attached,
+               "batch_layout": {"per_condition": layout,
+                                "model": getattr(model_factory, "layout", lambda: {})()},
                "sleep": "not run (needs GPU LoRA)"}
     if args.sleep_export:
         summary["sleep_export"] = export_sleep_data(out / "sleep_train.jsonl", args.budget,

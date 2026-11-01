@@ -142,6 +142,18 @@ rows only show that every condition runs end to end and is measured the same way
 | E3-5 default glyphs are guessable | **fixed** | The random-glyph bank is the primary build and the harness default, fully verified (220 worlds). Plain is kept as secondary, also fully verified. |
 | E3-6 uneven mechanic counts | **fixed** | New held-out split testb (60): held-out one-way n = 48, lava n = 50. Per-mechanic results carry n and Wilson 95% CIs. |
 | E3-7 uint16 budget could wrap | **already guarded; now tested** | `e3.c` dispatch refuses budget > 20,000 and dreams > 100 before they reach the header. Commented, and `verify_ref.py` tests a 70,000 budget: refused 220/220. |
+| E3-8 scope: the conditions' tools run on the CPU, not the circuit | **stated** | `GPU_PLAN.md` has a scope table. The write-up must say "practice on the compiled circuit (exact); interaction tools on `ref.py` / its bit-exact mirror (every call replayed on `ref.py`); Qwen alongside". In-model episodes only if stage C is done. |
+| E3-9 skill blocks from `ref.py` RAM, not read back from the circuit | **added** | `circuit_tap.py` (E5's mapping) reads the skill block straight out of the executor's state; `gpu_practice.py` compares the longest row per batch with `ref.py`'s. CPU self-test, full practice run: read-back equals `ref.py` on all 8,192 RAM words, skill block included. This needs both RAM value blocks (columns 2–33 for `sw`, 34–65 for `sb`/`sh`); block A alone gets 15 words wrong (`circuit_tap_selftest_blockA_only.json`). |
+| E3-10 cost: batch share vs B = 1 | **both reported** | `gpu_seconds` (share of a B = 32 batch, ≈ 26 s/world estimated) and `gpu_seconds_alone` (trace × B = 1 rate measured on 2 worlds, ≈ 2.5 min estimated); both are carried per episode. |
+| E3-11 batched decoding isn't bit-identical | **fixed layout, logged** | `harness.py --batch-size N`: each condition in id order, fixed chunks; `[chunk, row]` per episode; model setup logged; no mixing of batch 1 and batched within a condition. Reproducibility checked on CPU (tiny model, same layout twice: identical). |
+
+## Scope (for the write-up)
+
+Practice (the skill) runs on QwenPU's compiled circuit in GPU stage A, checked on every token and
+by a direct read-back of the skill block. The interaction tools in conditions 1–4 run on the CPU:
+the bit-exact mirror, with every call replayed on `ref.py` (`replay_ref.py`; on the stub run,
+see `harness_stub_mirror/replay_ref.json`). Qwen runs alongside in transformers. Only the optional
+stage C runs whole episodes inside the merged model.
 
 ## Caveats and open items
 
