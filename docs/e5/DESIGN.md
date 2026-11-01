@@ -162,12 +162,33 @@ across both experiments.
 jumps, never appears in training. Fold B (if budget allows) holds out **ice**. No training or dev
 world contains the held-out mechanic.
 
-| split | n | mechanics | use |
+| split | n (frozen) | mechanics | use |
 |---|---|---|---|
-| e5-train | 6,000 | ⊂ {ice, one-way, lava, key/door} | training |
-| e5-dev | 200 | same | early stopping, hyper-parameters |
-| e5-test-world | 300 | same, unseen layouts | held-out worlds |
-| e5-test-mech | 300 | teleport + 0–2 seen ones (≥ 60 teleport-only) | held-out mechanic |
+| A-train | 6,000 | ⊂ {ice, one-way, lava, key/door} | training (fold A) |
+| A-dev | 200 | same | early stopping, hyper-parameters, power gate |
+| A-test-world | 1,000 (first 300 used by default) | same, unseen layouts | held-out worlds |
+| A-test-mech | 1,000 (first 300 by default; 200 teleport-only) | teleport + 0–2 seen ones | held-out mechanic |
+| B-train / B-dev | 6,000 / 200 | ⊂ {one-way, teleport, lava, key/door} | fold B (ice held out), if budget allows |
+| B-test-mech | 1,000 (200 ice-only) | ice + 0–2 others | fold B held-out mechanic |
+
+**Frozen now** (`code/e5/make_splits.py` → `results/e5/splits/`, `manifest.json`). The test splits
+hold the *maximum* n the power gate may ask for, and are evaluated in index order, so no test
+world is ever generated after a model exists. The generator is E3's `worlds.py` pinned
+byte-for-byte (`code/e5/pinned/e3_worlds.py`, from `worktree-dp-e3-worlds` @ `05c8857`, sha256
+`297a12b9…7e313f`, `GEN_VERSION e3-worlds-v1`); the script refuses to run if that file changes.
+
+The manifest records, per world: id, seed, mechanics, E3 layout hash, a symmetry-invariant hash
+(min over the 8 grid symmetries, one-way arrows rotated with the grid, teleporter labels
+renumbered), and the glyph seed. Per split it records the sha256 of the file and of its content.
+
+Checks:
+- 15,400 E5 worlds plus all 1,220 E3 worlds (`test`, `testb`, `dev`, `train`) give **16,620
+  unique symmetry hashes**; no world was skipped as a duplicate.
+- No fold-A train or dev world contains teleporter cells, and no fold-B one contains ice. This is
+  checked on the cells, not on the labels.
+- A rotated or flipped world keeps its hash and its optimal route length.
+- Re-running the script reproduces all 7 files byte for byte.
+- Generated on CPU in about 4.5 minutes.
 
 **Glyph randomisation (the key leakage control).** E3 draws mechanics with fixed glyphs (`:` ice,
 `~` lava, `>` one-way…). Trained on 6,000 worlds with true-optimal targets, a model would learn the
@@ -344,11 +365,12 @@ CPU-precomputed readouts.
 
 ## 6. Leakage checks
 
-1. **Disjoint worlds, frozen splits (gate for the first training job).** Before the first
-   training job, generate all four E5 splits with a frozen E3 `GEN_VERSION`. Commit a manifest: world ids, layout hashes over all 8
-   symmetries, per-world glyph seeds, and the sha256 of every split file. Assert that no hash
-   overlaps any other E5 split **or any E3 split, E3's test split in particular** (E3 prompts show
-   those maps). Duplicates abort. Training reads splits only through the manifest, so a hash
+1. **Disjoint worlds, frozen splits (gate for the first training job): done, see §4.** All E5
+   splits, including the maximum 1,000 per test split, are generated from the pinned E3 generator
+   and committed with a manifest. It holds world ids, layout hashes over all 8 symmetries,
+   per-world glyph seeds, and the sha256 of every split file. No hash overlaps any other E5 split
+   **or any E3 split (test, testb, dev, train)**; E3 prompts show those maps. Duplicates are
+   dropped at generation and never shared. Training reads splits only through the manifest, so a hash
    mismatch refuses to run.
 1b. **Test-set log.** Hyper-parameters and early stopping use e5-dev only (no teleports).
    Every evaluation on test-world or test-mech, including failed or aborted ones, is appended to
@@ -508,7 +530,7 @@ Report the success rate. This bounds how much steering the port gives an attacke
 3. (Approved in principle by review:) the text baselines get their own LoRA, with equal tuning;
    condition 5 is the primary contrast.
 4. (Settled with @dp-e3-worlds: `.readout` at 0x5800, stack from 0x5900, random glyphs in the
-   generator.) Still open: a frozen `GEN_VERSION` for E5's splits once E3 commits.
+   generator.) E5's splits are frozen against E3 @ `05c8857` (§4).
 
 ## 12. Files
 

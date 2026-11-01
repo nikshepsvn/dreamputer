@@ -1,0 +1,155 @@
+{
+ "generator": {
+  "file": "code/e5/pinned/e3_worlds.py",
+  "sha256": "297a12b93c1be636f857d199c69fcdd09226861685a8f59a9c67fbd8b4e7313f",
+  "gen_version": "e3-worlds-v1",
+  "source": "worktree-dp-e3-worlds @ 05c8857"
+ },
+ "e3_worlds_checked": 1220,
+ "e3_splits_checked": [
+  "test",
+  "testb",
+  "dev",
+  "train"
+ ],
+ "symmetries": 8,
+ "splits": {
+  "A-train": {
+   "n": 6000,
+   "id_range": [
+    100000,
+    105999
+   ],
+   "seeds_tried": 6000,
+   "skipped": 0,
+   "mechanic_counts": {
+    "keydoor": 2961,
+    "ice": 3015,
+    "lava": 3054,
+    "oneway": 3039
+   },
+   "held_only": null,
+   "file": "A-train.jsonl.gz",
+   "file_sha256": "31c9c6f8a7795aa82d2477a6a9a6cdddf509b04a74c1c6d8d1c66d2c70980c50",
+   "content_sha256": "903bfb583f4d414ed251ac15a77d2b20c5c3df3b42436bb9a6812715ee2838e0"
+  },
+  "A-dev": {
+   "n": 200,
+   "id_range": [
+    110000,
+    110199
+   ],
+   "seeds_tried": 200,
+   "skipped": 0,
+   "mechanic_counts": {
+    "lava": 104,
+    "keydoor": 107,
+    "ice": 95,
+    "oneway": 98
+   },
+   "held_only": null,
+   "file": "A-dev.jsonl.gz",
+   "file_sha256": "82f0107fd05d589770ef4922ff88231ea95a88ac62ba543e64ab60221f9fa73a",
+   "content_sha256": "6b4cfa21d086616af8494d373138441618d833501796f69b8fd231c508876fbe"
+  },
+  "A-test-world": {
+   "n": 1000,
+   "id_range": [
+    120000,
+    120999
+   ],
+   "seeds_tried": 1000,
+   "skipped": 0,
+   "mechanic_counts": {
+    "ice": 529,
+    "oneway": 510,
+    "lava": 502,
+    "keydoor": 498
+   },
+   "held_only": null,
+   "file": "A-test-world.jsonl.gz",
+   "file_sha256": "3f1bf89d9f50831a13e3c579c6b799434ce203bd4d7212ac45f5dad9e38b8cf1",
+   "content_sha256": "cc58594f5b9d1761194c3b28d6f2536e113b73663b318bb886701b1068c4d526"
+  },
+  "A-test-mech": {
+   "n": 1000,
+   "id_range": [
+    130000,
+    130999
+   ],
+   "seeds_tried": 1000,
+   "skipped": 0,
+   "mechanic_counts": {
+    "teleport": 1000,
+    "lava": 272,
+    "keydoor": 277,
+    "ice": 271,
+    "oneway": 267
+   },
+   "held_only": 200,
+   "file": "A-test-mech.jsonl.gz",
+   "file_sha256": "3ac4ef4d37762bbe23d9a07be6f8c2f917c518630ce9c4e7f5555d9c484ac6cd",
+   "content_sha256": "0bd082f1b72d72baa502eeed51ae710ec1152386911565423414c258895d9d08"
+  },
+  "B-train": {
+   "n": 6000,
+   "id_range": [
+    200000,
+    205999
+   ],
+   "seeds_tried": 6000,
+   "skipped": 0,
+   "mechanic_counts": {
+    "keydoor": 3026,
+    "oneway": 2960,
+    "teleport": 3016,
+    "lava": 3053
+   },
+   "held_only": null,
+   "file": "B-train.jsonl.gz",
+   "file_sha256": "826dbec6a5328376d27e314d15f04c7d03e74e9c99c3694c7864dfff34cb90f4",
+   "content_sha256": "d74c00066f8edbaaa2293d9a8dfd6d9a3dfbb2eb558bf9a400a593cb2a5302e1"
+  },
+  "B-dev": {
+   "n": 200,
+   "id_range": [
+    210000,
+    210199
+   ],
+   "seeds_tried": 200,
+   "skipped": 0,
+   "mechanic_counts": {
+    "keydoor": 105,
+    "teleport": 100,
+    "lava": 110,
+    "oneway": 100
+   },
+   "held_only": null,
+   "file": "B-dev.jsonl.gz",
+   "file_sha256": "2c9ef255ac91192cd8460f5f8076044d97ed3bdf93ea09082ded633e75c87821",
+   "content_sha256": "cc7823e2d29b640b4d116849255c5f017909c5326dcb92c163e1be1c9ca0e824"
+  },
+  "B-test-mech": {
+   "n": 1000,
+   "id_range": [
+    230000,
+    230999
+   ],
+   "seeds_tried": 1000,
+   "skipped": 0,
+   "mechanic_counts": {
+    "ice": 1000,
+    "oneway": 274,
+    "lava": 267,
+    "teleport": 266,
+    "keydoor": 255
+   },
+   "held_only": 200,
+   "file": "B-test-mech.jsonl.gz",
+   "file_sha256": "a7cfa0fcdfbff69e08ae13e9aac663a10e6c76abe92d6a2f86494e451cb23c8e",
+   "content_sha256": "943e04213b24295e59390a14a135b7a71c59c7443673472f4cf9c90fff4c60aa"
+  }
+ },
+ "unique_layouts_total": 16620,
+ "eval_order": "test splits are used in index order; first 300 by default; the power gate (DESIGN.md \u00a75) may extend up to the full 1,000"
+}
