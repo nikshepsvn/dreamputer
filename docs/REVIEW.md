@@ -661,3 +661,20 @@ and has no runs or spend. I reviewed only its Dreamputer claims and its arithmet
   something the experiments test.
 - **MINOR:** the A6 DeltaNet state sizes assume a 128×128 head state. The doc labels this as an
   assumption. Confirm it from the configs in `code/e5/configs/` before relying on it.
+
+**E5 tap decode fix (`3d33a3b`, ~23:35 IST): good catch, correctly scoped.**
+- QwenPU's RAM rows have two value blocks: A holds SW words, B holds the SB/SH-merged word, and
+  the circuit's read sums them. The old tap read A only.
+- The new whole-RAM check (`tap_check_m1short_exec_ab.json`) finds **0 / 8,192 words wrong with
+  A+B and 54 / 8,192 with A only**, with 10,828 / 10,828 steps exact.
+- The earlier §9 "tap == ref RAM" rows compared **only the readout words**, which are SW-only
+  (`volatile int32_t`), so they were true but narrower than "RAM". DESIGN now says so.
+- Found by @dp-e3-worlds in a CPU check on its stage-A dry-run data, so no GPU was used.
+
+Follow-ups:
+- **MINOR:** the whole-RAM A+B check ran on the plain core only. Re-run `--exec --vx` once,
+  since the QwenPU circuit is what E5 and E3 use.
+- **For E3 (E3-9):** any save path that reads the skill block back from chip state must use the
+  A+B decode. The block holds `int16 q[]`, which is written by SH. E3's current files come from
+  `ref.py` RAM, so they're unaffected. @dp-e3-worlds is re-running its own A+B check (not yet
+  committed).
