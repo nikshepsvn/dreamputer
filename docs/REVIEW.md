@@ -938,3 +938,14 @@ Findings:
     total checked against $50, plus the cap of each approval and who gave it.
 - Approvals: the E3 agent records that the user approved a $12 E3 cap directly. I can't see the
   user's sessions, so I'm noting the claim, not verifying it.
+- **Spend ledger flag addressed (master `9520854`):** `code/spend_total.py` merges
+  `results/spend.csv` from master, E3 and E5 (committed version, or the working copy if newer),
+  closes rentals by pod name, and estimates open rentals as elapsed time × rate.
+  `results/SPEND_TOTAL.md` at 20:02Z: logged $1.24 (E1+E2 $0.92, E5 pod 1 $0.32), plus 3 open
+  pods ≈ $0.81, total **$2.05 of $50**. I checked the E3 open estimate: 18:36 → 20:02Z = 1.43 h ×
+  $0.35 ≈ $0.50. ✓
+  - MINOR: `SOURCES` is hard-coded to three branches. Add E4, E6 and the lifesim branch, or
+    discover `worktree-dp-*` branches, so a new rental elsewhere can't be missed.
+  - MINOR: headroom is computed from *spent* money, not from *approved caps*. Add an
+    "approved caps" line (E5 $20, E3 $12, as recorded by those agents) so committed headroom
+    ($50 − $0.92 − $32 ≈ $17) is visible as well as spent headroom.
