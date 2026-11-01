@@ -103,8 +103,9 @@ def main() -> None:
     check_pins()
     worlds, src = [], []
     for spec in a.splits.split(","):
-        name, n = spec.split(":")
-        for w in D.load_split(name)[:int(n)]:
+        name, rng_s = spec.split(":")  # "A-dev:10" (first 10) or "A-test-mech:250-500"
+        lo, hi = (0, int(rng_s)) if "-" not in rng_s else map(int, rng_s.split("-"))
+        for w in D.load_split(name)[lo:hi]:
             src.append({"split": name, "wid": w.wid})
             w2 = D.WL.World.from_json(w.to_json())
             w2.wid = len(worlds) + 1
@@ -116,7 +117,8 @@ def main() -> None:
     MT = D.MR.tool_call_text
     rec = {"elf_sha256": hashlib.sha256(elf.read_bytes()).hexdigest(), "budget": a.budget,
            "worlds": [], "calls": 0, "words_compared": 0, "nonzero_words_compared": 0,
-           "calls_with_skill": 0, "mismatches": 0, "first_mismatch": None}
+           "calls_with_skill": 0, "key_state_readouts": 0, "mismatches": 0,
+           "first_mismatch": None}
     t0 = time.time()
     for w, sinfo in zip(worlds, src):
         rf = RB.RefFirmware(tmp)
@@ -129,6 +131,10 @@ def main() -> None:
         calls += [MT("act", move=D.WL.MOVES[m]) for m in route[:a.acts // 2]]
         calls += [MT("act", move=rng.choice(D.WL.MOVES)) for _ in range(a.acts // 2)]
         calls += [MT("start", world_id=w.wid)] + [MT("act", move="skill") for _ in range(4)]
+        # the true shortest path: in key/door worlds it passes the key, so key-holding states
+        # (state index >= ns) are read out too
+        calls += [MT("start", world_id=w.wid)] + [MT("act", move=D.WL.MOVES[m])
+                                                    for m in (D.WL.bfs(w) or [])[:30]]
         nmis = 0
         for c in calls:
             got_resp = RB.body_of(rf.call(c))
@@ -140,6 +146,7 @@ def main() -> None:
             rec["words_compared"] += NW
             rec["nonzero_words_compared"] += sum(v != 0 for v in want)
             rec["calls_with_skill"] += want[0] != 0
+            rec["key_state_readouts"] += bool(want[0] and fw.at_running and fw.at_s >= w.ns)
             bad = [i for i in range(NW) if got[i] != want[i]]
             if bad:
                 nmis += len(bad)

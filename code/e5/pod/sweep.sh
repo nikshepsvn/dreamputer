@@ -11,6 +11,7 @@ MODE=$1; COND=$2
 cd /root/dp
 export PYTHONUNBUFFERED=1
 export E5_COMMIT=$(cat COMMIT)
+python -I code/e5/pod/verify_code.py TREE || exit 1
 for S in 0.5 1 2; do
   LL=$(python -c "print(1e-4*$S)"); LP=$(python -c "print(1e-3*$S)")
   OUT=runs/sweep_${MODE}_x${S}

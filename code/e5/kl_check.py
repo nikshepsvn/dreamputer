@@ -1,0 +1,127 @@
+"""H5 text fidelity (docs/e5/DESIGN.md §7), following QwenPU's rv/textcheck.py (Divyansh
+Agrawal, MIT): on q35/report.PROMPTS (16 chat and raw prompts, copied below), base Qwen's greedy
+32-token continuations, then teacher-forced next-token distributions on prompt + continuation;
+mean KL(base || model) over positions. Noise floor: KL(base sdpa || base eager attention).
+
+  (a) the trained model with no skill loaded (r = 0)
+  (b) the trained model with a real readout on every token (a dev world's skill at its start)
+
+Bar (a): mean KL <= 0.02 nats and top-1 agreement >= 0.97. (b) is reported.
+
+  python -I code/e5/kl_check.py --ckpt runs/s2/final.pt --out results/e5/gpu/kl_s2.json
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).parent))
+import data as D  # noqa: E402
+import inject as I  # noqa: E402
+import train as TR  # noqa: E402
+
+N_NEW = 32
+PROMPTS = [  # chipformer/q35/report.py PROMPTS (QwenPU @ 5af1fc0)
+    ("chat", "Explain why the sky is blue in two sentences."),
+    ("raw", 'def fibonacci(n):\n    """Return the n-th Fibonacci number."""\n'),
+    ("chat", "What is 37 * 43? Think step by step."),
+    ("chat", "Traduis en français : The weather is lovely today and I want to go for a walk."),
+    ("chat", "写一首关于秋天的短诗。"),
+    ("chat", "List three differences between TCP and UDP."),
+    ("raw", "The CHIP-8 is a virtual machine from the 1970s that"),
+    ("raw", "Q: If a train leaves at 3pm travelling 60 km/h, how far has it gone by 5:30pm?\nA:"),
+    ("chat", "Write a haiku about a lighthouse."),
+    ("chat", "Give me a Python one-liner that reverses the words in a sentence."),
+    ("chat", "What causes the seasons on Earth?"),
+    ("raw", "In 1969, Apollo 11"),
+    ("chat", "Summarise the plot of Romeo and Juliet in three sentences."),
+    ("chat", "Solve for x: 3x + 7 = 22."),
+    ("raw", "SELECT name, COUNT(*) FROM orders"),
+    ("chat", "¿Cuál es la capital de Australia y por qué no es Sídney?"),
+]
+
+
+def encode(tok, kind: str, text: str) -> list[int]:
+    if kind == "chat":
+        return tok.apply_chat_template([{"role": "user", "content": text}],
+                                       add_generation_prompt=True, return_tensors="pt",
+                                       enable_thinking=False)["input_ids"][0].tolist()
+    return tok(text).input_ids
+
+
+@torch.no_grad()
+def logprobs(model, seqs, dev, inj=None, r=None) -> list[torch.Tensor]:
+    out = []
+    for g in seqs:
+        if inj is not None:
+            inj.readout = None if r is None else r.expand(1, len(g), D.K).to(dev)
+        lg = model(input_ids=torch.tensor([g], device=dev)).logits[0].float()
+        out.append(torch.log_softmax(lg, -1).cpu())
+    if inj is not None:
+        inj.readout = None
+    return out
+
+
+def kl(a, b) -> list[float]:
+    return [float((p.exp() * (p - q)).sum(-1).mean()) for p, q in zip(a, b)]
+
+
+def top1(a, b) -> list[float]:
+    return [float((p.argmax(-1) == q.argmax(-1)).float().mean()) for p, q in zip(a, b)]
+
+
+def main() -> None:
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    dev = "cuda"
+    tok = AutoTokenizer.from_pretrained(TR.MODEL)
+    prompts = [encode(tok, k, t) for k, t in PROMPTS]
+    base = AutoModelForCausalLM.from_pretrained(TR.MODEL, dtype=torch.bfloat16).to(dev).eval()
+    with torch.no_grad():
+        seqs = [base.generate(torch.tensor([p], device=dev), max_new_tokens=N_NEW,
+                              do_sample=False)[0].tolist() for p in prompts]
+    lb = logprobs(base, seqs, dev)
+    del base
+    gc.collect()
+    torch.cuda.empty_cache()
+    eager = AutoModelForCausalLM.from_pretrained(TR.MODEL, dtype=torch.bfloat16,
+                                                 attn_implementation="eager").to(dev).eval()
+    le = logprobs(eager, seqs, dev)
+    del eager
+    gc.collect()
+    torch.cuda.empty_cache()
+    st = torch.load(a.ckpt, map_location="cpu")
+    model, lora, proj = TR.build_model(st["mode"], dev, torch.bfloat16)
+    TR.load_trained(st["trained"], lora, proj)
+    model.eval()
+    inj = I.attach(model, proj) if proj is not None else None
+    la = logprobs(model, seqs, dev, inj, torch.zeros(D.K))
+    w = D.load_split("A-dev")[0]
+    r = torch.from_numpy(D.world_bundle(w, "high", 0)["table"][w.start].astype(np.float32) / D.ONE)
+    lr = logprobs(model, seqs, dev, inj, r) if inj is not None else la
+    res = {"ckpt": a.ckpt, "mode": st["mode"], "n_prompts": len(seqs), "n_new": N_NEW,
+           "kl_noise_floor_mean": float(np.mean(kl(lb, le))),
+           "a_kl_no_skill_mean": float(np.mean(kl(lb, la))),
+           "a_top1_no_skill_mean": float(np.mean(top1(lb, la))),
+           "a_bitwise_identical": all(torch.equal(p, q) for p, q in zip(lb, la)),
+           "b_kl_readout_every_token_mean": float(np.mean(kl(lb, lr))),
+           "b_top1_readout_every_token_mean": float(np.mean(top1(lb, lr))),
+           "b_readout_world": w.wid,
+           "kl_noise_floor": kl(lb, le), "a_kl": kl(lb, la), "b_kl": kl(lb, lr)}
+    res["a_pass"] = res["a_kl_no_skill_mean"] <= 0.02 and res["a_top1_no_skill_mean"] >= 0.97
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if not isinstance(v, list)}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

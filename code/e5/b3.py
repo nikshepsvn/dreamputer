@@ -68,14 +68,14 @@ def collect(split: str, n: int | None, budgets):
     return t2, t1
 
 
-def train_t2(ex, epochs=20, seed=0):
+def train_t2(ex, lr=1e-3, epochs=20, seed=0):
     torch.manual_seed(seed)
     dim = ex[0][0].shape[1]
     net = nn.Sequential(nn.Linear(dim, 128), nn.SiLU(), nn.Linear(128, 128), nn.SiLU(),
                         nn.Linear(128, 1))
     X = torch.tensor(np.stack([e[0] for e in ex]))
     Y = torch.tensor([e[1] for e in ex])
-    opt = torch.optim.AdamW(net.parameters(), 1e-3)
+    opt = torch.optim.AdamW(net.parameters(), lr)
     for _ in range(epochs):
         perm = torch.randperm(len(X))
         for i in range(0, len(X), 512):
@@ -87,12 +87,12 @@ def train_t2(ex, epochs=20, seed=0):
     return net
 
 
-def train_t1(ex, epochs=20, seed=0):
+def train_t1(ex, lr=1e-3, epochs=20, seed=0):
     torch.manual_seed(seed)
     net = nn.Sequential(nn.Linear(D.K, 128), nn.SiLU(), nn.Linear(128, 4))
     X = torch.tensor(np.stack([e[0] for e in ex]))
     Y = torch.tensor([e[1][0] for e in ex])
-    opt = torch.optim.AdamW(net.parameters(), 1e-3)
+    opt = torch.optim.AdamW(net.parameters(), lr)
     for _ in range(epochs):
         perm = torch.randperm(len(X))
         for i in range(0, len(X), 512):
@@ -104,6 +104,19 @@ def train_t1(ex, epochs=20, seed=0):
     return net
 
 
+LRS = (3e-4, 1e-3, 3e-3)
+
+
+def acc2(net, ex) -> float:
+    with torch.no_grad():
+        return sum(int(net(torch.tensor(f)).squeeze(-1).argmax()) == y for f, y, _, _ in ex) / len(ex)
+
+
+def acc1(net, ex) -> float:
+    with torch.no_grad():
+        return sum(int(net(torch.tensor(r)).argmax()) in ys for r, ys, _, _ in ex) / len(ex)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
@@ -113,7 +126,15 @@ def main() -> None:
     a = ap.parse_args()
     t = time.time()
     tr2, tr1 = collect("A-train", a.train_n, ("high", "low"))
-    net2, net1 = train_t2(tr2), train_t1(tr1)
+    # lr search, as for the language models: 3 learning rates, chosen on A-dev (high budget)
+    dv2, dv1 = collect("A-dev", None, ("high",))
+    sweep = {}
+    for lr in LRS:
+        n2, n1 = train_t2(tr2, lr), train_t1(tr1, lr)
+        sweep[lr] = (acc2(n2, dv2), acc1(n1, dv1), n2, n1)
+    lr2 = max(LRS, key=lambda lr: (sweep[lr][0], -lr))
+    lr1 = max(LRS, key=lambda lr: (sweep[lr][1], -lr))
+    net2, net1 = sweep[lr2][2], sweep[lr1][3]
     ev2, ev1 = collect(a.split, a.n, ("high",))
     recs = []
     with torch.no_grad():
@@ -135,6 +156,9 @@ def main() -> None:
     h2 = [x for x in recs if x["kind"] == "T2" and x.get("seen") and x.get("differs_naive")]
     if h2:
         summ["T2_seen_differs"] = {"n": len(h2), "acc": round(sum(x["ok"] for x in h2) / len(h2), 4)}
+    summ["lr_search"] = {"grid": list(LRS), "chosen_t2": lr2, "chosen_t1": lr1,
+                         "dev_acc_t2": {str(k): round(v[0], 4) for k, v in sweep.items()},
+                         "dev_acc_t1": {str(k): round(v[1], 4) for k, v in sweep.items()}}
     summ.update({"split": a.split, "train_items": [len(tr2), len(tr1)], "seconds": round(time.time() - t, 1),
                  "argv": sys.argv})
     out.write_text(json.dumps(summ, indent=1))
