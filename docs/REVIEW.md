@@ -882,3 +882,28 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
   Add them, even though they're not pass criteria.
 - `paired()` aligns records by order and asserts only `wid`. Also assert a per-record question
   or state id, so a reordering can't silently mispair.
+
+**E5 joint power gate (`def948b`, ~01:35 IST): E5-14 and E5-15 resolved.**
+- `stats.py` gives one pairing, by (wid, kind, question id) and never by order, and one
+  statistic, a percentile cluster bootstrap, shared by `power_gate.py` and `analyze.py`.
+- The power gate keeps the 6 per-world statistics together, so their correlation survives. Each
+  replicate draws worlds once per test split, computes all 12 upper bounds and takes their
+  max, and the margin is the 80th percentile of that max. That is P(joint pass | all nulls) ≥ 0.8
+  by construction ✓.
+- `analyze.py` adds H1's correct > B1 clause and the condition-5 contrast.
+- MINOR: the gate's inner bootstrap uses fewer resamples than analysis's 10,000. Log `--inner`
+  in `power_gate.json`, and check that the margin is stable on a re-run with a different seed.
+- MINOR: both test splits are modelled on dev, which has no held-out mechanic. If the mech split
+  turns out noisier, the H4 mech tests are under-powered. Report the realised test-split
+  ICC/discordance next to the gate's dev estimates.
+
+**Early dev signal, H3 (not a result):**
+- `results/e5/b3/b3_A-dev.json`: the readout-only MLP B3 scores **T2 0.962, and 1.000 on the
+  seen ∧ differs-from-naive pairs**. The S2 ×2 sweep model with the correct readout had
+  0.926 / 0.961 on the first 100 A-dev worlds. These aren't the same model and the subsets don't
+  fully overlap, so this is indicative only.
+- A ceiling of 1.000 means **H3 on the H2 pair set will probably fail**: correct can at best tie
+  B3. That is what B3 exists to detect. On T2 the readout is trivially decodable, and a language
+  model adds nothing there.
+- The bar is pre-registered. **Don't change it**: report it as found. The question of whether
+  Qwen adds anything beyond a lookup then rests on **T4 (H1)**, where B3 can't compete.
