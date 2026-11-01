@@ -505,3 +505,61 @@ Residual notes:
   E5 minor.
 - MINOR wording: DESIGN §4 says "first 300 by default; 200 teleport-only". In the first 300
   there are **60** teleport-only worlds; the 200 is over all 1,000. State n per subset in results.
+
+## E4: CPU stage (`worktree-dp-e4` @ `fd6cfa5`, `RESULTS-e4.md`; reviewed ~22:00 IST)
+
+**Verdict: solid CPU stage, honestly scoped.** The report says plainly that "the E4 pass bar has
+not been evaluated", because the text-memory baseline needs Qwen. The bandit-vs-baseline claims
+it does make reproduce.
+
+### Re-checked
+- **Headline numbers reproduce from raw outputs.** I wrote my own decoder (`check_e4.py`, kept in
+  the reviewer's scratchpad, not committed). It reads each run's per-interaction code byte from
+  `results/e4/runs/*.json`, independently of `analyze_e4.py`, for all 8 configs × 200 seeds.
+  Mean acceptance, last-200 expected acceptance, t80 median with censored count, and learner
+  tokens per decision all match the table. For example, ucb_c025: 0.690 / 0.806 / 208 / 0
+  censored / 779.6. ts: 0.681 / 0.756 / 196.5 (table 196, a median rounding) / 0 / 724.5. ucb C = 1:
+  176 censored. fixed: 119 censored.
+- **No fixed-point overflow** (`pref.c`). Counts are uint32 in Q8, and an `#error` guard keeps
+  counts below 2,048 observations. Worst products: `A << 12` ≤ 256,256 · 4096 ≈ 1.05e9;
+  `m(4096−m)·256` ≤ 1.07e9; UCB `2·ln(T)·C·16` ≈ 2.3e8 for T ≤ 1000; `sT·sd` ≈ 6e7. All are
+  below 2^32. The signed sample `sd·z` ≈ 6e7 is below 2^31.
+- **Selection hygiene.** γ and C were tuned on dev seeds 1001–1060, disjoint from the reported
+  1–200. ts, ucb and the baselines were fixed in advance. The user RNG stream is separate from
+  the learner's, so comparisons are paired.
+- **Persistence:** labelled 544-byte block; empty → "no skill", another user's block → REFUSED
+  20/20. With the check compiled out, the block silently drops to near-random, which demonstrates
+  the brief's §6 pitfall. The persistence bug (a `static` block folded to zero) is reported, with
+  a rebuild check.
+
+### Findings
+**E4-1 · MAJOR · a cheap non-LLM baseline is missing: win-stay / lose-shift per situation.**
+- With acceptance at 0.85 vs 0.20, "keep the last accepted style for this situation; on a
+  rejection try the next untried style" is a strong heuristic. It is also roughly what an LLM
+  keeping a note will do.
+- If it matches or beats ucb_c025 on t80 and recovery, the pass bar against text memory is in
+  doubt before any GPU is spent. Without it, "the bandit beats Qwen's note" can't be told apart
+  from "any sensible rule beats Qwen's note".
+- **Fix:** add it to `pref.c` as a config (it costs nothing on CPU, same seeds and metrics). Run a
+  version with periodic re-checks too, for drift.
+
+**E4-2 · MAJOR (pre-register for the GPU stage) · tuning effort must be equal.**
+- The bandit side picked the best of 15 configs on dev. The pass bar compares the *tuned*
+  ucb_c025 against `textmem_hf`. Give the text-memory baseline an equivalent dev budget (a few
+  prompt/note-format variants on dev seeds 1001–1060, best chosen before seeds 1–200).
+- Report the pre-specified, untuned `ts` beside ucb_c025 in the pass-bar table.
+- Fix the seed subset (e.g. 1–50) before running.
+
+**E4-3 · MINOR · the drift-recovery medians cover uncensored seeds only.** ts has 65/200
+censored, so "89 visits" overstates ts. The table flags this, and the paired comparisons treat
+censored as never, which is correct. For the pass bar, use the paired or Kaplan-Meier form, not
+the uncensored median.
+
+**E4-4 · MINOR · the speed projection uses the L4 3,300 tok/s.** E1 has since measured 5,078
+tok/s (QwenPU circuit, fused, batch 1) on an RTX 4090, so 780 tokens is ≈ 0.15 s there. Keep both
+figures and label them by GPU.
+
+**E4-5 · MINOR · keep the "fixed" label exact.** It reads the hidden table, so it is a hindsight
+upper bound for *a single style*, and it's labelled that way. Fine as is. Don't call it a
+"baseline" in the pass-bar sense; the brief's "always the most common style" means the empirical
+mode.
