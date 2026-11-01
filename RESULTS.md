@@ -66,13 +66,61 @@ ELFs (cost builds: `EVAL=0`, `EPISODES = solved_ep + 4` from the native sweep, s
 Runner: `code/e1_run.py` (based on QwenPU's `storyrun.py`): build the circuit, load the ELF's
 snapshot into the chip layers' DeltaNet state, free-run, compare every token with `ref.py`.
 
-### CPU pre-checks (free; not the E1 measurement)
+### Verdict: **PASS** (executor); checkpoint path exact on 8×5, 12×8 still running
 
-| Run | Circuit | Executor | Steps | Exact | tok/s |
-|---|---|---|---|---|---|
-| 8×5 prefix | QwenPU (`--vx`) | eager fp32, CPU | 2,000 | yes | 66.9 |
-| 8×5 full | QwenPU (`--vx`) | eager fp32, CPU | 185,338 | *running* | |
+- **Exact match: yes**, on every executor and both worlds, over the full traces. No mismatch.
+- **Speed: within 2× of projection, and faster** (1.31–1.54×). Caveat: the projection is for an
+  **L4**; the runs used an **RTX 4090** (L4s were sold out on Lium), so this is not a same-GPU
+  comparison. A same-hardware number needs an L4 run.
 
-### GPU runs
+### Free-running on the circuit executor (GPU, batch 1)
 
-*Not run yet: waiting for GPU approval.*
+RTX 4090 (driver 595.84, 450 W, Lium pod `eager-eagle-18`), torch 2.14.1+cu130, Triton 3.8.0.
+Command: `python -I code/e1_run.py ELF --vx --exec {fused,triton}` (and without `--vx`).
+Every generated token is compared with `ref.py`'s trace; the printed output equals the program's.
+
+| World | Circuit | Executor | Steps | Exact | Wall s | tok/s | Min to learn | Projected min (3,300 tok/s) | Speed vs proj. |
+|---|---|---|---|---|---|---|---|---|---|
+| 8×5 | QwenPU (vx, 13 layers) | fused `FreeRun3` | 185,338 | **yes** | 36.5 | 5,078 | 0.61 | 0.94 | 1.54× |
+| 8×5 | QwenPU (vx) | Triton `Executor2` | 185,338 | **yes** | 43.0 | 4,305 | 0.72 | 0.94 | 1.30× |
+| 12×8 | QwenPU (vx) | fused `FreeRun3` | 891,580 | **yes** | 175.5 | 5,080 | 2.93 | 4.50 | 1.54× |
+| 12×8 | QwenPU (vx) | Triton `Executor2` | 891,580 | **yes** | 207.0 | 4,308 | 3.45 | 4.50 | 1.31× |
+| 8×5 | Qwenputer P2/P3 (no vx, 11 layers) | fused | 185,338 | **yes** | 22.0 | 8,425 | 0.37 | — | — |
+| 12×8 | Qwenputer (no vx) | fused | 891,580 | **yes** | 106.0 | 8,414 | 1.77 | — | — |
+
+(Projected minutes use my re-built ELFs' reference token counts; the zip's own projections for
+these cells were 1.2 and 5.2 min, from its slightly longer traces.) Raw: `results/e1/gpu_*.json`.
+
+### Independent CPU check
+
+| Run | Executor | Steps | Exact | tok/s |
+|---|---|---|---|---|
+| 8×5 full trace | eager fp32 (`fastexec.Executor`), macOS arm64 CPU | 185,338 | **yes** | 58.5 |
+
+### On the checkpoint's own chip layers (`divagr1925/QwenPU`, HF modules, teacher-forced)
+
+`--chip-only` (embedding + 13 chip layers, bf16, 8.6 GB), torch reference kernels
+(`flash-linear-attention` and `causal_conv1d` not installed). The ELF's snapshot is injected after a
+379-token chat prompt, as in QwenPU's `vxcheck`.
+
+| Check | Steps | Result |
+|---|---|---|
+| QwenPU `vxcheck` test programs (vput, vq, vred_vget, vmat, vew, attention × 2 seeds) | 171–3,798 each | all exact |
+| 8×5 learner, raw trace (`vxcheck`'s method) | — | **mismatch at step 183,672**: expected `F0(1)`, got Qwen id 69 (`'f'`); `vxcheck` then crashed formatting it |
+| 8×5 learner, bridge stream (`code/ckpt_check.py`) | 185,540 | **exact** |
+| 12×8 learner, bridge stream | 891,580 + echoes | *running* |
+
+**The mismatch is the harness, not the circuit.** Step 183,672 is the program's first putchar
+(`BYTE(102)`, the "f" of "final:"). The merged checkpoint carries the P3 text bridge, so every
+`BYTE` record is followed by its echo, the Qwen token of that byte (`chipformer/rv/bridge.py`,
+`Session.run`), and the circuit predicts that echo. `vxcheck` feeds the raw chip trace, which has no
+echoes; QwenPU's own `vxcheck` run covered the first 30,000 story steps, probably before any putchar.
+`code/ckpt_check.py` builds the expected stream exactly as `bridge.Session.run` does (each `BYTE`
+then its echo; the final HALT echo is Qwen's and is not checked), and with that, every position of
+the 8×5 learner is exact. Worth reporting upstream as a `vxcheck` gap.
+
+### Not done in E1
+
+- No L4 run (sold out), so speed is compared across GPUs.
+- The checkpoint path was teacher-forced (QwenPU's method), not free-running; free-running was
+  done on the executors.

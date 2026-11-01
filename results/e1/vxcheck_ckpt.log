@@ -1,0 +1,29 @@
+vput0 {'steps': 171, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 0.6}
+vput1 {'steps': 194, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 0.6}
+vq0 {'steps': 1857, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 5.8}
+vq1 {'steps': 1664, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 5.2}
+vred_vget0 {'steps': 1280, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 4.0}
+vred_vget1 {'steps': 1272, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 4.0}
+vmat0 {'steps': 984, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 3.2}
+vmat1 {'steps': 1141, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 3.8}
+vew0 {'steps': 1355, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 4.5}
+vew1 {'steps': 1289, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 4.3}
+attention0 {'steps': 3228, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 10.7}
+attention1 {'steps': 3798, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 11.8}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 79, in <module>
+    main()
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 72, in main
+    r = check(chat, prog, args.steps)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 45, in check
+    "got": None if got is None else S.name(got - chat.v0)}
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/spec.py", line 168, in name
+    fam, p = family(t)
+             ^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/spec.py", line 115, in family
+    raise ValueError(f"not an rv token: {t}")
+ValueError: not an rv token: -248251

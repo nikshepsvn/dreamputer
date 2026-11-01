@@ -1,0 +1,28 @@
+=== m1 fused novx 14:05:13
+ "output_full_matches_program": true
+}
+=== m2 fused novx 14:05:47
+ "output_full_matches_program": true
+}
+=== vxcheck checkpoint chip-only 14:07:43
+vew1 {'steps': 1289, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 4.3}
+attention0 {'steps': 3228, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 10.7}
+attention1 {'steps': 3798, 'mismatch': None, 'VX': ['V', 'VC', 'VE', 'VH'], 'seconds': 11.8}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 79, in <module>
+    main()
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 72, in main
+    r = check(chat, prog, args.steps)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/vxcheck.py", line 45, in check
+    "got": None if got is None else S.name(got - chat.v0)}
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/spec.py", line 168, in name
+    fam, p = family(t)
+             ^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/chipformer/rv/spec.py", line 115, in family
+    raise ValueError(f"not an rv token: {t}")
+ValueError: not an rv token: -248251
+ALLDONE 14:19:28

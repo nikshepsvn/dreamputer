@@ -1,0 +1,17 @@
+=== m1 fused 13:55:21
+ "full_run": true,
+ "output_full_matches_program": true
+}
+=== m1 triton 13:56:39
+ "full_run": true,
+ "output_full_matches_program": true
+}
+=== m2 fused 13:57:51
+ "full_run": true,
+ "output_full_matches_program": true
+}
+=== m2 triton 14:00:59
+ "full_run": true,
+ "output_full_matches_program": true
+}
+ALLDONE 14:04:38

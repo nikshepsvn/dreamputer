@@ -1,0 +1,19 @@
+  step 0 ok (0 s)
+  step 20,000 ok (65 s)
+  step 40,000 ok (154 s)
+  step 60,000 ok (282 s)
+  step 80,000 ok (411 s)
+  step 100,000 ok (539 s)
+  step 120,000 ok (667 s)
+  step 140,000 ok (795 s)
+  step 160,000 ok (923 s)
+  step 180,000 ok (1051 s)
+{
+ "elf": "code/build/e1_m1_p10_s1.elf",
+ "echo": true,
+ "steps_checked": 185540,
+ "trace_len": 185540,
+ "mismatch": null,
+ "seconds": 1086.5,
+ "prompt_len": 379
+}

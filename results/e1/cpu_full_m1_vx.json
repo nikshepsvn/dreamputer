@@ -1,0 +1,23 @@
+{
+ "elf": "code/build/e1_m1_p10_s1.elf",
+ "elf_sha256": "cfaff1113c4800163c8eb98b15f24c070a45fed8cafe92a1200ae684ca614e14",
+ "vx": true,
+ "exec": "eager",
+ "device": "arm",
+ "ref_stats": {
+  "tokens": 185339,
+  "instructions": 105841,
+  "tokens_per_instruction": 1.7511077937661208,
+  "refreshes": 49
+ },
+ "steps_requested": 185338,
+ "steps_run": 185338,
+ "exact": true,
+ "first_mismatch": null,
+ "seconds": 3168.463,
+ "tok_per_s": 58.5,
+ "output_matches_ref": true,
+ "output_bytes": 202,
+ "full_run": true,
+ "output_full_matches_program": true
+}

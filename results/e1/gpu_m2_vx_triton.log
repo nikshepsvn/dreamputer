@@ -1,0 +1,43 @@
+reference: {'tokens': 891581, 'instructions': 513532, 'tokens_per_instruction': 1.7361741819399765, 'refreshes': 130} in 3.1 s; output tail ' v v # ^ ^ \n  ^ # > > > v < < < # ~ ~ \n  ^ # # # # v # # # # > ^ \n  ^ < < < ~ > > > > > > v \n  ~ ~ ^ v ~ > > ^ ~ ~ ^ E \n'
+circuit built in 3 s, runner ready in 5 s
+  50,000/891,580 steps exact
+  100,000/891,580 steps exact
+  150,000/891,580 steps exact
+  200,000/891,580 steps exact
+  250,000/891,580 steps exact
+  300,000/891,580 steps exact
+  350,000/891,580 steps exact
+  400,000/891,580 steps exact
+  450,000/891,580 steps exact
+  500,000/891,580 steps exact
+  550,000/891,580 steps exact
+  600,000/891,580 steps exact
+  650,000/891,580 steps exact
+  700,000/891,580 steps exact
+  750,000/891,580 steps exact
+  800,000/891,580 steps exact
+  850,000/891,580 steps exact
+  891,580/891,580 steps exact
+{
+ "elf": "code/build/e1_m2_p10_s1.elf",
+ "elf_sha256": "542d1c5b875873a5d5992cf2f616edff12ee57c9f7696cf98028cab05724ae81",
+ "vx": true,
+ "exec": "triton",
+ "device": "NVIDIA GeForce RTX 4090",
+ "ref_stats": {
+  "tokens": 891581,
+  "instructions": 513532,
+  "tokens_per_instruction": 1.7361741819399765,
+  "refreshes": 130
+ },
+ "steps_requested": 891580,
+ "steps_run": 891580,
+ "exact": true,
+ "first_mismatch": null,
+ "seconds": 206.97,
+ "tok_per_s": 4307.8,
+ "output_matches_ref": true,
+ "output_bytes": 324,
+ "full_run": true,
+ "output_full_matches_program": true
+}

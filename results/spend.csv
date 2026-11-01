@@ -1,1 +1,2 @@
 date,provider,gpu,hours,usd,job,notes
+2026-11-01,lium,1xRTX4090 (zesty-raven-86 / pod eager-eagle-18),,,E1,started 13:44Z at $0.35/h; ttl 2h; budget cap
