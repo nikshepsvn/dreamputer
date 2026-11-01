@@ -844,3 +844,10 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
 - `queue_pod2.sh`: condition 5 (text) and B2 each get the **same** `sweep.sh` and selection
   rule as S2 (E5-5 equal tuning ✓), then a full run and a dev eval, plus base B0 and zero-shot
   text/B2 on dev. Dev only, and every job goes through `job.sh` and its code check.
+- **Spend flag addressed (`f39d910`):** `pod/spend_guard.py` polls `lium spend` every 5 min, sums
+  both E5 pods plus the final spend of any removed ones, and runs `lium rm` on both at **$19.50
+  combined**. The first reading (19:37Z) shows $0.30 + $0.02 = $0.32, consistent with pod 1 up
+  0.87 h at $0.35/h. Lium can't lower a pod's backstop in place, which is logged in `spend.csv`.
+  - **Residual MINOR:** the guard runs on the local machine. If that process dies or the laptop
+    sleeps, only the per-pod backstops ($27) apply. Check that it's still running (the log
+    should gain a line every 5 min), and remove the pods promptly when the queues finish.
