@@ -72,8 +72,11 @@ def main() -> None:
             w = bank[d["world"]]
             fb.write(json.dumps({"item": item, "map": H.draw_map(w), "explanation": d["explanation"],
                                  "grade": "for each symbol: which rule, if any, it states"}) + "\n")
+            pilot_dup = src == a.pilot and d["world"] in worlds  # same world+condition in a full job
             fk.write(json.dumps({"item": item, "source": src, "world": d["world"],
                                  "condition": d["condition"], "mechanics": H.world_glyphs(w),
+                                 "pilot_duplicate": pilot_dup,
+                                 "score_for_tables": src != a.pilot,
                                  "copied_firmware_text": d["explain_pairs"]["copied_firmware_text"]})
                      + "\n")
     print(json.dumps({c: {k: v for k, v in x.items() if k != "per_mechanic"}
