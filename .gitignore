@@ -5,3 +5,5 @@ code/build/*
 __pycache__/
 *.pyc
 .DS_Store
+code/e4/bin/
+/vendor

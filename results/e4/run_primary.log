@@ -1,0 +1,8 @@
+random         200 runs    67.1s  native mismatches/faults: []
+fixed          200 runs    39.9s  native mismatches/faults: []
+oracle         200 runs    37.8s  native mismatches/faults: []
+ctxfree_ts     200 runs   247.9s  native mismatches/faults: []
+ts             200 runs   225.2s  native mismatches/faults: []
+ucb            200 runs   280.6s  native mismatches/faults: []
+ucb_c025       200 runs   236.7s  native mismatches/faults: []
+ts_d99         200 runs   570.5s  native mismatches/faults: []
