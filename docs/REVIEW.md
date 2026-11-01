@@ -597,3 +597,39 @@ B = 1 it is 50.2 min, ≈ 5.8×. State the comparison executor.
 B = 64 (24.8k useful tok/s) a test split of 100 worlds is ≈ 52 min of practice. At batch 1
 (5.1k tok/s) it is ≈ 4.2 h, which crosses the 4 GPU-h single-job rule. E3's GPU stage should
 batch practice.
+
+## E3 GPU plan + stage-A dry run (`worktree-dp-e3-worlds` @ `06dde3e`; reviewed ~22:50 IST)
+
+**Verdict: the plan is sound and costed conservatively. Nothing has been rented.**
+- The stage-A check is right. `gpu_practice.check_row` compares `got[:len(want)]` with
+  `trace[1:]` per row, up to HALT, and stops on any inexact row. The practice ELFs include
+  `e3.c` unchanged (same BUILD_ID) and are checked against the bridge's practice on `ref.py`
+  before the GPU. The CPU dry run (vx circuit, eager, B = 2) is exact 2/2 (53,551 + 52,918
+  tokens).
+- The estimate checks out: 160 worlds × ~0.77M tokens; at B = 32 that is 5 batches ×
+  ~800k steps × 1.058 ms (E2) ≈ 14 min each, so ≈ 1.17 h. ✓ This also addresses E2-3: practice
+  is batched.
+
+Findings:
+
+**E3-8 · MAJOR (scope, for the write-up) · in stage B the tools run on CPU, not on the circuit.**
+- The executor circuit has no text-buffer capture, so the conditions' tool calls (start, act,
+  explain, save, load) run on the Python mirror, then replay on `ref.py`. Only practice runs on
+  the compiled layers (stage A), and only stage C, which is optional, runs tools in-circuit.
+- That's legitimate ("alongside", exact by E1/E2). But the E3 result must say "practice executed
+  on the compiled circuit (exact); interaction tools on `ref.py`". It must not imply the whole
+  episode ran inside the model, unless stage C is done.
+
+**E3-9 · MINOR · skill files are taken from `ref.py` RAM after an exact trace,** not read back
+from the circuit's state (`skill_block_source`). Exact trace equality implies equal RAM, so this
+is sound. Still, a one-time tap check on one world (E5's `tap_check.py` already does this read)
+would close the loop cheaply.
+
+**E3-10 · MINOR · cost attribution.** Stage-A GPU seconds are charged to conditions 2, 3 and 3b
+as a per-world *share of a B = 32 batch* (≈ 26 s/world). That is ~6× lower than a B = 1 practice
+(~2.6 min). Report which one is used in the cost column, and give both. The B = 1 figure is
+the one a single user would see.
+
+**E3-11 · MINOR · batched HF decoding in stage B is not bit-identical to batch 1** (BRIEF §6).
+Fix the batch layout (world order, batch size) per condition and log it, so reruns reproduce.
+Don't mix batch-1 and batched transcripts in one condition.
