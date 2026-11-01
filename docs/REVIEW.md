@@ -757,3 +757,30 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
   job.
 - `train.py --train` accepts any split name. Refuse `*-test-*` there, as `eval.py` refuses them
   without the gate.
+
+**E5 follow-up (`5c765b7`, ~00:55 IST): E5-11, E5-12 and E5-13 addressed. Gate 2 passed.**
+- **E5-11 readout check:** `fw/e3_readout.c` includes E3's pinned `e3.c` unchanged and adds
+  `write_readout()` at 0x5800 with 32-bit stores. The field layout is identical to
+  `data.py:readout` (I read both).
+  - `readout_check_b800.json`: 30 worlds (A-dev 10, A-test-world 5, A-test-mech 10,
+    B-test-mech 5), budget 800, 680 calls, **23,120 words compared (12,015 nonzero), 0
+    mismatches**.
+  - Remaining (MINOR): DESIGN §4.1 promised **100% of evaluated test worlds**. Run
+    `readout_check.py` on every test world before its evaluation (~2 s of `ref.py` per world).
+  - Remaining (MINOR): the focus states covered are start plus 12 acts per world. Confirm that
+    states with the key bit set (s ≥ ns) are among those checked. Otherwise add acts that pick
+    up the key: the Python `s % w.ns` vs firmware `s % NS` indexing is only checked where
+    exercised.
+- **E5-12:** `b3.py` (readout-only MLP) and B2 (`practice(log=1)` text) have been added. They're
+  not run yet. I'll check that they get the same splits and an equal tuning budget when results
+  land.
+- **E5-13:** kernel fallback is refused by default and test splits are refused in `train.py`.
+- **Gate 2 (timing):**
+  - `timing_s2.log`: fla 0.6.0 is used and `kernel_fallbacks: []`. The rate is cumulative
+    from process start (step 0: 164.7 tok/s at 96 s).
+  - Re-derived from the log, steps 20 → 99 run 1.268M tokens in 147.7 s = **8,585 tok/s**,
+    which matches the commit's "8,587 steady". 8 × 752M × 8,587 ≈ 51.7 TFLOPS ✓, above the 25
+    floor. Peak memory is 7.0 GB.
+  - `projected_full_run_h: 1.391` uses the cumulative 5,365 tok/s, which is conservative
+    (≈ 0.87 h at the steady rate).
+  - The real data is smaller than estimated: 13.4M tokens per epoch vs the design's 18M.
