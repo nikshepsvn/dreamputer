@@ -1,0 +1,73 @@
+ref.py traces for 2 worlds in 0 s
+  20,000/53,551 steps
+  40,000/53,551 steps
+  53,551/53,551 steps
+{"rows": 2, "steps": 53551, "seconds": 13.08, "useful_tokens": 106469, "useful_tok_per_s": 8140.0, "padding_fraction": 0.0059, "circuit_readback": {"world": 1000, "equal": true}}
+  20,000/52,918 steps
+  40,000/52,918 steps
+  52,918/52,918 steps
+{
+ "command": "code/e3/gpu_practice.py --worlds 1000,1001 --budget 3 --batch 2 --exec triton --vx --prebuilt --jobs 2 --alone 1 --alone-exec fused --out results/e3/gpu_smoke",
+ "budget": 3,
+ "dreams": 10,
+ "seed": 1,
+ "batch": 2,
+ "exec": "triton",
+ "vx": true,
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+  "build_id": "0x8e5d2b4f",
+  "bank_hash": "0x97e645ec",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.random_glyphs.jsonl",
+   "testb.random_glyphs.jsonl",
+   "dev.random_glyphs.jsonl"
+  ]
+ },
+ "worlds": 2,
+ "all_exact": true,
+ "all_outputs_match": true,
+ "useful_tokens": 106469,
+ "gpu_seconds_total": 13.1,
+ "batches": [
+  {
+   "rows": 2,
+   "steps": 53551,
+   "seconds": 13.08,
+   "useful_tokens": 106469,
+   "useful_tok_per_s": 8140.0,
+   "padding_fraction": 0.0059,
+   "circuit_readback": {
+    "world": 1000,
+    "equal": true
+   }
+  }
+ ],
+ "alone_calibration": {
+  "exec": "fused",
+  "runs": [
+   {
+    "world": 1001,
+    "seconds": 10.487,
+    "trace_tokens": 52918,
+    "exact": true
+   }
+  ],
+  "all_exact": true,
+  "seconds_per_token": 0.00019817453418496543
+ },
+ "all_readbacks_equal": true,
+ "cost_note": "gpu_seconds = share of a batch of --batch rows; gpu_seconds_alone = trace x measured B=1 rate: report both",
+ "skill_block_source": "ref.py machine after a trace the circuit matched exactly"
+}

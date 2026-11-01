@@ -150,6 +150,7 @@ def main() -> None:
     ap.add_argument("--chunk", type=int, default=20000)
     ap.add_argument("--build", default=str(HERE / "build"))
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--prebuilt", action="store_true", help="ELFs already in OUT/elf")
     ap.add_argument("--alone", type=int, default=2, help="worlds to also run at B = 1")
     ap.add_argument("--alone-exec", default="fused", choices=("triton", "fused", "eager"))
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "gpu_practice"))
@@ -159,8 +160,9 @@ def main() -> None:
     (out / "skills").mkdir(exist_ok=True)
     build = json.loads((build_dir / "e3_bridge.json").read_text())
     ids = parse_ids(args.worlds)
-    subprocess.run([str(HERE / "firmware" / "build_practice.sh"), str(build_dir),
-                    str(out / "elf"), str(args.budget), *map(str, ids)], check=True)
+    if not args.prebuilt:  # (the pod has no Homebrew clang: build locally, copy, --prebuilt)
+        subprocess.run([str(HERE / "firmware" / "build_practice.sh"), str(build_dir),
+                        str(out / "elf"), str(args.budget), *map(str, ids)], check=True)
     paths = [str(out / "elf" / f"practice_w{i}_b{args.budget}.elf") for i in ids]
     t0 = time.time()
     with Pool(args.jobs) as pool:

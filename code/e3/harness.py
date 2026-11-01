@@ -508,20 +508,48 @@ class HFModel:
 
     def __init__(self, path: str, max_new: int = 400, device: str | None = None) -> None:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        import transformers as T
         self.torch = torch
         self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.tok = AutoTokenizer.from_pretrained(path)
+        self.tok = T.AutoTokenizer.from_pretrained(path)
         self.tok.padding_side = "left"
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
-        self.model = AutoModelForCausalLM.from_pretrained(path, dtype="auto").to(self.dev).eval()
+        # Qwen3.5-4B ships as Qwen3_5ForConditionalGeneration (text + vision): load that class, so
+        # the language weights map; text-only prompts never touch the vision tower
+        arch = (T.AutoConfig.from_pretrained(path).architectures or [""])[0]
+        cls = T.AutoModelForImageTextToText if "ConditionalGeneration" in arch else T.AutoModelForCausalLM
+        model, info = cls.from_pretrained(path, dtype="auto", output_loading_info=True)
+        missing = [k for k in info.get("missing_keys", []) if "mtp" not in k]
+        if missing:  # never run with silently random weights
+            raise RuntimeError(f"{len(missing)} weights missing when loading {path}: {missing[:5]}")
+        self.loader = cls.__name__
+        self.model = model.to(self.dev).eval()
         self.name = f"hf:{path}"
         self.max_new = max_new
+
+    @staticmethod
+    def kernels() -> dict:
+        """Which implementation transformers resolved for Qwen3.5's DeltaNet functions (fla's
+        Triton kernels or the slow torch fallback): recorded so the speed numbers can be read."""
+        import inspect
+        try:
+            import transformers.models.qwen3_5.modeling_qwen3_5 as Q
+        except ImportError:
+            return {}
+        out = {}
+        for name in ("torch_chunk_gated_delta_rule", "torch_recurrent_gated_delta_rule",
+                     "causal_conv1d_fn", "causal_conv1d_update"):
+            f = getattr(Q, name, None)
+            impl = inspect.getclosurevars(f).nonlocals.get("implementation") if f else None
+            out[name] = getattr(impl, "__module__", None)
+        return out
 
     def layout(self) -> dict:
         import transformers
         return {"padding_side": "left", "dtype": str(self.model.dtype), "device": self.dev,
+                "deltanet_kernels": self.kernels(),
+                "loader": self.loader,
                 "do_sample": False, "max_new_tokens": self.max_new,
                 "torch": self.torch.__version__, "transformers": transformers.__version__}
 
