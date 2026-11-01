@@ -97,10 +97,17 @@ of the learner. That layout is not committed yet; it will be on branch `worktree
 ### 2.2 Host side: the tap (implemented, `code/e5/tap_check.py`)
 
 RAM word `wi` lives in DeltaNet state: ram table `h = (wi & 15) | (wi >> 12) << 4`, value head
-`(wi >> 4) & 1`, state row `(wi >> 5) & 127`, as 32 bit-columns `2..33`, each `A_BIT·bit`
-(QwenPU `core.snapshot`). Reading the 34 readout words is therefore a fixed index into the
-executor's state tensors `S[b, j, row, 2:34] / A_BIT`, followed by a fixed bits→int32→/4096
-decode. It is the read a compiled constant-query RAM head would do. It runs between tokens,
+`(wi >> 4) & 1`, state row `(wi >> 5) & 127`. Each row has **two** 32-bit value blocks (QwenPU
+`core.py`, "L7-8: RAM"): block A, columns `2..33`, holds words written by SW; block B, columns
+`34..65`, holds the word merged by SB/SH. The circuit's read sums the two blocks bit by bit
+(`into = mem[(col - 2) % 32]`), so the tap decodes bit `i` as `(S[.., 2+i] + S[.., 34+i]) / A_BIT`.
+Reading block A alone (my first version) is wrong for any word last written by a byte or halfword
+store. @dp-e3-worlds found this on a full E3 practice run (15 of 8,192 words wrong, 6 in the skill
+block); I reproduced it on `m1short` (54 of 8,192 wrong with block A only, 0 with A+B; §9). The
+readout block itself is written with 32-bit stores only (`volatile int32_t`, so SW), which is why
+the readout checks passed under the old decode; the firmware keeps that rule as a second safeguard.
+Reading the 34 readout words is therefore a fixed index into the executor's state tensors,
+followed by a fixed bits→int32→/4096 decode. It is the read a compiled constant-query RAM head would do. It runs between tokens,
 costs nothing measurable, and has no trained weights.
 
 Before any injection, the host checks w0 (magic) and w1 (header tag against the loaded skill's
@@ -459,6 +466,7 @@ All runs on macOS arm64, CPU, `vendor/QwenPU/.venv/bin/python -I`, QwenPU @ `5af
 | Same, QwenPU `--vx` circuit | yes | `tap_check_m1_vx.json` |
 | **Live circuit**: eager executor (CPU, plain core) runs a short build (2 episodes, 2 dreams, seed 3) from GO, every step vs ref.py, then tap == ref RAM | 10,828 / 10,828 steps exact; tap equal; 69.7 s | `tap_check_m1short_exec.json` |
 | Live circuit, QwenPU `--vx` circuit, same build | 10,828 / 10,828 steps exact; tap equal; 2,483.5 s (eager CPU) | `tap_check_m1short_vx_exec.json` |
+| **Whole RAM, A+B decode** (after @dp-e3-worlds' report): same short build, plain core, every one of 8,192 RAM words tapped from the live executor vs ref.py | 0 / 8,192 wrong with A+B; 54 / 8,192 wrong with block A only (the old decode); readout equal either way (SW-only); 10,828 / 10,828 steps exact; 181.4 s | `tap_check_m1short_exec_ab.json` |
 | Injection plumbing on a **tiny random** Qwen3.5 (4 layers, d = 64; not Qwen's weights): zero-init P + LoRA → logits identical to base | yes | `plumbing_tiny_seed0.json` |
 | After training: r = 0 and LoRA off → identical to base; 55 of 56 base tensors compared, all unchanged (the 56th is the tied `lm_head`); only LoRA factors and P train | yes | same |
 | Toy task (answer = argmax of the readout's Q part; 1,000 test items; chance 0.25) | none 0.218, correct 0.908, wrong 0.266, shuffled 0.244 | same |
@@ -536,7 +544,7 @@ Report the success rate. This bounds how much steering the port gives an attacke
 
 - `code/e5/fw/readout_fw.c`, `code/e5/fw/build.sh`: prototype readout firmware (phase-1 learner +
   readout block).
-- `code/e5/tap_check.py`: native vs ref.py vs circuit-state tap (snapshot and live executor).
+- `code/e5/tap_check.py`: native vs ref.py vs circuit-state tap (snapshot and live executor; A+B decode; `--exec` also taps all 8,192 RAM words).
 - `code/e5/inject.py`: P, LoRA, injection hooks, the condition readouts, text KL.
 - `code/e5/plumbing_test.py`: CPU plumbing test on a tiny random Qwen3.5; parameter counts on the
   real configs.

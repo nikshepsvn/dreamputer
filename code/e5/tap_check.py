@@ -1,9 +1,13 @@
 """E5 readout tap, prototype check (CPU only).
 
 The computer's RAM lives in DeltaNet state: RAM word wi sits in key head h = (wi & 15) | (wi >> 12) << 4
-of the ram tables, value head x = (wi >> 4) & 1, state row (key dim) (wi >> 5) & 127, as 32 bits in
-value columns 2..33, each A_BIT * bit (QwenPU core.snapshot; Divyansh Agrawal, MIT). A fixed-address
-read of K words is therefore a fixed linear map of the state: no training, no circuit change.
+of the ram tables, value head x = (wi >> 4) & 1, state row (key dim) (wi >> 5) & 127. Each row has
+TWO 32-bit value blocks (QwenPU core.py "L7-8: RAM"; Divyansh Agrawal, MIT): block A, columns 2..33,
+holds words written by SW; block B, columns 34..65, holds the word merged by SB/SH. The circuit's
+read sums them (into = mem[(col - 2) % 32]), so the tap decodes bit i as (A_i + B_i) / A_BIT.
+Reading block A alone is wrong for any word last written by a byte or halfword store (found by
+@dp-e3-worlds on a full E3 run: 15 of 8,192 words wrong). A fixed-address read of K words is
+still a fixed linear map of the state: no training, no circuit change.
 
 This script checks, for one firmware build:
   1. native output == ref.py output (byte for byte), and the readout words ref.py leaves in RAM
@@ -39,8 +43,11 @@ def ram_slot(wi: int) -> tuple[int, int, int]:
     return (wi & 15) | (wi >> 12) << 4, (wi >> 4) & 1, (wi >> 5) & 127
 
 
-def bits_to_word(vec) -> int:
-    bits = np.rint(np.asarray(vec[2:34], dtype=np.float64) / A_BIT).astype(int)
+def bits_to_word(vec, block_a_only: bool = False) -> int:
+    """Block A (SW, cols 2..33) + block B (SB/SH merge, cols 34..65), as the circuit's read sums them.
+    block_a_only reproduces the old (wrong) decode, kept only to measure what it got wrong."""
+    v = np.asarray(vec, dtype=np.float64)
+    bits = np.rint((v[2:34] + (0 if block_a_only else v[34:66])) / A_BIT).astype(int)
     assert set(bits.tolist()) <= {0, 1}, bits
     return int(sum(int(b) << i for i, b in enumerate(bits)))
 
@@ -56,7 +63,7 @@ def tap_snapshot(c, words: range) -> list[int]:
     return out
 
 
-def tap_executor(ex, c, words: range, b: int = 0) -> list[int]:
+def tap_executor(ex, c, words: range, b: int = 0, block_a_only: bool = False) -> list[int]:
     """Readout words from a live fastexec.Executor's DeltaNet state (batch row b)."""
     where = {}
     for st in ex.steps:
@@ -71,7 +78,7 @@ def tap_executor(ex, c, words: range, b: int = 0) -> list[int]:
     for wi in words:
         h, x, row = ram_slot(wi)
         st, j = where[(id(c.tables[f"ram{h}"]), x)]
-        out.append(bits_to_word(st["S"][b, j, row].double().cpu().numpy()))
+        out.append(bits_to_word(st["S"][b, j, row].double().cpu().numpy(), block_a_only))
     return out
 
 
@@ -122,6 +129,14 @@ def main() -> None:
         rec["exec_exact"] = bad is None
         rec["exec_first_mismatch"] = bad
         rec["exec_tap_eq_ref_ram"] = [s32(w) for w in tap_executor(fr.ex, c, words)] == in_ram
+        allw = range(S.RAM_WORDS)  # every RAM word, not just the readout (catches SB/SH words)
+        tapped = tap_executor(fr.ex, c, allw)
+        bad_w = [wi for wi in allw if tapped[wi] != m.ram[wi] & 0xFFFFFFFF]
+        rec["exec_full_ram_words"] = len(allw)
+        rec["exec_full_ram_wrong"] = len(bad_w)
+        rec["exec_full_ram_first_wrong"] = bad_w[:20]
+        old = tap_executor(fr.ex, c, allw, block_a_only=True)
+        rec["exec_full_ram_wrong_block_a_only"] = sum(old[wi] != m.ram[wi] & 0xFFFFFFFF for wi in allw)
 
     print(json.dumps(rec, indent=1))
     if a.json:
