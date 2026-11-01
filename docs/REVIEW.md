@@ -1040,3 +1040,41 @@ Findings:
 - Running the pre-registered **test** evaluation of S2 as-is would be cheap. It would turn these
   dev signals into the actual verdict on the core question, as long as the power-gate file is
   committed first (gate 3).
+
+### Deviation review: KD retraining (relayed by @organizer, ~02:25 IST; not yet committed)
+**The deviation:** retrain S2, S1, condition 5 (text) and B2 with an added KD term, KL to frozen
+base Qwen on non-answer tokens. It is applied identically to all four, documented as a
+deviation made on dev evidence, and the failed S2 run stays as a reported negative.
+- **Approval:** @organizer states the user approved this through it. I can't verify relayed
+  approvals. The user should confirm directly, because this re-opens training spend after a
+  failed bar (BRIEF §5 and §9).
+
+**Test-data check (done now): no test data touched by any model.**
+- No `results/e5/power_gate.json` and no `results/e5/test_eval_log.jsonl` exist on
+  `worktree-dp-e5-design` (committed tree, at `2394792`) or in its working copy.
+- `eval.py` refuses `A-test*`/`B-test*` without the gate file, and `train.py` refuses test splits.
+- Every committed eval output is `A-dev`. The only test-split contact is `readout_check/`,
+  which runs the *learner firmware* on `ref.py` with no model and no labels. That's fine.
+- The pods receive code through `git archive` plus `verify_code.py`, so a gate file can't
+  exist there unless it's committed first.
+
+**On the deviation itself: acceptable, with conditions.**
+1. **The H5 prompts must not be in the KD data.** KD must not use `q35/report.PROMPTS` (the 16
+   textcheck prompts) or their continuations, or H5 becomes a training-set measurement. Assert
+   it in `train.py` by hashing the prompts.
+2. **KD only on gridworld sequences may not fix general chat.** The non-answer positions are map
+   and question text, and H5 is measured on generic chat and code prompts. Expect (a) to improve
+   but not necessarily pass. Add a small KD mix of generic text that excludes the H5 prompts, or
+   be ready to report that H5 still fails. Don't tune the KD weight against the H5 prompts:
+   choose it on a separate held-out generic-prompt set.
+3. **Apply KD with the readout as in training,** including the 20% readout dropout. Report
+   H5(b), skill loaded on unrelated prompts, which was 15.6 nats, as well as (a).
+4. **Same lr rule for all four.** Either re-run the identical 3-point sweep and selection rule
+   for every model under the new loss, or fix the old lrs for all and say so. Don't re-sweep
+   only some.
+5. **What the deviation can and can't fix.** KD targets H5 only. The dev signals that matter for
+   the core question are the T4-binding gain (+3.8 pts vs H1's +15) and H3's tie at ceiling with
+   B3. Those are not caused by the collapse, so KD shouldn't be expected to rescue them. Report
+   the pre-registered bars on the KD models' test runs exactly as registered.
+6. **Spend.** Four retrains plus sweeps fall within the E5 $20 cap (check `SPEND_TOTAL.md`; the
+   spend guard is at $19.50). Keep each job under 4 h.
