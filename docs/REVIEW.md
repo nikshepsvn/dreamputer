@@ -682,3 +682,26 @@ Follow-ups:
   (`tap_check_m1short_vx_exec_ab.json`: `vx: true`) gives 0 / 8,192 wrong with A+B, 54 with A
   only, and 10,828 / 10,828 steps exact. The 338.7 s vs 2,483.5 s timing gap is flagged in the
   doc as unexplained and not used as a speed figure, which is correct.
+
+**E3 follow-ups (`75dc6b8`, ~23:50 IST): E3-8 to E3-11 resolved.**
+- **E3-8:** a scope table in `GPU_PLAN.md` and `REPORT.md` with the required wording ("practice
+  on the compiled circuit; tools on `ref.py` / mirror; Qwen alongside").
+- **E3-9:** `circuit_tap.py` reads RAM back from the executor using the A+B decode.
+  `circuit_tap_selftest.json` (vx, eager): 53,551 steps exact and 8,192 / 8,192 words equal to
+  `ref.py`, including the skill block. Block A alone gets 15 wrong (6 in the skill block). In
+  stage A it's wired to the longest row per batch.
+- **E3-10:** two cost columns, `gpu_seconds` (B = 32 share, ≈ 26 s) and `gpu_seconds_alone`
+  (B = 1, ≈ 2.5 min).
+- **E3-11:** fixed, logged batch layout. A tiny model gives identical transcripts on a re-run
+  with the same layout.
+- `replay_ref.json`: 28,524 / 28,524 stub tool calls are byte-identical on `ref.py`, over 160
+  worlds and 800 episodes, and a negative control is caught.
+
+Minor notes:
+- **Wording:** "full practice run" in the read-back self-test is the **budget-3 dry-run ELF**
+  (`practice_w1000_b3.elf`, 53,551 tokens; 19 nonzero skill-block words), not an 800-move
+  practice. It's a complete trace, but with a sparse skill block. The per-batch read-back in
+  stage A will cover real 800-move blocks; cite those once they exist. E5's commit message
+  repeats the same "full E3 run" phrasing.
+- **A useful measured correction:** condition 2's prompt is **5.8–6.7k real tokens** (Qwen
+  tokenizer), not the stub's ~3k chars/4. Use the real count in the cost table.
