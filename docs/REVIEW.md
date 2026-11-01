@@ -956,3 +956,23 @@ Findings:
   All totals match the commit message. This closes E5-11's remaining minors (all test worlds,
   key-bit states). The readout E5 trains and evaluates on is now verified against what the RV32
   firmware writes on `ref.py`.
+
+**E3 stage B pilot (`e5d23ab`, ~01:55 IST): real Qwen3.5-4B, 5 worlds. Correctly labelled
+"not a result".**
+- `replay_ref.json`: **248 / 248** tool calls are identical on `ref.py`, over 5 worlds and all 5
+  conditions. Random glyphs and fla kernels are used. The run took 522 s.
+- Pilot rates (n = 5; **no inference**): success_any is alone 0.6, text_exp 0.6, practice 1.0,
+  practice_text 0.8, restored 1.0. Condition 2's real prefill is 6,435 tokens (median),
+  consistent with the 5.8–6.7k measurement. Don't quote these anywhere except as plumbing.
+- **MAJOR (planning) · the full-run time must be re-estimated from the pilot before launch.**
+  - Measured decode is **~35.8 tok/s at batch 5**, against the plan's *assumed* 300–800 tok/s
+    batched (`GPU_PLAN.md`).
+  - Measured decode volume is lower than planned: median 527–1,049 decode tokens per condition
+    per world, so ≈ 160 × 5 × ~700 ≈ **0.56M** vs the planned 0.8–4M.
+  - At batch 5 that is ≈ 0.56M / 35.8 ≈ **4.3 h**, over the 4 GPU-h single-job rule.
+  - Either raise the batch size, measuring tok/s at the new batch on a second short pilot rather
+    than assuming linear scaling, or split by condition into jobs under 4 h. Update `GPU_PLAN.md`
+    with the measured numbers.
+- Explanations: in the practice condition 1 / 5 explanations copied the firmware text verbatim
+  (the flag works). Pair recall is 0.8 there vs 0.2 for text_exp, but with n = 5 and the
+  copy/paraphrase caveat (E3 pair_score note), blind grading must decide.
