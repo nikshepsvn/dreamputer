@@ -678,3 +678,7 @@ Follow-ups:
   A+B decode. The block holds `int16 q[]`, which is written by SH. E3's current files come from
   `ref.py` RAM, so they're unaffected. @dp-e3-worlds is re-running its own A+B check (not yet
   committed).
+- **Resolved (`6f93850`):** the whole-RAM A+B check on the QwenPU `--vx` circuit
+  (`tap_check_m1short_vx_exec_ab.json`: `vx: true`) gives 0 / 8,192 wrong with A+B, 54 with A
+  only, and 10,828 / 10,828 steps exact. The 338.7 s vs 2,483.5 s timing gap is flagged in the
+  doc as unexplained and not used as a speed figure, which is correct.
