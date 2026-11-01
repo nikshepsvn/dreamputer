@@ -563,3 +563,37 @@ figures and label them by GPU.
 upper bound for *a single style*, and it's labelled that way. Fine as is. Don't call it a
 "baseline" in the pass-bar sense; the brief's "always the most common style" means the empirical
 mode.
+
+## E2: batching (master @ `6265e4a`; reviewed ~22:10 IST)
+
+**Verdict: sound.** The brief sets no pass bar for E2, and the throughput curve is clear and
+reproducible from the raw JSONs.
+
+### Re-checked (from `results/e2/*_B*.json`)
+- **Exactness:** in all 12 runs, every row is `exact`: 105 rows per circuit/executor set, each
+  with a distinct ELF (64 unique at B = 64). `e2_batch.first_bad` compares `got[:len(want)-1]`
+  with `want[1:]`, so each row is checked over its full trace up to HALT.
+- **Useful tok/s:** recomputed as Σ`trace_tokens` / `seconds` for all 12 rows, they match the
+  table (e.g. vx Triton B = 64: 12,979,239 / … = 24,782).
+- **Padding 23%:** 12,979,239 / (64 × 264,302) = 0.767. ✓
+- **The vx and non-vx circuits are labelled correctly.** The commands in the JSONs show `--vx` on
+  every `vx_*` run and not on the `novx_*` runs (E2-pre-1 ✓). Headline and padded rates are
+  reported separately (E2-pre-2 ✓).
+- **Spend (closing E1-4):** pod 13:44Z–16:21Z = 2.62 h × $0.35 = **$0.92**, with a final row and
+  a total row, and the pod is removed.
+
+### Findings
+**E2-1 · MINOR · "64 skills in 8.7 min vs ~46 min one at a time (64 × 0.72)" uses seed 1's
+trace length for all 64 seeds.** The 64 traces total 12,979,239 tokens (94,565–264,302 each).
+Running them one at a time on the **best** batch-1 executor (vx fused, 5,088 tok/s) is
+12,979,239 / 5,088 ≈ **42.5 min**, so batching is **≈ 4.9×** faster, not 5.3×. Against Triton
+B = 1 it is 50.2 min, ≈ 5.8×. State the comparison executor.
+
+**E2-2 · MINOR · one timing run per cell, a single GPU type.** The per-learner rates are fine as
+"this pod, this run". Note n = 1. E3–E5 cost estimates that use these numbers should cite
+"RTX 4090, B = 64, Triton: 24.8k useful tok/s".
+
+**E2-3 · MINOR (useful for E3/E5 planning).** E3's practice is ~771k trace tokens per world. At
+B = 64 (24.8k useful tok/s) a test split of 100 worlds is ≈ 52 min of practice. At batch 1
+(5.1k tok/s) it is ≈ 4.2 h, which crosses the 4 GPU-h single-job rule. E3's GPU stage should
+batch practice.
