@@ -18,6 +18,23 @@
    "naive_plan_reaches_goal": 37,
    "opt_len_median": 9
   },
+  "testb.random_glyphs": {
+   "n": 60,
+   "ids": [
+    1100,
+    1159
+   ],
+   "file_sha256": "8d79b08a7fe931e3664ac4e52514b120bc916433040083e4826c3e19598c8a3b",
+   "mechanic_counts": {
+    "ice": 16,
+    "oneway": 35,
+    "teleport": 15,
+    "lava": 34,
+    "keydoor": 18
+   },
+   "naive_plan_reaches_goal": 12,
+   "opt_len_median": 10
+  },
   "dev.random_glyphs": {
    "n": 60,
    "ids": [

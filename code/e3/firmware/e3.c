@@ -477,6 +477,8 @@ static void dispatch(void) {
         int log = num_param("log", 0);
         const WorldRec *w = find_world(wid);
         if (!w) { puts_("unknown world "); puti(wid); puts_(".\n"); return; }
+        /* the skill header keeps budget and dreams in uint16_t: refuse anything that would
+           not fit (or take unreasonably long) rather than wrap */
         if (budget < 1 || budget > 20000 || dreams < 0 || dreams > 100) {
             puts_("error: budget 1..20000, dreams 0..100.\n");
             return;

@@ -25,7 +25,7 @@ def test_generator_deterministic_and_saved_split_unchanged():
 
 def test_splits_disjoint():
     hs = {}
-    for s in ("test", "dev", "train"):
+    for s in ("test", "testb", "dev", "train"):
         for w in WL.load_split(WD / f"{s}.jsonl"):
             h = WL.world_hash(w)
             assert h not in hs, (w.wid, hs.get(h))
@@ -61,6 +61,32 @@ def test_explain_score():
     s = H.explain_score("The ':' tiles make you slide; '~' is lava and kills you.", ["ice", "lava"])
     assert s["recall"] == 1.0 and not s["false_mentions"]
     assert H.explain_score("no idea", ["teleport"])["recall"] == 0.0
+
+
+def test_testb_forces_rare_mechanics():
+    ws = WL.load_split(WD / "testb.jsonl")
+    assert all("oneway" in w.mechanics for w in ws[:30]) and all("lava" in w.mechanics for w in ws[30:])
+
+
+def test_pair_score_needs_symbol_and_mechanic():
+    w = WL.load_split(WD / "test.random_glyphs.jsonl")[0]  # teleport only
+    g = H.world_glyphs(w)["teleport"][0]
+    assert H.pair_score(f"Stepping on '{g}' teleports you to the other '{g}'.", w)["recall"] == 1.0
+    assert H.pair_score("Some cells teleport you.", w)["recall"] == 0.0
+    assert H.pair_score("'Z' teleports you.", w)["recall"] == 0.0 or g == "Z"
+    assert H.pair_score(" '1' jumped 5x, e.g. right from (2,0) to (6,3)", w)["copied_firmware_text"]
+
+
+def test_practice_text_blocks_skill_moves():
+    ep = H.Episode(1000, "practice_text", "t", "x", 800, 3)
+    tc = H.parse_tool_call(H.call_text("act", move="skill"))
+    assert tc is not None
+    assert "not available" in H._respond(ep, None, "practice_text", tc)  # type: ignore[arg-type]
+
+
+def test_text_exp_counts_experience_moves():
+    ep = H.finish_costs(H.Episode(1000, "text_exp", "t", "x", 800, 3, act_calls=9), 800, None, 0.5)
+    assert ep.real_interactions == 809 and ep.experience_moves == 800
 
 
 def _practiced(wid=1003):

@@ -1,3 +1,0 @@
-{"elf": "e3_bridge.elf", "sha256": "f4b0822be0c71ac6edd270d7631b6ae4729b1447443bf088407e90d2b05662fa", "build_id": "0xc5a3d05d", "bank_hash": "0xf07a70d1",
- "skill_addr": 12288, "stage_addr": 17408, "skill_bytes": 4840, "skill_version": 1,
- "text": 26352, "rodata": 20258, "bss": 1792, "bank_files": ["test.random_glyphs.jsonl", "dev.random_glyphs.jsonl"]}

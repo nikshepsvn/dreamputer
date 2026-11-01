@@ -18,6 +18,23 @@
    "naive_plan_reaches_goal": 37,
    "opt_len_median": 9
   },
+  "testb": {
+   "n": 60,
+   "ids": [
+    1100,
+    1159
+   ],
+   "file_sha256": "03cc061b343da7b984d047be45a1496ee34a0d17d64e1b77c3d76b3446e73056",
+   "mechanic_counts": {
+    "ice": 16,
+    "oneway": 35,
+    "teleport": 15,
+    "lava": 34,
+    "keydoor": 18
+   },
+   "naive_plan_reaches_goal": 12,
+   "opt_len_median": 10
+  },
   "dev": {
    "n": 60,
    "ids": [

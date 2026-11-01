@@ -35,13 +35,12 @@ ROOT = HERE.parents[1]
 WORLDS = ROOT / "results" / "e3" / "worlds"
 
 
-SUFFIX = ""  # "" or ".random_glyphs": which drawing of the splits the bank was built from
+SUFFIX = ".random_glyphs"  # or "": which drawing of the splits the bank was built from
 BUILD = HERE / "build"
 
 
 def bank() -> list[WL.World]:
-    return (WL.load_split(WORLDS / f"test{SUFFIX}.jsonl")
-            + WL.load_split(WORLDS / f"dev{SUFFIX}.jsonl"))
+    return [w for sp in ("test", "testb", "dev") for w in WL.load_split(WORLDS / f"{sp}{SUFFIX}.jsonl")]
 
 
 def pair(build: dict):
@@ -82,6 +81,9 @@ def one_world(args) -> dict:
     s.call("act", move="up")  # before start
     s.raw("\n<function=dance>\n</function>\n", "unknown")
     s.raw("garbage without a function", "malformed")
+    big = s.raw(M.tool_call_text("practice", world_id=wid, budget=70000),  # > uint16 header
+                "practice_oversized")
+    refused_big = big.startswith("error: budget")
     log_text = s.call("practice", world_id=wid, budget=budget, dreams=dreams, seed=seed, log=1)
     moves = "".join("URDL"[a] for (_, a, _, _) in fw.log)
     log_moves = "".join(ch for ch in log_text.split("practiced")[0] if ch in "URDL")
@@ -102,7 +104,7 @@ def one_world(args) -> dict:
     s.call("save_skill", name=f"w{wid}")
     block_after_save = ref.skill_bytes() == fw.A.to_bytes()
     return {"world": wid, "mechanics": w.mechanics, "opt_len": w.meta["opt_len"],
-            "calls": s.calls, "all_match": s.diff is None, "first_diff": s.diff,
+            "calls": s.calls, "all_match": s.diff is None, "oversized_budget_refused": refused_big, "first_diff": s.diff,
             "log_equals_mirror_moves": log_moves == moves and len(moves) == budget,
             "block_match_after_practice": block_after_practice,
             "block_match_after_save": block_after_save,
@@ -184,7 +186,8 @@ def main() -> None:
     ap.add_argument("--worlds", default="all")
     ap.add_argument("--budget", type=int, default=800)
     ap.add_argument("--build", default=str(HERE / "build"))
-    ap.add_argument("--suffix", default="", help='".random_glyphs" for that bank')
+    ap.add_argument("--suffix", default=".random_glyphs",
+                    help='"" for the bank built from the conventional symbols (build_plain)')
     ap.add_argument("--no-persistence", action="store_true")
     ap.add_argument("--dreams", type=int, default=10)
     ap.add_argument("--seed", type=int, default=1)
@@ -204,7 +207,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as td:
         pers = [] if args.no_persistence else [
             persistence(a, b, args.budget, build, Path(td))
-            for a, b in ((1003, 1004), (1010, 2000), (2005, 1003))]
+            for a, b in ((1003, 1004), (1010, 2000), (2005, 1003), (1105, 1140))]
     toks = sorted(r["practice_tokens"] for r in rows)
     summary = {
         "command": " ".join(sys.argv), "build": build, "budget": args.budget,
@@ -214,6 +217,7 @@ def main() -> None:
         "blocks_match": sum(r["block_match_after_practice"] and r["block_match_after_save"]
                             for r in rows),
         "calls_compared": sum(r["calls"] for r in rows),
+        "oversized_budget_refused": sum(r["oversized_budget_refused"] for r in rows),
         "learned_route_succeeds": sum(r["skill_success"] for r in rows),
         "practice_tokens_median": toks[len(toks) // 2], "practice_tokens_min": toks[0],
         "practice_tokens_max": toks[-1],

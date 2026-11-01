@@ -1,0 +1,47 @@
+{
+ "command": "code/e3/verify_ref.py --jobs 8 --build code/e3/build_plain --suffix  --out results/e3/verify_ref_plain.json",
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "99b6c258b6b48f31cb2638d66506993dea164b0a369a551ca03585f068d94d06",
+  "build_id": "0x78857fc8",
+  "bank_hash": "0x7eac4e62",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.jsonl",
+   "testb.jsonl",
+   "dev.jsonl"
+  ]
+ },
+ "budget": 800,
+ "dreams": 10,
+ "seed": 1,
+ "worlds": 220,
+ "all_responses_match": 220,
+ "logs_match": 220,
+ "blocks_match": 220,
+ "calls_compared": 6846,
+ "oversized_budget_refused": 220,
+ "learned_route_succeeds": 209,
+ "practice_tokens_median": 5908,
+ "practice_tokens_min": 5248,
+ "practice_tokens_max": 6562,
+ "q_min": -4096,
+ "q_max": 4095,
+ "persistence_restored_success": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "persistence_cases": 4,
+ "firmware_refusals_all_refused": true,
+ "host_refusals_all_refused": true,
+ "seconds": 686.3
+}
+NOTE (added after the run): practice_tokens_* above counted the oversized-budget refusal call; corrected values are in the JSON summary (recomputed from stored per-call counts).

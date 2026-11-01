@@ -1,20 +1,36 @@
-"""E3 harness: the five conditions on the same test worlds (BRIEF section 5, E3).
+"""E3 harness: the five conditions on the same held-out worlds (BRIEF section 5, E3).
 
-  python3 -I code/e3/harness.py --model stub --backend mirror --split test --worlds 100
+  python3 -I code/e3/harness.py --model stub --backend mirror           # all 160 held-out worlds
   vendor/QwenPU/.venv/bin/python -I code/e3/harness.py --model stub --backend ref --worlds 6
   ... --model hf:/path/to/Qwen3.5-4B   (a real model; needs the GPU stage, not run here)
 
-Conditions (each world, the same budget B of real practice moves, the same k attempts):
-  1 alone      the map + start/act; k attempts with success/failure feedback
-  2 text_exp   as 1, plus the B real moves the inner learner made, as episode logs in context
-               (the exact same experience: the mirror's practice log, proven equal to the
-               firmware's in verify_ref.py). The key baseline.
-  3 practice   practice(world, B) on the inner computer, explain_skill, then act
-  4 restored   fresh machine, the skill file from 3 staged by the host, load_skill, act; no practice
-  5 sleep      optional, needs a GPU (LoRA on learned trajectories); here only its training
-               data is exported (train split only), the condition itself is not run
-After acting, each condition is asked to state the hidden rules; the answer is scored against
-the world's true mechanics (keyword rubric, explain_score()).
+Worlds: the held-out splits test (1000-1099) + testb (1100-1159, one-way/lava-heavy), drawn
+with per-world random glyphs by default (--glyphs plain for the conventional symbols).
+
+Conditions (each world, the same budget B of real moves, the same k attempts):
+  1  alone          the map + start/act; k attempts with success/failure feedback
+  2  text_exp       as 1, plus the B real moves the inner learner made, as episode logs in
+                    context. The key baseline. The logs come from the backend's own
+                    practice(log=1) call (the same seed as 3), so they are the same experience,
+                    and producing them is charged to this condition.
+  3  practice       practice(world, B), explain_skill, then act. act(move="skill") plays the
+                    learner's greedy move, so 3's success is the *system's* (Qwen + the inner
+                    learner), not evidence that Qwen understood anything.
+  3b practice_text  as 3, but act(move="skill") is blocked: Qwen must play from the skill as
+                    text (explain_skill's route and surprises). Evidence of Qwen-side use.
+  4  restored       fresh machine, the skill file from 3 staged by the host, load_skill, act;
+                    no practice in the session (the skill's B moves are reported as inherited)
+  5  sleep          optional, needs a GPU (LoRA on learned trajectories); here only its
+                    training data is exported (train split only); not run
+Cost: the same columns for every condition. experience_moves (real moves gathered for learning:
+2's log moves, 3's practice) + act_calls = real_interactions; text prefill and decode tokens
+(incremental, as with a KV cache); trace tokens and wall-clock seconds, total_* including the
+production of the experience.
+Explanations: after acting, each condition is asked for the hidden rules. Scored three ways:
+keyword recall (weak), symbol->mechanic pair recall (the world's own symbol named next to the
+right mechanic), and a blind file for hand or judge grading (explanations_blind.jsonl, condition
+hidden; explanations_key.jsonl holds the key). Copying the firmware's surprise lines is flagged,
+and the firmware's own explanation is scored separately.
 
 Backends run the bridge firmware's tools: `ref` = the RV32 ELF on QwenPU's ref.py (exact trace
 tokens), `mirror` = the bit-exact Python model (fast; no trace-token counts).
@@ -26,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 import tempfile
@@ -42,7 +59,8 @@ import worlds as WL  # noqa: E402
 
 ROOT = HERE.parents[1]
 WORLDS = ROOT / "results" / "e3" / "worlds"
-CONDITIONS = ("alone", "text_exp", "practice", "restored")
+CONDITIONS = ("alone", "text_exp", "practice", "practice_text", "restored")
+SPLIT_FILES = ("test", "testb", "dev")  # the firmware bank
 
 
 # ---------- tools ----------
@@ -75,19 +93,28 @@ TOOLS = {
 }
 COND_TOOLS = {"alone": ["start", "act"], "text_exp": ["start", "act"],
               "practice": ["practice", "explain_skill", "start", "act"],
+              "practice_text": ["practice", "explain_skill", "start", "act"],
               "restored": ["load_skill", "explain_skill", "start", "act"]}
 
 
 class ToolBackend(Protocol):
-    trace_tokens: int | None
+    @property
+    def trace_tokens(self) -> int | None: ...
 
     def call(self, body: str) -> str: ...
+
+    def skill_bytes(self) -> bytes: ...
+
+    def stage(self, data: bytes) -> None: ...
 
 
 class MirrorBackend:
     def __init__(self, bank: list[WL.World], build: dict) -> None:
         self.fw = M.Firmware(bank, int(build["build_id"], 16), int(build["bank_hash"], 16))
-        self.trace_tokens = None
+
+    @property
+    def trace_tokens(self) -> int | None:
+        return None
 
     def call(self, body: str) -> str:
         return self.fw.call(body)
@@ -106,7 +133,7 @@ class RefBackend:
         self.rf = RB.RefFirmware(build_dir)
 
     @property
-    def trace_tokens(self) -> int:
+    def trace_tokens(self) -> int | None:
         return self.rf.trace_tokens
 
     def call(self, body: str) -> str:
@@ -165,11 +192,15 @@ def task_prompt(w: WL.World, cond: str, budget: int, attempts: int, logs: str = 
     if cond == "text_exp":
         p += ["", f"Before you play, here is the log of {budget} real moves made by an earlier "
               "player on this same world (each move is followed by the position it led to; "
-              "'[k]' marks positions where that player held the k):", logs]
+              f"'[k]' marks positions where that player held the '{w.glyphs[WL.KEY]}'):", logs]
     if cond == "practice":
         p += ["", f"First call practice(world_id={w.wid}, budget={budget}) so the inner computer "
               "learns the world, then explain_skill(). act(move=\"skill\") makes the move the "
               "learned skill would make."]
+    if cond == "practice_text":
+        p += ["", f"First call practice(world_id={w.wid}, budget={budget}) so the inner computer "
+              "learns the world, then explain_skill() to read what it learned. Then play the "
+              "moves yourself: act(move=\"skill\") is not available."]
     if cond == "restored":
         p += ["", f"A skill named 'w{w.wid}' was saved earlier. Call load_skill(name=\"w{w.wid}\", "
               f"world_id={w.wid}); then act(move=\"skill\") makes the move the skill would make."]
@@ -187,7 +218,9 @@ def experience_log(w: WL.World, log: list[tuple[int, int, int, int]]) -> str:
         p = s % w.ns
         return f"({p % w.w},{p // w.w})" + ("[k]" if s >= w.ns else "")
 
-    lines, cur, n = [], [], 1
+    lines: list[str] = []
+    cur: list[str] = []
+    n = 1
     for s, a, ns, r in log:
         if not cur:
             cur = [f"run {n}: {pos(s)}"]
@@ -211,14 +244,42 @@ RUBRIC = {
     "lava": r"\blava\b|\bdie|\bdeath|\bdead|\bkill|deadly|fatal",
     "keydoor": r"\bkey\b.*\bdoor\b|\bdoor\b.*\bkey\b|unlock",
 }
+MECH_CODES = {"ice": [WL.ICE], "oneway": list(range(WL.ONEWAY0, WL.TELE0)), "lava": [WL.LAVA],
+              "teleport": list(range(WL.TELE0, WL.NCODES)), "keydoor": [WL.KEY, WL.DOOR]}
+FIRMWARE_LINE = re.compile(r"'.' (died|blocked|slid|jumped|picked up|passed) \d+x")
 
 
 def explain_score(text: str, mechanics: list[str]) -> dict:
+    """Keyword recall. Weak: the firmware's own words ('slid', 'died') satisfy it."""
     t = text.lower()
     hit = {m: bool(re.search(RUBRIC[m], t, re.S)) for m in WL.MECHANICS}
     named = [m for m in mechanics if hit[m]]
     false = [m for m in WL.MECHANICS if hit[m] and m not in mechanics]
     return {"named": named, "recall": len(named) / max(len(mechanics), 1), "false_mentions": false}
+
+
+def world_glyphs(w: WL.World) -> dict[str, list[str]]:
+    """Each present mechanic -> the symbols it is drawn with in this world."""
+    present = set(w.cells)
+    return {m: [w.glyphs[c] for c in MECH_CODES[m] if c in present] for m in w.mechanics}
+
+
+def _mentions_glyph(clause: str, g: str) -> bool:
+    q = re.escape(g)
+    return bool(re.search(rf"['\"`]{q}['\"`]|(symbol|tile|cell|square|sign|letter|mark)s? {q}\b"
+                          rf"|\b{q} (symbol|tile|cell|square)s?", clause))
+
+
+def pair_score(text: str, w: WL.World) -> dict:
+    """Symbol -> mechanic: a mechanic counts only if one clause names one of its symbols in this
+    world AND describes the mechanic. Stricter than keywords; still a heuristic. The primary
+    score for real runs is the blind grading."""
+    clauses = [c for c in re.split(r"(?<=[.;!?])\s+|\n", text) if c.strip()]
+    got = [m for m, gs in world_glyphs(w).items()
+           if any(re.search(RUBRIC[m], c.lower()) and any(_mentions_glyph(c, g) for g in gs)
+                  for c in clauses)]
+    return {"paired": got, "recall": len(got) / max(len(w.mechanics), 1),
+            "copied_firmware_text": bool(FIRMWARE_LINE.search(text))}
 
 
 # ---------- models ----------
@@ -242,13 +303,16 @@ def call_text(fn: str, **p) -> str:
 class StubModel:
     """Scripted stand-in for Qwen, to test the harness end to end. It plays each condition with
     a simple fixed strategy; its numbers say nothing about Qwen.
-      alone:    BFS on the drawn map ('#' blocked, everything else floor); after a failed
-                attempt, cells where it died or got stuck are treated as walls.
-      text_exp: the same, but first builds a transition table from the logs and plans on it.
+      alone:         BFS on the drawn map ('#' blocked, everything else floor); after a failed
+                     attempt, cells where it died or got stuck are treated as walls.
+      text_exp:      the same, but first builds a transition table from the logs.
       practice / restored: practice or load_skill, explain_skill, then act(skill) to the end.
+      practice_text: practice, explain_skill, then plays the printed route itself.
     """
 
     name = "stub"
+    budget = 800
+    k = 3
 
     def __init__(self) -> None:
         self.reset(None, "")
@@ -256,23 +320,28 @@ class StubModel:
     def reset(self, w: WL.World | None, cond: str) -> None:
         self.w, self.cond = w, cond
         self.plan: list[int] = []
+        self.route: list[int] = []
         self.bad: set[int] = set()
         self.pos = w.start if w else 0
         self.seen: dict[tuple[int, int], int | None] = {}
         self.phase = "begin"
         self.attempts = 0
         self.notes: list[str] = []
+        self.last_move: int | None = None
 
     def count_tokens(self, text: str) -> int:
         return approx_tokens(text)
 
-    def _bfs(self) -> list[int]:
-        w = self.w
-        assert w is not None
+    def _world(self) -> WL.World:
+        assert self.w is not None
+        return self.w
+
+    def _bfs_from(self, start: int) -> list[int]:
+        w = self._world()
         rows = w.rows()
         goal = next(y * w.w + x for y in range(w.h) for x in range(w.w) if rows[y][x] == "G")
-        prev: dict[int, tuple[int, int] | None] = {w.start: None}
-        frontier = [w.start]
+        prev: dict[int, tuple[int, int] | None] = {start: None}
+        frontier = [start]
         while frontier:
             nxt = []
             for p in frontier:
@@ -280,8 +349,7 @@ class StubModel:
                     if (p, a) in self.seen:
                         q = self.seen[(p, a)]
                     else:
-                        x, y = p % w.w + WL.DX[a], p // w.w + WL.DY[a]
-                        q = y * w.w + x if 0 <= x < w.w and 0 <= y < w.h else p
+                        q = self._target(p, a)
                         if rows[q // w.w][q % w.w] == "#" or q in self.bad:
                             q = p
                     if q is None or q in prev:
@@ -297,15 +365,20 @@ class StubModel:
             frontier = nxt
         return []
 
+    def _target(self, p: int, a: int) -> int:
+        w = self._world()
+        x, y = p % w.w + WL.DX[a], p // w.w + WL.DY[a]
+        return y * w.w + x if 0 <= x < w.w and 0 <= y < w.h else p
+
     def _read_logs(self, text: str) -> None:
-        w = self.w
-        assert w is not None
+        w = self._world()
         for line in text.splitlines():
             if not line.startswith("run "):
                 continue
             toks = re.findall(r"\((\d+),(\d+)\)(?:\[k\])?|(up|right|down|left) -> (GOAL|DIED)|"
                               r"(up|right|down|left)", line)
-            p, a = None, None
+            p: int | None = None
+            a: int | None = None
             for x, y, ma, end, mv in toks:
                 if x:
                     q = int(y) * w.w + int(x)
@@ -319,22 +392,28 @@ class StubModel:
                     a = WL.MOVES.index(mv)
 
     def generate(self, messages: list[dict], tools: list[dict]) -> str:
-        w = self.w
-        assert w is not None
         last = messages[-1]["content"]
         if messages[-1]["role"] == "user" and last == EXPLAIN_Q:
             return self._explain()
         if self.cond == "text_exp" and self.phase == "begin":
-            self._read_logs(messages[-1]["content"])
+            self._read_logs(last)
         if messages[-1]["role"] != "tool":
             last = ""  # only tool responses carry feedback
         if self.cond in ("practice", "restored"):
             return self._skill_turn(last)
+        if self.cond == "practice_text":
+            return self._text_skill_turn(last)
         return self._plan_turn(last)
 
+    def _new_attempt(self) -> str:
+        if self.attempts >= self.k:
+            return "Out of attempts."
+        self.attempts += 1
+        self.pos, self.last_move = self._world().start, None
+        return call_text("start", world_id=self._world().wid)
+
     def _skill_turn(self, last: str) -> str:
-        w = self.w
-        assert w is not None
+        w = self._world()
         if self.phase == "begin":
             self.phase = "explain"
             if self.cond == "practice":
@@ -345,32 +424,45 @@ class StubModel:
             return call_text("explain_skill")
         if self.phase == "start":
             self.notes.append(last)
-        elif "SUCCESS" in last:
-            return "Done."
-        elif "FAILURE" not in last and ("now at" in last or "you are at" in last):
-            return call_text("act", move="skill")
-        elif "FAILURE" not in last:
-            return "The skill could not act."
-        if self.attempts >= self.k:
-            return "Out of attempts."
-        self.phase = "act"
-        self.attempts += 1
-        return call_text("start", world_id=w.wid)
-
-    def _plan_turn(self, last: str) -> str:
-        w = self.w
-        assert w is not None
+            self.phase = "act"
+            return self._new_attempt()
         if "SUCCESS" in last:
             return "Done."
-        if self.phase == "begin" or "FAILURE" in last:
-            if "died" in last and self.last_move is not None:
-                self.bad.add(self._target(self.pos, self.last_move))
-            if self.attempts >= self.k:
-                return "Out of attempts."
-            self.phase = "act"
-            self.attempts += 1
-            self.pos, self.plan, self.last_move = w.start, [], None
-            return call_text("start", world_id=w.wid)
+        if "FAILURE" in last:
+            return self._new_attempt()
+        if "now at" in last or "you are at" in last:
+            return call_text("act", move="skill")
+        return "The skill could not act."
+
+    def _text_skill_turn(self, last: str) -> str:
+        """Plays the route explain_skill printed, move by move; replans if it goes wrong."""
+        w = self._world()
+        if self.phase == "begin":
+            self.phase = "explain"
+            return call_text("practice", world_id=w.wid, budget=self.budget)
+        if self.phase == "explain":
+            self.phase = "read"
+            return call_text("explain_skill")
+        if self.phase == "read":
+            self.notes.append(last)
+            m = re.search(r"route \(\d+ moves\):(.*)", last)
+            self.route = [WL.MOVES.index(x) for x in m.group(1).split()] if m else []
+            self.phase = "play"
+            self.plan = list(self.route)
+            return self._new_attempt()
+        if "SUCCESS" in last:
+            return "Done."
+        if "FAILURE" in last:
+            self.plan = list(self.route)
+            return self._new_attempt()
+        if self.plan:
+            self._observe(last)
+            self.last_move = self.plan.pop(0)
+            return call_text("act", move=WL.MOVES[self.last_move])
+        return self._plan_turn(last)
+
+    def _observe(self, last: str) -> None:
+        w = self._world()
         m = re.search(r"now at \((\d+),(\d+)\)", last)
         if m and self.last_move is not None:
             q = int(m.group(2)) * w.w + int(m.group(1))
@@ -378,9 +470,20 @@ class StubModel:
             if q == self.pos and expect != self.pos:
                 self.bad.add(expect)  # stuck: treat that cell as a wall from now on
             self.seen[(self.pos, self.last_move)] = q
-            if q != expect:
+            if q != expect and self.cond != "practice_text":
                 self.plan = []
             self.pos = q
+
+    def _plan_turn(self, last: str) -> str:
+        if "SUCCESS" in last:
+            return "Done."
+        if self.phase == "begin" or "FAILURE" in last:
+            if "died" in last and self.last_move is not None:
+                self.bad.add(self._target(self.pos, self.last_move))
+            self.phase = "act"
+            self.plan = []
+            return self._new_attempt()
+        self._observe(last)
         if not self.plan:
             self.plan = self._bfs_from(self.pos)
         if not self.plan:  # no known way: try a move not tried from here yet
@@ -389,28 +492,8 @@ class StubModel:
         self.last_move = self.plan.pop(0)
         return call_text("act", move=WL.MOVES[self.last_move])
 
-    last_move: int | None = None
-    budget = 800
-    k = 3
-
-    def _target(self, p: int, a: int) -> int:
-        w = self.w
-        assert w is not None
-        x, y = p % w.w + WL.DX[a], p // w.w + WL.DY[a]
-        return y * w.w + x if 0 <= x < w.w and 0 <= y < w.h else p
-
-    def _bfs_from(self, p: int) -> list[int]:
-        w = self.w
-        assert w is not None
-        s0 = w.start
-        w.start = p
-        try:
-            return self._bfs()
-        finally:
-            w.start = s0
-
     def _explain(self) -> str:
-        if self.cond in ("practice", "restored") and self.notes:
+        if self.cond in ("practice", "practice_text", "restored") and self.notes:
             return "From the skill's surprises: " + " ".join(self.notes)[-600:]
         return "I could not work out the rules."
 
@@ -457,16 +540,39 @@ class Episode:
     success_first: bool = False
     success_moves: int | None = None
     act_calls: int = 0
-    practice_moves: int = 0
-    real_interactions: int = 0
-    text_tokens_in: int = 0
-    text_tokens_out: int = 0
-    trace_tokens: int | None = None
+    experience_moves: int = 0            # real moves gathered for learning (2: logs, 3: practice)
+    inherited_experience_moves: int = 0  # 4: the moves behind the restored skill
+    real_interactions: int = 0           # experience_moves + act_calls
+    text_prefill_tokens: int = 0
+    text_decode_tokens: int = 0
+    trace_tokens: int | None = None      # firmware calls inside the episode
+    experience_trace_tokens: int | None = None  # producing 2's logs, outside the episode
+    total_trace_tokens: int | None = None
     seconds: float = 0.0
+    experience_seconds: float = 0.0
+    total_seconds: float = 0.0
     explanation: str = ""
-    explain: dict = field(default_factory=dict)
+    explain: dict = field(default_factory=dict)        # keyword recall (weak)
+    explain_pairs: dict = field(default_factory=dict)  # symbol -> mechanic recall
+    firmware_explanation: str = ""                     # explain_skill's own text (3, 3b, 4)
+    firmware_explain_pairs: dict = field(default_factory=dict)
     transcript: list[dict] = field(default_factory=list)
     error: str | None = None
+
+
+def _respond(ep: Episode, backend: ToolBackend, cond: str, tc: tuple[str, dict, str]) -> str:
+    name, params, body = tc
+    if name not in COND_TOOLS[cond]:
+        return f"tool {name} is not available here.\n"
+    if cond == "practice_text" and name == "act" and params.get("move", "")[:1] == "s":
+        return "act(move=\"skill\") is not available here: choose up, right, down or left.\n"
+    if name == "start" and ep.attempts >= ep.attempts_allowed:
+        return "no attempts left.\n"
+    resp = backend.call(body)
+    _account(ep, name, resp)
+    if name == "explain_skill" and not ep.firmware_explanation:
+        ep.firmware_explanation = resp
+    return resp
 
 
 def run_episode(model: Model, backend: ToolBackend, w: WL.World, cond: str, budget: int,
@@ -478,36 +584,44 @@ def run_episode(model: Model, backend: ToolBackend, w: WL.World, cond: str, budg
     t0 = time.time()
     tr0 = backend.trace_tokens
     for _ in range(max_turns):
-        ep.text_tokens_in += sum(model.count_tokens(m["content"]) for m in msgs[-2:])
+        ep.text_prefill_tokens += sum(model.count_tokens(m["content"]) for m in msgs[-2:])
         out = model.generate(msgs, tools)
-        ep.text_tokens_out += model.count_tokens(out)
+        ep.text_decode_tokens += model.count_tokens(out)
         msgs.append({"role": "assistant", "content": out})
         tc = parse_tool_call(out)
         if tc is None:
             break
-        name, params, body = tc
-        if name not in COND_TOOLS[cond]:
-            resp = f"tool {name} is not available here.\n"
-        else:
-            if name == "start" and ep.attempts >= attempts:
-                resp = "no attempts left.\n"
-            else:
-                resp = backend.call(body)
-                _account(ep, name, resp)
-        msgs.append({"role": "tool", "content": resp})
+        msgs.append({"role": "tool", "content": _respond(ep, backend, cond, tc)})
     else:
         ep.error = "turn limit"
     msgs.append({"role": "user", "content": EXPLAIN_Q})
-    ep.text_tokens_in += model.count_tokens(EXPLAIN_Q)
+    ep.text_prefill_tokens += model.count_tokens(EXPLAIN_Q)
     ep.explanation = model.generate(msgs, tools)
-    ep.text_tokens_out += model.count_tokens(ep.explanation)
+    ep.text_decode_tokens += model.count_tokens(ep.explanation)
     msgs.append({"role": "assistant", "content": ep.explanation})
     ep.explain = explain_score(ep.explanation, w.mechanics)
+    ep.explain_pairs = pair_score(ep.explanation, w)
+    if ep.firmware_explanation:
+        ep.firmware_explain_pairs = pair_score(ep.firmware_explanation, w)
     ep.seconds = round(time.time() - t0, 3)
-    if tr0 is not None:
-        ep.trace_tokens = backend.trace_tokens - tr0
-    ep.real_interactions = ep.practice_moves + ep.act_calls
+    tr1 = backend.trace_tokens
+    if tr0 is not None and tr1 is not None:
+        ep.trace_tokens = tr1 - tr0
     ep.transcript = msgs
+    return ep
+
+
+def finish_costs(ep: Episode, exp_moves: int = 0, exp_trace: int | None = None,
+                 exp_seconds: float = 0.0, inherited: int = 0) -> Episode:
+    """One accounting for every condition."""
+    ep.experience_moves += exp_moves
+    ep.inherited_experience_moves = inherited
+    ep.real_interactions = ep.experience_moves + ep.act_calls
+    ep.experience_seconds = round(exp_seconds, 3)
+    ep.total_seconds = round(ep.seconds + exp_seconds, 3)
+    if ep.trace_tokens is not None:
+        ep.experience_trace_tokens = exp_trace or 0
+        ep.total_trace_tokens = ep.trace_tokens + ep.experience_trace_tokens
     return ep
 
 
@@ -517,28 +631,58 @@ def _account(ep: Episode, name: str, resp: str) -> None:
     elif name == "act" and "moved" in resp:
         ep.act_calls += 1
         if "SUCCESS" in resp:
-            if not ep.success_any:
-                ep.success_moves = int(re.search(r"goal in (\d+) moves", resp).group(1))
+            m = re.search(r"goal in (\d+) moves", resp)
+            if not ep.success_any and m:
+                ep.success_moves = int(m.group(1))
             ep.success_any = True
             ep.success_first = ep.success_first or ep.attempts == 1
     elif name == "practice":
         m = re.search(r": (\d+) moves in", resp)
-        ep.practice_moves += int(m.group(1)) if m else 0
+        ep.experience_moves += int(m.group(1)) if m else 0
 
 
 # ---------- a world through every condition ----------
 
-def run_world(w: WL.World, bank: list[WL.World], build: dict, make_backend: Callable,
-              model_factory: Callable, budget: int, attempts: int, skill_dir: Path) -> list[Episode]:
-    eps = []
-    # the experience condition 2 gets: exactly the real moves practice() will make (same seed)
-    probe = M.Firmware(bank, int(build["build_id"], 16), int(build["bank_hash"], 16))
+def produce_experience(w: WL.World, make_backend: Callable[[], ToolBackend],
+                       budget: int) -> tuple[str, int, int | None, float]:
+    """Condition 2's logs, made the way 3 gathers its experience: the backend's own
+    practice(log=1) with the same seed, timed and trace-counted. The firmware prints the moves;
+    the positions are re-derived with the spec and checked against the mirror's log.
+    Returns (log text, moves, trace tokens or None, seconds)."""
+    be = make_backend()
+    tr0, t0 = be.trace_tokens, time.time()
+    out = be.call(M.tool_call_text("practice", world_id=w.wid, budget=budget, dreams=10, seed=1,
+                                   log=1))
+    secs = time.time() - t0
+    tr1 = be.trace_tokens
+    trace = None if tr0 is None or tr1 is None else tr1 - tr0
+    log: list[tuple[int, int, int, int]] = []
+    for run in out[:out.index("practiced")].split("\n"):
+        s = w.start
+        for ch in run:
+            if ch in "URDL":
+                a = "URDL".index(ch)
+                ns, r = WL.step(w, s, a)
+                log.append((s, a, M.TERM8 if ns == WL.TERM else ns, r))
+                s = ns
+    probe = M.Firmware([w], 0, 0)
     probe.select(w)
     probe.practice(budget, 10, 1, 0)
-    logs = experience_log(w, probe.log)
-    for cond in ("alone", "text_exp", "practice"):
+    assert log == probe.log, "experience log differs from the spec"
+    return experience_log(w, log), len(log), trace, secs
+
+
+def run_world(w: WL.World, build: dict, make_backend: Callable[[], ToolBackend],
+              model_factory: Callable, budget: int, attempts: int, skill_dir: Path) -> list[Episode]:
+    eps = []
+    logs, n_exp, exp_trace, exp_secs = produce_experience(w, make_backend, budget)
+    for cond in ("alone", "text_exp", "practice", "practice_text"):
         model, be = model_factory(w, cond), make_backend()
         ep = run_episode(model, be, w, cond, budget, attempts, logs if cond == "text_exp" else "")
+        if cond == "text_exp":
+            finish_costs(ep, n_exp, exp_trace, exp_secs)
+        else:
+            finish_costs(ep)
         eps.append(ep)
         if cond == "practice":
             out = be.call(M.tool_call_text("save_skill", name=f"w{w.wid}"))  # the host saves it
@@ -546,15 +690,19 @@ def run_world(w: WL.World, bank: list[WL.World], build: dict, make_backend: Call
                 SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
     model, be = model_factory(w, "restored"), make_backend()  # a fresh machine
     path = skill_dir / f"w{w.wid}.skill"
+    inherited = 0
     if path.exists():
-        be.stage(SF.load(path, f"w{w.wid}", w, build))
-    eps.append(run_episode(model, be, w, "restored", budget, attempts))
+        block = SF.load(path, f"w{w.wid}", w, build)
+        be.stage(block)
+        inherited = M.Skill.from_bytes(block).budget
+    eps.append(finish_costs(run_episode(model, be, w, "restored", budget, attempts),
+                            inherited=inherited))
     return eps
 
 
 def export_sleep_data(out: Path, budget: int, n: int) -> dict:
     """Condition 5's training data: learned-policy trajectories on TRAIN worlds only."""
-    train = WL.load_split(WORLDS / "train.jsonl")[:n]
+    train = WL.load_split(WORLDS / "train.random_glyphs.jsonl")[:n]
     fw = M.Firmware(train, 0, 0)
     rows = solved = 0
     with out.open("w") as f:
@@ -571,79 +719,143 @@ def export_sleep_data(out: Path, budget: int, n: int) -> dict:
     return {"train_worlds": rows, "trajectories": solved, "file": str(out)}
 
 
-def summarize(eps: list[Episode]) -> dict:
+# ---------- summaries ----------
+
+def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
+    if n == 0:
+        return [0.0, 0.0]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(c - h, 3), round(c + h, 3)]
+
+
+def _med(v):
+    v = sorted(x for x in v if x is not None)
+    return v[len(v) // 2] if v else None
+
+
+def _per_mechanic(e: list[Episode], worlds: dict[int, WL.World]) -> dict:
+    out = {}
+    for m in WL.MECHANICS:
+        em = [x for x in e if m in worlds[x.world].mechanics]
+        k = sum(x.success_any for x in em)
+        out[m] = {"n": len(em), "success_any": round(k / len(em), 3) if em else None,
+                  "ci95": wilson(k, len(em))}
+    return out
+
+
+def summarize(eps: list[Episode], worlds: dict[int, WL.World]) -> dict:
     out = {}
     for c in CONDITIONS:
         e = [x for x in eps if x.condition == c]
         if not e:
             continue
-
-        def med(v):
-            v = sorted(x for x in v if x is not None)
-            return v[len(v) // 2] if v else None
-
-        out[c] = {"n": len(e), "success_any": sum(x.success_any for x in e) / len(e),
-                  "success_first": sum(x.success_first for x in e) / len(e),
-                  "median_moves_when_solved": med(x.success_moves for x in e),
-                  "median_real_interactions": med(x.real_interactions for x in e),
-                  "median_text_tokens": med(x.text_tokens_in + x.text_tokens_out for x in e),
-                  "median_trace_tokens": med(x.trace_tokens for x in e),
-                  "median_seconds": med(x.seconds for x in e),
-                  "explain_recall_mean": sum(x.explain["recall"] for x in e) / len(e),
-                  "errors": sum(x.error is not None for x in e)}
+        k = sum(x.success_any for x in e)
+        fw = [x.firmware_explain_pairs["recall"] for x in e if x.firmware_explain_pairs]
+        n = len(e)
+        out[c] = {
+            "n": n, "success_any": round(k / n, 3), "success_any_ci95": wilson(k, n),
+            "success_first": round(sum(x.success_first for x in e) / n, 3),
+            "median_moves_when_solved": _med(x.success_moves for x in e),
+            "median_real_interactions": _med(x.real_interactions for x in e),
+            "median_experience_moves": _med(x.experience_moves for x in e),
+            "median_inherited_experience_moves": _med(x.inherited_experience_moves for x in e),
+            "median_act_calls": _med(x.act_calls for x in e),
+            "median_text_prefill_tokens": _med(x.text_prefill_tokens for x in e),
+            "median_text_decode_tokens": _med(x.text_decode_tokens for x in e),
+            "median_total_trace_tokens": _med(x.total_trace_tokens for x in e),
+            "median_total_seconds": _med(x.total_seconds for x in e),
+            "explain_keyword_recall_mean": round(sum(x.explain["recall"] for x in e) / n, 3),
+            "explain_pair_recall_mean": round(sum(x.explain_pairs["recall"] for x in e) / n, 3),
+            "explain_copied_firmware_text": sum(x.explain_pairs["copied_firmware_text"] for x in e),
+            "firmware_explanation_pair_recall_mean": round(sum(fw) / len(fw), 3) if fw else None,
+            "per_mechanic": _per_mechanic(e, worlds),
+            "errors": sum(x.error is not None for x in e)}
     return out
+
+
+def write_blind(eps: list[Episode], worlds: dict[int, WL.World], out: Path, seed: int = 0) -> int:
+    """Explanations for hand or judge grading with the condition hidden: shuffled items with
+    only the map and the text; the key (condition, true mechanics and their symbols) apart."""
+    items = list(range(len(eps)))
+    random.Random(f"blind-{seed}").shuffle(items)
+    with (out / "explanations_blind.jsonl").open("w") as fb, \
+            (out / "explanations_key.jsonl").open("w") as fk:
+        for item, i in enumerate(items):
+            e, w = eps[i], worlds[eps[i].world]
+            fb.write(json.dumps({"item": item, "map": draw_map(w), "explanation": e.explanation,
+                                 "grade": "for each symbol: which rule, if any, it states"}) + "\n")
+            fk.write(json.dumps({"item": item, "world": e.world, "condition": e.condition,
+                                 "mechanics": world_glyphs(w)}) + "\n")
+    return len(items)
+
+
+def make_models(args) -> Callable:
+    if args.model == "stub":
+        def stub_factory(w: WL.World, cond: str) -> StubModel:
+            m = StubModel()
+            m.budget, m.k = args.budget, args.attempts
+            m.reset(WL.World.from_json(w.to_json()), cond)
+            return m
+        return stub_factory
+    if args.model.startswith("hf:"):
+        hf = HFModel(args.model[3:])
+        return lambda w, cond: hf
+    raise SystemExit(f"unknown model {args.model}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="stub")
     ap.add_argument("--backend", default="mirror", choices=("mirror", "ref"))
-    ap.add_argument("--split", default="test")
-    ap.add_argument("--worlds", type=int, default=100)
+    ap.add_argument("--splits", default="test,testb", help="held-out splits to play")
+    ap.add_argument("--glyphs", default="random", choices=("random", "plain"))
+    ap.add_argument("--worlds", type=int, default=0, help="first N worlds (0 = all)")
     ap.add_argument("--budget", type=int, default=800)
     ap.add_argument("--attempts", type=int, default=3)
-    ap.add_argument("--build", default=str(HERE / "build"))
+    ap.add_argument("--build", default=None,
+                    help="default: code/e3/build (random glyphs) or code/e3/build_plain")
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "harness_stub"))
     ap.add_argument("--sleep-export", type=int, default=0, help="train worlds to export for 5")
     args = ap.parse_args()
-    build = json.loads((Path(args.build) / "e3_bridge.json").read_text())
-    bank = WL.load_split(WORLDS / "test.jsonl") + WL.load_split(WORLDS / "dev.jsonl")
-    ws = [w for w in bank if w.split == args.split][: args.worlds]
-    make_backend = ((lambda: MirrorBackend(bank, build)) if args.backend == "mirror"
-                    else (lambda: RefBackend(Path(args.build))))
-    if args.model == "stub":
-        def model_factory(w, cond):
-            m = StubModel()
-            m.budget, m.k = args.budget, args.attempts
-            m.reset(WL.World.from_json(w.to_json()), cond)
-            return m
-    elif args.model.startswith("hf:"):
-        hf = HFModel(args.model[3:])
-
-        def model_factory(w, cond):
-            return hf
-    else:
-        raise SystemExit(f"unknown model {args.model}")
+    suffix = ".random_glyphs" if args.glyphs == "random" else ""
+    build_dir = Path(args.build or HERE / ("build" if args.glyphs == "random" else "build_plain"))
+    build = json.loads((build_dir / "e3_bridge.json").read_text())
+    bank = [w for sp in SPLIT_FILES for w in WL.load_split(WORLDS / f"{sp}{suffix}.jsonl")]
+    want = args.splits.split(",")
+    assert not {"dev", "train"} & set(want), "play held-out splits only"
+    ws = [w for w in bank if w.split in want]
+    ws = ws[: args.worlds] if args.worlds else ws
+    make_backend: Callable[[], ToolBackend] = (
+        (lambda: MirrorBackend(bank, build)) if args.backend == "mirror"
+        else (lambda: RefBackend(build_dir)))
+    model_factory = make_models(args)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     eps: list[Episode] = []
     t0 = time.time()
     with tempfile.TemporaryDirectory() as td, (out / "episodes.jsonl").open("w") as f:
         for w in ws:
-            for ep in run_world(w, bank, build, make_backend, model_factory, args.budget,
+            for ep in run_world(w, build, make_backend, model_factory, args.budget,
                                 args.attempts, Path(td)):
                 eps.append(ep)
                 f.write(json.dumps(ep.__dict__) + "\n")
+    worlds = {w.wid: w for w in ws}
     summary = {"command": " ".join(sys.argv), "model": args.model, "backend": args.backend,
-               "split": args.split, "worlds": len(ws), "budget": args.budget, "dreams": 10,
-               "practice_seed": 1, "attempts": args.attempts, "build": build,
-               "seconds": round(time.time() - t0, 1), "conditions": summarize(eps),
+               "splits": want, "glyphs": args.glyphs, "worlds": len(ws), "budget": args.budget,
+               "dreams": 10, "practice_seed": 1, "attempts": args.attempts, "build": build,
+               "text_token_count": "chars/4 approximation" if args.model == "stub" else "tokenizer",
+               "seconds": round(time.time() - t0, 1), "conditions": summarize(eps, worlds),
+               "blind_explanations": write_blind(eps, worlds, out),
                "sleep": "not run (needs GPU LoRA)"}
     if args.sleep_export:
         summary["sleep_export"] = export_sleep_data(out / "sleep_train.jsonl", args.budget,
                                                     args.sleep_export)
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
-    print(json.dumps(summary["conditions"], indent=1))
+    print(json.dumps({c: {k: v for k, v in d.items() if k != "per_mechanic"}
+                      for c, d in summary["conditions"].items()}, indent=1))
 
 
 if __name__ == "__main__":

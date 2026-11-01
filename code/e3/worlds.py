@@ -317,14 +317,26 @@ def generate(seed_str: str, wid: int, mechanics: list[str] | None = None,
     raise RuntimeError(f"no valid world for {seed_str} in {max_tries} tries")
 
 
-SPLITS = {"test": (1000, 100), "dev": (2000, 60), "train": (10000, 1000)}
+SPLITS = {"test": (1000, 100), "testb": (1100, 60), "dev": (2000, 60), "train": (10000, 1000)}
+# testb: a held-out supplement that forces the mechanics the relevance filter makes rare in
+# `test` (one-way in 1100-1129, lava in 1130-1159), each with 0-2 other random mechanics.
+FORCED = {"testb": lambda i: "oneway" if i < 30 else "lava"}
+
+
+def forced_mechanics(name: str, i: int) -> list[str] | None:
+    if name not in FORCED:
+        return None
+    m = FORCED[name](i)
+    rng = random.Random(f"{GEN_VERSION}:{name}-extra-{i}")
+    others = [x for x in MECHANICS if x != m]
+    return [m] + rng.sample(others, rng.choice((0, 1, 1, 2)))
 
 
 def make_split(name: str) -> list[World]:
     base, n = SPLITS[name]
     out = []
     for i in range(n):
-        w = generate(f"{name}-{i}", base + i)
+        w = generate(f"{name}-{i}", base + i, forced_mechanics(name, i))
         w.split = name
         out.append(w)
     return out
@@ -337,7 +349,7 @@ def load_split(path: str | Path) -> list[World]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/e3/worlds")
-    ap.add_argument("--splits", default="test,dev,train")
+    ap.add_argument("--splits", default="test,testb,dev,train")
     ap.add_argument("--glyphs", default="plain", choices=("plain", "random"),
                     help="random: same layouts and ids, opaque per-world symbols "
                          "(written as SPLIT.random_glyphs.jsonl)")

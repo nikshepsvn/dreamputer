@@ -1,0 +1,13 @@
+1003 True
+1010 True
+1105 True
+1140 True
+2005 True
+{
+ "command": "code/e3/bridge_session.py",
+ "tokenizer": "/Users/nikshepsvn/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json",
+ "calls": 45,
+ "matches": 45,
+ "max_tokens_in_a_call": 41,
+ "max_token_bytes": 9
+}

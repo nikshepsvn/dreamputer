@@ -26,15 +26,15 @@ ROOT = HERE.parents[1]
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--worlds", default="1003,1010,2005")
+    ap.add_argument("--worlds", default="1003,1010,1105,1140,2005")
     ap.add_argument("--budget", type=int, default=800)
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "bridge_session.json"))
     args = ap.parse_args()
     tokjson = BR.default_tokenizer()
     T = BR.Text(tokjson)
     build = json.loads((HERE / "build" / "e3_bridge.json").read_text())
-    bank = WL.load_split(ROOT / "results/e3/worlds/test.jsonl") + \
-        WL.load_split(ROOT / "results/e3/worlds/dev.jsonl")
+    bank = [w for sp in ("test", "testb", "dev")
+            for w in WL.load_split(ROOT / f"results/e3/worlds/{sp}.random_glyphs.jsonl")]
     rows = []
     for wid in map(int, args.worlds.split(",")):
         m = ref.Machine.from_program(elf.program(HERE / "build" / build["elf"]))

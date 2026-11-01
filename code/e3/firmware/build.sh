@@ -1,7 +1,9 @@
 #!/bin/bash
 # Build the E3 bridge firmware for QwenPU's RV32 machine (RV32IM + Zba, freestanding).
 #   code/e3/firmware/build.sh [OUTDIR] [world split files...]
-# Default bank: the test and dev splits. Writes OUTDIR/e3_bridge.elf and OUTDIR/e3_bridge.json
+# Default bank (the primary one): the random-glyph drawings of test, testb and dev. For the
+# conventional symbols: build.sh code/e3/build_plain results/e3/worlds/{test,testb,dev}.jsonl
+# Writes OUTDIR/e3_bridge.elf and OUTDIR/e3_bridge.json
 # (build id, bank hash, block addresses, sizes). BUILD_ID = first 8 hex of sha256(e3.c + bank.h
 # + link.ld): any change to the program or the worlds gives a new id, and old skills are refused.
 set -euo pipefail
@@ -11,7 +13,8 @@ OUT=${1:-$ROOT/code/e3/build}
 shift || true
 FILES=("$@")
 if [ ${#FILES[@]} -eq 0 ]; then
-  FILES=("$ROOT/results/e3/worlds/test.jsonl" "$ROOT/results/e3/worlds/dev.jsonl")
+  W="$ROOT/results/e3/worlds"
+  FILES=("$W/test.random_glyphs.jsonl" "$W/testb.random_glyphs.jsonl" "$W/dev.random_glyphs.jsonl")
 fi
 QENV="$ROOT/vendor/QwenPU/chipformer/rv/env"
 LLVM=/opt/homebrew/opt/llvm/bin
