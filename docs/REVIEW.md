@@ -809,3 +809,6 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
     only those layers. It is a loose floor; report it as such.
   - Results still pending: the all-test-world readout check and the KL runs. I'll verify their
     JSONs when they land.
+- **Both KL minors resolved (`d5442b5`):** bar (b) now uses 16 different A-dev worlds, each at a
+  seeded random reachable state (one per prompt, logged as `b_readout_world_state`), and the
+  noise floor is labelled loose in the output.
