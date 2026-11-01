@@ -4,7 +4,11 @@ Agrawal, MIT): on q35/report.PROMPTS (16 chat and raw prompts, copied below), ba
 mean KL(base || model) over positions. Noise floor: KL(base sdpa || base eager attention).
 
   (a) the trained model with no skill loaded (r = 0)
-  (b) the trained model with a real readout on every token (a dev world's skill at its start)
+  (b) the trained model with a real readout on every token: prompt i gets dev world i's skill
+      at a random reachable state (seeded), so 16 different worlds and states
+
+The noise floor only changes the full-attention layers (1 in 4; DeltaNet layers are the same
+kernels either way), so it is a loose floor.
 
 Bar (a): mean KL <= 0.02 nats and top-1 agreement >= 0.97. (b) is reported.
 
@@ -15,6 +19,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -56,11 +61,12 @@ def encode(tok, kind: str, text: str) -> list[int]:
 
 
 @torch.no_grad()
-def logprobs(model, seqs, dev, inj=None, r=None) -> list[torch.Tensor]:
+def logprobs(model, seqs, dev, inj=None, rs=None) -> list[torch.Tensor]:
+    """rs: one readout vector per sequence (applied at every token), or None."""
     out = []
-    for g in seqs:
+    for i, g in enumerate(seqs):
         if inj is not None:
-            inj.readout = None if r is None else r.expand(1, len(g), D.K).to(dev)
+            inj.readout = None if rs is None else rs[i].expand(1, len(g), D.K).to(dev)
         lg = model(input_ids=torch.tensor([g], device=dev)).logits[0].float()
         out.append(torch.log_softmax(lg, -1).cpu())
     if inj is not None:
@@ -104,10 +110,15 @@ def main() -> None:
     TR.load_trained(st["trained"], lora, proj)
     model.eval()
     inj = I.attach(model, proj) if proj is not None else None
-    la = logprobs(model, seqs, dev, inj, torch.zeros(D.K))
-    w = D.load_split("A-dev")[0]
-    r = torch.from_numpy(D.world_bundle(w, "high", 0)["table"][w.start].astype(np.float32) / D.ONE)
-    lr = logprobs(model, seqs, dev, inj, r) if inj is not None else la
+    la = logprobs(model, seqs, dev, inj, [torch.zeros(D.K)] * len(seqs))
+    rng = random.Random("e5-kl")
+    rs, src = [], []
+    for w in D.load_split("A-dev")[:len(seqs)]:
+        b = D.world_bundle(w, "high", 0)
+        s = rng.choice(b["states"])
+        rs.append(torch.from_numpy(b["table"][s].astype(np.float32) / D.ONE))
+        src.append([w.wid, s])
+    lr = logprobs(model, seqs, dev, inj, rs) if inj is not None else la
     res = {"ckpt": a.ckpt, "mode": st["mode"], "n_prompts": len(seqs), "n_new": N_NEW,
            "kl_noise_floor_mean": float(np.mean(kl(lb, le))),
            "a_kl_no_skill_mean": float(np.mean(kl(lb, la))),
@@ -115,7 +126,8 @@ def main() -> None:
            "a_bitwise_identical": all(torch.equal(p, q) for p, q in zip(lb, la)),
            "b_kl_readout_every_token_mean": float(np.mean(kl(lb, lr))),
            "b_top1_readout_every_token_mean": float(np.mean(top1(lb, lr))),
-           "b_readout_world": w.wid,
+           "b_readout_world_state": src,
+           "noise_floor_note": "loose: sdpa vs eager changes only the full-attention layers",
            "kl_noise_floor": kl(lb, le), "a_kl": kl(lb, la), "b_kl": kl(lb, lr)}
     res["a_pass"] = res["a_kl_no_skill_mean"] <= 0.02 and res["a_top1_no_skill_mean"] >= 0.97
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
