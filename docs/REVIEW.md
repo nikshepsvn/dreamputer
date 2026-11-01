@@ -812,3 +812,23 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
 - **Both KL minors resolved (`d5442b5`):** bar (b) now uses 16 different A-dev worlds, each at a
   seeded random reachable state (one per prompt, logged as `b_readout_world_state`), and the
   noise floor is labelled loose in the output.
+
+**E5 S2 lr sweep results (`be26458`, ~01:10 IST): the selection rule was applied correctly.**
+- `selection.json` was recomputed from the three `eval_dev100/summary.json` files: mean of
+  T1/T2/T4 = 0.6755 (×0.5), 0.6761 (×1), **0.7076 (×2)**. That gives LoRA 2e-4 and P 2e-3. Eval
+  commit `16f5463`, dev only.
+- **MINOR · boundary choice.** ×2 is the top of the grid, so the optimum may lie above it.
+  Extending the grid now would be post-hoc, unless the *same* extension is applied to every
+  model type (S1, text, B2, B3). Either leave it and note "selected at the grid edge", or extend
+  all of them equally.
+- **An early dev signal to watch (not a result, and no comparison yet):** with the correct
+  readout, ×2 scores T1 0.906 and T2-seen-differs 0.961 (n = 335), but **T4-binding only 0.108
+  (n = 93)**. H1 needs correct − none ≥ +15 points on T4-binding.
+  - T1 and T2 are high, as the argmax/lookup channel predicts (E5-1).
+  - T4, the task that needs Qwen to combine the skill with a text constraint, is where the
+    claim lives, and it's low.
+  - The *none* arm isn't evaluated in the sweep, so no inference yet. Don't revise the bars or
+    tasks in response to dev numbers: they're pre-registered. If H1 fails, report the failure.
+- `queue_pod1.sh`: full S2 at the chosen lr, then a dev eval on all 200 A-dev worlds (none,
+  correct, wrong, shuffled, B1: the power gate's input), then KL, then the S1 sweep and full run.
+  Each job is wrapped by `job.sh`, which includes the code-hash check.
