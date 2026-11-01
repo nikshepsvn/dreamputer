@@ -127,6 +127,10 @@ rows only show that every condition runs end to end and is measured the same way
 
 - These seconds are CPU `ref.py` time and say nothing about GPU cost. The real comparison is the
   measured `total_seconds` on the GPU.
+- **Text token counts in both tables are the stub's chars/4 approximation and undercount.**
+  With a real Qwen tokenizer, condition 2's prompt (the 800-move logs) is **~5.8–6.7k tokens**
+  (measured), about 2× the ~3.0k shown, because coordinates tokenize poorly. Real runs count
+  with the tokenizer (`text_token_count: "tokenizer"` in `summary.json`).
 - Per-mechanic success (n and Wilson CIs) is in `summary.json` (`per_mechanic`). With the stub,
   key+door is near 0 for 1/2 only because the stub can't plan around a key.
 - 3b equals 3 here because the stub replays the printed route exactly. Real Qwen may not.
@@ -143,7 +147,7 @@ rows only show that every condition runs end to end and is measured the same way
 | E3-6 uneven mechanic counts | **fixed** | New held-out split testb (60): held-out one-way n = 48, lava n = 50. Per-mechanic results carry n and Wilson 95% CIs. |
 | E3-7 uint16 budget could wrap | **already guarded; now tested** | `e3.c` dispatch refuses budget > 20,000 and dreams > 100 before they reach the header. Commented, and `verify_ref.py` tests a 70,000 budget: refused 220/220. |
 | E3-8 scope: the conditions' tools run on the CPU, not the circuit | **stated** | `GPU_PLAN.md` has a scope table. The write-up must say "practice on the compiled circuit (exact); interaction tools on `ref.py` / its bit-exact mirror (every call replayed on `ref.py`); Qwen alongside". In-model episodes only if stage C is done. |
-| E3-9 skill blocks from `ref.py` RAM, not read back from the circuit | **added** | `circuit_tap.py` (E5's mapping) reads the skill block straight out of the executor's state; `gpu_practice.py` compares the longest row per batch with `ref.py`'s. CPU self-test, full practice run: read-back equals `ref.py` on all 8,192 RAM words, skill block included. This needs both RAM value blocks (columns 2–33 for `sw`, 34–65 for `sb`/`sh`); block A alone gets 15 words wrong (`circuit_tap_selftest_blockA_only.json`). |
+| E3-9 skill blocks from `ref.py` RAM, not read back from the circuit | **added** | `circuit_tap.py` (E5's mapping) reads the skill block straight out of the executor's state; `gpu_practice.py` compares the longest row per batch with `ref.py`'s. CPU self-test on the **budget-3 dry-run program** run to HALT (3 practice moves, 53,551 tokens, 19 non-zero skill-block words; not an 800-move practice): read-back equals `ref.py` on all 8,192 RAM words, skill block included. This needs both RAM value blocks (columns 2–33 for `sw`, 34–65 for `sb`/`sh`); block A alone gets 15 words wrong (`circuit_tap_selftest_blockA_only.json`). The 800-move skill-block read-backs come from GPU stage A (`circuit_readback` per batch). |
 | E3-10 cost: batch share vs B = 1 | **both reported** | `gpu_seconds` (share of a B = 32 batch, ≈ 26 s/world estimated) and `gpu_seconds_alone` (trace × B = 1 rate measured on 2 worlds, ≈ 2.5 min estimated); both are carried per episode. |
 | E3-11 batched decoding isn't bit-identical | **fixed layout, logged** | `harness.py --batch-size N`: each condition in id order, fixed chunks; `[chunk, row]` per episode; model setup logged; no mixing of batch 1 and batched within a condition. Reproducibility checked on CPU (tiny model, same layout twice: identical). |
 

@@ -54,9 +54,13 @@ every chip token run on the compiled layers is checked against `ref.py`.
 - **Direct read-back (E3-9):** after each batch, the longest row's 4,840-byte skill block is read
   straight out of the executor's DeltaNet state (`circuit_tap.py`, E5's mapping) and compared with
   `ref.py`'s. Recorded as `circuit_readback` per batch. It runs on the longest row because that row
-  halts on the batch's last step, so no padding steps run after its HALT. CPU self-test: on a full practice run (vx circuit, eager,
-  53,551 tokens, exact), the read-back equals `ref.py` on **all 8,192 RAM words, including the whole
-  skill block** (`circuit_tap_selftest.json`). This needs both value blocks of each RAM row: columns
+  halts on the batch's last step, so no padding steps run after its HALT.
+  - **CPU self-test, small:** it ran the budget-3 dry-run practice program to HALT (3 practice
+    moves, 53,551 tokens, 54 non-zero RAM words, 19 of them in the skill block). This is **not an
+    800-move practice**. On the vx circuit, eager executor, exact trace, the read-back equals
+    `ref.py` on all 8,192 RAM words, the skill block included (`circuit_tap_selftest.json`).
+  - **800-move skill blocks:** their read-back (the longest row of each stage-A batch) will come
+    from the GPU run, cited from `results/e3/gpu_practice/summary.json` (`circuit_readback`). This needs both value blocks of each RAM row: columns
   2–33 (words written by `sw`) plus 34–65 (words merged by `sb`/`sh`; the Q values are halfwords).
   Reading block A only (E5's prototype mapping) gets 15 words wrong, 6 in the skill block
   (`circuit_tap_selftest_blockA_only.json`). Stage C's save/load hooks must use the same decoding.
@@ -73,14 +77,17 @@ every chip token run on the compiled layers is checked against `ref.py`.
 - **Setup ("alongside", README):** Qwen3.5-4B (bf16, ~9 GB) in transformers via `harness.py
   --model hf:…`. The tools run on the CPU:
   - the mirror, live;
-  - then a replay of every episode's tool calls on `ref.py`, which must match byte for byte (to
-    write: `replay_ref.py`, CPU only).
+  - then a replay of every episode's tool calls on `ref.py`, which must match byte for byte
+    (`replay_ref.py`, CPU only).
   Practice responses are identical to stage A's verified outputs. The stage-A GPU seconds are
   attached per world with `--practice-costs results/e3/gpu_practice/summary.json`.
 - **Text volume, an assumption until measured:** about 20–80 tool turns per condition, ~25–60
   decode tokens each. That is ~1–5k decode tokens per condition, so 5–25k per world, and
-  **0.8–4M decode tokens** over 160 worlds. Condition 2's log prefill is ~3k tokens per world
-  (stub count), which is negligible compute.
+  **0.8–4M decode tokens** over 160 worlds.
+- **Condition 2's prefill is measured:** its log prompt is **~5.8–6.7k tokens per world** with a
+  real Qwen tokenizer, so ~1M prefill tokens over 160 worlds for condition 2 alone (conditions
+  1, 3, 3b and 4: ~0.5–0.7k each). That is small next to decoding, but it's counted per episode
+  (`text_prefill_tokens`) and goes in the cost table.
 - **Throughput, unmeasured:** single-stream HF decode is likely tens of tok/s, which would make a
   serial run ~10–40 h. That is too long, so stage B batches across worlds with the lockstep driver
   (`harness.py --batch-size N`, written and CPU-tested). At an assumed 300–800 tok/s batched, the
@@ -94,8 +101,6 @@ every chip token run on the compiled layers is checked against `ref.py`.
     transcripts.
   - With the stub, batch 1 and batch 5 give identical transcripts (60/60), as they should for a
     deterministic stub.
-- Condition 2's prompt is ~5.8–6.7k tokens with a real Qwen tokenizer (measured in the tiny-model
-  test), not the ~3k of the stub's chars/4.
 - **Pilot first:** 5 worlds × 5 conditions, ~30 min. It measures tok/s, turns and wall-clock, and
   checks Qwen's tool-call format. Then scale or re-plan. If the batched run is projected above 4 h,
   split it into jobs under 4 h each.

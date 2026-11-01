@@ -7,7 +7,8 @@ bits, each A_BIT * bit. A row has two 32-bit blocks (core.py, "L7-8: RAM"): colu
 hold words written by SW, columns 34..65 the merged word written by SB/SH; the circuit's read
 sums the two (outs into mem[(col - 2) % 32]). So a word is block A + block B. Reading block A
 only (as in E5's prototype) gets byte-stored words wrong; circuit_tap_selftest.json shows both
-decodings on a full practice run. Works for fastexec.Executor (eager) and
+decodings on the budget-3 dry-run practice program run to HALT (3 moves, 19
+non-zero skill-block words; the 800-move read-backs come from gpu_practice.py on the GPU). Works for fastexec.Executor (eager) and
 tritonexec.Executor2 (Triton): both keep each head step's state as st["S"][batch, j, row, col].
 
 Self-test (CPU, small): run the circuit for a short prefix ending on a record boundary, tap ALL
