@@ -118,7 +118,7 @@ def score_qa(model, inj, tok, bundles, cond, device, bs) -> list[dict]:
 
 
 def run_t4(model, inj, tok, bundles, cond, device, bs, worlds) -> list[dict]:
-    eps = [(i, c) for i, b in enumerate(bundles) for c in b["t4"]]
+    eps = [(i, {**c, "q": f"T4-{j}"}) for i, b in enumerate(bundles) for j, c in enumerate(b["t4"])]
     recs = []
     for k in range(0, len(eps), bs):
         chunk = eps[k:k + bs]
@@ -165,7 +165,7 @@ def run_t4(model, inj, tok, bundles, cond, device, bs, worlds) -> list[dict]:
         for x in st:
             recs.append({"wid": x["w"].wid, "budget": bundles[x["i"]]["budget"], "kind": "T4",
                          "ok": x["ok"], "why": x["why"] or "cap", "moves": x["moves"],
-                         "binding": x["c"]["binding"], "opt": len(x["c"]["plan"]),
+                         "binding": x["c"]["binding"], "opt": len(x["c"]["plan"]), "q": x["c"]["q"],
                          "b1_ok": computer_t4(x["w"], bundles[x["i"]], x["c"]["cell"])})
     return recs
 
@@ -289,7 +289,8 @@ def main() -> None:
         if cond == "b1":
             recs = computer_qa(bundles, worlds)
             recs += [{"wid": b["wid"], "kind": "T4", "ok": computer_t4(w, b, c["cell"]),
-                      "binding": c["binding"]} for b, w in zip(bundles, worlds) for c in b["t4"]]
+                      "binding": c["binding"], "q": f"T4-{j}"} for b, w in zip(bundles, worlds)
+                     for j, c in enumerate(b["t4"])]
         else:
             if inj is None and cond not in ("none", "base", "text", "b2"):
                 raise SystemExit(f"condition {cond} needs an injection checkpoint")

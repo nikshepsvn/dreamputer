@@ -331,6 +331,7 @@ def qa_sequence(w, sk, rng: random.Random, n1: int = 20, n2: int = 8,
         if text_table is not None:
             pieces.append(Piece(" " + render_readout(w, text_table[s]), s))
         pieces.append(Piece(" A:", s))
+        meta["q"] = len(items)  # question id within the world (pairs records across conditions)
         items.append(Item(kind, len(pieces), cands, correct, meta))
         pieces.append(Piece(cands[correct[0] if kind == "T2" else rng.choice(correct)], s, True))
         pieces.append(Piece("\n", s))
