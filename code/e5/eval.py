@@ -223,9 +223,13 @@ def summarize(recs: list[dict]) -> dict:
 
 
 def git_commit() -> str:
+    """The code's commit: E5_COMMIT on the pod (code is copied there without .git)."""
+    import os
+    if os.environ.get("E5_COMMIT"):
+        return os.environ["E5_COMMIT"]
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-                              cwd=ROOT).stdout.strip()
+                              cwd=ROOT).stdout.strip() or "unknown"
     except OSError:
         return "unknown"
 
