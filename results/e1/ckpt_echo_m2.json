@@ -1,0 +1,9 @@
+{
+ "elf": "code/build/e1_m2_p10_s1.elf",
+ "echo": true,
+ "steps_checked": 891904,
+ "trace_len": 891904,
+ "mismatch": null,
+ "seconds": 3463.5,
+ "prompt_len": 379
+}

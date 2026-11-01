@@ -66,9 +66,10 @@ ELFs (cost builds: `EVAL=0`, `EPISODES = solved_ep + 4` from the native sweep, s
 Runner: `code/e1_run.py` (based on QwenPU's `storyrun.py`): build the circuit, load the ELF's
 snapshot into the chip layers' DeltaNet state, free-run, compare every token with `ref.py`.
 
-### Verdict: **PASS** (executor); checkpoint path exact on 8×5, 12×8 still running
+### Verdict: **PASS**
 
-- **Exact match: yes**, on every executor and both worlds, over the full traces. No mismatch.
+- **Exact match: yes**, on every executor and both worlds, over the full traces, and on the
+  checkpoint's own chip layers for both worlds (bridge stream, see below).
 - **Speed: within 2× of projection, and faster** (1.31–1.54×). Caveat: the projection is for an
   **L4**; the runs used an **RTX 4090** (L4s were sold out on Lium), so this is not a same-GPU
   comparison. A same-hardware number needs an L4 run.
@@ -108,7 +109,7 @@ these cells were 1.2 and 5.2 min, from its slightly longer traces.) Raw: `result
 | QwenPU `vxcheck` test programs (vput, vq, vred_vget, vmat, vew, attention × 2 seeds) | 171–3,798 each | all exact |
 | 8×5 learner, raw trace (`vxcheck`'s method) | — | **mismatch at step 183,672**: expected `F0(1)`, got Qwen id 69 (`'f'`); `vxcheck` then crashed formatting it |
 | 8×5 learner, bridge stream (`code/ckpt_check.py`) | 185,540 | **exact** |
-| 12×8 learner, bridge stream | 891,580 + echoes | *running* |
+| 12×8 learner, bridge stream | 891,904 | **exact** |
 
 **The mismatch is the harness, not the circuit.** Step 183,672 is the program's first putchar
 (`BYTE(102)`, the "f" of "final:"). The merged checkpoint carries the P3 text bridge, so every
@@ -117,7 +118,8 @@ these cells were 1.2 and 5.2 min, from its slightly longer traces.) Raw: `result
 echoes; QwenPU's own `vxcheck` run covered the first 30,000 story steps, probably before any putchar.
 `code/ckpt_check.py` builds the expected stream exactly as `bridge.Session.run` does (each `BYTE`
 then its echo; the final HALT echo is Qwen's and is not checked), and with that, every position of
-the 8×5 learner is exact. Worth reporting upstream as a `vxcheck` gap.
+both learners is exact (8×5: 185,338 chip tokens + 202 echoes, 1,087 s; 12×8: 891,580 + 324,
+3,464 s, about 257 positions/s on this HF path). Worth reporting upstream as a `vxcheck` gap.
 
 ### Not done in E1
 

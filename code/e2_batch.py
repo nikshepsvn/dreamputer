@@ -71,7 +71,13 @@ def main() -> None:
                      "first_mismatch": None if bad is None else
                      {"step": bad, "got": S.name(int(got[r, bad])), "want": S.name(w[bad + 1])}})
     useful = sum(r["trace_tokens"] for r in rows)
+    import sys
+
+    import triton
+
     rec = {"batch": args.batch, "exec": args.exec, "vx": args.vx,
+           "command": " ".join(sys.argv), "torch": torch.__version__,
+           "cuda": torch.version.cuda, "triton": triton.__version__,
            "device": torch.cuda.get_device_name(), "steps": n, "seconds": round(dt, 3),
            "ms_per_step": round(dt / n * 1e3, 4),
            "row_tok_per_s": round(n / dt, 1),            # one learner's speed
