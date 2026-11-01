@@ -1,3 +1,4 @@
 date,provider,gpu,hours,usd,job,notes
 2026-11-01T18:45:32Z,lium,RTX4090 (eager-matrix-09; pod e5-train),,,E5 0.8B phase pod RENTED at $0.35/h,running; auto-terminate at $19 (2026-11-04T01:02Z); final hours/usd added at removal
 2026-11-01T19:34:02Z,lium,RTX4090 (zesty-raven-86; pod e5-train2 / brave-matrix-e8),,,E5 0.8B phase second pod RENTED at $0.35/h (text + B2 models),running; auto-terminate at $8; final hours/usd added at removal
+2026-11-01T19:37:19Z,lium,(both E5 pods),,,combined cap guard,code/e5/pod/spend_guard.py removes calm-fox-13 and brave-matrix-e8 when their combined spend reaches $19.50 (log: results/e5/gpu/spend_guard.log); pod backstops $19/$8 cannot be lowered in place (lium has no edit)
