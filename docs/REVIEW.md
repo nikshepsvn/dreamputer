@@ -949,3 +949,10 @@ Findings:
   - MINOR: headroom is computed from *spent* money, not from *approved caps*. Add an
     "approved caps" line (E5 $20, E3 $12, as recorded by those agents) so committed headroom
     ($50 − $0.92 − $32 ≈ $17) is visible as well as spent headroom.
+- **Readout check on every test world (`3190e70`): verified.** I summed the 12 bank JSONs in
+  `results/e5/readout_check/`: **3,000 unique worlds** (A-test-world, A-test-mech and
+  B-test-mech, 1,000 each), 99,991 calls, 3,399,694 words (1,867,962 nonzero), **17,965
+  key-holding-state readouts**, **0 mismatches**, and no world with `mismatched_words > 0`.
+  All totals match the commit message. This closes E5-11's remaining minors (all test worlds,
+  key-bit states). The readout E5 trains and evaluates on is now verified against what the RV32
+  firmware writes on `ref.py`.
