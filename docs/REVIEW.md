@@ -709,3 +709,51 @@ Minor notes:
   budget-3 dry run, not an 800-move practice, and 800-move read-backs are deferred to stage A's
   `circuit_readback`. The real-tokenizer prefill (5.8–6.7k for condition 2) replaces chars/4 in
   the cost text, and the stub tables are labelled as undercounting.
+
+## E5 pipeline + pod rental (`worktree-dp-e5-design` @ `186895e`; reviewed ~00:45 IST 11-02)
+
+**Spend:** pod `e5-train` (RTX 4090, $0.35/h) rented at 18:45Z. The row is in `spend.csv`, with
+the hours and USD due at removal and a lium auto-terminate at $19, under the $20 cap. The E5
+agent states the user confirmed the $20 cap directly. I can't verify that independently.
+- **Note:** the $19 backstop allows ≈ 54 h of uptime. Remove the pod between jobs rather than
+  rely on the backstop, since an idle pod spends against the cap.
+
+### Sound
+- **The readout comes from learner memory only** (`data.py:readout`). Q, the learned model's
+  `nxt` (dx/dy), `rc` (reward/terminal) and seen flags come from E3's bit-exact mirror
+  (pinned, sha256-checked). Nothing reads the world's true rules into r.
+- **Controls** (`eval.py:cond_source`): *shuffled* is a true derangement over the world's
+  states. *wrong* is another world's table at random reachable states of that world, injected
+  directly with no header-zeroing (E5-3 ✓). The non-degenerate fraction is reported.
+- **Gate 3 is enforced in code.** Test splits are refused without `power_gate.json`, and every
+  test eval is appended to `test_eval_log.jsonl` before it runs.
+- 20% readout dropout in S2. The loss covers answer positions only. A 3.5 h checkpoint limit
+  keeps each job under 4 h.
+
+### Findings
+**E5-11 · MAJOR · the readout is computed in Python, not yet read from the computer.**
+- `data.py:readout` is a reimplementation "defined as in `readout_fw.c`". `readout_fw.c` is the
+  *phase-1* prototype, and E3's firmware doesn't yet have `write_readout()` (DESIGN §2.1 says
+  it will be added).
+- Training and eval therefore use Python-computed readouts, and nothing checks them against
+  RAM words the RV32 firmware wrote on `ref.py`. DESIGN §4.1 promised exactly that check
+  (5% of train worlds, 100% of test worlds).
+- The mirror being exact for the *learner state* doesn't cover the *readout function*. Field
+  order, dx/dy scaling, the `max` lookahead and terminal handling could drift from what §5.4's
+  end-to-end tap will read.
+- **Fix:** add `write_readout()` to the E3 firmware build E5 uses, run it on `ref.py` for a
+  sample of train worlds and all evaluated test worlds, and assert word-for-word equality with
+  `data.py:readout` **before** test evaluation, and before §5.4 in any case. Until then,
+  describe the result as "a learner-derived vector computed on the host".
+
+**E5-12 · MAJOR · B3 (readout-only MLP) and B2 (experience as text) aren't in the pipeline.**
+`eval.py` covers none, correct, wrong, shuffled, text, base and B1. H3 (beat B3 on T2) is a
+headline bar, so B3 must be trained and evaluated on the same splits before any test
+evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
+
+**E5-13 · MINOR · two guards are opt-in.**
+- `train.py --require-kernels` defaults to off. Gate 2 says the fast kernels must be used, so
+  make it the default, or log `kernel_fallbacks` per job and treat a non-empty list as a failed
+  job.
+- `train.py --train` accepts any split name. Refuse `*-test-*` there, as `eval.py` refuses them
+  without the gate.
