@@ -1,0 +1,9 @@
+'Explain why the sky is blue in two sente' | argmax at first 12 positions: [' up', ' left', ' up', ' up', ' up', ' up', ' D', ' up', ' up', ' up', ' D', ' up']
+   greedy: ' D left left left left left left left left left left left left left left left'
+'def fibonacci(n):\n    """Return the n-th' | argmax at first 12 positions: [' up', ' up', ' right', ' up', ' right', ' up', ' right', ' up', ' A', ' D', ' D', ' A']
+   greedy: ' A A A A A A A A A A A A A A A A'
+'What is 37 * 43? Think step by step.' | argmax at first 12 positions: [' up', ' left', ' up', ' up', ' D', ' D', ' up', ' right', ' up', ' up', ' up', ' up']
+   greedy: ' D left B left left left left left left left left left left left left left'
+'Traduis en français : The weather is lov' | argmax at first 12 positions: [' up', ' left', ' up', ' up', ' up', ' up', ' up', ' up', ' up', ' up', ' up', ' up']
+   greedy: ' D left down left down left down left down left down left down left down left'
+LoRA off, r=None: "Light scatters off the Earth's atmosphere, which is denser at the bottom"

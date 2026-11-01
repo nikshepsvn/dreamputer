@@ -1,0 +1,7 @@
+verify_code: 33 files, 0 differ
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 21742.71it/s]
+none {"T1": {"n": 3310, "acc": 0.7592}, "T2": {"n": 1600, "acc": 0.7831}, "T2_seen_differs": {"n": 678, "acc": 0.6372}, "T4": {"n": 384, "acc": 0.0312}, "T4_binding": {"n": 184, "acc": 0.0217}, "seconds": 58.7}
+correct {"T1": {"n": 3310, "acc": 0.9653}, "T2": {"n": 1600, "acc": 0.965}, "T2_seen_differs": {"n": 678, "acc": 1.0}, "T4": {"n": 384, "acc": 0.4766}, "T4_binding": {"n": 184, "acc": 0.0598}, "seconds": 30.4}
+wrong {"T1": {"n": 3310, "acc": 0.484}, "T2": {"n": 1600, "acc": 0.7075}, "T2_seen_differs": {"n": 678, "acc": 0.4912}, "T4": {"n": 384, "acc": 0.0}, "T4_binding": {"n": 184, "acc": 0.0}, "seconds": 52.7}
+shuffled {"T1": {"n": 3310, "acc": 0.5224}, "T2": {"n": 1600, "acc": 0.7256}, "T2_seen_differs": {"n": 678, "acc": 0.5295}, "T4": {"n": 384, "acc": 0.0156}, "T4_binding": {"n": 184, "acc": 0.0163}, "seconds": 43.2}
+b1 {"T1": {"n": 3310, "acc": 0.9109}, "T4": {"n": 384, "acc": 0.4688}, "T4_binding": {"n": 184, "acc": 0.0}, "seconds": 0.0}
