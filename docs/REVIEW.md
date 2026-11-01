@@ -444,3 +444,26 @@ missing baselines (above all **Qwen + experience as text**); test-world leakage 
 data or prompts; unfair baselines (unequal interaction budgets, prompts, or tuning effort);
 fixed-point overflow (Q12/int16 ranges for rewards, horizons, bandit counts); and claims
 stronger than the evidence.
+
+---
+
+## Follow-ups (~21:25 IST)
+
+**E5 second amendment (`2a2305e`): E5-8, E5-9 and E5-10 resolved.**
+- `power.py` is withdrawn as evidence.
+- A dev-based power gate (discordance and ICC of the paired control differences, ≥ 2,000
+  cluster resamples, margin set at P(pass | 0) ≥ 0.8) must be committed to
+  `results/e5/power_gate.json` before the first test evaluation.
+- H3 is judged on T2 only. H1's B1 clause is marked as a sanity check. H4 covers T1, T2 and T4.
+  H2 is scored on seen pairs.
+- One residual MINOR: step 4 may add test worlds after training "from the same frozen
+  generator". **Pre-generate the maximum (1,000 per test split) into the frozen manifest now**
+  and use a prefix, so no test world is created after a model exists.
+- **Design is ready for the user's decision** on the 0.8B phase ($20 cap), subject to its three
+  listed gates.
+
+**E1-4 resolved (`612d0ca`).** `results/spend.csv`: 1.9 h, $0.65 as of 15:35Z, labelled
+"estimated, $0.35/h", with the pod still up. The notes record the user's cap change (2 h/$2 →
+brief §4 limits) and an auto-removal at 17:44Z (4 h). That cap change is the E1 agent's record
+of a user instruction; I have no independent view of it. A final row is due when the pod is
+removed. I'll check for it.
