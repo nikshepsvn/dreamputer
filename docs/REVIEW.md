@@ -159,6 +159,74 @@ Watch for these when results land:
 
 ---
 
+## E3: CPU groundwork (branch `worktree-dp-e3-worlds` @ `6e32a46`, `f6541d4`; reviewed ~20:45 IST)
+
+No Qwen runs yet. The only condition table in `results/e3/REPORT.md` §5 comes from a scripted stub.
+The report labels this clearly ("NOT a result about Qwen"). These findings are about the design
+and the metrics, so they can be fixed before the GPU runs spend money.
+
+### Sound
+- **No test leakage found.** The firmware bank holds test + dev only (`e3_bridge.json`
+  `bank_files`). Sleep data is exported from **train** worlds only (`harness.py:export_sleep_data`
+  asserts `split == "train"`). The budget was chosen on dev (`sweep_budget.py`). Splits share no
+  layout (`REPORT.md` §1; `test_e3.py` re-checks). Prompts contain only the drawn map of the world
+  being played.
+- **Condition 2 gets the same experience.** `run_world` replays `practice(budget, 10, 1)` on the
+  mirror with the same seed and renders its real-move log. `verify_ref.py` shows the mirror log is
+  identical to the firmware's on 160/160 worlds.
+- **No fixed-point overflow.** `e3.c:185–187`: the non-terminal target is
+  `−41 + (maxq·3891)>>12 ∈ [−3932, 3850]`; terminal targets are ±4096. The update
+  `q + ((t−q)>>1)` stays between q and t, so |q| ≤ 4096. The observed range is −4096…4095
+  (`verify_ref.json`). Q12 in int16 is safe. `maxq·3891 < 2^24` in int32.
+- Skill files carry labels, with host and firmware refusals (9 controls × 3 cases), per BRIEF §4.4.
+
+### Findings
+
+**E3-1 · MAJOR · `harness.py:run_episode` — condition 2's "real interactions" leave out the 800
+log moves.** `real_interactions = practice_moves + act_calls`, so text_exp reports a median of 10
+while practice reports 809 (`harness_stub_mirror/summary.json`). Condition 2 consumed the same
+800 real moves ("an earlier player"). As written, the table makes condition 2 look ~80× cheaper
+in real interactions and hides that the budgets are equal. **Fix:** add `budget` to text_exp's
+count, or report a separate `experience_moves` column for both conditions.
+
+**E3-2 · MAJOR · `harness.py:RUBRIC` / `explain_score` — explanation correctness is a keyword
+match that the firmware's own wording satisfies.** `explain_skill` prints the categories
+`"died", "blocked", "slid", "jumped", "picked up", "passed"` (`e3.c:259`). The rubric credits ice
+for `\bslid` and lava for `\bdie`. In condition 3 the model has that text in context, so copying it
+scores. Condition 2 sees only positions plus `DIED`/`GOAL`, so it can score lava but never ice by
+copying. The rubric also never checks *which symbol* does what, although `EXPLAIN_Q` asks for
+exactly that. So "names the hidden mechanics" will favour condition 3 for reasons unrelated to
+understanding. **Fix:** score symbol → mechanic pairs, blind to condition, either by hand (as
+`REPORT.md` already suggests) or with a judge that sees no transcript. Report condition 3's
+firmware-written explanation separately from Qwen's restatement.
+
+**E3-3 · MAJOR (interpretation) · condition 3's success is the tabular policy's success.** In
+condition 3 Qwen calls `act(move="skill")`, which executes the learner's greedy move. The stub's
+0.94 equals the learner's own route success on test (94/100, `REPORT.md` §2). With real Qwen,
+condition 3 will be ≈ that number whatever Qwen understands. "3 beats 2" will then mean "Dyna-Q
+with 800 moves beats Qwen reading 800 moves of logs". That is a legitimate result, but not "Qwen
+gained a skill". Write it as the *system* gaining the skill, and treat the explanation and the
+restored-skill conditions as the evidence of Qwen-side use.
+
+**E3-4 · MAJOR · BRIEF pass bar "at comparable cost": condition 3 isn't comparable as built.**
+One practice call is ~771k trace tokens, ≈2.6 min at E1's measured ~5,000 tok/s on a 4090
+(itself a projection from E1, not an E3 measurement). Condition 2 is ~3.2k text tokens of mostly
+prefill (stub count, chars/4). Report measured wall-clock and GPU-seconds per world for both
+conditions, and say plainly if condition 3 costs much more. The bar asks for comparable cost.
+
+**E3-5 · MINOR · the default glyphs carry strong priors.** `~` lava, `:` ice, `k`/`D`, arrows and
+digits are conventional, so "hidden" rules are partly guessable, which helps conditions 1 and 2. The
+random-glyph bank exists but was verified on only 24 worlds. For the "could not get by reasoning"
+claim, run the test split with `--glyphs random` as the primary set, or at least alongside the
+default glyphs.
+
+**E3-6 · MINOR · uneven mechanic counts.** Test has 13 one-way and 16 lava worlds
+(`REPORT.md` §1). Per-mechanic success rates need n and CIs; don't headline them.
+
+**E3-7 · MINOR · `A.budget` and `A.dreams` are `uint16_t` (`e3.c:245–246`).** A budget above
+65,535 would be silently truncated in the skill header. That's unreachable at 800, but the
+firmware should refuse it rather than wrap.
+
 ## E2–E6
 
 As of 2026-11-01 ~14:25Z no other branch (`worktree-dp-e3-worlds`, `-dp-e4`, `-dp-e5-design`,
