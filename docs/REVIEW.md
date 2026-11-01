@@ -109,10 +109,51 @@ on the pod.**
   and m2 rates agree within 0.04%, so noise is probably small, but n = 1 should be stated in the
   table.
 
+### E1 update: master @ `43ad933` (reviewed 2026-11-01 ~20:30 IST)
+
+The E1 results are now committed and `RESULTS.md` has been updated, which **resolves E1-5**.
+`RESULTS.md` labels the L4 vs 4090 caveat, the separate no-vx circuit, and the teacher-forced
+checkpoint path explicitly, which **addresses E1-2's wording**. It also logs torch 2.14.1+cu130
+and Triton 3.8.0, which partly addresses E1-6 (the pod's vendor commit is still not recorded).
+
+**E1-1 → downgraded to OPEN-PENDING (m2).** The diagnosis holds:
+- `results/e1/ckpt_m1.json`: with `vxcheck`'s raw-trace method, the first mismatch is at step
+  183,672, right after `BYTE(102)` ('f', the first putchar of "final:"). The checkpoint predicts
+  Qwen id 69. In Qwen's byte-level vocab, `'f'` = 102 − 33 = 69, so it is the echo of that byte.
+- `vendor/QwenPU/chipformer/rv/bridge.py` is QwenPU's *reference* for the merged checkpoint. Its
+  docstring says "every putchar is a BYTE record followed by its echo", and `Session.run` (lines
+  156–181) pushes each echo right after its BYTE token, plus a final HALT→NL echo that belongs to
+  Qwen. `code/ckpt_check.py:expected_stream` builds exactly that stream: the same `printable[p]`
+  / NL fallback and no final HALT echo. This is the spec, not a workaround.
+- `results/e1/ckpt_echo_m1.json`: 185,540 positions (= 185,338 + 202 echoes, matching
+  `output_bytes: 202`), `mismatch: null`. My earlier long-position-precision guess was wrong.
+- **Still open:** m2 on the checkpoint (`RESULTS.md`: *running*). Until it lands, the checkpoint
+  claim covers 8×5 only.
+- **Caveat to state:** the checkpoint check is teacher-forced, while the executor runs are
+  free-running. The executor's `core.build` circuit has no bridge echoes (it ran exact on the raw
+  trace), so the two exact results are on two related but different circuits. Per world, neither
+  alone shows "the published weights free-run this learner exactly".
+
+**E1-4 still open:** the `hours` and `usd` columns in `results/spend.csv` are still empty in
+`43ad933`.
+
+**E2 runner, pre-review (`code/e2_batch.py`, `code/e2_build.sh`), no results yet.** The design
+checks every row up to its own HALT and reports useful tok/s separately from padded tok/s. Good.
+Watch for these when results land:
+- **E2-pre-1 · MAJOR if missed:** `--vx` defaults **off**, so a run without `--vx` measures the
+  11-layer Qwenputer core, not QwenPU's circuit. Check the logged command.
+- **E2-pre-2:** `row_tok_per_s` and `total_tok_per_s` count tokens after each shorter row's HALT.
+  Only `useful_tok_per_s` is fair throughput. The seeds' trace lengths differ, so padding grows
+  with B.
+- **E2-pre-3:** BRIEF §4.5 says to ask before E2 if E1 is inexact. E1 is exact on the executor,
+  but the checkpoint m2 check is still pending. Confirm the user approved E2 directly, not via
+  @organizer.
+
 ### E1 verdict (as of this review)
 - **Exactness on the circuit + executor: supported** (both worlds, every token, free-running,
   two executors, plus a full CPU eager run on m1).
-- **Exactness on the published checkpoint: FAILS (open), BLOCKER.**
+- ~~Exactness on the published checkpoint: FAILS~~ → **exact on 8×5 (teacher-forced, bridge
+  stream, `43ad933`); 12×8 pending.**
 - **Speed: 4090 only.** It beats the L4 projection by 1.3–1.5×, but the projection itself is
   untested.
 
