@@ -1,1 +1,2 @@
 date,provider,gpu,hours,usd,job,notes
+2026-11-01T18:45:32Z,lium,RTX4090 (eager-matrix-09; pod e5-train),,,E5 0.8B phase pod RENTED at $0.35/h,running; auto-terminate at $19 (2026-11-04T01:02Z); final hours/usd added at removal
