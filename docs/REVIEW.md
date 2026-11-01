@@ -364,6 +364,64 @@ degenerate.**
 **Pass/fail verdict on the design:** approve the 0.8B phase only after the pass bars are amended
 per E5-1 to E5-3, and the splits are frozen per E5-4.
 
+### E5 amendment re-review (`fbce8b0`, ~21:15 IST)
+
+| Finding | Status |
+|---|---|
+| E5-1 argmax (blocker) | **Resolved in structure.** The headline bars are now H1 (T4 binding subset), H2 (T2 held-out-mechanic non-naive pairs) and H3 (beat B3). T1 is necessary-only (N1, N2). Residual issues are listed below |
+| E5-2 power | **Partly.** Per-decision statistic with a cluster bootstrap is right. The simulation is optimistic (E5-8) |
+| E5-3 wrong-skill | **Resolved.** Header-valid block, check bypassed for this condition only, reachable states of the other world, non-degenerate fraction reported |
+| E5-4 splits | **Resolved as a commitment.** Frozen manifest, 8-symmetry hashes, disjoint from all E3 splits, `test_eval_log.jsonl`, no tuning after test-mech. Verify the manifest is committed *before* the first training job |
+| E5-5 B2 / condition 5 | **Resolved.** Condition 5 is primary, B2 carries its caveat, 3-lr sweep for each LoRA |
+| E5-6 cost | **Resolved.** 8·N·T plus sweeps gives 16.5–30 GPU-h; at $0.34–0.59/h that is $5.6–17.7, consistent with "$6–18"; cap $20. Fla-kernel precondition plus a 100-step timing run with a stop rule |
+| E5-7 scope | **Resolved** (paragraph added) |
+
+**E5-8 · MAJOR · `code/e5/power.py` assumes away the variance that matters.**
+- Within a world, each decision gets an independent `e` and an independent coupling draw, so the
+  *difference* (wrong − none) has **zero within-world correlation**. Then 20 decisions per world
+  act like 20× the sample.
+- 80% of pairs share the same uniform, so discordance is only ≈ 0.2 × 2p(1−p) ≈ 10%.
+- The real T1 decisions are closed-loop (one changed move changes every later state), and a wrong
+  readout perturbs every token, so both discordance and intra-world correlation will be higher.
+- Normal approximation, n = 300 × 20:
+
+  | discordance | ICC of diff | SE | upper bound at true 0 |
+  |---|---|---|---|
+  | 10% | 0 | 0.4 pt | +0.8 (≈ the sim) |
+  | 30% | 0 | 0.7 | +1.4 |
+  | 30% | 0.3 | 1.8 | **+3.6** |
+  | 30% | 0.5 | 2.3 | +4.5 |
+
+- At plausible values the +3 margin fails a true null more often than not. The "P(pass) = 1.00"
+  rows are an artefact of the assumptions.
+- **Fix:** the design already commits to re-running with dev variance before test. Make that
+  re-run estimate **discordance and ICC of the paired wrong − none and shuffled − none
+  differences** from a real dev evaluation of the trained model, not just accuracy variance. Fix
+  the margin, or the number of test worlds, from that, and commit it before test-mech is touched.
+  Also: 400 bootstrap resamples is thin for a 97.5th percentile. Use ≥ 2,000 in the real
+  analysis (the design says 10,000, good).
+
+**E5-9 · MAJOR · two headline bars have a vacuous component.**
+- **H1's "correct − B1 > 0" is near-automatic.** On the binding subset the greedy route crosses
+  the forbidden cell by definition, so B1 ≈ 0 there. Keep it, but the real content of H1 is
+  correct − none and correct vs condition 5.
+- **H3 combines T2 and T4 against B3**, a readout-only MLP that cannot read the text
+  constraint. It would lose T4 by construction, so the combined H3 can pass on T4 alone. **Fix:**
+  either give B3 the forbidden cell as an input feature, or judge H3 on **T2 separately**, where
+  B3 is a real competitor.
+
+**E5-10 · MINOR.**
+- **H4 should cover T4 as well** (T1 + T2 only now). The control tasks should include the
+  headline task.
+- **H2 should be scored on seen (s, a) pairs.** On unseen pairs the readout carries no outcome
+  information, so they only dilute the effect. Report unseen pairs separately, as the §6.5
+  leakage detector already intends.
+
+**Updated verdict:** OK to approve the 0.8B phase ($20 cap) with these conditions:
+- E5-8's dev-based power re-run is a gate before any test evaluation.
+- H3 is judged on T2, or B3 gets the constraint as input.
+- The frozen manifest is committed before the first training job.
+
 ## E2–E6
 
 As of 2026-11-01 ~14:25Z no other branch (`worktree-dp-e3-worlds`, `-dp-e4`, `-dp-e5-design`,
