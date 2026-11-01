@@ -1,2 +1,2 @@
 date,provider,gpu,hours,usd,job,notes
-2026-11-01,lium,"1xRTX4090 (node lunar-wolf-1d, secure, 1 of 2 GPUs / pod e3-gpu = lunar-fox-6c)",,,E3 stage A + B pilot,"IN PROGRESS: rented 18:36:02Z at $0.35/h; TTL removal 23:36Z; user approved directly in session (cap $12 for E3, <=4 GPU-h per job, <= one 80 GB GPU). Lium balance before: $40.47 (shared with E5)."
+2026-11-01,lium,"1xRTX4090 (node lunar-wolf-1d, secure, 1 of 2 GPUs / pod e3-gpu = lunar-fox-6c)",,,E3 stage A + B pilot,"IN PROGRESS: rented 18:36:02Z at $0.35/h; $0.55 after 1.6 h at 20:10Z (lium ps; stage A + pilot done); TTL removal 23:36Z; user approved directly in session (cap $12 for E3, <=4 GPU-h per job, <= one 80 GB GPU). Lium balance before: $40.47 (shared with E5)."

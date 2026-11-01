@@ -1,0 +1,130 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7762.68it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+{
+ "alone": {
+  "n": 5,
+  "success_any": 0.6,
+  "success_any_ci95": [
+   0.231,
+   0.882
+  ],
+  "success_first": 0.6,
+  "median_moves_when_solved": 12,
+  "median_real_interactions": 12,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 12,
+  "median_text_prefill_tokens": 1238,
+  "median_text_decode_tokens": 1049,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 35.891,
+  "median_practice_gpu_seconds_batch_share": null,
+  "median_practice_gpu_seconds_alone": null,
+  "explain_keyword_recall_mean": 0.2,
+  "explain_pair_recall_mean": 0.0,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "errors": 0
+ },
+ "text_exp": {
+  "n": 5,
+  "success_any": 0.6,
+  "success_any_ci95": [
+   0.231,
+   0.882
+  ],
+  "success_first": 0.6,
+  "median_moves_when_solved": 6,
+  "median_real_interactions": 804,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 4,
+  "median_text_prefill_tokens": 6435,
+  "median_text_decode_tokens": 627,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 25.326,
+  "median_practice_gpu_seconds_batch_share": 25.302,
+  "median_practice_gpu_seconds_alone": 148.62,
+  "explain_keyword_recall_mean": 0.2,
+  "explain_pair_recall_mean": 0.2,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "errors": 0
+ },
+ "practice": {
+  "n": 5,
+  "success_any": 1.0,
+  "success_any_ci95": [
+   0.566,
+   1.0
+  ],
+  "success_first": 1.0,
+  "median_moves_when_solved": 6,
+  "median_real_interactions": 806,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 6,
+  "median_text_prefill_tokens": 933,
+  "median_text_decode_tokens": 621,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 16.936,
+  "median_practice_gpu_seconds_batch_share": 25.302,
+  "median_practice_gpu_seconds_alone": 148.62,
+  "explain_keyword_recall_mean": 0.8,
+  "explain_pair_recall_mean": 0.8,
+  "explain_copied_firmware_text": 1,
+  "firmware_explanation_pair_recall_mean": 0.3,
+  "errors": 0
+ },
+ "practice_text": {
+  "n": 5,
+  "success_any": 0.8,
+  "success_any_ci95": [
+   0.376,
+   0.964
+  ],
+  "success_first": 0.8,
+  "median_moves_when_solved": 7,
+  "median_real_interactions": 806,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 6,
+  "median_text_prefill_tokens": 972,
+  "median_text_decode_tokens": 614,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 17.512,
+  "median_practice_gpu_seconds_batch_share": 25.302,
+  "median_practice_gpu_seconds_alone": 148.62,
+  "explain_keyword_recall_mean": 0.6,
+  "explain_pair_recall_mean": 0.4,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": 0.3,
+  "errors": 0
+ },
+ "restored": {
+  "n": 5,
+  "success_any": 1.0,
+  "success_any_ci95": [
+   0.566,
+   1.0
+  ],
+  "success_first": 1.0,
+  "median_moves_when_solved": 6,
+  "median_real_interactions": 6,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 800,
+  "median_act_calls": 6,
+  "median_text_prefill_tokens": 811,
+  "median_text_decode_tokens": 527,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 8.829,
+  "median_practice_gpu_seconds_batch_share": 25.302,
+  "median_practice_gpu_seconds_alone": 148.62,
+  "explain_keyword_recall_mean": 0.0,
+  "explain_pair_recall_mean": 0.0,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "errors": 0
+ }
+}
