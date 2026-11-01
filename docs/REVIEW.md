@@ -1078,3 +1078,16 @@ deviation made on dev evidence, and the failed S2 run stays as a reported negati
    the pre-registered bars on the KD models' test runs exactly as registered.
 6. **Spend.** Four retrains plus sweeps fall within the E5 $20 cap (check `SPEND_TOTAL.md`; the
    spend guard is at $19.50). Keep each job under 4 h.
+
+### E5 spend guard stalled (observed 22:22Z, 11-01)
+- The `spend_guard.py` process (pid 7108) is alive, but `results/e5/gpu/spend_guard.log` has had
+  **no reading since 20:58Z**, 84 min without an entry against a 5-min interval. It is most likely
+  blocked inside `lium spend` (`subprocess.run` has no timeout), or the host slept. Either way
+  the combined $19.50 cap **isn't being enforced right now**. Only the per-pod backstops
+  ($8 + $11) apply.
+- Estimated exposure now: pods e5-train2 and e5-train3 have been up since 19:34Z and 19:40Z, ≈
+  2.8 h each at $0.35/h ≈ $1.95, plus $0.32 prior ≈ **$2.3**. That is far from the cap, and the
+  backstops still bound it. But @e5-train has been waiting on a user question, so the pods are
+  probably **idle and billing (~$0.70/h)**.
+- **Fix:** add `timeout=60` to the `lium spend` call and restart the guard. Remove the idle pods
+  while the retraining decision is pending (re-renting costs minutes).
