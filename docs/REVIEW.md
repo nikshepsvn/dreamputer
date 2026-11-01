@@ -832,3 +832,15 @@ evaluation. Otherwise H3 can't be decided. B2 is the brief's key baseline.
 - `queue_pod1.sh`: full S2 at the chosen lr, then a dev eval on all 200 A-dev worlds (none,
   correct, wrong, shuffled, B1: the power gate's input), then KL, then the S1 sweep and full run.
   Each job is wrapped by `job.sh`, which includes the code-hash check.
+
+**E5 second pod (`ecc341c`, ~01:15 IST).**
+- **MAJOR · spend control: the per-pod backstops add up to more than the approved cap.** Pod 1
+  (`e5-train`) auto-terminates at **$19** and pod 2 (`e5-train2`, rented 19:34Z) at **$8**, so
+  the backstops total **$27 against the $20 cap** the user approved for the 0.8B phase. The burn
+  is now $0.70/h (2 × $0.35), so the cap is reached after ~28 pod-hours combined. That isn't
+  imminent, but nothing enforces the cap across both pods.
+  - **Fix:** lower pod 1's backstop so the sum is ≤ $20 (e.g. pod 1 $12 + pod 2 $8). Or track
+    combined spend in `spend.csv` and stop both at $20. Record the decision.
+- `queue_pod2.sh`: condition 5 (text) and B2 each get the **same** `sweep.sh` and selection
+  rule as S2 (E5-5 equal tuning ✓), then a full run and a dev eval, plus base B0 and zero-shot
+  text/B2 on dev. Dev only, and every job goes through `job.sh` and its code check.
