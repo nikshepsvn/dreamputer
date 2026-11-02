@@ -1844,3 +1844,30 @@ findings**. E3's full stage B may run as parallel GPU jobs over a fixed world-id
 - Every job has identical settings and code hash.
 - The merge (`aggregate_stage_b.py`) refuses mismatches and produces exactly
   160 × 5 episodes.
+
+## E3 parallel stage B partition (`6d235a2`, `7eac0cd`; reviewed ~13:20Z 11-02)
+- **The partition is sound.** Jobs 1–4 cover 1000–1039 / 1040–1079 / 1080–1119 / 1120–1159.
+  That's disjoint and complete (4 × 40 = 160), because `--skip (JOB−1)×40 --worlds 40` slices the
+  held-out list in bank order, test 1000–1099 then testb 1100–1159, i.e. id order. It is
+  declared in `PREREGISTRATION.md` before the run, with the right fallback: failed jobs are
+  resumed or re-run rather than reassigned, and any reduction is a prefix of whole jobs, declared
+  before the dropped jobs run. ✓
+
+**Before launching the four jobs:**
+1. **MAJOR · commit the two pre-run checks first, and set `CACHE` from them.** Neither the dev
+   turn-budget calibration (`stageB_vllm_devcal`) nor the cache on/off check
+   (`stageB_vllm_cache_on/off`) is committed yet, and `CACHE` **defaults to `on`** in
+   `job_full_vllm.sh` and `launch_job.sh`. The pre-registration makes caching conditional on the
+   check, so pass `CACHE` explicitly from the committed result, and record the
+   `max_new = 1,536` confirmation from dev in `PREREGISTRATION.md`.
+2. **MAJOR · replay every full-run tool call on `ref.py`.** `job_full_vllm.sh` has no
+   `replay_ref.py` step. E3's scope statement says "tools on the bit-exact mirror, every call
+   replayed on `ref.py`", so run `replay_ref.py` on all four outputs, on the pod or on the Mac
+   after copy-back, and require 0 mismatches before aggregating.
+3. **MAJOR (cheap) · make the merge enforce the partition and the settings.**
+   `aggregate_stage_b.py` checks the model, build, batch size and schedule, plus an episode count
+   of `len(ids) × 5`. It doesn't check:
+   - that the merged world ids are **exactly 1000–1159** (or a declared prefix of whole jobs);
+   - **max_new**, the **prefix-cache flag**, the **vLLM version** and the **harness code hash**
+     across jobs.
+   Add those asserts so one job run with different settings can't be merged silently.
