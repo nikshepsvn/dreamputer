@@ -1363,3 +1363,22 @@ and resumed = uninterrupted (60/60), and the tiny HF model reproduces.
   - KD convergence, as reported by the agent: the logged per-step `kd` values stay around
     0.2–0.3 nats from step 20 to 160 at every λ (λ = 3: 0.21 … 0.24), so the term isn't
     converging within 170 steps. I'll check this against `log.jsonl` when the control lands.
+
+**Input-name bug (`390ab77`).** In the sweep and control jobs, `job_entry.sh` copied inputs under
+`in_*` names, so `KD_LAMBDA` was empty, and `sweep.sh` silently defaulted to kd = 0. Those four
+sweeps were stopped after 15 min and their results discarded ($0.39). The λ = 0 control failed at
+its KL step ($0.07). E5 total: **$7.68**. The fix fails loudly: `sweep.sh` exits 4 if `KD_LAMBDA`
+is unset, and nothing defaults.
+
+**Was the λ-selection job (`c5c0c54`) affected? No. I checked from its committed outputs.**
+- In that job's path (`job_entry.sh` `lambda)` case), the generic set is **built inside the job**
+  (`generic_text.py --out "$GENERIC"`) and λ is passed as a **literal** (`--kd "$L"`). Neither
+  goes through the renamed `in_*` inputs.
+- Each `lam_*/summary.json` records `kd` = 0.3 / 1.0 / 3.0 with `generic: runs/generic.pt`, and the
+  argv shows `--kd 0.3|1.0|3.0 --generic runs/generic.pt`.
+- Each `log.jsonl` has **nonzero** `kd` values, e.g. λ = 3: 0.208, 0.175, 0.296, 0.602, 0.321, …
+- The skill-loaded KL falls steeply with λ (1.218 → 0.794 → 0.635). That couldn't happen if KD
+  were off in all three.
+- So the flat r = 0 drift (0.152–0.170) is a real property of this recipe, not this bug, and
+  **the λ = 3 choice stands**. The λ = 0 control is still needed to say whether KD reduces r = 0
+  drift at all (E5-19).
