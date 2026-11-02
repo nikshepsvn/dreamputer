@@ -1115,3 +1115,23 @@ Before re-running (recommendations):
 4. **A watchdog that outlives the agent's monitor:** have the pod remove itself (or stop
    billing) N minutes after the job exits, independent of a local monitor. This is the same
    failure mode as E5's stalled spend guard.
+- **Retry fixes (`c56219d`):** recommendations 1–2 are done, 3 is handled differently, and 4 is
+  still open.
+  - **(1) Incremental saves:** each chunk is appended and fsynced to `episodes_partial.jsonl`.
+    Resume skips finished chunks and refuses to resume with different arguments
+    (`run_args.json`). A stub cut-and-resume test gives output identical to an uninterrupted run
+    (20/20).
+  - **(2) Per-condition batch:** `--batch-size-text-exp`, with the retry at batch 8 and
+    condition 2 at 4. `expandable_segments` is set.
+  - **(3) OOM:** instead of failing fast, a batch that OOMs is split in halves for that turn,
+    and each split is printed and counted (`oom_splits`). MINOR: an OOM split changes that turn's
+    batch composition, and batched decoding isn't bit-identical (E3-11), so **episodes touched by
+    a split aren't reproducible by a rerun**. Log *which* episodes and turns were split, not just
+    the count, and report `oom_splits` in the results. If it's large for one condition, rerun that
+    condition at a smaller fixed batch rather than mixing.
+  - **(4) Still open:** there is no pod-side self-removal after the job exits (`stage_b.sh` ends
+    at `STAGE_B_DONE`). Add e.g. `lium rm` via an API token, or a `shutdown` after a grace
+    period, so an expired local monitor can't leave the pod idling again.
+  - Note: the harness runs with `python -s` instead of `-I`, so `PYTHONPATH` can reach the
+    separately installed fla. That is documented in the script. Acceptable under BRIEF §4.7
+    ("where practical").
