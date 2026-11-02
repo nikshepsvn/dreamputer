@@ -10,12 +10,15 @@ mkdir -p /root/dp && tar -xzf /root/e3_input.tgz -C /root/dp
 cd /root/dp
 OUT=results/e3/stageB_full_v_job$JOB
 SKIP=$(( (JOB - 1) * 40 ))
-FLAG=""
-[ "${CACHE:-on}" = off ] && FLAG="--no-prefix-cache"
+case "${CACHE:-unset}" in  # no default: the pre-registered serving check decides
+  on) FLAG="" ;;
+  off) FLAG="--no-prefix-cache" ;;
+  *) echo "CACHE must be on or off (got '${CACHE:-unset}')"; exit 5 ;;
+esac
 mkdir -p $OUT
 pack() { tar -czf /root/e3_out.tgz -C /root/dp "$OUT" 2>/dev/null; }
 trap pack EXIT
-echo "=== start $(date -u +%FT%TZ) job=$JOB skip=$SKIP cache=${CACHE:-on}" | tee $OUT/job.out
+echo "=== start $(date -u +%FT%TZ) job=$JOB skip=$SKIP cache=$CACHE" | tee $OUT/job.out
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | tee -a $OUT/job.out
 timeout 1500 bash -c 'uv venv -q /root/vllm_env --python 3.12 && uv pip install -q --python /root/vllm_env/bin/python "vllm==0.32.0"' \
   > $OUT/vllm_install.log 2>&1 || { echo "vllm install timed out or failed" | tee -a $OUT/job.out; exit 4; }

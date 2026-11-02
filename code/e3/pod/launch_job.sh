@@ -12,7 +12,7 @@ SCRIPT=${3:-code/e3/pod/job_b.sh}
 DEADLINE=${4:-225m}
 BUDGET=${5:-1.6}
 JOB=${6:-$TAG}
-CACHE=${7:-on}
+CACHE=${7:-unset}  # vLLM jobs must pass on|off explicitly (from the pre-registered check)
 D=results/e3/stageB_retry_dl
 mkdir -p "$D"
 lium job run "bash /root/job.sh" --gpu RTX4090 --budget "$BUDGET" --deadline "$DEADLINE" \

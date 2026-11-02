@@ -86,12 +86,26 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("jobs", nargs="+")
     ap.add_argument("--pilot", default=None)
+    ap.add_argument("--test", action="store_true", help="skip the partition check (tests only)")
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "stageB_full"))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     runs = [load(Path(j)) for j in a.jobs]
     s0 = runs[0][0]
+    for j, (s, _) in zip(a.jobs, runs):  # every job's tool calls replayed on ref.py, 0 mismatches
+        rp = Path(j) / "replay_ref.json"
+        assert rp.exists(), f"{j}: no replay_ref.json (run replay_ref.py first)"
+        r = json.loads(rp.read_text())
+        assert r["worlds_all_match"] == r["worlds"] == s["worlds"], f"{j}: replay mismatch {r}"
+    keys = ("max_new_tokens", "enable_prefix_caching", "mamba_cache_mode", "vllm", "server")
+    m0 = s0["batch_layout"]["model"]
+    for j, (s, _) in zip(a.jobs, runs):
+        m = s["batch_layout"]["model"]
+        assert all(m.get(k) == m0.get(k) for k in keys), (j, "serving settings differ")
+        ra = json.loads((Path(j) / "run_args.json").read_text())
+        ra0 = json.loads((Path(a.jobs[0]) / "run_args.json").read_text())
+        assert ra.get("code_sha256") == ra0.get("code_sha256"), (j, "harness code differs")
     for s, _ in runs[1:]:  # one condition must not mix layouts or builds (review E3-11)
         assert s["model"] == s0["model"] and s["build"]["build_id"] == s0["build"]["build_id"]
         for c in H.CONDITIONS:
@@ -104,6 +118,9 @@ def main() -> None:
     eps = [to_episode(d) for _, e in runs for d in e]
     ids = sorted({e.world for e in eps})
     assert len(ids) * len(H.CONDITIONS) == len(eps), "missing or duplicate episodes"
+    if not a.test:  # the pre-declared partition: all of 1000-1159, or a prefix of whole 40-world jobs
+        assert ids == list(range(1000, 1000 + len(ids))) and len(ids) % 40 == 0 and len(ids) <= 160, \
+            f"world ids are not a prefix of whole jobs of 1000-1159: {ids[:3]}..{ids[-3:]}"
     worlds = {i: bank[i] for i in ids}
     summary = {"command": " ".join(sys.argv), "jobs": a.jobs, "worlds": len(ids),
                "model": s0["model"], "build": s0["build"],
