@@ -1,0 +1,564 @@
+{
+ "command": "code/e3/harness.py --model vllm:/root/models/Qwen3.5-4B --backend mirror --splits dev --calibration --worlds 20 --batch-size 32 --schedule refill --out results/e3/stageB_vllm_devcal",
+ "model": "vllm:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": [
+  "dev"
+ ],
+ "glyphs": "random",
+ "worlds": 20,
+ "world_ids": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+  "build_id": "0x8e5d2b4f",
+  "bank_hash": "0x97e645ec",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.random_glyphs.jsonl",
+   "testb.random_glyphs.jsonl",
+   "dev.random_glyphs.jsonl"
+  ]
+ },
+ "text_token_count": "tokenizer",
+ "seconds": 786.9,
+ "conditions": {
+  "alone": {
+   "n": 20,
+   "success_any": 0.7,
+   "success_any_ci95": [
+    0.481,
+    0.855
+   ],
+   "success_first": 0.6,
+   "median_moves_when_solved": 14,
+   "median_real_interactions": 17,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 17,
+   "median_text_prefill_tokens": 1575,
+   "median_text_decode_tokens": 1320,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 3.709,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.175,
+   "explain_pair_recall_mean": 0.025,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 10,
+     "success_any": 0.8,
+     "ci95": [
+      0.49,
+      0.943
+     ]
+    },
+    "oneway": {
+     "n": 5,
+     "success_any": 0.2,
+     "ci95": [
+      0.036,
+      0.624
+     ]
+    },
+    "teleport": {
+     "n": 7,
+     "success_any": 0.714,
+     "ci95": [
+      0.359,
+      0.918
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 0.5,
+     "ci95": [
+      0.15,
+      0.85
+     ]
+    },
+    "keydoor": {
+     "n": 5,
+     "success_any": 0.4,
+     "ci95": [
+      0.118,
+      0.769
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 2,
+   "episodes_ended_by_truncation": 2,
+   "errors": 2
+  },
+  "text_exp": {
+   "n": 20,
+   "success_any": 0.9,
+   "success_any_ci95": [
+    0.699,
+    0.972
+   ],
+   "success_first": 0.85,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 808,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 8,
+   "median_text_prefill_tokens": 6676,
+   "median_text_decode_tokens": 969,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 4.044,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.1,
+   "explain_pair_recall_mean": 0.05,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 10,
+     "success_any": 1.0,
+     "ci95": [
+      0.722,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 5,
+     "success_any": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    },
+    "teleport": {
+     "n": 7,
+     "success_any": 0.714,
+     "ci95": [
+      0.359,
+      0.918
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 5,
+     "success_any": 0.6,
+     "ci95": [
+      0.231,
+      0.882
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 1,
+   "episodes_ended_by_truncation": 1,
+   "errors": 1
+  },
+  "practice": {
+   "n": 20,
+   "success_any": 0.95,
+   "success_any_ci95": [
+    0.764,
+    0.991
+   ],
+   "success_first": 0.95,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 809,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 9,
+   "median_text_prefill_tokens": 1035,
+   "median_text_decode_tokens": 700,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 1.561,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.65,
+   "explain_pair_recall_mean": 0.55,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": 0.475,
+   "per_mechanic": {
+    "ice": {
+     "n": 10,
+     "success_any": 1.0,
+     "ci95": [
+      0.722,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 5,
+     "success_any": 1.0,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 7,
+     "success_any": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 5,
+     "success_any": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 0,
+   "episodes_ended_by_truncation": 0,
+   "errors": 0
+  },
+  "practice_text": {
+   "n": 20,
+   "success_any": 0.95,
+   "success_any_ci95": [
+    0.764,
+    0.991
+   ],
+   "success_first": 0.9,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 810,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 10,
+   "median_text_prefill_tokens": 1234,
+   "median_text_decode_tokens": 830,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.287,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.708,
+   "explain_pair_recall_mean": 0.667,
+   "explain_copied_firmware_text": 1,
+   "firmware_explanation_pair_recall_mean": 0.475,
+   "per_mechanic": {
+    "ice": {
+     "n": 10,
+     "success_any": 1.0,
+     "ci95": [
+      0.722,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 5,
+     "success_any": 1.0,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 7,
+     "success_any": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 5,
+     "success_any": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 1,
+   "episodes_ended_by_truncation": 1,
+   "errors": 1
+  },
+  "restored": {
+   "n": 20,
+   "success_any": 0.95,
+   "success_any_ci95": [
+    0.764,
+    0.991
+   ],
+   "success_first": 0.95,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 9,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 800,
+   "median_act_calls": 9,
+   "median_text_prefill_tokens": 841,
+   "median_text_decode_tokens": 614,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 1.737,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.05,
+   "explain_pair_recall_mean": 0.0,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 10,
+     "success_any": 1.0,
+     "ci95": [
+      0.722,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 5,
+     "success_any": 1.0,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 7,
+     "success_any": 1.0,
+     "ci95": [
+      0.646,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 5,
+     "success_any": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 0,
+   "episodes_ended_by_truncation": 0,
+   "errors": 0
+  }
+ },
+ "blind_explanations": 100,
+ "splits_by_condition": {},
+ "gpu_practice_costs_attached": 0,
+ "batch_layout": {
+  "per_condition": {
+   "alone": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ]
+   },
+   "text_exp": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ]
+   },
+   "practice": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ]
+   },
+   "practice_text": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ]
+   },
+   "restored": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ]
+   }
+  },
+  "model": {
+   "server": "vllm",
+   "vllm": "0.32.0",
+   "dtype": "bfloat16",
+   "temperature": 0.0,
+   "max_new_tokens": 1536,
+   "max_model_len": 32768,
+   "enable_prefix_caching": true,
+   "mamba_cache_mode": "align",
+   "prompt_tokens": 10777345,
+   "cached_tokens": 9681936,
+   "prefix_cache_hit_rate": 0.8984,
+   "stop": [
+    "</tool_call>"
+   ],
+   "oom_splits": 0,
+   "split_log": []
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)"
+}

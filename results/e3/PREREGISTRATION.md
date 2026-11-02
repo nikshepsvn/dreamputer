@@ -81,6 +81,25 @@ Divergence most often starts at turn 1, the first turn where a cache hit is poss
 → **The full run uses vLLM with prefix caching OFF (`CACHE=off`).** The off run's harness time
 (135.8 s) was below the on run's (170.4 s), so this costs no speed here.
 
-## Dev calibration of the turn budget
+## Dev calibration of the turn budget (done; dev worlds only)
 
-(filled in from the dev run: truncation rate per condition at 1,536 tokens)
+Setup: `results/e3/stageB_vllm_devcal/`, dev worlds 2000–2019, all 5 conditions (100 episodes),
+vLLM 0.32.0, 1,536 tokens per turn, refill batch 32. Harness time 786.9 s; job $0.178.
+
+| Condition | n | success_any | ended by truncation |
+|---|---|---|---|
+| 1 alone | 20 | 0.70 | 2 |
+| 2 text_exp | 20 | 0.90 | 1 |
+| 3 practice | 20 | 0.95 | 0 |
+| 3b practice_text | 20 | 0.95 | 1 |
+| 4 restored | 20 | 0.95 | 0 |
+| **all** | **100** | | **4 (4%)** |
+
+**What the 4 truncated turns contain:** long repetitive reasoning, with unique-word ratios of
+0.18–0.34. Examples: re-tracing the same moves in a loop, transcribing the log or the grid cell
+by cell. These are runaways, not answers cut short. A larger budget would mostly lengthen the
+loops.
+
+**Decision:** keep **max_new_tokens = 1,536**. A truncated turn ends the episode as a failure
+(`error = "truncated"`), in every condition, reported per condition next to every success rate.
+(These dev episodes ran with prefix caching on; the budget question doesn't depend on caching.)
