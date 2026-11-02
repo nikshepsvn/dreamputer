@@ -1,0 +1,4 @@
+text_kd_train exit 0
+text_kd_dev exit 0
+text_kd_h5 exit 0
+text_kd_sel exit 0
