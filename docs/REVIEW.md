@@ -1562,3 +1562,63 @@ Corrections:
   now has For and Against (S1 0.395 → 0.947; B2 0.397 vs 0.060 / 0.087 on T4-binding), the λ = 0
   wording says "up to RNG stream / data order", the KD log values are quoted, the timing gate
   shows cumulative 5,365 vs steady ≈ 8,585, and E5-16 is listed as pending, not failed. ✓
+
+## E5 KD-retrain dev results (`0795012`; urgent check requested by @organizer, ~11:20Z 11-02)
+**I verified the flip from the raw `eval_dev/*.jsonl` files. It is real on dev, with three caveats
+that must travel with it.**
+
+| model (KD, λ = 3) / cond | T1 | T2 | T2 seen∧differs | T4 | T4 binding |
+|---|---|---|---|---|---|
+| S2-KD none | 0.771 | 0.838 | 0.881 | 0.037 | 0.027 |
+| **S2-KD correct** | 0.962 | 0.969 | 1.000 | 0.672 | **0.473** |
+| S2-KD wrong / shuffled | 0.491 / 0.532 | 0.722 / 0.733 | 0.513 / 0.531 | 0.000 / 0.008 | 0.000 / 0.011 |
+| B1 computer alone | 0.911 | – | – | 0.469 | 0.000 |
+| **B2-KD** (experience as text) | 0.862 | 0.864 | 0.901 | 0.542 | **0.321** |
+| S1-KD none (= base) | 0.392 | 0.254 | 0.235 | 0 | 0 |
+| S1-KD correct | 0.933 | 0.944 | 0.976 | 0.432 | 0.082 |
+| S1-KD wrong / shuffled | 0.365 / 0.431 | 0.694 / 0.713 | 0.488 / 0.510 | 0 / 0.008 | 0 / 0.005 |
+
+n = 200 worlds; T1 3,310, T2 1,600, T2 seen∧differs 678, T4 384, **T4 binding 184**.
+
+Checks requested:
+- **Recomputed** (`kdcheck.py`, kept in the reviewer's scratchpad, not committed): S2-KD binding
+  0.4728 and B2-KD 0.3207, matching the commit.
+- **Same binding subset:** the S2-KD and B2-KD binding records have identical (wid, q) sets (184 =
+  184, no differences). The pre-KD S2 and B2 runs cover the same 184 worlds.
+- **No T4 scoring change:** `eval.py` and `data.py` differ between the pre-KD eval code
+  (`e708a5b` for S2, `ecc341c` for B2) and the KD eval code (`f20247d`) **only in question-id
+  plumbing** (`meta["q"]`, `"q": f"T4-{j}"`). Neither scoring, the binding definition nor the
+  T4 data changed. All KD evals record commit `f20247d`, 200 worlds, high budget.
+- **Fair tuning:** B2-KD and S2-KD both have kd 3.0, the same generic set, `kd_every` 4, the same
+  34,762 sequences and 565,565 answer tokens per epoch, 2 epochs, and seed 0. Each lr was picked by
+  the same 5-point rule. Both picks are now **interior** (S2 ×1 = 0.6515, B2 ×0.5 = 0.6333;
+  S1 ×2). B2 has 2× the tokens per epoch (longer prompts), so it ran 3,414 steps vs 1,674 at the
+  same tokens per batch. That's the same data budget in examples, and fair.
+- **No leakage:** there is no `power_gate.json` and no `test_eval_log.jsonl` in the commit or the
+  working copy, and every eval is A-dev.
+- **Paired effect** (cluster bootstrap over the 184 binding episodes, 10,000 resamples, seed 5):
+  S2-KD correct − B2-KD = **+15.2 pts [7.6, 22.8]**. S2-KD correct − none = **+44.6 pts
+  [37.5, 51.6]**.
+
+**H5 (text fidelity), recomputed from `kl_h5.json`:**
+- S1-KD (a) **bitwise base** (KL 0, pass). (b) skill loaded **0.348** nats, top-1 0.770, down
+  from 11.08 pre-KD.
+- S2-KD (a) **0.824**, top-1 0.663 → **fails** (bar 0.02 / 0.97). (b) 1.325.
+- B2-KD (a) 0.305, top-1 0.805 → also fails. (b) is the same, since B2 has no readout.
+
+**Caveats that must stay with the headline:**
+1. **The model that wins on T4 fails H5.** S2-KD drifts 0.82 nats on ordinary text with no skill.
+   The only H5-passing readout model, S1-KD (Qwen frozen), scores **0.082** on T4-binding, far
+   below B2-KD's 0.321. So "the readout beats text on composition" holds only for a model whose
+   normal chat has measurably changed. State both together.
+2. **The flip is plausibly an effect of KD, not of the readout.** Pre-KD S2 collapsed (14 nats)
+   and lost the ability to follow the text constraint. KD preserved general language behaviour,
+   and T4 is the task that needs it (S2: 0.060 → 0.473). KD also changed B2 (0.397 → 0.321) and
+   S2's lr (×2 → ×1). It's a dev result after a dev-driven deviation, so it is a hypothesis for
+   the pre-registered test run, not a finding.
+3. **Dev, not test.** The test verdict needs condition 5 (still training), E5-20's decision and
+   the power gate. H1's registered bar (correct − none ≥ +15, CI > 0) **would pass on dev** for
+   S2-KD (+44.6 [37.5, 51.6]). H5 fails for S2-KD, and **E5 passes only if all headline bars hold**.
+
+S1-KD's wrong and shuffled scores are again above none on T2 (0.69 / 0.71 vs 0.25), as E5-20
+predicted.
