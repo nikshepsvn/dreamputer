@@ -1710,3 +1710,44 @@ condition-5 job. `SPEND_TOTAL.md`'s **$21.69 double-counts $5.38.**
   matching my reconciliation. ✓ Remaining MINOR: "Open rentals: none" while the E5 condition-5
   job (`job-f19cbabb`) is running, because bounded-job rentals get a ledger row only when they
   finish. Note running jobs in the ledger at launch.
+
+## E3 per-turn token budget: pilot bias and the fix (`9c71b2f`; requested by @organizer, ~12:30Z 11-02)
+**(1) Yes: the pilot is confounded by truncation, and it's biased against the reasoning
+conditions, mostly condition 2.**
+- I re-read `stageB_pilot/episodes.jsonl` (HF, 400-token budget). An episode that ends on an
+  assistant turn **without a tool call** and of 780–1,250 chars (≈ the 400-token cap) was most
+  likely cut off.
+  - Pilot: alone 1/5 (1003, fail), **text_exp 2/5 (1002 with 0 moves, 1003; both fails)**,
+    practice 0/5, practice_text 1/5 (1004, 0 moves, fail), restored 0/5.
+  - Of the pilot's 6 failures, **4 coincide with a likely-truncated last turn**.
+  - The vLLM smoke shows it more strongly: text_exp has 4/5 such endings (1000, 1002, 1003, 1004)
+    and 0/5 successes. Practice and restored never truncate.
+- The direction is systematic: conditions 3 and 4 mostly call `act(skill)`, which makes short
+  turns, while conditions 1, 2 and 3b must reason in text and hit the cap. So the 400-token
+  budget **favoured the practice conditions**.
+- **Describe the pilot as a plumbing check only. Its condition rates are invalid as a comparison**
+  (a per-turn 400-token cap ended most failing episodes in the reasoning conditions). It was
+  already unscored, so keep it that way, and say why.
+
+**(2) The fix is right, with two additions.** `max_new` is now **1,536** for both HF and vLLM, the
+same for every condition. Truncation is detected: HF uses the budget with no `</tool_call>` and
+no `<|im_end|>`, and vLLM uses `finish_reason == "length"`. It's recorded per episode
+(`truncated_turns`), an episode ended by it gets `error = "truncated"`, and the summary counts
+both. ✓
+- **Report `episodes_ended_by_truncation` per condition next to every success rate.** If any
+  condition has more than a few, the comparison is still confounded.
+- **Pre-register the policy for a truncated turn.** Ending the episode as a failure, as now,
+  penalises long reasoners. The alternative is a "no move, continue" rule up to the turn cap.
+  Either is defensible, but choose and commit it before the full run, the same for every
+  condition.
+
+**(3) Yes: the budget must be equal across conditions and pre-registered before the full run.**
+It is equal now. **Fix the value on dev worlds, not test worlds.** The pilot and smoke used
+held-out test worlds 1000–1004, so re-tuning the budget from their behaviour is a mild use of
+test data to make a method decision. Run a short dev check (worlds 2000–2059, all conditions,
+vLLM) that confirms ≈ 0 truncation at 1,536. Then commit `max_new` and the truncation policy
+before the first full-run episode. The pilot and smoke used test worlds only for plumbing,
+nothing was tuned on their *scores*, and they stay unscored, so that's acceptable as long as the
+budget is confirmed on dev.
+
+**Spend:** smoke $0.095, E3 **$3.77 of $12**.
