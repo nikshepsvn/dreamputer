@@ -1194,3 +1194,8 @@ the commit reproduce.
 - **E3 (`64c047f`):** the OOM-split minor is resolved. Each split logs (world, condition, turn)
   per row, episodes carry `oom_split_turns`, and the summary counts affected episodes. Pod
   self-removal (recommendation 4) has been requested by @organizer and is not yet committed.
+- **E3 pod self-removal resolved (`0598ec7`):** each full stage B job is now a bounded
+  `lium job run` (`launch_job.sh`) with `--budget 1.6 --deadline 3h45m`. Removal is scheduled on
+  the server, so it holds if the Mac sleeps. Output is copied back even on failure (an EXIT
+  trap), and the job resumes from a partial output folder. Spend bound: 2 jobs × $1.60 + $1.76
+  already spent = **≤ $4.96, within the $12 E3 cap**, and each job is under 4 h. ✓
