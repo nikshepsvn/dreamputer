@@ -2016,3 +2016,14 @@ the per-model base, the joint simulation, the margin, n and resamples), and cond
 - **Still open before the full run:** the dev turn-budget calibration (`stageB_vllm_devcal`) isn't
   committed, and `PREREGISTRATION.md` still has the placeholder "(filled in from the dev run …)".
   Commit it, with truncation per condition at 1,536, before launching.
+- **Dev calibration done; E3's pre-registration is complete (`f697049`).** On dev worlds 2000–2019
+  (100 episodes, 1,536 tokens), 4/100 episodes ended by truncation (alone 2, text_exp 1,
+  practice_text 1). The truncated turns are low-diversity runaway loops (unique-word ratio
+  0.18–0.34), so `max_new` stays 1,536, with truncation = a flagged failure in every condition.
+  Fixed on dev, not test. ✓ E3 $4.09 of $12. **No open E3 findings before the full run** (CACHE=off,
+  partition, replay and merge asserts, bars, paired tests).
+  - **Note for interpretation, not a change:** dev success_any is alone 0.70, **text_exp 0.90,
+    practice 0.95**, practice_text 0.95, restored 0.95. The pre-registered margin (3 − 2 ≥ 0.15)
+    looks unlikely to be met if test resembles dev. The bars were committed earlier
+    (`f88548a`, before these dev results), so they **must not be adjusted now**. Report the test
+    outcome as found.
