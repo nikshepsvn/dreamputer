@@ -1,0 +1,100 @@
+{"item": 0, "world": 2011, "condition": "practice_text", "mechanics": {"ice": ["o"], "teleport": ["O"]}}
+{"item": 1, "world": 2015, "condition": "practice", "mechanics": {"oneway": ["a", "H"], "teleport": ["w"], "keydoor": ["R", "o"]}}
+{"item": 2, "world": 2005, "condition": "text_exp", "mechanics": {"teleport": ["J"]}}
+{"item": 3, "world": 2008, "condition": "restored", "mechanics": {"ice": ["x"], "oneway": ["J", "I"], "lava": ["t"]}}
+{"item": 4, "world": 2016, "condition": "alone", "mechanics": {"ice": ["U"]}}
+{"item": 5, "world": 2015, "condition": "restored", "mechanics": {"oneway": ["a", "H"], "teleport": ["w"], "keydoor": ["R", "o"]}}
+{"item": 6, "world": 2012, "condition": "practice_text", "mechanics": {"oneway": ["x"]}}
+{"item": 7, "world": 2002, "condition": "alone", "mechanics": {"keydoor": ["h", "F"]}}
+{"item": 8, "world": 2018, "condition": "alone", "mechanics": {"ice": ["b"]}}
+{"item": 9, "world": 2003, "condition": "text_exp", "mechanics": {"lava": ["Z"]}}
+{"item": 10, "world": 2007, "condition": "restored", "mechanics": {"teleport": ["B"], "keydoor": ["u", "m"]}}
+{"item": 11, "world": 2013, "condition": "restored", "mechanics": {"ice": ["n"]}}
+{"item": 12, "world": 2009, "condition": "restored", "mechanics": {"ice": ["f"], "teleport": ["V", "s"]}}
+{"item": 13, "world": 2011, "condition": "restored", "mechanics": {"ice": ["o"], "teleport": ["O"]}}
+{"item": 14, "world": 2014, "condition": "practice", "mechanics": {"keydoor": ["t", "U"]}}
+{"item": 15, "world": 2019, "condition": "alone", "mechanics": {"ice": ["K"], "lava": ["R"]}}
+{"item": 16, "world": 2018, "condition": "restored", "mechanics": {"ice": ["b"]}}
+{"item": 17, "world": 2007, "condition": "practice_text", "mechanics": {"teleport": ["B"], "keydoor": ["u", "m"]}}
+{"item": 18, "world": 2002, "condition": "restored", "mechanics": {"keydoor": ["h", "F"]}}
+{"item": 19, "world": 2006, "condition": "restored", "mechanics": {"ice": ["a"], "oneway": ["M", "b", "E"]}}
+{"item": 20, "world": 2017, "condition": "restored", "mechanics": {"ice": ["q"]}}
+{"item": 21, "world": 2007, "condition": "alone", "mechanics": {"teleport": ["B"], "keydoor": ["u", "m"]}}
+{"item": 22, "world": 2014, "condition": "restored", "mechanics": {"keydoor": ["t", "U"]}}
+{"item": 23, "world": 2019, "condition": "text_exp", "mechanics": {"ice": ["K"], "lava": ["R"]}}
+{"item": 24, "world": 2013, "condition": "practice", "mechanics": {"ice": ["n"]}}
+{"item": 25, "world": 2006, "condition": "practice", "mechanics": {"ice": ["a"], "oneway": ["M", "b", "E"]}}
+{"item": 26, "world": 2002, "condition": "practice", "mechanics": {"keydoor": ["h", "F"]}}
+{"item": 27, "world": 2005, "condition": "practice_text", "mechanics": {"teleport": ["J"]}}
+{"item": 28, "world": 2019, "condition": "restored", "mechanics": {"ice": ["K"], "lava": ["R"]}}
+{"item": 29, "world": 2001, "condition": "alone", "mechanics": {"teleport": ["b", "T"]}}
+{"item": 30, "world": 2019, "condition": "practice_text", "mechanics": {"ice": ["K"], "lava": ["R"]}}
+{"item": 31, "world": 2010, "condition": "alone", "mechanics": {"ice": ["N"]}}
+{"item": 32, "world": 2012, "condition": "alone", "mechanics": {"oneway": ["x"]}}
+{"item": 33, "world": 2009, "condition": "alone", "mechanics": {"ice": ["f"], "teleport": ["V", "s"]}}
+{"item": 34, "world": 2004, "condition": "alone", "mechanics": {"keydoor": ["y", "Y"]}}
+{"item": 35, "world": 2004, "condition": "text_exp", "mechanics": {"keydoor": ["y", "Y"]}}
+{"item": 36, "world": 2004, "condition": "practice", "mechanics": {"keydoor": ["y", "Y"]}}
+{"item": 37, "world": 2006, "condition": "alone", "mechanics": {"ice": ["a"], "oneway": ["M", "b", "E"]}}
+{"item": 38, "world": 2018, "condition": "practice_text", "mechanics": {"ice": ["b"]}}
+{"item": 39, "world": 2013, "condition": "practice_text", "mechanics": {"ice": ["n"]}}
+{"item": 40, "world": 2011, "condition": "text_exp", "mechanics": {"ice": ["o"], "teleport": ["O"]}}
+{"item": 41, "world": 2015, "condition": "alone", "mechanics": {"oneway": ["a", "H"], "teleport": ["w"], "keydoor": ["R", "o"]}}
+{"item": 42, "world": 2014, "condition": "practice_text", "mechanics": {"keydoor": ["t", "U"]}}
+{"item": 43, "world": 2016, "condition": "practice", "mechanics": {"ice": ["U"]}}
+{"item": 44, "world": 2008, "condition": "practice", "mechanics": {"ice": ["x"], "oneway": ["J", "I"], "lava": ["t"]}}
+{"item": 45, "world": 2017, "condition": "alone", "mechanics": {"ice": ["q"]}}
+{"item": 46, "world": 2017, "condition": "practice_text", "mechanics": {"ice": ["q"]}}
+{"item": 47, "world": 2014, "condition": "text_exp", "mechanics": {"keydoor": ["t", "U"]}}
+{"item": 48, "world": 2000, "condition": "practice_text", "mechanics": {"oneway": ["N", "Z", "y"], "teleport": ["h", "x"], "lava": ["b"]}}
+{"item": 49, "world": 2018, "condition": "text_exp", "mechanics": {"ice": ["b"]}}
+{"item": 50, "world": 2015, "condition": "practice_text", "mechanics": {"oneway": ["a", "H"], "teleport": ["w"], "keydoor": ["R", "o"]}}
+{"item": 51, "world": 2000, "condition": "text_exp", "mechanics": {"oneway": ["N", "Z", "y"], "teleport": ["h", "x"], "lava": ["b"]}}
+{"item": 52, "world": 2001, "condition": "text_exp", "mechanics": {"teleport": ["b", "T"]}}
+{"item": 53, "world": 2004, "condition": "practice_text", "mechanics": {"keydoor": ["y", "Y"]}}
+{"item": 54, "world": 2013, "condition": "alone", "mechanics": {"ice": ["n"]}}
+{"item": 55, "world": 2017, "condition": "practice", "mechanics": {"ice": ["q"]}}
+{"item": 56, "world": 2007, "condition": "practice", "mechanics": {"teleport": ["B"], "keydoor": ["u", "m"]}}
+{"item": 57, "world": 2009, "condition": "practice", "mechanics": {"ice": ["f"], "teleport": ["V", "s"]}}
+{"item": 58, "world": 2019, "condition": "practice", "mechanics": {"ice": ["K"], "lava": ["R"]}}
+{"item": 59, "world": 2003, "condition": "practice_text", "mechanics": {"lava": ["Z"]}}
+{"item": 60, "world": 2001, "condition": "restored", "mechanics": {"teleport": ["b", "T"]}}
+{"item": 61, "world": 2011, "condition": "practice", "mechanics": {"ice": ["o"], "teleport": ["O"]}}
+{"item": 62, "world": 2000, "condition": "restored", "mechanics": {"oneway": ["N", "Z", "y"], "teleport": ["h", "x"], "lava": ["b"]}}
+{"item": 63, "world": 2008, "condition": "alone", "mechanics": {"ice": ["x"], "oneway": ["J", "I"], "lava": ["t"]}}
+{"item": 64, "world": 2008, "condition": "text_exp", "mechanics": {"ice": ["x"], "oneway": ["J", "I"], "lava": ["t"]}}
+{"item": 65, "world": 2003, "condition": "restored", "mechanics": {"lava": ["Z"]}}
+{"item": 66, "world": 2010, "condition": "restored", "mechanics": {"ice": ["N"]}}
+{"item": 67, "world": 2007, "condition": "text_exp", "mechanics": {"teleport": ["B"], "keydoor": ["u", "m"]}}
+{"item": 68, "world": 2017, "condition": "text_exp", "mechanics": {"ice": ["q"]}}
+{"item": 69, "world": 2006, "condition": "text_exp", "mechanics": {"ice": ["a"], "oneway": ["M", "b", "E"]}}
+{"item": 70, "world": 2009, "condition": "text_exp", "mechanics": {"ice": ["f"], "teleport": ["V", "s"]}}
+{"item": 71, "world": 2010, "condition": "text_exp", "mechanics": {"ice": ["N"]}}
+{"item": 72, "world": 2016, "condition": "text_exp", "mechanics": {"ice": ["U"]}}
+{"item": 73, "world": 2013, "condition": "text_exp", "mechanics": {"ice": ["n"]}}
+{"item": 74, "world": 2005, "condition": "practice", "mechanics": {"teleport": ["J"]}}
+{"item": 75, "world": 2008, "condition": "practice_text", "mechanics": {"ice": ["x"], "oneway": ["J", "I"], "lava": ["t"]}}
+{"item": 76, "world": 2006, "condition": "practice_text", "mechanics": {"ice": ["a"], "oneway": ["M", "b", "E"]}}
+{"item": 77, "world": 2003, "condition": "practice", "mechanics": {"lava": ["Z"]}}
+{"item": 78, "world": 2002, "condition": "text_exp", "mechanics": {"keydoor": ["h", "F"]}}
+{"item": 79, "world": 2001, "condition": "practice", "mechanics": {"teleport": ["b", "T"]}}
+{"item": 80, "world": 2005, "condition": "restored", "mechanics": {"teleport": ["J"]}}
+{"item": 81, "world": 2005, "condition": "alone", "mechanics": {"teleport": ["J"]}}
+{"item": 82, "world": 2012, "condition": "restored", "mechanics": {"oneway": ["x"]}}
+{"item": 83, "world": 2002, "condition": "practice_text", "mechanics": {"keydoor": ["h", "F"]}}
+{"item": 84, "world": 2014, "condition": "alone", "mechanics": {"keydoor": ["t", "U"]}}
+{"item": 85, "world": 2009, "condition": "practice_text", "mechanics": {"ice": ["f"], "teleport": ["V", "s"]}}
+{"item": 86, "world": 2018, "condition": "practice", "mechanics": {"ice": ["b"]}}
+{"item": 87, "world": 2000, "condition": "alone", "mechanics": {"oneway": ["N", "Z", "y"], "teleport": ["h", "x"], "lava": ["b"]}}
+{"item": 88, "world": 2015, "condition": "text_exp", "mechanics": {"oneway": ["a", "H"], "teleport": ["w"], "keydoor": ["R", "o"]}}
+{"item": 89, "world": 2016, "condition": "practice_text", "mechanics": {"ice": ["U"]}}
+{"item": 90, "world": 2012, "condition": "text_exp", "mechanics": {"oneway": ["x"]}}
+{"item": 91, "world": 2001, "condition": "practice_text", "mechanics": {"teleport": ["b", "T"]}}
+{"item": 92, "world": 2004, "condition": "restored", "mechanics": {"keydoor": ["y", "Y"]}}
+{"item": 93, "world": 2010, "condition": "practice", "mechanics": {"ice": ["N"]}}
+{"item": 94, "world": 2016, "condition": "restored", "mechanics": {"ice": ["U"]}}
+{"item": 95, "world": 2010, "condition": "practice_text", "mechanics": {"ice": ["N"]}}
+{"item": 96, "world": 2003, "condition": "alone", "mechanics": {"lava": ["Z"]}}
+{"item": 97, "world": 2011, "condition": "alone", "mechanics": {"ice": ["o"], "teleport": ["O"]}}
+{"item": 98, "world": 2000, "condition": "practice", "mechanics": {"oneway": ["N", "Z", "y"], "teleport": ["h", "x"], "lava": ["b"]}}
+{"item": 99, "world": 2012, "condition": "practice", "mechanics": {"oneway": ["x"]}}

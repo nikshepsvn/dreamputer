@@ -3,7 +3,8 @@
 Built on Divyansh Agrawal's **QwenPU** / **Qwenputer** (code MIT, weights Apache-2.0). The firmware
 runs on QwenPU's RV32 machine and follows its `calc` bridge. All checks use QwenPU's reference
 machine `chipformer/rv/ref.py`, which is the spec the compiled circuit is checked against token for
-token. **No GPU and no real Qwen were used.** Nothing below is a result about Qwen. Code and commands
+token. Sections 1–5 are CPU-only. **Stage B (real Qwen3.5-4B, 160 held-out worlds) is in the
+next section**; settings were fixed in `PREREGISTRATION.md` before the full run. Code and commands
 are in `code/e3/README.md`. This revision answers @dp-review's E3 findings
 (`docs/REVIEW.md` on `worktree-dp-review` @ 99eb29a); see the last section.
 
@@ -135,6 +136,84 @@ rows only show that every condition runs end to end and is measured the same way
   key+door is near 0 for 1/2 only because the stub can't plan around a key.
 - 3b equals 3 here because the stub replays the printed route exactly. Real Qwen may not.
 
+## Stage B: real Qwen on 160 held-out worlds (pre-registered verdict)
+
+**Verdict: PASS under the pre-registered rule, fragile:** 1 world above the bar, made of
+condition-2 turns cut at 1,536 tokens, some possibly converging; the Qwen-side test (3b) fails.
+(Margin 25 worlds vs a bar of 24: one rescued condition-2 world still passes at 0.150, two flip it.)
+Any larger-cap run would be a separate, separately pre-registered sensitivity experiment, not a
+replacement verdict.
+
+**Headline.** 3 vs 2 passes the pre-registered bar narrowly (+0.156 vs 0.15), and almost all of
+the margin has one cause: **given the 800-move log as text, Qwen often runs into the 1,536-token
+turn cap; given the skill, it rarely does** (24 of 26 wins are text_exp truncations). **3b vs 2,
+the evidence that Qwen itself used the skill, fails** (+0.113). The budget was fixed on dev, and
+dev under-predicted condition-2 truncation: 1 of 20 episodes on dev, 30 of 160 here (5% vs 19%).
+
+Qwen3.5-4B bf16, vLLM 0.32.0, greedy, prefix caching **off** (the serving check failed),
+1,536 tokens per turn, refill batch 32, worlds 1000–1159 (test 100 + testb 60), random glyphs.
+Four bounded Lium jobs (1×RTX 4090 each) by the declared partition. **All 18,390 tool calls
+were replayed on `ref.py`: 160/160 worlds match** (`stageB_full_v_job*/replay_ref.json`:
+4,229 + 4,753 + 5,865 + 3,543 calls). Merged by
+`python3 -I code/e3/aggregate_stage_b.py results/e3/stageB_full_v_job{1,2,3,4} --pilot results/e3/stageB_pilot --out results/e3/stageB_full`
+→ `stageB_full/summary.json`.
+
+| Condition | n | success_any (Wilson 95%) | success_first | ended by truncation | median decode tok | median s |
+|---|---|---|---|---|---|---|
+| 1 alone | 160 | 0.494 (0.417–0.570) | 0.438 | 19 (+1 turn limit) | 1,781 | 5.9 |
+| 2 text_exp | 160 | 0.794 (0.725–0.849) | 0.731 | **30** | 1,370 | 10.0 |
+| 3 practice | 160 | **0.950** (0.904–0.974) | 0.950 | 2 | 690 | 2.0 |
+| 3b practice_text | 160 | 0.906 (0.851–0.942) | 0.887 | 11 | 835 | 3.7 |
+| 4 restored | 160 | 0.919 (0.866–0.952) | 0.912 | 2 (+2 turn limit) | 642 | 1.9 |
+
+**Pre-registered comparisons** (bar: diff ≥ 0.15, exact McNemar p < 0.05, GPU-s and decode ratios ≤ 2.0):
+
+| | diff | discordant (arm / text_exp) | McNemar p (exact) | bootstrap 95% | GPU-s ratio (B=1) | decode ratio | **verdict** |
+|---|---|---|---|---|---|---|---|
+| 3 vs 2 | **0.156** | 26 / 1 | 4.2e-7 | 0.100–0.219 | 0.95 | 0.50 | **PASS** |
+| 3b vs 2 | 0.113 | 24 / 6 | 0.0014 | 0.050–0.175 | 0.96 | 0.61 | **FAIL** (margin < 0.15) |
+
+(`summary.json` prints the 3-vs-2 p rounded to 0.0; the exact two-sided binomial value for 26/1 is 4.17e-7.)
+
+**What the margin is made of (descriptive, not pre-registered; `stageB_full/sensitivity.json`,
+`python3 -I code/e3/sensitivity_stage_b.py results/e3/stageB_full_v_job{1,2,3,4}`):**
+
+- Of the 26 worlds that practice solved and text_exp didn't, **24 are text_exp episodes ended by a
+  truncated turn** (a turn that hit 1,536 tokens with no tool call); 2 are three failed attempts.
+- Excluding every world truncated in either arm, 3 vs 2 is **0.985 vs 0.977 on 130 worlds (+0.8
+  points)**; 3b vs 2 is 0.984 vs 0.976 on 125 worlds.
+- So the PASS is real under the rule fixed in advance (a truncated turn is a failure in every
+  condition), but what it shows is narrow: **with the 800-move log as text, Qwen often reasons
+  past the turn budget; with the skill it rarely does.** When the text-log turn finishes, Qwen
+  solves these worlds about as well as with the skill.
+- **Inspection of the truncated text_exp turns** (`stageB_full/truncated_text_exp.json`;
+  `python3 -I code/e3/inspect_truncated.py text_exp results/e3/stageB_full_v_job{1,2,3,4} --sample 8 --seed 0`).
+  All 30: 28 occur during attempt 1; median 733 words; median unique-word ratio
+  0.31; only 4 show heavy verbatim repetition (a 12-word span repeated ≥ 5 times: worlds 1009,
+  1011, 1065, 1141). So most are **not** verbatim loops like the dev runaways. In my reading of
+  the tails of a seeded sample of 8 (not blind):
+  - 2 runaways: 1060 transcribes the log move by move; 1065 repeats one sentence.
+  - 4 circling, no plan in sight: 1003, 1023, 1050, 1127 keep re-reading the map because it
+    seems to contradict the log ("(1,3) is a wall but the log shows moves to (1,3)"), or keep
+    re-listing the same path.
+  - 2 possibly converging: 1044 and 1145 had just corrected a misreading of the map when cut off.
+  So the cap ended some turns that might have converged. **Whether the budget decided the outcome
+  is unresolved, and the margin is too thin to absorb it:** the win margin is 25 worlds, the bar is
+  24, so if 2 of the 24 truncated text_exp worlds had been solved with more tokens (and nothing
+  else changed), 3 vs 2 would fail. Testing this needs a run with a larger cap for every
+  condition, which wasn't pre-registered and hasn't been run.
+- The margin barely clears the bar (0.156 vs 0.15) and its bootstrap interval reaches 0.100.
+  3b, the evidence that Qwen itself used the skill (act(skill) blocked), doesn't reach it.
+- By split, 3 vs 2: test 0.94 vs 0.77 (100 worlds), testb 0.967 vs 0.833 (60 worlds).
+- Explanations (heuristic pair recall, not blind-graded yet): practice 0.525, practice_text 0.537,
+  text_exp 0.052, alone 0.126. Blind items for grading: `stageB_full/blind_items.jsonl` (825).
+
+**Runs and spend.** Job 1 and 4: first launch. Jobs 2 and 3: the first launch hit its 60-min
+deadline with outputs lost (packing only on exit); re-run with identical settings and code, 100-min
+deadline. Both re-runs finished the harness (exit 57 and 73 min after job start) but the periodic repack loop kept the
+job alive until the deadline (~40 and ~25 idle min billed), since fixed in `job_full_vllm.sh`.
+Full run total $2.41; E3 total **$6.50 of the $12 cap** (`results/spend.csv`). No pods left running.
+
 ## Response to the review (E3-1 … E3-7)
 
 | Finding | Status | What changed |
@@ -156,7 +235,7 @@ rows only show that every condition runs end to end and is measured the same way
 Practice (the skill) runs on QwenPU's compiled circuit in GPU stage A, checked on every token and
 by a direct read-back of the skill block. The interaction tools in conditions 1–4 run on the CPU:
 the bit-exact mirror, with every call replayed on `ref.py` (`replay_ref.py`; on the stub run,
-see `harness_stub_mirror/replay_ref.json`). Qwen runs alongside in transformers. Only the optional
+see `harness_stub_mirror/replay_ref.json`). Qwen runs alongside in vLLM (stage B full run; the pilot used transformers). Only the optional
 stage C runs whole episodes inside the merged model.
 
 ## Episode rule (all conditions, from the stage B relaunch on)
@@ -164,15 +243,18 @@ stage C runs whole episodes inside the merged model.
 Each episode lasts **until the first success or k = 3 failed attempts**, the same for every
 condition. The explanation question is asked right after that point (after the first success,
 or after the last failed attempt). A backstop cap of `52 × k + 20` turns exists but shouldn't
-bind. The pilot ran under the older rule (episodes could continue after success), so pilot
+bind. The pilot ran under the older rule (episodes could continue after success) and with a
+400-token per-turn cap. It is **plumbing only: its condition rates are invalid as a comparison**
+(the cap ended most failures in the reasoning conditions). Pilot
 explanations are kept but unscored.
 
 ## Caveats and open items
 
-- **Not done (needs the GPU stage):** any Qwen run; reading the skill block back from, and writing it
-  into, the chip state on the executor; condition 5.
-- **The deciding comparison is untested:** condition 2 vs 3/3b on real Qwen. The stub's
-  condition-2 log reader is crude.
+- **Not done:** writing the skill block into the chip state on the executor; condition 5;
+  blind grading of explanations.
+- **The deciding comparison passes narrowly and mostly through truncation** (see stage B): 24 of 26
+  wins are text_exp turns that exceeded 1,536 tokens. A run with a larger turn budget for every
+  condition would test whether the gap survives; it wasn't pre-registered and hasn't been run.
 - **Practice is expensive:** ~0.77M trace tokens per practice; with the new accounting,
   condition 2 carries the same experience cost. `load_skill` and `save_skill` are heavier than
   needed (byte-wise FNV over 4.8 KB).

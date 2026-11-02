@@ -31,3 +31,9 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T08:35:25Z,lium,RTX4090 (lium job job-71922ebe),1.16,0.40,E5 KD full S1 + dev eval + H5,OK; pod removed by the job
 2026-11-02T10:17:43Z,lium,RTX4090 (lium job job-e2c8a1c6),2.68,0.94,E5 KD full S2 + dev eval + H5,OK; pod removed by the job
 2026-11-02T10:17:34Z,lium,RTX4090 (lium job job-3bb4b270),2.24,0.78,E5 KD full B2 + dev eval + H5,OK; pod removed by the job; E5 total $11.72 (text full job-f19cbabb still running; budget $1.40 + resume $0.90)
+2026-11-02,lium,"1xRTX4090 (lium job run, vllm_smoke)",0.27,0.10,E3 stage B vLLM smoke (5 worlds),"lium job record: 984 s, $0.0955; pod removed by lium job. Speed check; unscored."
+2026-11-02,lium,"1xRTX4090 (lium job run, vllm_compare)",0.39,0.14,E3 vLLM prefix-cache on/off check,"lium job record: 1,393 s, $0.135; pod removed by lium job."
+2026-11-02,lium,"1xRTX4090 (lium job run, vllm_devcal)",0.51,0.18,E3 dev calibration of the turn budget (20 dev worlds),"lium job record: 1,837 s, $0.178; pod removed by lium job. Dev worlds only; never a result."
+2026-11-02,lium,"4x1xRTX4090 (lium job run fullv1-4, parallel)",3.94,1.26,"E3 full stage B, 4 parallel jobs","lium job records: v1 3,406 s $0.331 (ok); v2 3,487 s $0.339 (timed out, output lost); v3 3,489 s $0.339 (timed out, output lost); v4 2,248 s $0.249 (ok). v2/v3 re-run with periodic packing."
+2026-11-02,lium,"2x1xRTX4090 (lium job run fullv2/fullv3 re-run, parallel)",3.30,1.15,"E3 full stage B, re-run of jobs 2 and 3","lium job records: v2 5,929 s $0.576, v3 5,944 s $0.577; both timed_out at the 100-min deadline AFTER harness exit 0 (repack loop held the job open; fixed). Outputs complete, pods removed by lium job."
+2026-11-02,total E3,,18.94,6.50,,"of the $12 E3 cap"

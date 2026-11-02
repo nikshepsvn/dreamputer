@@ -1,0 +1,685 @@
+{
+ "command": "code/e3/harness.py --model vllm:/root/models/Qwen3.5-4B --backend mirror --worlds 40 --skip 80 --batch-size 32 --schedule refill --no-prefix-cache --practice-costs results/e3/gpu_practice/summary.json --out results/e3/stageB_full_v_job3",
+ "model": "vllm:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": [
+  "test",
+  "testb"
+ ],
+ "glyphs": "random",
+ "worlds": 40,
+ "world_ids": [
+  1080,
+  1081,
+  1082,
+  1083,
+  1084,
+  1085,
+  1086,
+  1087,
+  1088,
+  1089,
+  1090,
+  1091,
+  1092,
+  1093,
+  1094,
+  1095,
+  1096,
+  1097,
+  1098,
+  1099,
+  1100,
+  1101,
+  1102,
+  1103,
+  1104,
+  1105,
+  1106,
+  1107,
+  1108,
+  1109,
+  1110,
+  1111,
+  1112,
+  1113,
+  1114,
+  1115,
+  1116,
+  1117,
+  1118,
+  1119
+ ],
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+  "build_id": "0x8e5d2b4f",
+  "bank_hash": "0x97e645ec",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.random_glyphs.jsonl",
+   "testb.random_glyphs.jsonl",
+   "dev.random_glyphs.jsonl"
+  ]
+ },
+ "text_token_count": "tokenizer",
+ "seconds": 3540.8,
+ "conditions": {
+  "alone": {
+   "n": 40,
+   "success_any": 0.45,
+   "success_any_ci95": [
+    0.307,
+    0.602
+   ],
+   "success_first": 0.45,
+   "median_moves_when_solved": 19,
+   "median_real_interactions": 35,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 35,
+   "median_text_prefill_tokens": 3060,
+   "median_text_decode_tokens": 2631,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 11.339,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.208,
+   "explain_pair_recall_mean": 0.079,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 14,
+     "success_any": 0.571,
+     "ci95": [
+      0.326,
+      0.786
+     ]
+    },
+    "oneway": {
+     "n": 21,
+     "success_any": 0.476,
+     "ci95": [
+      0.283,
+      0.676
+     ]
+    },
+    "teleport": {
+     "n": 13,
+     "success_any": 0.462,
+     "ci95": [
+      0.232,
+      0.709
+     ]
+    },
+    "lava": {
+     "n": 8,
+     "success_any": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "keydoor": {
+     "n": 19,
+     "success_any": 0.263,
+     "ci95": [
+      0.118,
+      0.488
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 6,
+   "episodes_ended_by_truncation": 6,
+   "errors": 6
+  },
+  "text_exp": {
+   "n": 40,
+   "success_any": 0.825,
+   "success_any_ci95": [
+    0.68,
+    0.913
+   ],
+   "success_first": 0.75,
+   "median_moves_when_solved": 10,
+   "median_real_interactions": 811,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 11,
+   "median_text_prefill_tokens": 7422,
+   "median_text_decode_tokens": 1431,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 10.404,
+   "median_practice_gpu_seconds_batch_share": 25.505,
+   "median_practice_gpu_seconds_alone": 149.672,
+   "explain_keyword_recall_mean": 0.113,
+   "explain_pair_recall_mean": 0.008,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 14,
+     "success_any": 0.857,
+     "ci95": [
+      0.601,
+      0.96
+     ]
+    },
+    "oneway": {
+     "n": 21,
+     "success_any": 0.857,
+     "ci95": [
+      0.654,
+      0.95
+     ]
+    },
+    "teleport": {
+     "n": 13,
+     "success_any": 0.846,
+     "ci95": [
+      0.578,
+      0.957
+     ]
+    },
+    "lava": {
+     "n": 8,
+     "success_any": 0.875,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "keydoor": {
+     "n": 19,
+     "success_any": 0.632,
+     "ci95": [
+      0.41,
+      0.809
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 6,
+   "episodes_ended_by_truncation": 6,
+   "errors": 6
+  },
+  "practice": {
+   "n": 40,
+   "success_any": 0.9,
+   "success_any_ci95": [
+    0.769,
+    0.96
+   ],
+   "success_first": 0.9,
+   "median_moves_when_solved": 9,
+   "median_real_interactions": 810,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 10,
+   "median_text_prefill_tokens": 1078,
+   "median_text_decode_tokens": 732,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.221,
+   "median_practice_gpu_seconds_batch_share": 25.505,
+   "median_practice_gpu_seconds_alone": 149.672,
+   "explain_keyword_recall_mean": 0.487,
+   "explain_pair_recall_mean": 0.375,
+   "explain_copied_firmware_text": 5,
+   "firmware_explanation_pair_recall_mean": 0.283,
+   "per_mechanic": {
+    "ice": {
+     "n": 14,
+     "success_any": 0.857,
+     "ci95": [
+      0.601,
+      0.96
+     ]
+    },
+    "oneway": {
+     "n": 21,
+     "success_any": 0.905,
+     "ci95": [
+      0.711,
+      0.973
+     ]
+    },
+    "teleport": {
+     "n": 13,
+     "success_any": 1.0,
+     "ci95": [
+      0.772,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 8,
+     "success_any": 0.875,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "keydoor": {
+     "n": 19,
+     "success_any": 0.789,
+     "ci95": [
+      0.567,
+      0.915
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 1,
+   "episodes_ended_by_truncation": 1,
+   "errors": 1
+  },
+  "practice_text": {
+   "n": 40,
+   "success_any": 0.875,
+   "success_any_ci95": [
+    0.739,
+    0.945
+   ],
+   "success_first": 0.85,
+   "median_moves_when_solved": 10,
+   "median_real_interactions": 811,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 11,
+   "median_text_prefill_tokens": 1486,
+   "median_text_decode_tokens": 1071,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 3.856,
+   "median_practice_gpu_seconds_batch_share": 25.505,
+   "median_practice_gpu_seconds_alone": 149.672,
+   "explain_keyword_recall_mean": 0.492,
+   "explain_pair_recall_mean": 0.392,
+   "explain_copied_firmware_text": 3,
+   "firmware_explanation_pair_recall_mean": 0.283,
+   "per_mechanic": {
+    "ice": {
+     "n": 14,
+     "success_any": 0.786,
+     "ci95": [
+      0.524,
+      0.924
+     ]
+    },
+    "oneway": {
+     "n": 21,
+     "success_any": 0.857,
+     "ci95": [
+      0.654,
+      0.95
+     ]
+    },
+    "teleport": {
+     "n": 13,
+     "success_any": 0.923,
+     "ci95": [
+      0.667,
+      0.986
+     ]
+    },
+    "lava": {
+     "n": 8,
+     "success_any": 0.875,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "keydoor": {
+     "n": 19,
+     "success_any": 0.737,
+     "ci95": [
+      0.512,
+      0.882
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 2,
+   "episodes_ended_by_truncation": 2,
+   "errors": 2
+  },
+  "restored": {
+   "n": 40,
+   "success_any": 0.875,
+   "success_any_ci95": [
+    0.739,
+    0.945
+   ],
+   "success_first": 0.85,
+   "median_moves_when_solved": 9,
+   "median_real_interactions": 11,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 800,
+   "median_act_calls": 11,
+   "median_text_prefill_tokens": 1005,
+   "median_text_decode_tokens": 752,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.438,
+   "median_practice_gpu_seconds_batch_share": 25.505,
+   "median_practice_gpu_seconds_alone": 149.672,
+   "explain_keyword_recall_mean": 0.067,
+   "explain_pair_recall_mean": 0.021,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": 0.5,
+   "per_mechanic": {
+    "ice": {
+     "n": 14,
+     "success_any": 0.857,
+     "ci95": [
+      0.601,
+      0.96
+     ]
+    },
+    "oneway": {
+     "n": 21,
+     "success_any": 0.905,
+     "ci95": [
+      0.711,
+      0.973
+     ]
+    },
+    "teleport": {
+     "n": 13,
+     "success_any": 0.923,
+     "ci95": [
+      0.667,
+      0.986
+     ]
+    },
+    "lava": {
+     "n": 8,
+     "success_any": 0.75,
+     "ci95": [
+      0.409,
+      0.929
+     ]
+    },
+    "keydoor": {
+     "n": 19,
+     "success_any": 0.737,
+     "ci95": [
+      0.512,
+      0.882
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 1,
+   "episodes_ended_by_truncation": 1,
+   "errors": 1
+  }
+ },
+ "blind_explanations": 200,
+ "splits_by_condition": {},
+ "gpu_practice_costs_attached": 160,
+ "batch_layout": {
+  "per_condition": {
+   "alone": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119
+    ]
+   },
+   "text_exp": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119
+    ]
+   },
+   "practice": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119
+    ]
+   },
+   "practice_text": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119
+    ]
+   },
+   "restored": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119
+    ]
+   }
+  },
+  "model": {
+   "server": "vllm",
+   "vllm": "0.32.0",
+   "dtype": "bfloat16",
+   "temperature": 0.0,
+   "max_new_tokens": 1536,
+   "max_model_len": 32768,
+   "enable_prefix_caching": false,
+   "mamba_cache_mode": null,
+   "prompt_tokens": 31437485,
+   "cached_tokens": 0,
+   "prefix_cache_hit_rate": 0.0,
+   "stop": [
+    "</tool_call>"
+   ],
+   "oom_splits": 0,
+   "split_log": []
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)"
+}

@@ -1,0 +1,81 @@
+{
+ "command": "code/e3/sensitivity_stage_b.py results/e3/stageB_full_v_job1 results/e3/stageB_full_v_job2 results/e3/stageB_full_v_job3 results/e3/stageB_full_v_job4",
+ "errors": {
+  "alone": {
+   "truncated": 19,
+   "turn limit": 1
+  },
+  "text_exp": {
+   "truncated": 30
+  },
+  "practice": {
+   "truncated": 2
+  },
+  "practice_text": {
+   "truncated": 11
+  },
+  "restored": {
+   "truncated": 2,
+   "turn limit": 2
+  }
+ },
+ "practice_vs_text_exp": {
+  "wins": 26,
+  "text_exp_failure_kind_in_wins": {
+   "truncated": 24,
+   "failed_all_attempts": 2
+  },
+  "losses": 1,
+  "arm_failure_kind_in_losses": {
+   "failed_all_attempts": 1
+  },
+  "excluding_truncated_either": {
+   "worlds": 130,
+   "practice": 0.9846,
+   "text_exp": 0.9769,
+   "diff": 0.0077
+  },
+  "splits": {
+   "test": {
+    "worlds": 100,
+    "practice": 0.94,
+    "text_exp": 0.77
+   },
+   "testb": {
+    "worlds": 60,
+    "practice": 0.9667,
+    "text_exp": 0.8333
+   }
+  }
+ },
+ "practice_text_vs_text_exp": {
+  "wins": 24,
+  "text_exp_failure_kind_in_wins": {
+   "truncated": 22,
+   "failed_all_attempts": 2
+  },
+  "losses": 6,
+  "arm_failure_kind_in_losses": {
+   "truncated": 5,
+   "failed_all_attempts": 1
+  },
+  "excluding_truncated_either": {
+   "worlds": 125,
+   "practice_text": 0.984,
+   "text_exp": 0.976,
+   "diff": 0.008
+  },
+  "splits": {
+   "test": {
+    "worlds": 100,
+    "practice_text": 0.91,
+    "text_exp": 0.77
+   },
+   "testb": {
+    "worlds": 60,
+    "practice_text": 0.9,
+    "text_exp": 0.8333
+   }
+  }
+ }
+}

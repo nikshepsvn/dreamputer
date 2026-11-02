@@ -1,0 +1,11 @@
+{
+ "command": "code/e3/replay_ref.py /private/tmp/claude-501/-Users-nikshepsvn-Code-dreamputer/af64eb77-d62a-4069-bed0-05861e78d333/scratchpad/v2x/results/e3/stageB_full_v_job2 --jobs 4",
+ "run": "/private/tmp/claude-501/-Users-nikshepsvn-Code-dreamputer/af64eb77-d62a-4069-bed0-05861e78d333/scratchpad/v2x/results/e3/stageB_full_v_job2",
+ "build_id": "0x8e5d2b4f",
+ "worlds": 40,
+ "episodes": 200,
+ "calls_replayed": 4753,
+ "worlds_all_match": 40,
+ "seconds": 304.0,
+ "mismatches": []
+}

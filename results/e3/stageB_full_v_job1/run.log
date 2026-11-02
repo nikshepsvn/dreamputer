@@ -1,0 +1,436 @@
+(MainProcess pid=1200) INFO 11-02 11:49:53 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'max_model_len': 32768, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.88, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'model': '/root/models/Qwen3.5-4B'}
+(MainProcess pid=1200) INFO 11-02 11:50:31 [model.py:733] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=1200) INFO 11-02 11:50:31 [model.py:2152] Using max model len 32768
+(MainProcess pid=1200) INFO 11-02 11:50:34 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=1200) INFO 11-02 11:50:34 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=1200) INFO 11-02 11:50:34 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1200) INFO 11-02 11:50:34 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1200) WARNING 11-02 11:50:40 [system_utils.py:153] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=1752) INFO 11-02 11:51:08 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/root/models/Qwen3.5-4B', speculative_config=None, tokenizer='/root/models/Qwen3.5-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/models/Qwen3.5-4B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1752) INFO 11-02 11:51:12 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_8168fe420a9b4c3cb902b6c7e96bc54e backend=nccl
+(EngineCore pid=1752) INFO 11-02 11:51:12 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1752) INFO 11-02 11:51:12 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=1752) INFO 11-02 11:51:13 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=1752) INFO 11-02 11:51:14 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=1752) INFO 11-02 11:51:14 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=1752) INFO 11-02 11:51:15 [qwen_gdn_linear_attn.py:221] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=1752) INFO 11-02 11:51:22 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1752) INFO 11-02 11:51:22 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=1752) INFO 11-02 11:51:23 [base_loader.py:82] Initializing model took 9.756001 seconds
+(EngineCore pid=1752) INFO 11-02 11:51:23 [weight_utils.py:1108] Filesystem type for checkpoints: FUSE.GOCRYPTFS. Checkpoint size: 8.68 GiB. Available RAM: 19.61 GiB.
+(EngineCore pid=1752) INFO 11-02 11:51:23 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (FUSE.GOCRYPTFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:11<00:11, 11.11s/it]
+(EngineCore pid=1752) WARNING 11-02 11:51:35 [utils.py:333] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:35 [utils.py:333] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:35 [utils.py:333] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:36 [utils.py:333] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:36 [utils.py:333] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:36 [utils.py:333] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:36 [utils.py:333] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:36 [utils.py:333] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:37 [utils.py:333] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:37 [utils.py:333] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:37 [utils.py:333] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:37 [utils.py:333] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:38 [utils.py:333] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:38 [utils.py:333] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:38 [utils.py:333] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:38 [utils.py:333] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:39 [utils.py:333] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:40 [utils.py:333] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:40 [utils.py:333] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:41 [utils.py:333] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:41 [utils.py:333] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:41 [utils.py:333] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:41 [utils.py:333] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1752) WARNING 11-02 11:51:41 [utils.py:333] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:18<00:00,  8.98s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:18<00:00,  9.30s/it]
+
+(EngineCore pid=1752) INFO 11-02 11:51:42 [default_loader.py:501] Loading weights took 18.73 seconds
+(EngineCore pid=1752) INFO 11-02 11:51:43 [model_runner.py:424] Model loading took 7.94 GiB memory and 30.518890 seconds
+(EngineCore pid=1752) INFO 11-02 11:51:44 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1752) INFO 11-02 11:51:44 [torch_utils.py:295] Reducing Torch threads from 28 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1752) INFO 11-02 11:51:44 [interface.py:1096] Setting attention block size to 528 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=1752) INFO 11-02 11:51:44 [interface.py:1120] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=1752) INFO 11-02 11:51:44 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=1752) INFO 11-02 11:51:50 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=1752) INFO 11-02 11:51:56 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c7cdb16661/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1752) INFO 11-02 11:51:56 [backends.py:1166] [backbone] Dynamo bytecode transform time: 6.39 s
+(EngineCore pid=1752) INFO 11-02 11:52:18 [backends.py:398] [backbone] Compiling a graph for compile range (1, 8192) takes 21.74 s
+(EngineCore pid=1752) INFO 11-02 11:52:22 [backends.py:927] collected artifacts: 33 entries, 12 artifacts, 15582786 bytes total
+(EngineCore pid=1752) INFO 11-02 11:52:22 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/0f7ef8cd719d634df57607617cf84182ed91991499ebdd833e7653d8c0b4c7cd/rank_0_0/model
+(EngineCore pid=1752) INFO 11-02 11:52:22 [monitor.py:62] [backbone] torch.compile took 31.70 s in total
+(EngineCore pid=1752) INFO 11-02 11:53:46 [monitor.py:91] [backbone] Initial profiling/warmup run took 84.41 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:01<00:58,  1.16s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:02<00:54,  1.12s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:02<00:41,  1.15it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:03<00:34,  1.36it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:03<00:30,  1.49it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:04<00:27,  1.64it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:04<00:24,  1.82it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:05<00:21,  1.97it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:05<00:20,  2.06it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:06<00:18,  2.21it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:06<00:16,  2.39it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:06<00:15,  2.58it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:07<00:13,  2.74it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:07<00:12,  2.96it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:07<00:11,  3.25it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:07<00:09,  3.66it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:09<00:20,  1.69it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:09<00:16,  2.02it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:09<00:09,  3.34it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:09<00:05,  4.83it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:09<00:04,  6.37it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:09<00:03,  7.91it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:10<00:02,  9.36it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:10<00:01, 10.62it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:10<00:01, 11.35it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:10<00:01, 12.11it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:10<00:01, 12.81it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:10<00:00, 13.26it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:10<00:00, 13.68it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:10<00:00, 14.02it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:11<00:00, 14.25it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:11<00:00, 14.45it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:11<00:00, 14.61it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:11<00:00, 14.82it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:11<00:00,  4.31it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 18.31it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 18.24it/s]
+(EngineCore pid=1752) INFO 11-02 11:54:02 [model_runner.py:1127] Graph capturing finished in 13 secs, took 0.40 GiB
+(EngineCore pid=1752) INFO 11-02 11:54:02 [gpu_worker.py:759] Available KV cache memory: 10.58 GiB
+(EngineCore pid=1752) INFO 11-02 11:54:02 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8800 is equivalent to --gpu-memory-utilization=0.8600 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9000. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1752) INFO 11-02 11:54:02 [kv_cache_utils.py:2327] GPU KV cache size: 325,694 tokens, Maximum concurrency for 32,768 tokens per request: 9.94x
+(EngineCore pid=1752) INFO 11-02 11:54:02 [kv_cache_utils.py:853] kv cache group sizes (32768, 32768, 32768, 528)
+(EngineCore pid=1752) INFO 11-02 11:54:02 [kv_cache_utils.py:854] kv lcm block sizes 1081344
+(EngineCore pid=1752) INFO 11-02 11:54:03 [kernel_warmup.py:176] JIT kernel warmup starting.
+(EngineCore pid=1752) INFO 11-02 11:54:03 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=1752) INFO 11-02 11:54:03 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(EngineCore pid=1752) INFO 11-02 11:54:04 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+2026-11-02 11:54:08,015 - INFO - core.py:564 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:42,  1.19it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:01<00:36,  1.34it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:02<00:33,  1.43it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:02<00:30,  1.55it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:03<00:28,  1.63it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:03<00:25,  1.75it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:04<00:23,  1.90it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:04<00:21,  2.03it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:05<00:19,  2.11it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:05<00:17,  2.28it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:05<00:16,  2.47it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:06<00:14,  2.68it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:06<00:13,  2.75it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:06<00:12,  2.98it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:06<00:10,  3.28it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:07<00:09,  3.69it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:07<00:05,  5.54it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:07<00:04,  7.27it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:07<00:03,  8.78it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:07<00:02, 10.00it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:07<00:02, 11.00it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:07<00:01, 11.75it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:08<00:01, 12.32it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:08<00:01, 12.75it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:08<00:01, 12.94it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:08<00:01, 13.15it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:08<00:00, 13.28it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:08<00:00, 13.39it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:08<00:00, 13.50it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:09<00:00, 13.56it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:09<00:00, 13.66it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:09<00:00, 13.80it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:09<00:00, 13.70it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:09<00:00,  5.29it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:01, 18.61it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:01, 18.39it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 18.29it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:01, 18.33it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:01, 18.17it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 18.23it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:00<00:01, 18.39it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:00<00:01, 18.54it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 18.42it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:01<00:00, 18.48it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:01<00:00, 18.38it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 18.44it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:01<00:00, 18.58it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:01<00:00, 18.60it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 18.79it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:01<00:00, 19.09it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:01<00:00, 19.34it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 18.70it/s]
+(EngineCore pid=1752) INFO 11-02 11:56:05 [model_runner.py:1127] Graph capturing finished in 13 secs, took 0.24 GiB
+(EngineCore pid=1752) INFO 11-02 11:56:05 [gpu_worker.py:971] CUDA graph pool memory: 0.24 GiB (actual), 0.47 GiB (estimated), difference: 0.23 GiB (97.5%).
+(EngineCore pid=1752) INFO 11-02 11:56:05 [gpu_worker.py:1034] Free memory on device (23.08/23.51 GiB) on startup. Desired GPU memory utilization is (0.88, 20.69 GiB). Actual usage is 8.32 GiB for consumed memory (weights + non-torch), 1.8 GiB for peak activation, and 0.24 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=10946618717` (10.19 GiB) to fit into requested memory, or `--kv-cache-memory=13513299456` (12.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.58 GiB.
+(EngineCore pid=1752) INFO 11-02 11:56:11 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1752) INFO 11-02 11:56:12 [core.py:395] init engine (profile, create kv cache, warmup model) took 268.25 s (compilation: 31.70 s)
+(EngineCore pid=1752) INFO 11-02 11:56:12 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1200) INFO 11-02 11:56:14 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+{"progress": "alone", "done": 1, "of": 40, "world": 1028, "elapsed_s": 24.5, "decode_tok_per_s_so_far": 22.2}
+{"progress": "alone", "done": 2, "of": 40, "world": 1016, "elapsed_s": 35.4, "decode_tok_per_s_so_far": 46.1}
+{"progress": "alone", "done": 3, "of": 40, "world": 1010, "elapsed_s": 44.0, "decode_tok_per_s_so_far": 51.7}
+{"progress": "alone", "done": 4, "of": 40, "world": 1005, "elapsed_s": 49.4, "decode_tok_per_s_so_far": 62.8}
+{"progress": "alone", "done": 5, "of": 40, "world": 1030, "elapsed_s": 55.2, "decode_tok_per_s_so_far": 73.0}
+{"progress": "alone", "done": 6, "of": 40, "world": 1006, "elapsed_s": 61.3, "decode_tok_per_s_so_far": 78.1}
+{"progress": "alone", "done": 7, "of": 40, "world": 1012, "elapsed_s": 61.3, "decode_tok_per_s_so_far": 92.2}
+{"progress": "alone", "done": 8, "of": 40, "world": 1026, "elapsed_s": 61.3, "decode_tok_per_s_so_far": 105.7}
+{"progress": "alone", "done": 9, "of": 40, "world": 1021, "elapsed_s": 67.3, "decode_tok_per_s_so_far": 113.1}
+{"progress": "alone", "done": 10, "of": 40, "world": 1024, "elapsed_s": 67.3, "decode_tok_per_s_so_far": 124.2}
+{"progress": "alone", "done": 11, "of": 40, "world": 1000, "elapsed_s": 72.9, "decode_tok_per_s_so_far": 128.0}
+{"progress": "alone", "done": 12, "of": 40, "world": 1002, "elapsed_s": 73.0, "decode_tok_per_s_so_far": 140.9}
+{"progress": "alone", "done": 13, "of": 40, "world": 1017, "elapsed_s": 73.0, "decode_tok_per_s_so_far": 157.3}
+{"progress": "alone", "done": 14, "of": 40, "world": 1007, "elapsed_s": 99.6, "decode_tok_per_s_so_far": 127.0}
+{"progress": "alone", "done": 15, "of": 40, "world": 1023, "elapsed_s": 99.6, "decode_tok_per_s_so_far": 140.7}
+{"progress": "alone", "done": 16, "of": 40, "world": 1027, "elapsed_s": 99.6, "decode_tok_per_s_so_far": 153.5}
+{"progress": "alone", "done": 17, "of": 40, "world": 1035, "elapsed_s": 99.7, "decode_tok_per_s_so_far": 159.6}
+{"progress": "alone", "done": 18, "of": 40, "world": 1038, "elapsed_s": 99.7, "decode_tok_per_s_so_far": 164.0}
+{"progress": "alone", "done": 19, "of": 40, "world": 1004, "elapsed_s": 131.6, "decode_tok_per_s_so_far": 131.2}
+{"progress": "alone", "done": 20, "of": 40, "world": 1001, "elapsed_s": 156.7, "decode_tok_per_s_so_far": 121.4}
+{"progress": "alone", "done": 21, "of": 40, "world": 1014, "elapsed_s": 156.7, "decode_tok_per_s_so_far": 150.0}
+{"progress": "alone", "done": 22, "of": 40, "world": 1025, "elapsed_s": 161.6, "decode_tok_per_s_so_far": 156.2}
+{"progress": "alone", "done": 23, "of": 40, "world": 1039, "elapsed_s": 161.7, "decode_tok_per_s_so_far": 160.8}
+{"progress": "alone", "done": 24, "of": 40, "world": 1008, "elapsed_s": 170.5, "decode_tok_per_s_so_far": 164.9}
+{"progress": "alone", "done": 25, "of": 40, "world": 1018, "elapsed_s": 170.5, "decode_tok_per_s_so_far": 177.3}
+{"progress": "alone", "done": 26, "of": 40, "world": 1036, "elapsed_s": 170.5, "decode_tok_per_s_so_far": 185.9}
+{"progress": "alone", "done": 27, "of": 40, "world": 1029, "elapsed_s": 178.2, "decode_tok_per_s_so_far": 184.6}
+{"progress": "alone", "done": 28, "of": 40, "world": 1022, "elapsed_s": 200.8, "decode_tok_per_s_so_far": 174.8}
+{"progress": "alone", "done": 29, "of": 40, "world": 1009, "elapsed_s": 236.2, "decode_tok_per_s_so_far": 174.7}
+{"progress": "alone", "done": 30, "of": 40, "world": 1034, "elapsed_s": 253.9, "decode_tok_per_s_so_far": 177.0}
+{"progress": "alone", "done": 31, "of": 40, "world": 1020, "elapsed_s": 265.2, "decode_tok_per_s_so_far": 179.2}
+{"progress": "alone", "done": 32, "of": 40, "world": 1015, "elapsed_s": 279.2, "decode_tok_per_s_so_far": 178.2}
+{"progress": "alone", "done": 33, "of": 40, "world": 1033, "elapsed_s": 388.9, "decode_tok_per_s_so_far": 141.3}
+{"progress": "alone", "done": 34, "of": 40, "world": 1003, "elapsed_s": 424.8, "decode_tok_per_s_so_far": 137.9}
+{"progress": "alone", "done": 35, "of": 40, "world": 1031, "elapsed_s": 562.8, "decode_tok_per_s_so_far": 115.3}
+{"progress": "alone", "done": 36, "of": 40, "world": 1011, "elapsed_s": 781.2, "decode_tok_per_s_so_far": 92.1}
+{"progress": "alone", "done": 37, "of": 40, "world": 1013, "elapsed_s": 781.2, "decode_tok_per_s_so_far": 100.4}
+{"progress": "alone", "done": 38, "of": 40, "world": 1019, "elapsed_s": 781.2, "decode_tok_per_s_so_far": 109.0}
+{"progress": "alone", "done": 39, "of": 40, "world": 1032, "elapsed_s": 799.0, "decode_tok_per_s_so_far": 117.6}
+{"progress": "alone", "done": 40, "of": 40, "world": 1037, "elapsed_s": 811.1, "decode_tok_per_s_so_far": 132.0}
+{"progress": "text_exp", "done": 1, "of": 40, "world": 1001, "elapsed_s": 80.4, "decode_tok_per_s_so_far": 22.1}
+{"progress": "text_exp", "done": 2, "of": 40, "world": 1012, "elapsed_s": 80.4, "decode_tok_per_s_so_far": 60.7}
+{"progress": "text_exp", "done": 3, "of": 40, "world": 1015, "elapsed_s": 80.4, "decode_tok_per_s_so_far": 83.3}
+{"progress": "text_exp", "done": 4, "of": 40, "world": 1017, "elapsed_s": 98.2, "decode_tok_per_s_so_far": 88.5}
+{"progress": "text_exp", "done": 5, "of": 40, "world": 1004, "elapsed_s": 149.5, "decode_tok_per_s_so_far": 65.1}
+{"progress": "text_exp", "done": 6, "of": 40, "world": 1028, "elapsed_s": 149.5, "decode_tok_per_s_so_far": 67.6}
+{"progress": "text_exp", "done": 7, "of": 40, "world": 1005, "elapsed_s": 180.0, "decode_tok_per_s_so_far": 59.6}
+{"progress": "text_exp", "done": 8, "of": 40, "world": 1000, "elapsed_s": 214.4, "decode_tok_per_s_so_far": 52.9}
+{"progress": "text_exp", "done": 9, "of": 40, "world": 1002, "elapsed_s": 214.4, "decode_tok_per_s_so_far": 56.2}
+{"progress": "text_exp", "done": 10, "of": 40, "world": 1008, "elapsed_s": 214.4, "decode_tok_per_s_so_far": 59.0}
+{"progress": "text_exp", "done": 11, "of": 40, "world": 1018, "elapsed_s": 214.4, "decode_tok_per_s_so_far": 62.5}
+{"progress": "text_exp", "done": 12, "of": 40, "world": 1003, "elapsed_s": 242.7, "decode_tok_per_s_so_far": 73.5}
+{"progress": "text_exp", "done": 13, "of": 40, "world": 1010, "elapsed_s": 242.8, "decode_tok_per_s_so_far": 80.1}
+{"progress": "text_exp", "done": 14, "of": 40, "world": 1030, "elapsed_s": 242.8, "decode_tok_per_s_so_far": 85.3}
+{"progress": "text_exp", "done": 15, "of": 40, "world": 1031, "elapsed_s": 242.8, "decode_tok_per_s_so_far": 107.3}
+{"progress": "text_exp", "done": 16, "of": 40, "world": 1016, "elapsed_s": 269.9, "decode_tok_per_s_so_far": 99.6}
+{"progress": "text_exp", "done": 17, "of": 40, "world": 1027, "elapsed_s": 269.9, "decode_tok_per_s_so_far": 102.4}
+{"progress": "text_exp", "done": 18, "of": 40, "world": 1029, "elapsed_s": 269.9, "decode_tok_per_s_so_far": 107.0}
+{"progress": "text_exp", "done": 19, "of": 40, "world": 1021, "elapsed_s": 299.0, "decode_tok_per_s_so_far": 103.4}
+{"progress": "text_exp", "done": 20, "of": 40, "world": 1024, "elapsed_s": 299.0, "decode_tok_per_s_so_far": 107.3}
+{"progress": "text_exp", "done": 21, "of": 40, "world": 1009, "elapsed_s": 326.2, "decode_tok_per_s_so_far": 109.4}
+{"progress": "text_exp", "done": 22, "of": 40, "world": 1035, "elapsed_s": 326.2, "decode_tok_per_s_so_far": 111.1}
+{"progress": "text_exp", "done": 23, "of": 40, "world": 1007, "elapsed_s": 349.7, "decode_tok_per_s_so_far": 106.3}
+{"progress": "text_exp", "done": 24, "of": 40, "world": 1019, "elapsed_s": 349.7, "decode_tok_per_s_so_far": 109.3}
+{"progress": "text_exp", "done": 25, "of": 40, "world": 1023, "elapsed_s": 349.7, "decode_tok_per_s_so_far": 120.1}
+{"progress": "text_exp", "done": 26, "of": 40, "world": 1025, "elapsed_s": 349.7, "decode_tok_per_s_so_far": 125.6}
+{"progress": "text_exp", "done": 27, "of": 40, "world": 1006, "elapsed_s": 360.1, "decode_tok_per_s_so_far": 129.9}
+{"progress": "text_exp", "done": 28, "of": 40, "world": 1038, "elapsed_s": 392.0, "decode_tok_per_s_so_far": 121.9}
+{"progress": "text_exp", "done": 29, "of": 40, "world": 1037, "elapsed_s": 402.1, "decode_tok_per_s_so_far": 124.8}
+{"progress": "text_exp", "done": 30, "of": 40, "world": 1022, "elapsed_s": 410.9, "decode_tok_per_s_so_far": 128.1}
+{"progress": "text_exp", "done": 31, "of": 40, "world": 1039, "elapsed_s": 410.9, "decode_tok_per_s_so_far": 130.0}
+{"progress": "text_exp", "done": 32, "of": 40, "world": 1033, "elapsed_s": 440.1, "decode_tok_per_s_so_far": 128.9}
+{"progress": "text_exp", "done": 33, "of": 40, "world": 1026, "elapsed_s": 465.1, "decode_tok_per_s_so_far": 129.0}
+{"progress": "text_exp", "done": 34, "of": 40, "world": 1034, "elapsed_s": 473.1, "decode_tok_per_s_so_far": 131.2}
+{"progress": "text_exp", "done": 35, "of": 40, "world": 1036, "elapsed_s": 492.6, "decode_tok_per_s_so_far": 129.9}
+{"progress": "text_exp", "done": 36, "of": 40, "world": 1032, "elapsed_s": 528.2, "decode_tok_per_s_so_far": 126.2}
+{"progress": "text_exp", "done": 37, "of": 40, "world": 1014, "elapsed_s": 564.5, "decode_tok_per_s_so_far": 132.7}
+{"progress": "text_exp", "done": 38, "of": 40, "world": 1020, "elapsed_s": 574.5, "decode_tok_per_s_so_far": 136.2}
+{"progress": "text_exp", "done": 39, "of": 40, "world": 1013, "elapsed_s": 827.3, "decode_tok_per_s_so_far": 107.5}
+{"progress": "text_exp", "done": 40, "of": 40, "world": 1011, "elapsed_s": 860.2, "decode_tok_per_s_so_far": 116.1}
+{"progress": "practice", "done": 1, "of": 40, "world": 1004, "elapsed_s": 29.6, "decode_tok_per_s_so_far": 18.1}
+{"progress": "practice", "done": 2, "of": 40, "world": 1023, "elapsed_s": 29.6, "decode_tok_per_s_so_far": 40.9}
+{"progress": "practice", "done": 3, "of": 40, "world": 1028, "elapsed_s": 29.6, "decode_tok_per_s_so_far": 61.5}
+{"progress": "practice", "done": 4, "of": 40, "world": 1005, "elapsed_s": 34.7, "decode_tok_per_s_so_far": 71.3}
+{"progress": "practice", "done": 5, "of": 40, "world": 1026, "elapsed_s": 34.7, "decode_tok_per_s_so_far": 86.7}
+{"progress": "practice", "done": 6, "of": 40, "world": 1000, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 90.2}
+{"progress": "practice", "done": 7, "of": 40, "world": 1002, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 104.6}
+{"progress": "practice", "done": 8, "of": 40, "world": 1008, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 121.0}
+{"progress": "practice", "done": 9, "of": 40, "world": 1015, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 136.5}
+{"progress": "practice", "done": 10, "of": 40, "world": 1016, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 151.4}
+{"progress": "practice", "done": 11, "of": 40, "world": 1018, "elapsed_s": 40.0, "decode_tok_per_s_so_far": 166.5}
+{"progress": "practice", "done": 12, "of": 40, "world": 1001, "elapsed_s": 45.1, "decode_tok_per_s_so_far": 163.8}
+{"progress": "practice", "done": 13, "of": 40, "world": 1006, "elapsed_s": 45.1, "decode_tok_per_s_so_far": 179.2}
+{"progress": "practice", "done": 14, "of": 40, "world": 1010, "elapsed_s": 45.1, "decode_tok_per_s_so_far": 193.9}
+{"progress": "practice", "done": 15, "of": 40, "world": 1030, "elapsed_s": 45.1, "decode_tok_per_s_so_far": 208.8}
+{"progress": "practice", "done": 16, "of": 40, "world": 1024, "elapsed_s": 50.1, "decode_tok_per_s_so_far": 201.5}
+{"progress": "practice", "done": 17, "of": 40, "world": 1027, "elapsed_s": 50.2, "decode_tok_per_s_so_far": 214.2}
+{"progress": "practice", "done": 18, "of": 40, "world": 1029, "elapsed_s": 50.2, "decode_tok_per_s_so_far": 226.2}
+{"progress": "practice", "done": 19, "of": 40, "world": 1011, "elapsed_s": 54.1, "decode_tok_per_s_so_far": 222.2}
+{"progress": "practice", "done": 20, "of": 40, "world": 1012, "elapsed_s": 54.2, "decode_tok_per_s_so_far": 236.0}
+{"progress": "practice", "done": 21, "of": 40, "world": 1017, "elapsed_s": 54.2, "decode_tok_per_s_so_far": 248.4}
+{"progress": "practice", "done": 22, "of": 40, "world": 1021, "elapsed_s": 54.2, "decode_tok_per_s_so_far": 261.3}
+{"progress": "practice", "done": 23, "of": 40, "world": 1003, "elapsed_s": 57.9, "decode_tok_per_s_so_far": 257.5}
+{"progress": "practice", "done": 24, "of": 40, "world": 1014, "elapsed_s": 57.9, "decode_tok_per_s_so_far": 269.4}
+{"progress": "practice", "done": 25, "of": 40, "world": 1007, "elapsed_s": 62.3, "decode_tok_per_s_so_far": 261.6}
+{"progress": "practice", "done": 26, "of": 40, "world": 1019, "elapsed_s": 62.4, "decode_tok_per_s_so_far": 274.9}
+{"progress": "practice", "done": 27, "of": 40, "world": 1020, "elapsed_s": 62.4, "decode_tok_per_s_so_far": 286.6}
+{"progress": "practice", "done": 28, "of": 40, "world": 1022, "elapsed_s": 62.4, "decode_tok_per_s_so_far": 299.3}
+{"progress": "practice", "done": 29, "of": 40, "world": 1025, "elapsed_s": 62.4, "decode_tok_per_s_so_far": 309.1}
+{"progress": "practice", "done": 30, "of": 40, "world": 1009, "elapsed_s": 65.2, "decode_tok_per_s_so_far": 307.5}
+{"progress": "practice", "done": 31, "of": 40, "world": 1035, "elapsed_s": 67.9, "decode_tok_per_s_so_far": 303.8}
+{"progress": "practice", "done": 32, "of": 40, "world": 1013, "elapsed_s": 71.3, "decode_tok_per_s_so_far": 302.4}
+{"progress": "practice", "done": 33, "of": 40, "world": 1038, "elapsed_s": 73.8, "decode_tok_per_s_so_far": 299.9}
+{"progress": "practice", "done": 34, "of": 40, "world": 1033, "elapsed_s": 76.7, "decode_tok_per_s_so_far": 297.7}
+{"progress": "practice", "done": 35, "of": 40, "world": 1036, "elapsed_s": 81.2, "decode_tok_per_s_so_far": 290.7}
+{"progress": "practice", "done": 36, "of": 40, "world": 1039, "elapsed_s": 81.2, "decode_tok_per_s_so_far": 298.9}
+{"progress": "practice", "done": 37, "of": 40, "world": 1034, "elapsed_s": 84.7, "decode_tok_per_s_so_far": 295.7}
+{"progress": "practice", "done": 38, "of": 40, "world": 1037, "elapsed_s": 91.9, "decode_tok_per_s_so_far": 280.0}
+{"progress": "practice", "done": 39, "of": 40, "world": 1031, "elapsed_s": 333.2, "decode_tok_per_s_so_far": 100.0}
+{"progress": "practice", "done": 40, "of": 40, "world": 1032, "elapsed_s": 347.1, "decode_tok_per_s_so_far": 124.5}
+{"progress": "practice_text", "done": 1, "of": 40, "world": 1018, "elapsed_s": 43.3, "decode_tok_per_s_so_far": 45.0}
+{"progress": "practice_text", "done": 2, "of": 40, "world": 1004, "elapsed_s": 54.0, "decode_tok_per_s_so_far": 46.8}
+{"progress": "practice_text", "done": 3, "of": 40, "world": 1023, "elapsed_s": 54.1, "decode_tok_per_s_so_far": 56.8}
+{"progress": "practice_text", "done": 4, "of": 40, "world": 1028, "elapsed_s": 54.1, "decode_tok_per_s_so_far": 65.9}
+{"progress": "practice_text", "done": 5, "of": 40, "world": 1005, "elapsed_s": 59.4, "decode_tok_per_s_so_far": 68.6}
+{"progress": "practice_text", "done": 6, "of": 40, "world": 1026, "elapsed_s": 59.4, "decode_tok_per_s_so_far": 85.9}
+{"progress": "practice_text", "done": 7, "of": 40, "world": 1000, "elapsed_s": 65.8, "decode_tok_per_s_so_far": 88.7}
+{"progress": "practice_text", "done": 8, "of": 40, "world": 1002, "elapsed_s": 65.9, "decode_tok_per_s_so_far": 95.9}
+{"progress": "practice_text", "done": 9, "of": 40, "world": 1008, "elapsed_s": 65.9, "decode_tok_per_s_so_far": 104.4}
+{"progress": "practice_text", "done": 10, "of": 40, "world": 1015, "elapsed_s": 65.9, "decode_tok_per_s_so_far": 114.9}
+{"progress": "practice_text", "done": 11, "of": 40, "world": 1016, "elapsed_s": 65.9, "decode_tok_per_s_so_far": 124.6}
+{"progress": "practice_text", "done": 12, "of": 40, "world": 1001, "elapsed_s": 77.8, "decode_tok_per_s_so_far": 112.6}
+{"progress": "practice_text", "done": 13, "of": 40, "world": 1010, "elapsed_s": 77.8, "decode_tok_per_s_so_far": 121.1}
+{"progress": "practice_text", "done": 14, "of": 40, "world": 1030, "elapsed_s": 77.8, "decode_tok_per_s_so_far": 129.5}
+{"progress": "practice_text", "done": 15, "of": 40, "world": 1006, "elapsed_s": 87.5, "decode_tok_per_s_so_far": 136.4}
+{"progress": "practice_text", "done": 16, "of": 40, "world": 1027, "elapsed_s": 87.5, "decode_tok_per_s_so_far": 144.2}
+{"progress": "practice_text", "done": 17, "of": 40, "world": 1029, "elapsed_s": 87.6, "decode_tok_per_s_so_far": 152.4}
+{"progress": "practice_text", "done": 18, "of": 40, "world": 1011, "elapsed_s": 95.6, "decode_tok_per_s_so_far": 146.6}
+{"progress": "practice_text", "done": 19, "of": 40, "world": 1012, "elapsed_s": 95.6, "decode_tok_per_s_so_far": 154.3}
+{"progress": "practice_text", "done": 20, "of": 40, "world": 1024, "elapsed_s": 95.6, "decode_tok_per_s_so_far": 163.4}
+{"progress": "practice_text", "done": 21, "of": 40, "world": 1003, "elapsed_s": 113.6, "decode_tok_per_s_so_far": 144.1}
+{"progress": "practice_text", "done": 22, "of": 40, "world": 1014, "elapsed_s": 113.6, "decode_tok_per_s_so_far": 151.3}
+{"progress": "practice_text", "done": 23, "of": 40, "world": 1017, "elapsed_s": 113.6, "decode_tok_per_s_so_far": 161.9}
+{"progress": "practice_text", "done": 24, "of": 40, "world": 1021, "elapsed_s": 113.6, "decode_tok_per_s_so_far": 170.5}
+{"progress": "practice_text", "done": 25, "of": 40, "world": 1007, "elapsed_s": 118.0, "decode_tok_per_s_so_far": 170.1}
+{"progress": "practice_text", "done": 26, "of": 40, "world": 1022, "elapsed_s": 118.0, "decode_tok_per_s_so_far": 175.1}
+{"progress": "practice_text", "done": 27, "of": 40, "world": 1025, "elapsed_s": 118.0, "decode_tok_per_s_so_far": 181.8}
+{"progress": "practice_text", "done": 28, "of": 40, "world": 1037, "elapsed_s": 118.0, "decode_tok_per_s_so_far": 198.0}
+{"progress": "practice_text", "done": 29, "of": 40, "world": 1009, "elapsed_s": 121.6, "decode_tok_per_s_so_far": 199.0}
+{"progress": "practice_text", "done": 30, "of": 40, "world": 1019, "elapsed_s": 121.6, "decode_tok_per_s_so_far": 208.5}
+{"progress": "practice_text", "done": 31, "of": 40, "world": 1020, "elapsed_s": 121.6, "decode_tok_per_s_so_far": 213.8}
+{"progress": "practice_text", "done": 32, "of": 40, "world": 1038, "elapsed_s": 137.6, "decode_tok_per_s_so_far": 192.6}
+{"progress": "practice_text", "done": 33, "of": 40, "world": 1033, "elapsed_s": 154.6, "decode_tok_per_s_so_far": 175.9}
+{"progress": "practice_text", "done": 34, "of": 40, "world": 1031, "elapsed_s": 157.9, "decode_tok_per_s_so_far": 192.7}
+{"progress": "practice_text", "done": 35, "of": 40, "world": 1013, "elapsed_s": 160.9, "decode_tok_per_s_so_far": 203.6}
+{"progress": "practice_text", "done": 36, "of": 40, "world": 1036, "elapsed_s": 163.7, "decode_tok_per_s_so_far": 209.3}
+{"progress": "practice_text", "done": 37, "of": 40, "world": 1039, "elapsed_s": 176.0, "decode_tok_per_s_so_far": 203.1}
+{"progress": "practice_text", "done": 38, "of": 40, "world": 1035, "elapsed_s": 193.4, "decode_tok_per_s_so_far": 202.0}
+{"progress": "practice_text", "done": 39, "of": 40, "world": 1034, "elapsed_s": 195.7, "decode_tok_per_s_so_far": 211.8}
+{"progress": "practice_text", "done": 40, "of": 40, "world": 1032, "elapsed_s": 230.9, "decode_tok_per_s_so_far": 201.6}
+{"progress": "restored", "done": 1, "of": 40, "world": 1004, "elapsed_s": 21.5, "decode_tok_per_s_so_far": 18.9}
+{"progress": "restored", "done": 2, "of": 40, "world": 1023, "elapsed_s": 21.5, "decode_tok_per_s_so_far": 36.8}
+{"progress": "restored", "done": 3, "of": 40, "world": 1028, "elapsed_s": 21.5, "decode_tok_per_s_so_far": 56.3}
+{"progress": "restored", "done": 4, "of": 40, "world": 1005, "elapsed_s": 25.5, "decode_tok_per_s_so_far": 64.2}
+{"progress": "restored", "done": 5, "of": 40, "world": 1026, "elapsed_s": 25.6, "decode_tok_per_s_so_far": 78.6}
+{"progress": "restored", "done": 6, "of": 40, "world": 1000, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 85.2}
+{"progress": "restored", "done": 7, "of": 40, "world": 1002, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 103.9}
+{"progress": "restored", "done": 8, "of": 40, "world": 1008, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 120.3}
+{"progress": "restored", "done": 9, "of": 40, "world": 1015, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 136.0}
+{"progress": "restored", "done": 10, "of": 40, "world": 1016, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 152.3}
+{"progress": "restored", "done": 11, "of": 40, "world": 1018, "elapsed_s": 30.0, "decode_tok_per_s_so_far": 167.9}
+{"progress": "restored", "done": 12, "of": 40, "world": 1001, "elapsed_s": 34.2, "decode_tok_per_s_so_far": 162.6}
+{"progress": "restored", "done": 13, "of": 40, "world": 1006, "elapsed_s": 34.3, "decode_tok_per_s_so_far": 175.0}
+{"progress": "restored", "done": 14, "of": 40, "world": 1010, "elapsed_s": 34.3, "decode_tok_per_s_so_far": 191.5}
+{"progress": "restored", "done": 15, "of": 40, "world": 1030, "elapsed_s": 34.3, "decode_tok_per_s_so_far": 207.9}
+{"progress": "restored", "done": 16, "of": 40, "world": 1024, "elapsed_s": 38.3, "decode_tok_per_s_so_far": 201.7}
+{"progress": "restored", "done": 17, "of": 40, "world": 1027, "elapsed_s": 38.3, "decode_tok_per_s_so_far": 216.2}
+{"progress": "restored", "done": 18, "of": 40, "world": 1029, "elapsed_s": 38.3, "decode_tok_per_s_so_far": 229.0}
+{"progress": "restored", "done": 19, "of": 40, "world": 1011, "elapsed_s": 42.3, "decode_tok_per_s_so_far": 219.1}
+{"progress": "restored", "done": 20, "of": 40, "world": 1012, "elapsed_s": 42.4, "decode_tok_per_s_so_far": 231.8}
+{"progress": "restored", "done": 21, "of": 40, "world": 1017, "elapsed_s": 42.4, "decode_tok_per_s_so_far": 244.8}
+{"progress": "restored", "done": 22, "of": 40, "world": 1021, "elapsed_s": 42.4, "decode_tok_per_s_so_far": 255.9}
+{"progress": "restored", "done": 23, "of": 40, "world": 1003, "elapsed_s": 46.1, "decode_tok_per_s_so_far": 250.3}
+{"progress": "restored", "done": 24, "of": 40, "world": 1007, "elapsed_s": 50.5, "decode_tok_per_s_so_far": 242.0}
+{"progress": "restored", "done": 25, "of": 40, "world": 1019, "elapsed_s": 50.5, "decode_tok_per_s_so_far": 256.1}
+{"progress": "restored", "done": 26, "of": 40, "world": 1020, "elapsed_s": 50.5, "decode_tok_per_s_so_far": 269.3}
+{"progress": "restored", "done": 27, "of": 40, "world": 1022, "elapsed_s": 50.5, "decode_tok_per_s_so_far": 284.7}
+{"progress": "restored", "done": 28, "of": 40, "world": 1025, "elapsed_s": 50.5, "decode_tok_per_s_so_far": 299.0}
+{"progress": "restored", "done": 29, "of": 40, "world": 1009, "elapsed_s": 53.6, "decode_tok_per_s_so_far": 295.8}
+{"progress": "restored", "done": 30, "of": 40, "world": 1035, "elapsed_s": 53.6, "decode_tok_per_s_so_far": 303.4}
+{"progress": "restored", "done": 31, "of": 40, "world": 1013, "elapsed_s": 58.4, "decode_tok_per_s_so_far": 289.2}
+{"progress": "restored", "done": 32, "of": 40, "world": 1038, "elapsed_s": 58.4, "decode_tok_per_s_so_far": 296.8}
+{"progress": "restored", "done": 33, "of": 40, "world": 1014, "elapsed_s": 66.3, "decode_tok_per_s_so_far": 278.0}
+{"progress": "restored", "done": 34, "of": 40, "world": 1036, "elapsed_s": 66.3, "decode_tok_per_s_so_far": 287.7}
+{"progress": "restored", "done": 35, "of": 40, "world": 1039, "elapsed_s": 66.3, "decode_tok_per_s_so_far": 295.7}
+{"progress": "restored", "done": 36, "of": 40, "world": 1034, "elapsed_s": 69.8, "decode_tok_per_s_so_far": 291.5}
+{"progress": "restored", "done": 37, "of": 40, "world": 1037, "elapsed_s": 76.5, "decode_tok_per_s_so_far": 274.7}
+{"progress": "restored", "done": 38, "of": 40, "world": 1033, "elapsed_s": 82.9, "decode_tok_per_s_so_far": 274.6}
+{"progress": "restored", "done": 39, "of": 40, "world": 1031, "elapsed_s": 278.2, "decode_tok_per_s_so_far": 109.3}
+{"progress": "restored", "done": 40, "of": 40, "world": 1032, "elapsed_s": 288.2, "decode_tok_per_s_so_far": 129.4}
+{
+ "alone": {
+  "n": 40,
+  "success_any": 0.625,
+  "success_any_ci95": [
+   0.47,
+   0.758
+  ],
+  "success_first": 0.6,
+  "median_moves_when_solved": 12,
+  "median_real_interactions": 15,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 15,
+  "median_text_prefill_tokens": 1590,
+  "median_text_decode_tokens": 1369,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 4.977,
+  "median_practice_gpu_seconds_batch_share": null,
+  "median_practice_gpu_seconds_alone": null,
+  "explain_keyword_recall_mean": 0.175,
+  "explain_pair_recall_mean": 0.113,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "episodes_with_oom_split_turns": 0,
+  "episodes_with_truncated_turns": 4,
+  "episodes_ended_by_truncation": 4,
+  "errors": 4
+ },
+ "text_exp": {
+  "n": 40,
+  "success_any": 0.725,
+  "success_any_ci95": [
+   0.572,
+   0.839
+  ],
+  "success_first": 0.7,
+  "median_moves_when_solved": 8,
+  "median_real_interactions": 808,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 8,
+  "median_text_prefill_tokens": 7412,
+  "median_text_decode_tokens": 1918,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 10.093,
+  "median_practice_gpu_seconds_batch_share": 25.419,
+  "median_practice_gpu_seconds_alone": 149.308,
+  "explain_keyword_recall_mean": 0.2,
+  "explain_pair_recall_mean": 0.113,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "episodes_with_oom_split_turns": 0,
+  "episodes_with_truncated_turns": 11,
+  "episodes_ended_by_truncation": 11,
+  "errors": 11
+ },
+ "practice": {
+  "n": 40,
+  "success_any": 0.95,
+  "success_any_ci95": [
+   0.835,
+   0.986
+  ],
+  "success_first": 0.95,
+  "median_moves_when_solved": 8,
+  "median_real_interactions": 808,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 8,
+  "median_text_prefill_tokens": 964,
+  "median_text_decode_tokens": 675,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 1.794,
+  "median_practice_gpu_seconds_batch_share": 25.419,
+  "median_practice_gpu_seconds_alone": 149.308,
+  "explain_keyword_recall_mean": 0.65,
+  "explain_pair_recall_mean": 0.637,
+  "explain_copied_firmware_text": 3,
+  "firmware_explanation_pair_recall_mean": 0.4,
+  "episodes_with_oom_split_turns": 0,
+  "episodes_with_truncated_turns": 0,
+  "episodes_ended_by_truncation": 0,
+  "errors": 0
+ },
+ "practice_text": {
+  "n": 40,
+  "success_any": 0.9,
+  "success_any_ci95": [
+   0.769,
+   0.96
+  ],
+  "success_first": 0.9,
+  "median_moves_when_solved": 8,
+  "median_real_interactions": 808,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 8,
+  "median_text_prefill_tokens": 1094,
+  "median_text_decode_tokens": 741,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 3.176,
+  "median_practice_gpu_seconds_batch_share": 25.419,
+  "median_practice_gpu_seconds_alone": 149.308,
+  "explain_keyword_recall_mean": 0.7,
+  "explain_pair_recall_mean": 0.675,
+  "explain_copied_firmware_text": 2,
+  "firmware_explanation_pair_recall_mean": 0.4,
+  "episodes_with_oom_split_turns": 0,
+  "episodes_with_truncated_turns": 4,
+  "episodes_ended_by_truncation": 4,
+  "errors": 4
+ },
+ "restored": {
+  "n": 40,
+  "success_any": 0.95,
+  "success_any_ci95": [
+   0.835,
+   0.986
+  ],
+  "success_first": 0.95,
+  "median_moves_when_solved": 8,
+  "median_real_interactions": 8,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 800,
+  "median_act_calls": 8,
+  "median_text_prefill_tokens": 772,
+  "median_text_decode_tokens": 556,
+  "median_total_trace_tokens": null,
+  "median_total_seconds": 1.422,
+  "median_practice_gpu_seconds_batch_share": 25.419,
+  "median_practice_gpu_seconds_alone": 149.308,
+  "explain_keyword_recall_mean": 0.05,
+  "explain_pair_recall_mean": 0.0,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "episodes_with_oom_split_turns": 0,
+  "episodes_with_truncated_turns": 0,
+  "episodes_ended_by_truncation": 0,
+  "errors": 0
+ }
+}
+(MainProcess pid=1200) INFO 11-02 12:38:34 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1752) INFO 11-02 12:38:34 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1752) INFO 11-02 12:38:34 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1752) INFO 11-02 12:38:34 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1752) INFO 11-02 12:38:34 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=1200) WARNING 11-02 12:38:39 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=1200) WARNING 11-02 12:38:39 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1752
