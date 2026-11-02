@@ -59,10 +59,18 @@ Reported beside H1, with no bar:
 - **§6.3 second clause fails.** On the held-out mechanic, S2 *none* beats base (B0) by T1 +25.4
   [23.4, 27.4], T2 +30.0 [26.8, 33.1] and seen&differs +18.8 [14.3, 23.2]. All are well beyond
   the CI.
-  - Training on the gridworld task (LoRA) clearly teaches general task competence without the
-    readout.
-  - Without the map-only glyph probe (§6.3, first clause, not built), glyph leakage can't be
-    separated from general competence.
+  - This compares a task-trained model with an untrained base, so a gap is expected from general
+    task competence (question format, the shared rules).
+  - It can't be leakage of the held-out mechanic itself. Teleport is absent from all training and
+    dev worlds, and glyphs are randomised per world, so no fixed symbol could carry its meaning.
+  - The map-only glyph probe (§6.3, first clause) was the proper detector for any remaining
+    glyph leakage, and it was not built. (Independent review by @dp-review concurs.)
+- **The readout acts partly as a generic signal on the held-out mechanic.** For S2 on test-mech
+  T2:
+  - shuffled − none is +3.0 [0.9, 5.0], above zero (this is the H4 failure);
+  - wrong − none is +1.3 [−0.8, 3.4].
+  - So on the new mechanic, part of the readout's T2 effect does not depend on the correct
+    state.
 - **Not built:**
   - The map-only glyph probe (§6.3).
   - Per-condition prompt-byte hashes (§6.6).
