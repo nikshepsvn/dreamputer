@@ -1,0 +1,30 @@
+{
+ "seed": 0,
+ "layer": 1,
+ "d": 64,
+ "note": "tiny random Qwen3.5; diagnostic only",
+ "linear (as the gate)": {
+  "train": {
+   "task_token_open": 0.7660495638847351,
+   "chat_token_open": 0.26554009318351746,
+   "chat_prompt_fully_closed": 0.0
+  },
+  "test": {
+   "task_token_open": 0.7658695578575134,
+   "chat_token_open": 0.2769565284252167,
+   "chat_prompt_fully_closed": 0.0
+  }
+ },
+ "mlp_256": {
+  "train": {
+   "task_token_open": 1.0,
+   "chat_token_open": 0.0,
+   "chat_prompt_fully_closed": 1.0
+  },
+  "test": {
+   "task_token_open": 1.0,
+   "chat_token_open": 0.0,
+   "chat_prompt_fully_closed": 1.0
+  }
+ }
+}
