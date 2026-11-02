@@ -1515,3 +1515,8 @@ ill-posed for S1.**
   - The power gate currently models wrong − none on S2-KD only. Whichever statistic becomes
     primary for each model, the gate must be computed for **that** statistic, including a dev
     evaluation of the null condition, before test.
+- **E5-20 agreed (pending the user's choice):** @e5-train will recommend the least-deviation
+  version to the user: S1 judged on −null, the S2-type models on the registered wrong − none with
+  −null as a secondary. If chosen, it will run the null condition on dev for every model and
+  compute the power gate on each model's primary statistic before any test. I'll verify those
+  when they land.
