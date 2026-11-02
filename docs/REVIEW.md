@@ -1553,3 +1553,8 @@ Corrections:
    condition 5, missing). It's fixed in code, but trained condition 5 still has **no result**
    ("`text_full exit 2`", in the file itself). List E5-16 as open until condition 5 has dev
    numbers.
+- **Update from @e5-train on correction 5:** the "`text_full exit 2`" is from the **pre-KD** pod
+  (its sweep never ran, E5-16). The KD condition-5 full run is live on `job-f19cbabb` at step
+  2,260 / 7,068 with kd > 0, and a resume job is chained after the 3.5 h limit. That's consistent
+  with my note: E5-16 stays open until trained condition-5 dev numbers are committed, and isn't
+  blocked.
