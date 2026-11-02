@@ -1,0 +1,25 @@
+{"item": 0, "world": 1004, "condition": "text_exp", "mechanics": {"ice": ["N"], "teleport": ["P"]}}
+{"item": 1, "world": 1001, "condition": "text_exp", "mechanics": {"teleport": ["U"]}}
+{"item": 2, "world": 1003, "condition": "alone", "mechanics": {"keydoor": ["L", "D"]}}
+{"item": 3, "world": 1000, "condition": "text_exp", "mechanics": {"teleport": ["J"]}}
+{"item": 4, "world": 1001, "condition": "practice", "mechanics": {"teleport": ["U"]}}
+{"item": 5, "world": 1002, "condition": "restored", "mechanics": {"ice": ["o"]}}
+{"item": 6, "world": 1004, "condition": "alone", "mechanics": {"ice": ["N"], "teleport": ["P"]}}
+{"item": 7, "world": 1004, "condition": "restored", "mechanics": {"ice": ["N"], "teleport": ["P"]}}
+{"item": 8, "world": 1003, "condition": "restored", "mechanics": {"keydoor": ["L", "D"]}}
+{"item": 9, "world": 1004, "condition": "practice", "mechanics": {"ice": ["N"], "teleport": ["P"]}}
+{"item": 10, "world": 1001, "condition": "alone", "mechanics": {"teleport": ["U"]}}
+{"item": 11, "world": 1000, "condition": "restored", "mechanics": {"teleport": ["J"]}}
+{"item": 12, "world": 1002, "condition": "text_exp", "mechanics": {"ice": ["o"]}}
+{"item": 13, "world": 1004, "condition": "practice_text", "mechanics": {"ice": ["N"], "teleport": ["P"]}}
+{"item": 14, "world": 1003, "condition": "practice_text", "mechanics": {"keydoor": ["L", "D"]}}
+{"item": 15, "world": 1001, "condition": "practice_text", "mechanics": {"teleport": ["U"]}}
+{"item": 16, "world": 1003, "condition": "text_exp", "mechanics": {"keydoor": ["L", "D"]}}
+{"item": 17, "world": 1000, "condition": "practice_text", "mechanics": {"teleport": ["J"]}}
+{"item": 18, "world": 1002, "condition": "practice", "mechanics": {"ice": ["o"]}}
+{"item": 19, "world": 1001, "condition": "restored", "mechanics": {"teleport": ["U"]}}
+{"item": 20, "world": 1002, "condition": "practice_text", "mechanics": {"ice": ["o"]}}
+{"item": 21, "world": 1000, "condition": "alone", "mechanics": {"teleport": ["J"]}}
+{"item": 22, "world": 1002, "condition": "alone", "mechanics": {"ice": ["o"]}}
+{"item": 23, "world": 1000, "condition": "practice", "mechanics": {"teleport": ["J"]}}
+{"item": 24, "world": 1003, "condition": "practice", "mechanics": {"keydoor": ["L", "D"]}}

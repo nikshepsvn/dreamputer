@@ -68,6 +68,19 @@ run on worlds 1000–1004 (all 5 conditions, 25 episodes) meets both:
 
 Otherwise the full run uses vLLM with prefix caching off. Every condition uses the same setting.
 
+**Result** (`results/e3/stageB_vllm_cache_check/`, job started 11:08Z; criterion committed 11:11Z,
+before the results came back):
+
+| Criterion | Result | Bar |
+|---|---|---|
+| Episodes identical end to end | **0 of 25** | ≥ 50%: fails |
+| success_any agreement | 22 of 25 (88%) | ≥ 80%: passes |
+| Prefix-cache hit rate (on) | 75.6% | logged |
+
+Divergence most often starts at turn 1, the first turn where a cache hit is possible.
+→ **The full run uses vLLM with prefix caching OFF (`CACHE=off`).** The off run's harness time
+(135.8 s) was below the on run's (170.4 s), so this costs no speed here.
+
 ## Dev calibration of the turn budget
 
 (filled in from the dev run: truncation rate per condition at 1,536 tokens)

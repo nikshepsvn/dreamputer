@@ -5,4 +5,5 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02,lium,"1xRTX4090 (lium job run, pod job-a53df352 = eager-matrix-31)",1.1,0.39,E3 stage B 40-world job 1 (aborted in setup),"uv sync took >52 min on this node (slow network); removed by me; lium rm: 1.1 h ~ $0.39 (Lium estimate). No episodes. Job script now times out setup after 25 min."
 2026-11-02,lium,"1xRTX4090 (lium job run, pod job-557fb890 = calm-raven-fd)",1.9,0.65,E3 stage B 40-world job 1 attempt 2 (paused),"~08:58Z-~10:50Z; lium rm: 1.9 h ~ $0.65 (Lium estimate). Paused as far slower than projected: 35/40 condition-1 episodes in 77 min (~130 s each); kept, not used in results."
 2026-11-02,lium,"1xRTX4090 (lium job run, vllm_smoke)",0.27,0.10,E3 stage B vLLM smoke (5 worlds),"lium job record: 984 s, $0.0955; pod removed by lium job. Speed check; unscored."
-2026-11-02,total E3,,10.80,3.77,,"of the $12 E3 cap"
+2026-11-02,lium,"1xRTX4090 (lium job run, vllm_compare)",0.39,0.14,E3 vLLM prefix-cache on/off check,"lium job record: 1,393 s, $0.135; pod removed by lium job."
+2026-11-02,total E3,,11.19,3.91,,"of the $12 E3 cap"

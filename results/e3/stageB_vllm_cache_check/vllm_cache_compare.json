@@ -1,0 +1,289 @@
+{
+ "summary": {
+  "episodes": 25,
+  "identical": 0,
+  "matched_turns_before_first_diff": 110,
+  "total_turns_on": 288,
+  "first20_agree_at_first_diff": 10,
+  "diverged": 25,
+  "success_agree": 22,
+  "prefix_cache_hit_rate_on": 0.7558
+ },
+ "episodes": [
+  {
+   "world": 1000,
+   "condition": "alone",
+   "turns_on": 10,
+   "turns_off": 14,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1000,
+   "condition": "practice",
+   "turns_on": 10,
+   "turns_off": 10,
+   "identical": false,
+   "first_diff_turn": 9,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1000,
+   "condition": "practice_text",
+   "turns_on": 10,
+   "turns_off": 10,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1000,
+   "condition": "restored",
+   "turns_on": 9,
+   "turns_off": 9,
+   "identical": false,
+   "first_diff_turn": 3,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1000,
+   "condition": "text_exp",
+   "turns_on": 9,
+   "turns_off": 8,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1001,
+   "condition": "alone",
+   "turns_on": 25,
+   "turns_off": 19,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1001,
+   "condition": "practice",
+   "turns_on": 11,
+   "turns_off": 11,
+   "identical": false,
+   "first_diff_turn": 10,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1001,
+   "condition": "practice_text",
+   "turns_on": 11,
+   "turns_off": 11,
+   "identical": false,
+   "first_diff_turn": 4,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1001,
+   "condition": "restored",
+   "turns_on": 10,
+   "turns_off": 10,
+   "identical": false,
+   "first_diff_turn": 9,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1001,
+   "condition": "text_exp",
+   "turns_on": 9,
+   "turns_off": 3,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": false
+  },
+  {
+   "world": 1002,
+   "condition": "alone",
+   "turns_on": 14,
+   "turns_off": 14,
+   "identical": false,
+   "first_diff_turn": 5,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1002,
+   "condition": "practice",
+   "turns_on": 10,
+   "turns_off": 10,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1002,
+   "condition": "practice_text",
+   "turns_on": 10,
+   "turns_off": 10,
+   "identical": false,
+   "first_diff_turn": 9,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1002,
+   "condition": "restored",
+   "turns_on": 9,
+   "turns_off": 15,
+   "identical": false,
+   "first_diff_turn": 2,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1002,
+   "condition": "text_exp",
+   "turns_on": 8,
+   "turns_off": 8,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1003,
+   "condition": "alone",
+   "turns_on": 20,
+   "turns_off": 22,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": false,
+   "success_off": true
+  },
+  {
+   "world": 1003,
+   "condition": "practice",
+   "turns_on": 14,
+   "turns_off": 14,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1003,
+   "condition": "practice_text",
+   "turns_on": 14,
+   "turns_off": 14,
+   "identical": false,
+   "first_diff_turn": 13,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1003,
+   "condition": "restored",
+   "turns_on": 13,
+   "turns_off": 13,
+   "identical": false,
+   "first_diff_turn": 12,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1003,
+   "condition": "text_exp",
+   "turns_on": 13,
+   "turns_off": 3,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": false
+  },
+  {
+   "world": 1004,
+   "condition": "alone",
+   "turns_on": 20,
+   "turns_off": 20,
+   "identical": false,
+   "first_diff_turn": 7,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": false,
+   "success_off": false
+  },
+  {
+   "world": 1004,
+   "condition": "practice",
+   "turns_on": 8,
+   "turns_off": 8,
+   "identical": false,
+   "first_diff_turn": 7,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1004,
+   "condition": "practice_text",
+   "turns_on": 8,
+   "turns_off": 8,
+   "identical": false,
+   "first_diff_turn": 3,
+   "first20_tokens_agree_at_diff": false,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1004,
+   "condition": "restored",
+   "turns_on": 7,
+   "turns_off": 7,
+   "identical": false,
+   "first_diff_turn": 6,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  },
+  {
+   "world": 1004,
+   "condition": "text_exp",
+   "turns_on": 6,
+   "turns_off": 6,
+   "identical": false,
+   "first_diff_turn": 1,
+   "first20_tokens_agree_at_diff": true,
+   "success_on": true,
+   "success_off": true
+  }
+ ]
+}
