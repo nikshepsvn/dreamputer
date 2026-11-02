@@ -1,0 +1,462 @@
+{
+ "command": "code/e3/harness.py --model vllm:/root/models/Qwen3.5-4B --backend mirror --worlds 5 --batch-size 32 --schedule refill --practice-costs results/e3/gpu_practice/summary.json --out results/e3/stageB_vllm_smoke",
+ "model": "vllm:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": [
+  "test",
+  "testb"
+ ],
+ "glyphs": "random",
+ "worlds": 5,
+ "world_ids": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+  "build_id": "0x8e5d2b4f",
+  "bank_hash": "0x97e645ec",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.random_glyphs.jsonl",
+   "testb.random_glyphs.jsonl",
+   "dev.random_glyphs.jsonl"
+  ]
+ },
+ "text_token_count": "tokenizer",
+ "seconds": 108.8,
+ "conditions": {
+  "alone": {
+   "n": 5,
+   "success_any": 0.6,
+   "success_any_ci95": [
+    0.231,
+    0.882
+   ],
+   "success_first": 0.4,
+   "median_moves_when_solved": 9,
+   "median_real_interactions": 12,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 12,
+   "median_text_prefill_tokens": 1240,
+   "median_text_decode_tokens": 942,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 5.93,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.4,
+   "explain_pair_recall_mean": 0.0,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 2,
+     "success_any": 0.5,
+     "ci95": [
+      0.095,
+      0.905
+     ]
+    },
+    "oneway": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "teleport": {
+     "n": 3,
+     "success_any": 0.667,
+     "ci95": [
+      0.208,
+      0.939
+     ]
+    },
+    "lava": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "keydoor": {
+     "n": 1,
+     "success_any": 0.0,
+     "ci95": [
+      0.0,
+      0.793
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "errors": 0
+  },
+  "text_exp": {
+   "n": 5,
+   "success_any": 0.2,
+   "success_any_ci95": [
+    0.036,
+    0.624
+   ],
+   "success_first": 0.2,
+   "median_moves_when_solved": 7,
+   "median_real_interactions": 800,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 0,
+   "median_text_prefill_tokens": 6718,
+   "median_text_decode_tokens": 641,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.149,
+   "median_practice_gpu_seconds_batch_share": 25.302,
+   "median_practice_gpu_seconds_alone": 148.62,
+   "explain_keyword_recall_mean": 0.0,
+   "explain_pair_recall_mean": 0.0,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 2,
+     "success_any": 0.0,
+     "ci95": [
+      0.0,
+      0.658
+     ]
+    },
+    "oneway": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "teleport": {
+     "n": 3,
+     "success_any": 0.333,
+     "ci95": [
+      0.061,
+      0.792
+     ]
+    },
+    "lava": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "keydoor": {
+     "n": 1,
+     "success_any": 0.0,
+     "ci95": [
+      0.0,
+      0.793
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "errors": 0
+  },
+  "practice": {
+   "n": 5,
+   "success_any": 1.0,
+   "success_any_ci95": [
+    0.566,
+    1.0
+   ],
+   "success_first": 1.0,
+   "median_moves_when_solved": 6,
+   "median_real_interactions": 806,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 6,
+   "median_text_prefill_tokens": 860,
+   "median_text_decode_tokens": 622,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.604,
+   "median_practice_gpu_seconds_batch_share": 25.302,
+   "median_practice_gpu_seconds_alone": 148.62,
+   "explain_keyword_recall_mean": 0.8,
+   "explain_pair_recall_mean": 0.8,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": 0.3,
+   "per_mechanic": {
+    "ice": {
+     "n": 2,
+     "success_any": 1.0,
+     "ci95": [
+      0.342,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "teleport": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "keydoor": {
+     "n": 1,
+     "success_any": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "errors": 0
+  },
+  "practice_text": {
+   "n": 5,
+   "success_any": 1.0,
+   "success_any_ci95": [
+    0.566,
+    1.0
+   ],
+   "success_first": 1.0,
+   "median_moves_when_solved": 6,
+   "median_real_interactions": 806,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 6,
+   "median_text_prefill_tokens": 848,
+   "median_text_decode_tokens": 568,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.774,
+   "median_practice_gpu_seconds_batch_share": 25.302,
+   "median_practice_gpu_seconds_alone": 148.62,
+   "explain_keyword_recall_mean": 0.7,
+   "explain_pair_recall_mean": 0.6,
+   "explain_copied_firmware_text": 1,
+   "firmware_explanation_pair_recall_mean": 0.3,
+   "per_mechanic": {
+    "ice": {
+     "n": 2,
+     "success_any": 1.0,
+     "ci95": [
+      0.342,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "teleport": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "keydoor": {
+     "n": 1,
+     "success_any": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "errors": 0
+  },
+  "restored": {
+   "n": 5,
+   "success_any": 1.0,
+   "success_any_ci95": [
+    0.566,
+    1.0
+   ],
+   "success_first": 1.0,
+   "median_moves_when_solved": 6,
+   "median_real_interactions": 6,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 800,
+   "median_act_calls": 6,
+   "median_text_prefill_tokens": 743,
+   "median_text_decode_tokens": 513,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 2.204,
+   "median_practice_gpu_seconds_batch_share": 25.302,
+   "median_practice_gpu_seconds_alone": 148.62,
+   "explain_keyword_recall_mean": 0.1,
+   "explain_pair_recall_mean": 0.0,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 2,
+     "success_any": 1.0,
+     "ci95": [
+      0.342,
+      1.0
+     ]
+    },
+    "oneway": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "teleport": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 0,
+     "success_any": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "keydoor": {
+     "n": 1,
+     "success_any": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "errors": 0
+  }
+ },
+ "blind_explanations": 25,
+ "splits_by_condition": {},
+ "gpu_practice_costs_attached": 20,
+ "batch_layout": {
+  "per_condition": {
+   "alone": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "text_exp": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "practice": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "practice_text": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   },
+   "restored": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004
+    ]
+   }
+  },
+  "model": {
+   "server": "vllm",
+   "vllm": "0.32.0",
+   "dtype": "bfloat16",
+   "temperature": 0.0,
+   "max_new_tokens": 400,
+   "max_model_len": 32768,
+   "enable_prefix_caching": true,
+   "mamba_cache_mode": "align",
+   "stop": [
+    "</tool_call>"
+   ],
+   "oom_splits": 0,
+   "split_log": []
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)"
+}

@@ -506,7 +506,7 @@ class HFModel:
     so the batch layout is fixed per condition and logged (run_all). For the merged QwenPU
     checkpoint with tools inside the model, use chipformer.rv.chat.RvChat (stage C)."""
 
-    def __init__(self, path: str, max_new: int = 400, device: str | None = None) -> None:
+    def __init__(self, path: str, max_new: int = 1536, device: str | None = None) -> None:
         import torch
         import transformers as T
         self.torch = torch
@@ -581,7 +581,11 @@ class HFModel:
             out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
                                       pad_token_id=self.tok.pad_token_id)
         n = enc["input_ids"].shape[1]
-        return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
+        texts = [self.tok.decode(o[n:], skip_special_tokens=False) for o in out]
+        # a turn that used the whole budget with no tool call and no end of turn was cut off
+        self.last_truncated = [len(o) - n >= self.max_new and "</tool_call>" not in t
+                               and "<|im_end|>" not in t for o, t in zip(out, texts)]
+        return [self._cut(t) for t in texts]
 
     def _split(self, kind: str, batch, tools, tags) -> list[str]:
         self.oom_splits += 1
@@ -631,7 +635,7 @@ class VLLMModel:
     Batched greedy decoding is still not bit-identical across batch layouts: the layout is
     logged as for HF."""
 
-    def __init__(self, path: str, max_new: int = 400, max_len: int = 32768,
+    def __init__(self, path: str, max_new: int = 1536, max_len: int = 32768,
                  prefix_caching: bool = True) -> None:
         import vllm
         from vllm import LLM, SamplingParams
@@ -668,6 +672,7 @@ class VLLMModel:
                        tags: list | None = None) -> list[str]:
         outs = self.llm.generate([self._prompt(m, tools) for m in batch], self.sp, use_tqdm=False)
         texts = []
+        self.last_truncated = [o.outputs[0].finish_reason == "length" for o in outs]
         for o in outs:
             self.prompt_tokens += len(o.prompt_token_ids or [])
             self.cached_tokens += getattr(o, "num_cached_tokens", 0) or 0
@@ -715,6 +720,7 @@ class Episode:
     firmware_explain_pairs: dict = field(default_factory=dict)
     batch_slot: list[int] | None = None  # [batch index, row] in this condition's fixed layout
     oom_split_turns: list[int] = field(default_factory=list)  # turns decoded in a split batch
+    truncated_turns: list[int] = field(default_factory=list)  # turns that hit max_new_tokens
     tool_log: list[list[str]] = field(default_factory=list)  # [body, response] that reached the tools
     experience_call: list[str] | None = None  # 2: [body, response] of the practice(log=1) call
     staged_skill_sha256: str | None = None    # 4: the block staged before the episode
@@ -786,6 +792,9 @@ class EpisodeRun:
             if tc is None or over or self.turns_left <= 0:
                 if tc is not None and not over:
                     ep.error = "turn limit"
+                turn = sum(m["role"] == "assistant" for m in self.msgs) - 1
+                if tc is None and turn in ep.truncated_turns:
+                    ep.error = "truncated"  # ended by the token budget, not by the model
                 self.msgs.append({"role": "user", "content": EXPLAIN_Q})
                 self.explaining = True
         self.secs += time.time() - t0
@@ -896,6 +905,11 @@ def step_round(runs: list[EpisodeRun], models: list) -> float:
                 for r in runs]
         n0 = len(getattr(shared, "split_log", []))
         outs = shared.generate_batch(prompts, runs[0].tools, tags)
+        trunc = getattr(shared, "last_truncated", None)
+        if trunc is not None and len(trunc) == len(runs):
+            for r, t, tg in zip(runs, trunc, tags):
+                if t:
+                    r.ep.truncated_turns.append(tg[2])
         for ev in getattr(shared, "split_log", [])[n0:]:
             for t in ev["episodes"]:
                 for r in runs:
@@ -1122,6 +1136,8 @@ def summarize(eps: list[Episode], worlds: dict[int, WL.World]) -> dict:
             "firmware_explanation_pair_recall_mean": round(sum(fw) / len(fw), 3) if fw else None,
             "per_mechanic": _per_mechanic(e, worlds),
             "episodes_with_oom_split_turns": sum(bool(x.oom_split_turns) for x in e),
+            "episodes_with_truncated_turns": sum(bool(x.truncated_turns) for x in e),
+            "episodes_ended_by_truncation": sum(x.error == "truncated" for x in e),
             "errors": sum(x.error is not None for x in e)}
     return out
 

@@ -1,0 +1,8 @@
+=== start 2026-11-02T10:48:56Z
+NVIDIA GeForce RTX 4090, 595.84, 24564 MiB
+vllm 0.32.0 torch 2.13.0+cu130 transformers 5.19.0
+=== setup done 2026-11-02T10:56:07Z
+=== harness exit 0 2026-11-02T11:04:49Z
+{"progress": "restored", "done": 3, "of": 5, "world": 1002, "elapsed_s": 10.5, "decode_tok_per_s_so_far": 138.9}
+{"progress": "restored", "done": 4, "of": 5, "world": 1001, "elapsed_s": 12.1, "decode_tok_per_s_so_far": 162.4}
+{"progress": "restored", "done": 5, "of": 5, "world": 1003, "elapsed_s": 14.9, "decode_tok_per_s_so_far": 175.9}

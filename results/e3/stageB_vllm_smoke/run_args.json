@@ -1,0 +1,15 @@
+{
+ "model": "vllm:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": "test,testb",
+ "glyphs": "random",
+ "worlds": 5,
+ "skip": 0,
+ "budget": 800,
+ "attempts": 3,
+ "batch_size": 32,
+ "batch_size_text_exp": 0,
+ "schedule": "refill",
+ "build_id": "0x8e5d2b4f",
+ "code_sha256": "c046c1fa52da1e3d0271a8a46c53b815aec432d684b26d3750f48e2f7cf39864"
+}
