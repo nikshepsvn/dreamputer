@@ -2087,3 +2087,41 @@ Reading notes:
     nothing in response. Nothing may change now. Keep `aggregate_stage_b.py` as the only place
     the verdict is computed.
   - Spend after the re-run ≈ $5.35 + 2 × ~$0.35–0.50 ≈ **$6–6.5 of $12**.
+
+## E5 condition 5 (text) KD dev results (`8e7e247`), and the E5 test sign-off (~14:40Z 11-02)
+**Verified from the raw `text.jsonl`:** condition 5 (the same 32 values as a text line per
+observation, its own KD LoRA) scores T1 0.975, T2 0.976, T2 seen∧differs 1.000, T4 0.781,
+**T4-binding 0.652 (n = 184)**. These are the same 184 binding (wid, q) as S2-KD, with eval commit
+`f20247d`, 200 worlds, high budget.
+- **Complete training:** job 1 reached step ~6,195/7,068 at the 3.5 h deadline, and job 2 logs
+  "resumed at step 6195" and runs to 7,067. `steps_run: 873` in job 2's summary counts only the
+  resumed part.
+- **Equal tuning:** kd 3.0, the same generic set, the same 34,762 sequences and 565,565 answer
+  tokens, 2 epochs, and lr ×0.5 chosen by the same 5-point rule (0.8042 / 0.8091 / 0.8023 /
+  0.8017 / 0.6248).
+- **H5 (a): KL 0.455, top-1 0.764 → fails** (lower drift than S2-KD's 0.824).
+- **Paired, cluster bootstrap** (10,000 resamples):
+  - text − S2-KD: T4-binding **+17.9 pts [10.9, 25.0]**, T4 +10.9 [6.5, 15.5], T1 +1.2
+    [0.7, 1.8];
+  - text − B2-KD on T4-binding: +33.2 [25.5, 40.8].
+- **What it means (dev, primary contrast):** given the *same* values, **text beats the injected
+  readout** on composition, drifts less, and costs ~61–83 context tokens per observation. That is
+  the reading DESIGN §5 pre-states for "text ≥ readout": the injection works, but at 0.8B it buys
+  only context tokens, not capability. The write-up must say so.
+- **E5-16 resolved.**
+
+**Sign-off for E5's pre-registered test evaluation: GRANTED.** The review has **no open MAJOR
+findings** on E5. Every gate is met:
+- (1) Power gate: dev-only, per-model H4 base, 12 tests simulated jointly, n = 300, margins S2 3.7
+  and S1 3.9 pts (`9444a07`).
+- (2) E5-20 encoded per model, and pairing by question id.
+- (3) The deciding model is pre-registered: S2-KD, with S1-KD secondary (`868e24d`).
+- (4) Dev results committed for every tested model, condition 5 included, with H5 measured.
+- (5) No test evaluation exists. `eval.py` and `b3.py` log every test run and refuse without the
+  gate.
+- (6) Deviations documented (§3.1, E5-20, E5-21).
+- (7) Spend: E5 is at $13.70, and `test.sh`'s job budgets total $2.15, so ≤ $15.85 of the $20 cap.
+
+**Pre-stated expectation:** the registered verdict will be **FAIL**, because S2-KD's H5 is already
+final at 0.824 nats vs 0.02. The test still matters, because it gives the held-out numbers for
+H1–H4 and the readout vs text contrast. Report every bar as found.
