@@ -59,7 +59,7 @@ if [ -z "${CHAINS_ONLY:-}" ]; then
 fi
 [ -s "$W/generic.pt" ] && [ -s "$W/LAMBDA" ] || { echo "no generic.pt / LAMBDA" >> "$W/jobs.log"; exit 1; }
 # review E5-19: the lambda = 0 control in the lambda-selection setting
-job lam0 45m 0.25 "$W/generic.pt:/root/in_generic.pt" -- lam0 &
+[ -n "${SKIP_LAM0:-}" ] || job lam0 45m 0.25 "$W/generic.pt:/root/in_generic.pt" -- lam0 &
 chain s2 correct none,correct,wrong,shuffled,b1 1.5h 0.60 3h 1.10 &
 chain s1 correct none,correct,wrong,shuffled 1.5h 0.60 3h 1.10 &
 chain b2 b2 b2 2h 0.75 3.5h 1.30 &

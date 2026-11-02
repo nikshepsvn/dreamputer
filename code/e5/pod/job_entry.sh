@@ -22,7 +22,7 @@ source code/e5/pod/kd_lib.sh
 export GENERIC=runs/generic.pt
 need_kd() {  # sweep/full/lam0 must have the KD data and weight: fail loudly, never default
   [ -s "$GENERIC" ] || { echo "missing $GENERIC" >> runs/jobs.status; exit 4; }
-  [ "$1" = nolambda ] || [ -s runs/LAMBDA ] || { echo "missing runs/LAMBDA" >> runs/jobs.status; exit 4; }
+  [ "${1:-}" = nolambda ] || [ -s runs/LAMBDA ] || { echo "missing runs/LAMBDA" >> runs/jobs.status; exit 4; }
 }
 case "$STEP" in
   smoke)  # a few KD steps (generic batch every 2nd step), select-set KL, a 4-world eval
