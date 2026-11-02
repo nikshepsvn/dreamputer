@@ -2173,3 +2173,19 @@ reproduce exactly.
 4. **Still open from the E3 brief:** blind grading of explanations (the export exists, no scores
    yet), and condition 5 (sleep), optional.
 - **Spend:** E3 is at **$6.50 of $12**, all pods removed (as reported; `job-61b4a400` is E5's).
+- **Truncation inspection (`4686d03`).** The REPORT headline now names the mechanism, states 3b
+  FAIL, and states that dev under-predicted truncation (5% vs 19%). ✓
+  - `inspect_truncated.py` on all 30 truncated text_exp turns: 28 in attempt 1, median 733 words,
+    only 4 verbatim loops. In the agent's (non-blind) reading of a seeded sample of 8: 2 runaway,
+    4 circling, 2 possibly converging.
+  - So these are mostly **not** dev-style runaways, and the budget may have mattered.
+  - **The fragility arithmetic checks out:** b = 26, c = 1, so the difference is 25/160 = 0.156,
+    against a bar of 0.15 × 160 = 24 worlds. One rescued world gives 24/160 = 0.150 (still passes,
+    since the bar is ≥). **Two give 23/160 = 0.144 → FAIL.**
+  - **Reporting:** "**PASS under the pre-registered rule, fragile**: the margin is 1 world above the
+    bar and consists of condition-2 turns cut at 1,536 tokens, of which some may have converged.
+    The Qwen-side test, 3b, fails."
+  - A larger-cap run for all conditions would settle whether the budget decided it. It needs its
+    own pre-registration (cap, the same rule for all conditions, n) and the user's approval, and
+    it must be reported as a **separate** sensitivity experiment, not a replacement verdict.
+  - Blind explanation grading is still pending.
