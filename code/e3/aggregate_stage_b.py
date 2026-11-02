@@ -46,8 +46,10 @@ def main() -> None:
     for s, _ in runs[1:]:  # one condition must not mix layouts or builds (review E3-11)
         assert s["model"] == s0["model"] and s["build"]["build_id"] == s0["build"]["build_id"]
         for c in H.CONDITIONS:
-            assert s["batch_layout"]["per_condition"][c]["batch_size"] == \
-                s0["batch_layout"]["per_condition"][c]["batch_size"]
+            pc, pc0 = s["batch_layout"]["per_condition"][c], s0["batch_layout"]["per_condition"][c]
+            assert pc["batch_size"] == pc0["batch_size"], (c, "batch size differs across jobs")
+            assert pc.get("schedule", "chunks") == pc0.get("schedule", "chunks"), \
+                (c, "schedule (refill vs chunks) differs across jobs")
     bank = {w.wid: w for sp in H.SPLIT_FILES
             for w in WL.load_split(ROOT / f"results/e3/worlds/{sp}.random_glyphs.jsonl")}
     eps = [to_episode(d) for _, e in runs for d in e]
