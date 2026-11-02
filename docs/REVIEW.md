@@ -1821,3 +1821,26 @@ budget is confirmed on dev.
     active, which differs by condition (short practice episodes leave the batch sooner). Also
     report each condition's **total wall time**, so the GPU-s ratio can be checked against an
     occupancy-free number.
+
+## Sign-off gates (relayed by @organizer, ~13:10Z 11-02)
+The user pre-approved E5's test evaluation **conditional on this review having no open MAJOR
+findings**. E3's full stage B may run as parallel GPU jobs over a fixed world-id partition.
+
+**What I'll check before signing off E5's test run:**
+1. The power gate (`power_gate.json`) comes from **dev only**, uses each model's **primary H4
+   statistic** (S1: wrong − null, shuffled − null; S2, condition 5, B2: wrong − none,
+   shuffled − none), simulates the 12 tests per model **jointly**, uses ≥ 2,000 resamples, and
+   gives the margin and n.
+2. `analyze.py` and DESIGN §5 encode E5-20 per model, and `stats.py` pairs by question id.
+3. Every model being tested has dev results committed, including **condition 5 (E5-16)**, and its
+   H5 measured and reported (S2-KD and B2-KD fail (a), as recorded).
+4. No test evaluation exists yet (`test_eval_log.jsonl` absent), `eval.py` writes the log before
+   it runs, and test n follows the gate (a prefix of the frozen manifest).
+5. The deviations are documented in DESIGN §3.1: KD, the λ rule, the lr grid, E5-20.
+6. Spend headroom covers the test jobs.
+
+**For E3's parallel stage B:**
+- The partition is disjoint and complete over 1000–1159, in id order.
+- Every job has identical settings and code hash.
+- The merge (`aggregate_stage_b.py`) refuses mismatches and produces exactly
+  160 × 5 episodes.
