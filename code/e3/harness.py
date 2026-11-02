@@ -549,7 +549,7 @@ class HFModel:
         import transformers
         return {"padding_side": "left", "dtype": str(self.model.dtype), "device": self.dev,
                 "deltanet_kernels": self.kernels(),
-                "loader": self.loader, "oom_splits": self.oom_splits,
+                "loader": self.loader, "oom_splits": self.oom_splits, "split_log": self.split_log,
                 "do_sample": False, "max_new_tokens": self.max_new,
                 "torch": self.torch.__version__, "transformers": transformers.__version__}
 
@@ -566,8 +566,10 @@ class HFModel:
         return text[:cut + len("</tool_call>")] if cut >= 0 else text.split("<|im_end|>")[0]
 
     oom_splits = 0
+    split_log: list = []  # which episodes and turns were split (review: not just a count)
 
-    def generate_batch(self, batch: list[list[dict]], tools: list[dict]) -> list[str]:
+    def generate_batch(self, batch: list[list[dict]], tools: list[dict],
+                       tags: list | None = None) -> list[str]:
         """On CUDA out of memory, the batch is split in halves (recursively) for that turn.
         This changes that turn's batch composition, so every split is printed and counted
         (layout()["oom_splits"]); the fixed layout holds otherwise."""
@@ -583,9 +585,13 @@ class HFModel:
             if len(batch) == 1:
                 raise
             self.oom_splits += 1
-            print(json.dumps({"oom_split": len(batch), "total_splits": self.oom_splits}), flush=True)
+            tags = tags or [None] * len(batch)
+            ev = {"oom_split": len(batch), "total_splits": self.oom_splits, "episodes": tags}
+            self.split_log.append(ev)
+            print(json.dumps(ev), flush=True)
             h = len(batch) // 2
-            return self.generate_batch(batch[:h], tools) + self.generate_batch(batch[h:], tools)
+            return (self.generate_batch(batch[:h], tools, tags[:h])
+                    + self.generate_batch(batch[h:], tools, tags[h:]))
         n = enc["input_ids"].shape[1]
         return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
 
@@ -628,6 +634,7 @@ class Episode:
     firmware_explanation: str = ""                     # explain_skill's own text (3, 3b, 4)
     firmware_explain_pairs: dict = field(default_factory=dict)
     batch_slot: list[int] | None = None  # [batch index, row] in this condition's fixed layout
+    oom_split_turns: list[int] = field(default_factory=list)  # turns decoded in a split batch
     tool_log: list[list[str]] = field(default_factory=list)  # [body, response] that reached the tools
     experience_call: list[str] | None = None  # 2: [body, response] of the practice(log=1) call
     staged_skill_sha256: str | None = None    # 4: the block staged before the episode
@@ -725,7 +732,18 @@ def run_lockstep(runs: list[EpisodeRun], models: list) -> float:
             break
         prompts = [runs[i].next_messages() for i in active]
         if shared is not None and hasattr(shared, "generate_batch"):
-            outs = shared.generate_batch(prompts, runs[active[0]].tools)
+            # tags: (world, condition, turn) of each row, so OOM splits can be traced
+            tags = [[runs[i].ep.world, runs[i].ep.condition,
+                     sum(m["role"] == "assistant" for m in runs[i].msgs)] for i in active]
+            n0 = len(getattr(shared, "split_log", []))
+            outs = shared.generate_batch(prompts, runs[active[0]].tools, tags)
+            for ev in getattr(shared, "split_log", [])[n0:]:
+                for t in ev["episodes"]:
+                    for i in active:
+                        ep_i = runs[i].ep
+                        if t and ep_i.world == t[0] and ep_i.condition == t[1] \
+                                and t[2] not in ep_i.oom_split_turns:  # nested splits: once
+                            ep_i.oom_split_turns.append(t[2])
         else:
             outs = [models[i].generate(p, runs[i].tools) for i, p in zip(active, prompts)]
         for i, o in zip(active, outs):
@@ -963,6 +981,7 @@ def summarize(eps: list[Episode], worlds: dict[int, WL.World]) -> dict:
             "explain_copied_firmware_text": sum(x.explain_pairs["copied_firmware_text"] for x in e),
             "firmware_explanation_pair_recall_mean": round(sum(fw) / len(fw), 3) if fw else None,
             "per_mechanic": _per_mechanic(e, worlds),
+            "episodes_with_oom_split_turns": sum(bool(x.oom_split_turns) for x in e),
             "errors": sum(x.error is not None for x in e)}
     return out
 
