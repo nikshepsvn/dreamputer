@@ -1440,3 +1440,12 @@ is unset, and nothing defaults.
   57 s may have been inflated by OOM thrash before the crash, but check it against the first
   job's progress lines. Rely on resume chaining for an overrun rather than on 1.9 h. The
   spend either way: 4 × ≤ $1.60 budgets + $2.63 ≤ **$9.03**, within $12. ✓
+- **Re-plan and fresh-start resolved (`693b157`):** the output dir is now `stageB_full_r3_jobN`,
+  and `job_b.sh` **refuses** to start if a partial exists, unless `RESUME=1`. Jobs are 40 worlds
+  (4 jobs), and the `GPU_PLAN.md` re-plan uses the measured 57 s per episode (≤ ~3.2 h + 12 min
+  setup per job, resume runs if the deadline hits). It projects ≤ $5.2 more, ≈ $5–8 E3 total of
+  $12. The first job is reported before any more run. ✓ The table of the three failed attempts
+  ($1.76 / $0.45 / $0.42) matches what I reviewed.
+  - MINOR: `run_args.json` (the resume key) covers the model, args and `build_id`, but **not the
+    harness code version**. A `RESUME=1` after a harness change would join episodes from two code
+    versions into one condition. Add the commit hash, or a hash of `code/e3/`, to the resume key.
