@@ -1871,3 +1871,15 @@ findings**. E3's full stage B may run as parallel GPU jobs over a fixed world-id
    - **max_new**, the **prefix-cache flag**, the **vLLM version** and the **harness code hash**
      across jobs.
    Add those asserts so one job run with different settings can't be merged silently.
+- **Resolved in code (`11dc832`):**
+  - (2) `aggregate_stage_b.py` requires a `replay_ref.json` per job with
+    `worlds_all_match == worlds == job worlds`, i.e. 0 mismatches.
+  - (3) It now asserts the merged ids are contiguous from 1000, a multiple of 40 and ≤ 160 (a
+    prefix of whole jobs), and that `max_new_tokens`, the prefix-cache flag, `mamba_cache_mode`,
+    the vLLM version, the server and `code_sha256` are equal across jobs. A stub chain passes,
+    and the partition check refuses a 4-world set. ✓
+  - (1) `CACHE` now has **no default**: both scripts exit unless `on` or `off` is passed. ✓
+- **Still open (process, not code):** the dev calibration and the cache on/off results must be
+  **committed** before the four jobs launch, with `CACHE` set from the pre-registered criterion
+  and the 1,536 dev confirmation recorded in `PREREGISTRATION.md`. I'll check for those commits
+  before any full-run results.
