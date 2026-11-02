@@ -155,7 +155,52 @@ skill or per world.
 Loss: next-token cross-entropy on answer tokens only. Optimiser: AdamW, lr 1e-4 (LoRA) and 1e-3
 (P), cosine schedule, 2 epochs, bf16, gradient checkpointing, sequences packed to 2,048 tokens.
 DeltaNet layers need the `flash-linear-attention` and `causal-conv1d` kernels. Without them HF
-falls back to a slow PyTorch path; I saw this warning on CPU.
+falls back to a slow PyTorch path; I saw this warning on CPU. (As built: sequences are
+length-bucketed, not packed, because packing would leak DeltaNet state across sequences.)
+
+### 3.1 Documented deviation: a KD term (2026-11-02, dev evidence only, no test data seen)
+
+**What failed.** The recipe above (answer-only loss) was run as registered. S2 learned the
+tasks on A-dev (correct readout: T1 0.965, T2 0.965, T4 0.477), but it failed H5 badly:
+KL(base ‖ S2, r = 0) = 14.03 nats with top-1 agreement 0.000 on QwenPU's 16 prompts (noise
+floor 0.00065), and 15.65 nats with a readout loaded. On ordinary chat prompts the model emits
+move and option tokens (" up", " D", " left left left…"); switching the LoRA off restores
+base text (`results/e5/gpu/s2_full/probe_collapse.txt`). Cause: with loss on answer tokens only,
+nothing constrains the other positions. S1 (P only, Qwen frozen) is exactly base Qwen at r = 0
+(bitwise), but with a readout on every token its KL is 11.08 nats (top-1 0.045): **a safety
+finding in itself**, because a loaded skill takes over ordinary text even through P alone. These
+no-KD runs stay in the results as a reported negative (`results/e5/gpu/s2_full`, `s1_full`).
+
+**The pre-registered fallback was not used.** Skill-gated LoRA (§3) would make *none* equal to
+base Qwen, so none / correct / wrong / shuffled would no longer share weights (H1, H2 and H4
+would compare different models), and text would still break whenever a skill is loaded.
+
+**The change (approved by the user, reviewed by @dp-review).** For all four trained models (S1,
+S2, condition 5, B2), the loss gains λ · KL(base ‖ model) of the next-token distribution:
+- on the task sequences' non-answer positions, with the training readout injected;
+- on a generic-text mix every 4th step (`code/e5/generic_text.py`: WikiText-103 chunks + Alpaca
+  in Qwen's chat template), each sequence with r = 0 or a random training readout (50/50), so
+  both "no skill" and "skill loaded" text stay close to base.
+The teacher is base Qwen (LoRA off, no readout). KL is computed on 512 sampled positions per
+batch. The 16 H5 prompts and base Qwen's continuations of them are excluded from the KD data,
+asserted in code by an 8-token-window check.
+
+**How λ is chosen** (`code/e5/select_kd.py`, rule fixed before any KD run): λ ∈ {0.3, 1, 3} on
+S2 with 10% of A-train. Pick the smallest λ with KL ≤ 0.02 and top-1 ≥ 0.97 at r = 0 on a
+**separate** generic set (WikiText-103 validation + held-out Alpaca rows), never on the H5
+prompts. The same λ is then used for every model.
+
+**lr:** re-swept for every model on the same widened grid ×{0.25, 0.5, 1, 2, 4} (review E5-17:
+two first-round picks sat at grid edges), with the same selection rule as before.
+
+**Unchanged:** all registered bars (H1–H5, N1–N2), the splits, the conditions and the power
+gate. KD targets H5 only. H5 is reported for (a) no skill and (b) a skill loaded.
+
+**Other first-round facts, reported plainly.** B2 (the raw practice log as text, LoRA-trained)
+reached T4 0.573 and **0.397 on the binding subset**, against 0.060 (S2) and 0.087 (S1) for the
+injected readout. On the task that needs the most planning, the raw-experience baseline beats
+the readout at 0.8B. Condition 5 never trained in the first round (`sweep.sh` did not create
+`runs/` on a fresh pod; review E5-16); it is part of the retrain.
 
 ## 4. Dataset plan
 

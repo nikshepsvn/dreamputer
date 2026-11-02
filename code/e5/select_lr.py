@@ -11,7 +11,7 @@ from pathlib import Path
 def main() -> None:
     d, mode, cond = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
     rows = {}
-    for s in ("0.5", "1", "2"):
+    for s in ("0.25", "0.5", "1", "2", "4"):
         c = json.loads((d / f"sweep_{mode}_x{s}" / "eval_dev100" / "summary.json").read_text())
         r = c["conds"][cond]
         rows[s] = {"T1": r["T1"]["acc"], "T2": r["T2"]["acc"], "T4": r["T4"]["acc"],

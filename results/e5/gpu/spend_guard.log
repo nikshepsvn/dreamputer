@@ -18,3 +18,6 @@
 {"time": "2026-11-02T00:24:36Z", "live": {"brave-matrix-e8": 1.7, "cosmic-matrix-8d": 1.66}, "prior": 0.32, "total": 3.68}
 {"time": "2026-11-02T01:31:07Z", "live": {"brave-matrix-e8": 2.08, "cosmic-matrix-8d": 2.04}, "prior": 0.32, "total": 4.44}
 {"time": "2026-11-02T02:58:39Z", "live": {"brave-matrix-e8": 2.59, "cosmic-matrix-8d": 2.56}, "prior": 0.32, "total": 5.47}
+{"time": "2026-11-02T04:47:28Z", "live": {}, "prior": 6.74, "total": 6.74}
+{"time": "2026-11-02T04:49:29Z", "live": {}, "prior": 6.74, "total": 6.74}
+{"time": "2026-11-02T04:51:32Z", "live": {}, "prior": 6.74, "total": 6.74}

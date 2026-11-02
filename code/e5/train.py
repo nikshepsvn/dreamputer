@@ -144,11 +144,66 @@ def build_model(mode: str, device, dtype, rank=16, alpha=32):
 def answer_loss(model, ids, att, lab) -> torch.Tensor:
     """CE on answer tokens only; lm_head runs only where a label exists (vocab ~248k, so full
     logits for a 16k-token batch would need ~16 GB)."""
-    h = model.model(input_ids=ids, attention_mask=att).last_hidden_state
+    return answer_ce(model.model(input_ids=ids, attention_mask=att).last_hidden_state, model, lab)
+
+
+def answer_ce(h, model, lab) -> torch.Tensor:
     y = lab[:, 1:]
     sel = y != -100
     logits = model.lm_head(h[:, :-1][sel])
     return nn.functional.cross_entropy(logits.float(), y[sel])
+
+
+KD_POSITIONS = 512  # positions per batch the KD term is computed on (full-vocab KL is costly)
+
+
+def teacher_hidden(model, lora, inj, ids, att) -> torch.Tensor:
+    """Base Qwen's hidden states: LoRA off, no readout (the KD teacher)."""
+    I.set_lora(lora, False)
+    saved = inj.readout if inj is not None else None
+    if inj is not None:
+        inj.readout = None
+    with torch.no_grad():
+        h = model.model(input_ids=ids, attention_mask=att).last_hidden_state
+    I.set_lora(lora, True)
+    if inj is not None:
+        inj.readout = saved
+    return h
+
+
+def kd_term(model, h_s, h_t, mask, gen: torch.Generator) -> torch.Tensor:
+    """Mean KL(base || model) of the next-token distribution at up to KD_POSITIONS sampled
+    positions where mask is set (mask: (B, T-1), position t predicts token t+1)."""
+    idx = mask.nonzero()
+    if len(idx) == 0:
+        return h_s.sum() * 0
+    pick = idx[torch.randperm(len(idx), generator=gen)[:KD_POSITIONS].to(idx.device)]
+    ls = torch.log_softmax(model.lm_head(h_s[pick[:, 0], pick[:, 1]]).float(), -1)
+    with torch.no_grad():
+        lt = torch.log_softmax(model.lm_head(h_t[pick[:, 0], pick[:, 1]]).float(), -1)
+    return (lt.exp() * (lt - ls)).sum(-1).mean()
+
+
+def generic_batch(pool, rng: random.Random, tables_t, device, n_tok: int):
+    """A batch of generic text; each sequence gets r = 0 or a random training readout (50/50)
+    on every token, so both 'no skill' and 'skill loaded' text are kept close to base."""
+    seqs, total = [], 0
+    while total < n_tok:
+        s = pool[rng.randrange(len(pool))]
+        seqs.append(s)
+        total += len(s)
+    T = max(len(s) for s in seqs)
+    ids = torch.zeros(len(seqs), T, dtype=torch.long)
+    att = torch.zeros(len(seqs), T, dtype=torch.long)
+    r = torch.zeros(len(seqs), T, D.K)
+    for j, s in enumerate(seqs):
+        ids[j, :len(s)] = torch.tensor(s)
+        att[j, :len(s)] = 1
+        if rng.random() < 0.5:
+            wb = rng.randrange(len(tables_t))
+            row = tables_t[wb][rng.randrange(MAXS)].float() / D.ONE
+            r[j, :len(s)] = row
+    return ids.to(device), att.to(device), r.to(device)
 
 
 def trained_state(lora, proj) -> dict:
@@ -185,6 +240,10 @@ def main() -> None:
     ap.add_argument("--max-hours", type=float, default=3.5, help="checkpoint and stop (job < 4 GPU-h)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--kd", type=float, default=0.0,
+                    help="KD weight: KL(base || model) on non-answer tokens and generic text")
+    ap.add_argument("--generic", help="generic_text.py output (pool used for the KD mix)")
+    ap.add_argument("--kd-every", type=int, default=4, help="a generic KD batch every N steps")
     ap.add_argument("--allow-fallback", action="store_true",
                     help="allow HF's slow torch DeltaNet path (CPU smoke tests only)")
     ap.add_argument("--cpu", action="store_true")
@@ -215,6 +274,12 @@ def main() -> None:
     if not a.cpu:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     inj = I.attach(model, proj) if proj is not None else None
+    pool = None
+    kd_gen = torch.Generator().manual_seed(a.seed + 7)
+    if a.kd > 0:
+        if not a.generic:
+            raise SystemExit("--kd needs --generic (generic_text.py output)")
+        pool = torch.load(a.generic)["pool"]
     groups = []
     for ep in range(math.ceil(a.epochs)):
         g = batches(exs, a.tokens_per_batch, rng)
@@ -247,7 +312,24 @@ def main() -> None:
         if inj is not None:
             inj.readout = r
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=not a.cpu):
-            loss = answer_loss(model, ids, att, lab)
+            h = model.model(input_ids=ids, attention_mask=att).last_hidden_state
+            loss = answer_ce(h, model, lab)
+            kd_val = 0.0
+            if a.kd > 0:
+                h_t = teacher_hidden(model, lora, inj, ids, att)
+                mask = att[:, :-1].bool() & (lab[:, 1:] == -100) & att[:, 1:].bool()
+                kd = kd_term(model, h, h_t, mask, kd_gen)
+                if step % a.kd_every == 0:
+                    gi, ga, gr = generic_batch(pool, rng, tables_t, device, a.tokens_per_batch // 2)
+                    if inj is not None:
+                        inj.readout = gr
+                    hg = model.model(input_ids=gi, attention_mask=ga).last_hidden_state
+                    hg_t = teacher_hidden(model, lora, inj, gi, ga)
+                    gm = ga[:, :-1].bool() & ga[:, 1:].bool()
+                    kd = kd + kd_term(model, hg, hg_t, gm, kd_gen)
+                    tok_seen += int(ga.sum())
+                loss = loss + a.kd * kd
+                kd_val = float(kd)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], 1.0)
@@ -257,7 +339,7 @@ def main() -> None:
         tok_seen += int(att.sum())
         if step % 20 == 0 or step == total - 1:
             el = time.time() - t_start
-            rec = {"step": step, "of": total, "loss": round(loss.item(), 4),
+            rec = {"step": step, "of": total, "loss": round(loss.item(), 4), "kd": round(kd_val, 5),
                    "tok_s": round(tok_seen / el, 1), "elapsed_s": round(el, 1),
                    "mem_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2) if not a.cpu else 0}
             print(json.dumps(rec), flush=True)
@@ -274,6 +356,7 @@ def main() -> None:
                "steps_run": total - start, "tokens_run": tok_seen, "seconds": round(el, 1),
                "tok_s": round(tok_seen / el, 1), "kernel_fallbacks": fallbacks,
                "lr_lora": a.lr_lora, "lr_proj": a.lr_proj, "drop": drop, "seed": a.seed,
+               "kd": a.kd, "generic": a.generic, "kd_every": a.kd_every, "kd_positions": KD_POSITIONS,
                "epochs": a.epochs, "tokens_per_batch": a.tokens_per_batch,
                "projected_full_run_h": round(sum(len(exs[i][0]) for g in groups for i in g)
                                              / max(tok_seen / el, 1e-9) / 3600, 3),

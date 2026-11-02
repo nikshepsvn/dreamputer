@@ -82,13 +82,55 @@ def top1(a, b) -> list[float]:
     return [float((p.argmax(-1) == q.argmax(-1)).float().mean()) for p, q in zip(a, b)]
 
 
+@torch.no_grad()
+def select_kl(ckpt: str, select: str, dev: str = "cuda") -> dict:
+    """KL on generic_text.py's 'select' set (the set the KD weight is chosen on; never the H5
+    prompts): (a) r = 0 and (b) a dev-world readout at a random reachable state per sequence.
+    Streams one sequence at a time (full-vocab logprobs for the whole set would not fit)."""
+    from transformers import AutoModelForCausalLM
+    seqs = torch.load(select)["select"]
+    base = AutoModelForCausalLM.from_pretrained(TR.MODEL, dtype=torch.bfloat16).to(dev).eval()
+    st = torch.load(ckpt, map_location="cpu")
+    model, lora, proj = TR.build_model(st["mode"], dev, torch.bfloat16)
+    TR.load_trained(st["trained"], lora, proj)
+    model.eval()
+    inj = I.attach(model, proj) if proj is not None else None
+    rng = random.Random("e5-kl-select")
+    worlds = D.load_split("A-dev")
+    ka, ta, kb, tb = [], [], [], []
+    for i, g in enumerate(seqs):
+        x = torch.tensor([g], device=dev)
+        lb = torch.log_softmax(base(input_ids=x).logits[0].float(), -1)
+        w = worlds[i % len(worlds)]
+        bd = D.world_bundle(w, "high", 0)
+        r = torch.from_numpy(bd["table"][rng.choice(bd["states"])].astype(np.float32) / D.ONE)
+        for rr, kk, tt in ((torch.zeros(D.K), ka, ta), (r, kb, tb)):
+            if inj is not None:
+                inj.readout = rr.expand(1, len(g), D.K).to(dev)
+            lm = torch.log_softmax(model(input_ids=x).logits[0].float(), -1)
+            kk.append(float((lb.exp() * (lb - lm)).sum(-1).mean()))
+            tt.append(float((lb.argmax(-1) == lm.argmax(-1)).float().mean()))
+        if inj is not None:
+            inj.readout = None
+    return {"ckpt": ckpt, "select": select, "n": len(seqs),
+            "a_kl_mean": float(np.mean(ka)), "a_top1_mean": float(np.mean(ta)),
+            "b_kl_mean": float(np.mean(kb)), "b_top1_mean": float(np.mean(tb))}
+
+
 def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--select", help="generic_text.py output: KL on its select set instead")
     a = ap.parse_args()
     dev = "cuda"
+    if a.select:
+        res = select_kl(a.ckpt, a.select, dev)
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(res, indent=1))
+        print(json.dumps(res))
+        return
     tok = AutoTokenizer.from_pretrained(TR.MODEL)
     prompts = [encode(tok, k, t) for k, t in PROMPTS]
     base = AutoModelForCausalLM.from_pretrained(TR.MODEL, dtype=torch.bfloat16).to(dev).eval()
