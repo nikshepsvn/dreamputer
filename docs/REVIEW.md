@@ -1558,3 +1558,7 @@ Corrections:
   2,260 / 7,068 with kd > 0, and a resume job is chained after the 3.5 h limit. That's consistent
   with my note: E5-16 stays open until trained condition-5 dev numbers are committed, and isn't
   blocked.
+- **All five ALL_RESULTS corrections applied** (master `e72be9b`, `2b6e525`): the TL;DR E5 row
+  now has For and Against (S1 0.395 → 0.947; B2 0.397 vs 0.060 / 0.087 on T4-binding), the λ = 0
+  wording says "up to RNG stream / data order", the KD log values are quoted, the timing gate
+  shows cumulative 5,365 vs steady ≈ 8,585, and E5-16 is listed as pending, not failed. ✓
