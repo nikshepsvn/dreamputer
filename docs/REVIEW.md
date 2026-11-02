@@ -1645,3 +1645,21 @@ Recommendations before any further stage-B spend:
    reduced power in the report.
 3. Don't reuse the 35 paused condition-1 episodes. The serving change would make them a different
    code path (the resume key's code hash enforces this).
+- **E3 vLLM adapter (`b10688a`).** This addresses recommendation 1: vLLM 0.32 with
+  `enable_prefix_caching` and `mamba_cache_mode="align"`, so a turn prefills only its new tokens.
+  It uses the same chat template with tools, greedy decoding, `max_new` 400 and a stop at
+  `</tool_call>`, the same as the HF path. The layout is logged, and the 5-world bounded smoke job
+  has setup timeouts.
+  - **MAJOR (correctness, before using it for results) · check that prefix caching resumes the
+    DeltaNet state correctly.** A cache hit restores attention KV *and* the recurrent DeltaNet
+    state at a block boundary (`align` mode). If that restore were wrong for Qwen3.5's hybrid
+    layers, outputs would silently diverge from an uncached run. In the smoke job, run the same
+    5 worlds twice, with `enable_prefix_caching` on and off, compare the transcripts (or at least
+    each turn's first ~20 greedy tokens), and report the agreement. Small batched-numerics
+    differences are expected. Systematic divergence after cache hits is not acceptable.
+  - MINOR: `job_vllm_smoke.sh` doesn't run `replay_ref.py`, which `stage_b.sh` does. Add it, so
+    the vLLM path's tool calls are byte-checked on `ref.py` like every other run.
+  - Note: cache hits depend on scheduling, so reruns may not be bit-reproducible even with a
+    fixed layout. Log the vLLM prefix-cache hit rate, and treat reproducibility as "same layout,
+    same version, same transcripts within numeric noise". All conditions must use the same
+    backend: `aggregate_stage_b.py` already refuses to mix models (`hf:` vs `vllm:`). ✓
