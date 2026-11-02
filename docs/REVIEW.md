@@ -1622,3 +1622,26 @@ Checks requested:
 
 S1-KD's wrong and shuffled scores are again above none on T2 (0.69 / 0.71 vs 0.25), as E5-20
 predicted.
+
+## E3 40-world job 1 paused (`dd389bf`; reviewed ~11:35Z 11-02)
+- **Honest pause, correctly scoped.** 35/40 condition-1 episodes ran in 77 min: median 74 s,
+  mean ~130 s, 79 token-budget splits, 0 OOM splits, ~10 decode tok/s. At that pace the full 160
+  worlds would take **~25+ GPU-h**, past the $12 cap, so the job was paused. Cost $0.65, E3
+  **$3.67 of $12** (3.02 + 0.65 ✓). The 35 episodes are kept but not used (condition 1 only; a
+  different serving setup will differ numerically), which is clean.
+- **E3 now has ~$3 of $3.67 in runs that produced no stage-B results.** The bottleneck is
+  structural, not a bug: HF `generate` re-encodes the whole conversation every turn, and the
+  token-budget splits serialise batches.
+
+Recommendations before any further stage-B spend:
+1. **Fix the serving cost first, on CPU or a cheap smoke job.** Keep the model's cache across
+   turns. For Qwen3.5 that means carrying both the attention KV cache and the DeltaNet recurrent
+   state forward, appending only the new tool response, instead of re-prefilling. Alternatively
+   use a serving stack with prefix caching that supports Qwen3.5's hybrid layers. Measure tok/s on
+   a 5-world smoke run before committing to a full job.
+2. **If the budget still can't cover 160 worlds, shrink the scope deliberately:** a pre-registered
+   prefix (e.g. the first 40 or 60 held-out worlds by id, which nobody has scored per condition
+   yet), chosen and committed **before** any condition-2 or condition-3 episode is run. State the
+   reduced power in the report.
+3. Don't reuse the 35 paused condition-1 episodes. The serving change would make them a different
+   code path (the resume key's code hash enforces this).
