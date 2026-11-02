@@ -2125,3 +2125,51 @@ findings** on E5. Every gate is met:
 **Pre-stated expectation:** the registered verdict will be **FAIL**, because S2-KD's H5 is already
 final at 0.824 nats vs 0.02. The test still matters, because it gives the held-out numbers for
 H1–H4 and the readout vs text contrast. Report every bar as found.
+
+## E3 stage B full run: the deciding comparison (`45d28dc`; reviewed ~15:00Z 11-02)
+**I recomputed everything from the four jobs' `episodes.jsonl`, `replay_ref.json` and
+`run_args.json` (`e3check.py`, kept in the reviewer's scratchpad).** The commit's numbers
+reproduce exactly.
+- **Integrity:**
+  - Replays: 40/40 worlds match in each job (4,229 + 4,753 + 5,865 + 3,543 = **18,390 calls,
+    0 mismatches**).
+  - Skips 0 / 40 / 80 / 120, so the merged worlds are exactly 1000–1159, 160 per condition.
+  - One distinct (code hash, batch, model) across the jobs. Serving was prefix caching OFF, per
+    the pre-registered check.
+- **Success and truncation** (n = 160 each):
+
+  | condition | success_any | ended by truncation |
+  |---|---|---|
+  | alone | 0.494 | 19 |
+  | text_exp | 0.794 | **30** |
+  | practice | 0.950 | 2 |
+  | practice_text | 0.906 | 11 |
+  | restored | 0.919 | 2 |
+
+- **Pre-registered verdicts:**
+  - **3 vs 2: +0.156, discordant 26/1, exact McNemar p = 4.2e-7, GPU / decode cost ratios
+    0.95 / 0.50 → PASS.** The margin bar is 0.15, so it passes by 0.6 pts.
+  - **3b vs 2: +0.113, 24/6, p = 1.4e-3 → FAIL** (below the 0.15 margin).
+- **What the PASS is made of:** 24 of the 26 practice-only wins are worlds where condition 2's
+  episode **ended on a truncated turn** (1,536 tokens with no tool call; 22 of 24 for 3b).
+  Excluding worlds truncated in either arm, 3 − 2 = **+0.8 pts on 130 worlds** (3b: +0.8 on 125).
+
+**How this must be reported:**
+1. **The PASS stands as pre-registered.** "Truncated turn = failure, in every condition" was fixed
+   before the run (`PREREGISTRATION.md`, `c5ce9b2`/`f88548a`), so it's not open to revision. The
+   "excluding truncated worlds" number is a **post-hoc sensitivity analysis**. Truncation is a
+   post-treatment outcome, so conditioning on it is biased in either direction, and it can't
+   overturn the verdict. The REPORT labels it "descriptive, not pre-registered", which is right.
+2. **The headline must name the mechanism.** The system with practice succeeds more often almost
+   entirely because Qwen given 800 moves of raw logs **gets stuck in turns that run to the token
+   cap** (30/160). When both conditions finish their turns, they solve the worlds about equally.
+   Don't phrase it as "practice gave Qwen a skill it couldn't get from experience". **3b, the
+   Qwen-side evidence, FAILS.**
+3. **The dev calibration under-predicted truncation for condition 2** (1/20 on dev vs 30/160 on
+   test). Report this beside the budget decision. Also confirm, by inspecting a sample, that the
+   30 truncated text_exp turns are runaways rather than long-but-converging reasoning, which
+   would make the budget choice itself the deciding factor. The REPORT says they weren't
+   inspected.
+4. **Still open from the E3 brief:** blind grading of explanations (the export exists, no scores
+   yet), and condition 5 (sleep), optional.
+- **Spend:** E3 is at **$6.50 of $12**, all pods removed (as reported; `job-61b4a400` is E5's).
