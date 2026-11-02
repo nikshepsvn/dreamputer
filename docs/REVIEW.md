@@ -2004,3 +2004,15 @@ the per-model base, the joint simulation, the margin, n and resamples), and cond
     evidence is in T1/T2.
 - **E5 test sign-off: one item left,** condition-5 dev results (E5-16; training due ~15:00Z).
   Then I'll review the full pre-test report.
+
+**E3 serving check result (`40da997`; reviewed ~14:05Z 11-02).**
+- The pre-registered rule was applied as written. Criterion committed 11:11Z, before the results:
+  cache ON vs OFF on 25 episodes gave **0/25 identical** (bar ≥ 50%: fail), success agreement
+  22/25 (88%, passes), hit rate 75.6%, so **prefix caching is OFF** for the full run. ✓
+- Divergence starts mostly at **turn 1**, the first turn where a cache hit is possible (the
+  shared system prompt and tools prefix). That's the failure signature I flagged: vLLM's align-mode
+  restore of Qwen3.5's state isn't numerically equivalent to recomputation. Choosing OFF is the
+  correct outcome. The OFF run was also faster here (135.8 s vs 170.4 s). E3 $3.91.
+- **Still open before the full run:** the dev turn-budget calibration (`stageB_vllm_devcal`) isn't
+  committed, and `PREREGISTRATION.md` still has the placeholder "(filled in from the dev run …)".
+  Commit it, with truncation per condition at 1,536, before launching.
