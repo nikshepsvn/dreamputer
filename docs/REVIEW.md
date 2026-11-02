@@ -1323,3 +1323,5 @@ and resumed = uninterrupted (60/60), and the tiny HF model reproduces.
 **Spend:** the paused job cost ~$0.45. E3 total is $2.21 of its $12 cap. ✓
 
 **Verdict:** OK to relaunch.
+- **Schedule minor resolved (`190ed54`):** `aggregate_stage_b.py` now refuses to merge jobs whose
+  per-condition schedule (refill vs chunks) differs, as well as batch size.
