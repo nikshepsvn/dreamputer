@@ -124,6 +124,14 @@ def main() -> None:
     ap.add_argument("--train-n", type=int)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.split.startswith(("A-test", "B-test")):  # same gate and log as eval.py
+        import eval as EV
+        if not EV.GATE.exists():
+            raise SystemExit("refused: test evaluation before results/e5/power_gate.json (gate 3)")
+        with open(EV.TEST_LOG, "a") as f:
+            f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                "commit": EV.git_commit(), "ckpt_sha256": None, "model": "b3",
+                                "split": a.split, "n": a.n, "cond": "b3"}) + "\n")
     t = time.time()
     tr2, tr1 = collect("A-train", a.train_n, ("high", "low"))
     # lr search, as for the language models: 3 learning rates, chosen on A-dev (high budget)

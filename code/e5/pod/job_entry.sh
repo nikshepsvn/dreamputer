@@ -74,6 +74,24 @@ case "$STEP" in
     $J "samples_${1// /_}" python -I code/e5/samples.py --ckpts "${CK[@]}" --out runs/samples
     find runs -name final.pt -delete
     ;;
+  test)  # the pre-registered test evaluation: M (s1|s2|text|b2|base) CONDS N on both A splits
+    # needs /root/in_power_gate.json (eval.py refuses test splits without it) and, unless
+    # M = base, /root/in_ckpt_<M>.tgz; every evaluation is logged to test_eval_log.jsonl
+    M=$1; C=$2; N=$3
+    mkdir -p results/e5 && cp /root/in_power_gate.json results/e5/power_gate.json || exit 4
+    CKA=()
+    if [ "$M" != base ]; then
+      tar xzf "/root/in_ckpt_$M.tgz" || { echo "missing ckpt $M" >> runs/jobs.status; exit 4; }
+      CKA=(--ckpt "runs/${M}_kd/final.pt")
+    fi
+    for SP in A-test-world A-test-mech; do
+      CC=$C; [ "$SP" = A-test-mech ] && CC=${C//,b1/}
+      $J "test_${M}_$SP" python -I code/e5/eval.py "${CKA[@]}" --split "$SP" --n "$N" \
+        --conds "$CC" --out "runs/test/${M}/$SP"
+    done
+    cp results/e5/test_eval_log.jsonl "runs/test/test_eval_log_${M}.jsonl"
+    find runs -name final.pt -delete
+    ;;
   full)
     need_kd
     M=$1; E=$2

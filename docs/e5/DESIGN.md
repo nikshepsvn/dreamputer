@@ -359,6 +359,17 @@ Headline (all must hold):
   The margin is provisionally +3 points; its final value, or the number of test worlds, is
   fixed by the dev-based power gate below, before any test evaluation. Wrong uses header-valid
   blocks (condition 3).
+  **Deviation (review E5-20, decided by the user on 2026-11-02 from dev evidence, before any
+  test evaluation).** For S1, *none* is base Qwen by construction (P is bias-free, so P(0) = 0,
+  and S1 has no LoRA or readout dropout). Any loaded readout, even a wrong one, carries
+  task-generic signal (present flag, value scale), so wrong − none is large for S1 whether or
+  not wrong skills help (KD dev: T2 none 0.254, wrong 0.694). S1's H4 therefore compares against
+  **null**, a valid skill with every value 0 (present = 1, all moves unseen;
+  `data.null_table`): wrong − null and shuffled − null. S2 keeps H4 as registered
+  (wrong − none), because S2 learns *none* through readout dropout. The other base is reported
+  as a secondary for both (no bar). H4 applies to the injected models (S1, S2) only:
+  condition 5 and B2 have no wrong / shuffled conditions. The power gate gives each a margin
+  at a shared test n. The other bars are unchanged.
 - **H5 · Text fidelity** holds (§7).
 
 Necessary but not headline:
