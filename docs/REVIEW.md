@@ -1498,7 +1498,10 @@ ill-posed for S1.**
   0.448 > none 0.395 on T1.
 - That isn't "a wrong skill helps". The S1 control is mis-specified: H4 (wrong − none < margin)
   will fail for S1 by construction.
-- **Fix (before test):** either train S1 with the same 20% readout dropout as S2, so *none* is a
-  trained no-skill state (P(0) = 0 still keeps r = 0 bitwise base, so H5(a) stays exact), or
-  pre-register H4 only for S2-type models and say why. This is a design fix made on dev evidence,
-  so document it as a deviation.
+- **Fix (before test).** Correcting my first draft: readout dropout can't help S1. P is
+  bias-free, so P(0) = 0 for any trained P, and S1-none is base Qwen whatever the training. A
+  content-free reference is needed instead. Add a **"null skill"** readout (present flag v28 =
+  4096 and header valid, every value field 0), and pre-register S1's H4 as wrong − null and
+  shuffled − null. Keep wrong − none reported. For S2, *none* is trained through dropout, so H4
+  stays as registered. The alternative is to pre-register H4 for S2 only and state why. Either
+  way it's a dev-evidence deviation, so document it.
