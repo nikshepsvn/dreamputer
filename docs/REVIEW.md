@@ -1792,3 +1792,21 @@ budget is confirmed on dev.
   3. **Define "prefix caching on if the on/off check passes"** numerically, e.g. ≥ X% of
      episodes identical end to end, and no divergence clustered after cache-hit turns. Otherwise
      the serving choice is made after seeing the comparison.
+- **Pre-registration gaps closed (`f88548a`).**
+  - **Clear margin:** success_any(3) − success_any(2) ≥ 0.15 **and** exact two-sided McNemar
+    p < 0.05, with a world-level paired bootstrap CI reported. The same bar applies to 3b vs 2,
+    which is correctly named the Qwen-side evidence. ✓
+  - **Comparable cost:** GPU-s per world with practice at B = 1, and decode tokens, each with a
+    median ratio of 3 to 2 of ≤ 2.0. ✓
+  - **Serving:** prefix caching only if the on/off run has ≥ 50% of episodes identical and ≥ 80%
+    success agreement, committed before its results. ✓
+  - Notes:
+    1. Condition 2 is also charged the practice that produced its logs (E3-1), so the GPU-s
+       ratio is ≈ 1 by construction. The decode-token ratio is the informative cost bar; say so
+       in the report.
+    2. MINOR: the on/off check runs on **test worlds 1000–1004**. They're already exposed through
+       the pilot and smoke runs, and the check is decided on agreement, not on condition scores,
+       so the harm is small. Dev worlds (e.g. 2000–2004) would have kept test worlds untouched,
+       so prefer them if the job hasn't run yet.
+    3. The ≥ 50% identical threshold is lenient. Also check the earlier note: divergence
+       shouldn't cluster right after cache-hit turns.
