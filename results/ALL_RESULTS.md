@@ -1,21 +1,14 @@
-# Dreamputer: all data and results so far
+# Dreamputer: all data and results
 
-Compiled 2026-11-02 ~10:40Z on `master` from every experiment branch, read with `git show`
-at these heads:
+**Final state, 2026-11-02, local `master` @ `3846705`** (every experiment branch merged; nothing
+pushed). This replaces the 10:40Z snapshot, which still showed E3 and E5 as pending, and it folds
+in the organizer's final hand-off.
 
-| Branch | Head |
-|---|---|
-| `master` | E1/E2 and the spend ledger |
-| `worktree-dp-e3-worlds` | `598ac0d` |
-| `worktree-dp-e4` | `fd6cfa5` |
-| `worktree-dp-e5-design` | `f20247d` |
-| `worktree-dp-e6` | `60c1a35` |
-| `worktree-dp-review` | `8cdfb00` |
-| `worktree-dp-lifesim-explore` | `53b341e` |
-
-**Copy-and-cite only.** No number here is new. Each one is copied from the file named next to it,
-with the commit that added it. Where `docs/REVIEW.md` corrected a number, the corrected value is
-used and marked. Anything still running is marked **pending**.
+**Copy-and-cite only.** No number here is new. Each one is copied from the file named next to it.
+The E3 and E5 numbers were re-checked against `results/e3/REPORT.md`,
+`results/e3/stageB_full/summary.json`, `results/e5/VERDICT.md`, `results/e5/bars_s2.json` and
+`docs/REVIEW.md`. Where the reviewer's own bootstrap differs from the committed file by
+resampling noise, the committed value is used.
 
 Everything runs on Divyansh Agrawal's **QwenPU** / **Qwenputer** (code MIT, weights Apache-2.0),
 `vendor/QwenPU` @ `5af1fc0`. The reference machine `chipformer/rv/ref.py` is the spec the
@@ -27,27 +20,43 @@ Explainers:
 
 ---
 
+## Final report
+
+**Question.** Qwenputer compiles an exact RV32 computer into Qwen's own layers. Dreamputer asks:
+can skills practised on that inner computer make Qwen better than simply giving it the same
+information as text?
+
+**Answer so far: no, not at 0.8B–4B.** The inner computer runs exactly (E1, E3 stage A), and Qwen
+can use what it writes (E5 H1: +36.7 pts). But text carrying the same information does as well or
+better:
+- On E5's hardest questions, the same 32 values as text beat injection by **16.6 pts**.
+- E3's practice-vs-text win clears its bar by one world, and that margin is made almost entirely
+  of text-condition turns cut off at the 1,536-token cap.
+
 ## TL;DR
 
-| Exp | Question | Status | Headline (source) |
+| Exp | Question | Verdict | Headline (source) |
 |---|---|---|---|
-| **E1** | Does the phase-1 learner run exactly on the compiled layers, at the projected speed? | **final: PASS** | Exact on every executor, on both mazes, over full traces (185,338 / 891,580 steps). Also exact on the checkpoint's own chip layers, teacher-forced on the bridge stream. 5,078–5,080 tok/s on an RTX 4090, 1.30–1.54× the L4 projection. Not same-GPU. (`master:RESULTS.md`, `43ad933`, `7bd715e`) |
-| **E2** | How many learners run side by side? | **final** (no pass bar) | 105/105 rows exact in every run. Useful tok/s saturates near B = 32: 24,782 at B = 64 (Triton). 64 skills in 8.7 min vs 42.5 min one at a time (≈ 4.9×, corrected per review E2-1). (`6265e4a`) |
-| **E3** | Does practice beat the same experience given as text, on hidden-rule worlds? | **pending** | Stage A is final: 160/160 batched 800-move practices exact on the circuit, 5/5 skill-block read-backs equal (`6eeb231`). Stage B (Qwen3.5-4B, conditions 1–4): pilot only (n = 5, plumbing, not citable as rates); the first 40-world job is **running now**. The pass bar is untested. |
-| **E4** | Does an exact on-machine bandit learn preferences faster than Qwen with text notes? | **CPU stage final; pass bar pending** | `ucb_c025`: 0.806 expected acceptance over the last 200 vs a 0.850 oracle, t80 208 interactions, drift recovery 112 interactions; 780 learner tokens per decision (`fd6cfa5`). The text-memory baseline (needs Qwen) has not run, so the pass bar is unevaluated. |
-| **E5** | Can Qwen's layers use computer-written skill state without text? (the core question) | **pending (dev-only so far)** | Pre-KD dev only:
-- **For:** the correct skill helps. S1 (frozen Qwen, P only) T1 0.3952 → 0.9471; S2 T1 0.7592 → 0.9653. Wrong and shuffled skills hurt.
-- **Against:** on T4-binding, B2 (experience as text) scores **0.3967**, the readout only **0.0598** (S2) / **0.087** (S1). S2 **fails H5** text fidelity (KL 14.03 nats). S1 with a skill loaded drifts 11.08 nats. A KD retrain is under way: no λ in {0.3, 1, 3} met the KL bar, so the rule picked 3.0. No test-set result exists. The E5-20 control choice is waiting for the user. |
-| **E6** | Can a fused TD-update instruction cut learning cost 10–20×? | **final (modelling)** | Bit-identical in 120/120 configs, but only **1.08–1.23×** fewer trace tokens (bracket 1.04–1.30×). Even a free TD op would give at most 1.17–1.52×. Recommendation: don't build the TD-op circuit. (`60c1a35`) |
+| **E1** | Does the phase-1 learner run exactly on the compiled layers, at the projected speed? | **PASS** | Exact on every executor, on both mazes, over full traces (185,338 / 891,580 steps), and on the checkpoint's own chip layers (teacher-forced). 5,078–5,080 tok/s on an RTX 4090, 1.30–1.54× the L4 projection. Not same-GPU. (`RESULTS.md`, `43ad933`, `7bd715e`) |
+| **E2** | How many learners run side by side? | **measured** (no pass bar) | 105/105 rows exact in every run. Useful tok/s saturates near B = 32: 24,782 at B = 64 (Triton). 64 skills in 8.7 min vs 42.5 min one at a time (≈ 4.9×, corrected per review E2-1). (`6265e4a`) |
+| **E3** | Does practice on the inner computer beat the same experience given as text? (Qwen3.5-4B, 160 held-out worlds) | **PASS, fragile** | 3 vs 2: 0.950 vs 0.794, +0.156 (bar ≥ 0.15), 26/1 discordant, exact McNemar p = 4.2e-7, cost ratios 0.95 (GPU-s) / 0.50 (decode). The margin is 25 worlds against a bar of 24. 24 of the 26 wins are condition-2 turns cut at 1,536 tokens; excluding truncated worlds the gap is +0.8 pts (post hoc). **3b vs 2, the test that Qwen itself used the skill, FAILS** (+0.113). (`results/e3/REPORT.md`, `17c49fa`) |
+| **E4** | Does an exact on-machine bandit learn preferences faster than Qwen with text notes? | **CPU stage only; pass bar never evaluated** | `ucb_c025`: 0.806 expected acceptance over the last 200 (oracle 0.850, random 0.281). t80 at 208 interactions; drift recovery in 30 visits / 112 interactions; 780 learner tokens per decision. Exact (native == ref) on all 1,600 reported + 900 dev runs. The Qwen text-memory baseline that defines the pass bar was never run. (`RESULTS-e4.md`, `fd6cfa5`) |
+| **E5** | Can Qwen's layers use computer-written skill state without text? (the core question; Qwen3.5-0.8B) | **FAIL** | S2-KD decides (E5-21), n = 300 worlds per split. H1 PASS +36.7 [30.9, 42.5]; H2 FAIL +5.8; H3 FAIL −5.5; H4 FAIL (shuffled +3.0 [0.9, 5.0]); H5 FAIL, KL 0.824 nats; N1/N2 pass (N1 exactly at the bar). **The same 32 values as text beat injection by 16.6 pts [10.8, 21.9].** (`results/e5/VERDICT.md`, `7d9bbc6` / `53bed08`) |
+| **E6** | Can a fused TD-update instruction cut learning cost 10–20×? | **negative** (modelling) | Bit-identical in 120/120 configs, but only **1.08–1.23×** fewer trace tokens (bracket 1.04–1.30× over the assumed record cost). Even a free TD op gives at most 1.17–1.52×, because the RNG, `REMU` and loads dominate a dream. Don't build the TD-op circuit. (`results/e6/REPORT.md`, `60c1a35`) |
+| Stage 1 | Can Qwen query the whole skill table (gated cross-attention)? | **designed, reviewed, not run** | No open review findings. CPU toy: the gate keeps chat bitwise base (200/200 prompts with a skill loaded; this shows the mechanism only), but no arm learned the lookup (correct ≈ null). Recommended shelved given E5. (`docs/stage1/DESIGN.md`, `7cf017b`) |
 | side | Dreamputer × life sim | exploration only | Design doc. Nothing built, run or spent. (`53b341e`) |
 
-**Spend:** $11.77 logged of the $50 cap (E1+E2 $0.92, E3 $3.02, E5 $7.83;
-`results/SPEND_TOTAL.md`). **Plus 2 Lium pods running now** with no ledger rows yet (pending, below).
+**Spend:** **$21.96 of the $50 cap** (`results/SPEND_TOTAL.md`): E1+E2 $0.92, E3 $6.50 of its $12
+cap, E5 $14.54 of its $20 cap. No GPUs rented, no open Lium jobs.
 
-**Waiting on the user:**
-- E5-20: the choice of H4 control for S1.
-- The review asks the user to confirm several approvals directly that it saw only as relayed: the
-  E5 $20 cap, the E3 $12 cap, KD retraining, the E3 retry, the E1 cap change and E2 itself.
+**Open options. Each needs the user's approval before any spend:**
+1. **E3 larger-token-cap sensitivity rerun** (~$2.50). It needs its own pre-registration (the cap,
+   the same rule for all conditions, n) and is reported as a separate check, not a replacement
+   verdict.
+2. **E3 blind grading** of the 825 exported explanations
+   (`results/e3/stageB_full/blind_items.jsonl`, key kept apart).
+3. **Stage 1 decisive subset** (X, I-enc, T-full, B3t; ≤ $8, with the stop rule in DESIGN §11).
+   The organizer recommends shelving it given E5.
 
 ---
 
@@ -140,7 +149,7 @@ against its own `ref.py` trace up to HALT. Same 4090. Source: `master:RESULTS.md
 
 ---
 
-## E3. "Let me practice" on hidden-rule worlds — **pending**
+## E3. "Let me practice" on hidden-rule worlds — **final: PASS, fragile**
 
 **Question:** on held-out worlds, does Qwen + practice (condition 3) beat Qwen + the same
 experience as text (condition 2) by a clear margin, at comparable cost? (BRIEF §5)
@@ -182,36 +191,61 @@ experience as text (condition 2) by a clear margin, at comparable cost? (BRIEF �
 
 The review corrects the commit message's padding range to 0.3–1.9%.
 
-**Stage B (real Qwen3.5-4B, conditions 1–4):**
+**Stage B: real Qwen on 160 held-out worlds — final: PASS, fragile** (`results/e3/REPORT.md`,
+`results/e3/stageB_full/summary.json`, `17c49fa`; settings fixed in `PREREGISTRATION.md` before
+the run; recomputed from raw episodes by the review, `docs/REVIEW.md` "E3 stage B full run")
 
-| Run | Outcome | Cost | Source |
-|---|---|---|---|
-| Pilot (5 worlds, batch 5) | done, **unscored**; old episode rule; n = 5, "plumbing only, don't quote" (review) | in the first pod | `e5d23ab` |
-| Full job 1 (80 worlds, batch 16) | CUDA OOM at 22:32Z; nothing saved; GPU idle ~1 h | first pod $1.76 (5.02 h) | `6efd163` |
-| Retry job 1 (batch 8) | paused: one episode looped to the 400-turn cap | $0.45 | `4ce0c2d` |
-| Relaunch job 1 (refill, batch 8) | OOM at 58 min (retry inside `except`); fixed | $0.42 | `8545715` |
-| 40-world job 1 (first attempt) | aborted in setup (52-min `uv sync`) | $0.39 | `598ac0d` |
-| **40-world job 1 (r3), `job-557fb890`** | **running** (Lium shows $0.55 at 10:29Z) | pending | — |
+Qwen3.5-4B bf16, vLLM 0.32.0, greedy, prefix caching **off** (it failed the pre-registered
+identical-transcript check), 1,536 tokens per turn, refill batch 32, worlds 1000–1159, random
+glyphs. Four bounded Lium jobs over a fixed world-id partition. **All 18,390 tool calls were
+replayed on `ref.py`: 160/160 worlds match.**
 
-Measured on the pilot, for plumbing/cost only (`GPU_PLAN.md`): 35.8 decode tok/s at batch 5.
-The relaunch measured ~57 s per condition-1 episode at refill batch 8.
+| Condition | n | success_any (Wilson 95%) | success_first | ended by truncation | median decode tok |
+|---|---|---|---|---|---|
+| 1 alone | 160 | 0.494 (0.417–0.570) | 0.438 | 19 (+1 turn limit) | 1,781 |
+| 2 experience as text | 160 | 0.794 (0.725–0.849) | 0.731 | **30** | 1,370 |
+| 3 practice | 160 | **0.950** (0.904–0.974) | 0.950 | 2 | 690 |
+| 3b practice, `act(skill)` blocked | 160 | 0.906 (0.851–0.942) | 0.887 | 11 | 835 |
+| 4 restored skill | 160 | 0.919 (0.866–0.952) | 0.912 | 2 (+2 turn limit) | 642 |
 
-**Not citable** (review): the stub tables in `REPORT.md` §5 and the pilot success rates.
+Pre-registered comparisons (bar: diff ≥ 0.15, exact McNemar p < 0.05, GPU-s and decode ratios ≤ 2.0):
 
-**Open findings:**
-- `pair_score` still credits a paraphrased firmware line, so blind grading is primary.
-- ≈ $2.46 of the $3.02 went to failed, idle or aborted runs.
-- The review records no open blocking findings before the 40-world job (`e4badec`).
+| | diff | discordant (arm / text) | McNemar p | bootstrap 95% | GPU-s ratio | decode ratio | verdict |
+|---|---|---|---|---|---|---|---|
+| 3 vs 2 | **0.156** | 26 / 1 | 4.2e-7 | 0.100–0.219 | 0.95 | 0.50 | **PASS** |
+| 3b vs 2 | 0.113 | 24 / 6 | 0.0014 | 0.050–0.175 | 0.96 | 0.61 | **FAIL** (below 0.15) |
 
-**What we don't know yet:**
-- The deciding comparison, condition 3/3b vs 2 on real Qwen over 160 held-out worlds.
-- Explanation quality under blind grading.
-- Condition 5 (sleep/LoRA).
-- Stage C (in-circuit episodes in the merged model).
+**Registered wording:** "PASS under the pre-registered rule, fragile: 1 world above the bar, made
+of condition-2 turns cut at 1,536 tokens, some possibly converging; the Qwen-side test (3b)
+fails."
+
+What the margin is made of (descriptive, not pre-registered; `stageB_full/sensitivity.json`):
+- 24 of the 26 practice-only wins are condition-2 episodes ended by a truncated turn (1,536 tokens,
+  no tool call); 2 are three failed attempts.
+- Excluding every world truncated in either arm: 3 vs 2 is 0.985 vs 0.977 on 130 worlds
+  (**+0.8 pts**); 3b vs 2 is 0.984 vs 0.976 on 125 worlds.
+- Fragility: the margin is 25 worlds against a bar of 24 (0.15 × 160). One rescued condition-2
+  world gives 0.150 (still passes); two give 0.144 (fails).
+- The 30 truncated condition-2 turns (`stageB_full/truncated_text_exp.json`): 28 in attempt 1,
+  median 733 words, only 4 verbatim loops. In a seeded, non-blind reading of 8: 2 runaways,
+  4 circling with no plan in sight, 2 possibly converging. So the cap may have decided the result.
+- The budget was fixed on dev, and dev under-predicted condition-2 truncation: 1 of 20 episodes on
+  dev, 30 of 160 here (5% vs 19%).
+- By split, 3 vs 2: test 0.94 vs 0.77 (100 worlds), testb 0.967 vs 0.833 (60 worlds).
+- Explanations (heuristic pair recall, **not** blind-graded): practice 0.525, practice_text 0.537,
+  text 0.052, alone 0.126.
+
+**Runs and spend:** the full run cost $2.41. Earlier attempts (OOM, a paused retry, a crashed
+relaunch, a setup timeout, two jobs lost at their deadline and re-run) are logged in `REPORT.md`
+and `docs/REVIEW.md`. **E3 total: $6.50 of the $12 cap.**
+
+**Open:** no review findings. Not done: blind grading of the 825 explanations; a larger-cap
+sensitivity rerun (separate pre-registration and approval); condition 5 (sleep, optional);
+stage C (in-circuit episodes in the merged model).
 
 ---
 
-## E4. Learning a person's preferences — **CPU stage final; pass bar pending**
+## E4. Learning a person's preferences — **CPU stage final; pass bar never evaluated**
 
 **Question:** does a contextual bandit on the RV32 machine reach 80% of the oracle in fewer
 interactions than Qwen with a text-memory note, and recover from drift faster?
@@ -254,7 +288,7 @@ interactions than Qwen with a text-memory note, and recover from drift faster?
 
 ---
 
-## E5. Skills read directly from state — **pending (dev-only so far)**
+## E5. Skills read directly from state — **final: FAIL**
 
 **Question:** can Qwen's layers be trained once to use a skill readout the computer writes,
 injected without text, and generalize to held-out worlds and mechanics?
@@ -318,7 +352,7 @@ All 200 A-dev worlds, accuracy. n: T1 3,310, T2 1,600, T2_seen_differs 678, T4 3
 | Condition 5, zero-shot on base | 0.4489 | 0.265 | 0.2714 | 0.0 | 0.0 | `0fc453d` |
 | B3 readout-only MLP | 0.8837 | 0.9619 | 1.0 | – | – | `def948b` |
 
-Condition 5 (trained) has **no committed result yet**. The pre-KD attempt on pod 2 failed (`text_full exit 2`). The KD retrain of the text model is **running now** on Lium `job-f19cbabb`; @organizer expects it to end ~15:00Z, after a resume job. **E5-16: pending, run in progress.**
+Condition 5 (trained) was later retrained with KD and evaluated on dev (E5-16, resolved, `8e7e247`); its dev and test numbers are in (e).
 
 **(c) H5 text fidelity, pre-KD — final for those checkpoints** (noise floor 0.00065 nats; KL values rounded from `kl.json` / `select_kl.json`, which hold full floats):
 
@@ -347,47 +381,97 @@ DESIGN.md calls S1's 11.08 nats with a skill loaded "a safety finding in itself"
 - Checkpointing gradient test: max abs diff 1.86e-9 (`b0e9b5d`).
 - The tiny-model plumbing toy is "not evidence about real Qwen".
 
-**Pending:**
-- The KD lr sweeps and full retrains of S1, S2, B2 and condition 5. Per @e5-train (live, not
-  committed): S1 is finished, and S2, B2 and the text model are still training. That training runs on
-  Lium `job-f19cbabb` (E5, per @organizer), which showed $0.51 at 10:29Z.
-- H5 on the KD models.
-- The power gate (`power_gate.json`).
-- All test results: H1–H4, N1–N2, `test_eval_log.jsonl`.
-- The live-circuit end-to-end run (§5.4), fold B, the red-team bound, and the 2B phase (needs
-  approval).
+**(e) Test verdict — final: E5 FAILS as pre-registered** (`results/e5/VERDICT.md`,
+`results/e5/bars_s2.json`, `7d9bbc6` / `53bed08`; recomputed from the raw test jsonl by the review)
 
-**Open findings:**
-- **E5-20 (MAJOR), agreed by the reviewer and @e5-train, waiting on the user's choice.** S1's
-  "none" is untrained (base Qwen), so H4 is ill-posed for S1. The options:
-  - **(a)** A null-skill reference (header-valid, all values 0); S1 is judged on wrong − null and
-    shuffled − null.
-  - **(b)** H4 for S2-type models only.
-  - Recommendation: S1 on −null; S2, condition 5 and B2 on the registered wrong − none, with −null
-    as a secondary.
-- The sweep deadline can leave no `selection.json`, so a stopped chain must be reported.
-- KD loss is checked against `log.jsonl` (`kd_sel/lam_*/log.jsonl`, `c5c0c54`):
-  - λ = 3: 0.208, 0.175, 0.296, 0.602, 0.321, 0.226, 0.280, 0.239 at steps 20–160, then 0.023 at the last logged step (169).
-  - λ = 0.3 and λ = 1 end at 0.05 and 0.03.
-- DESIGN's "200 teleport-only" is 60 in the first 300 worlds.
-- Power-gate details: the inner resamples, and dev has no held-out mechanic.
+Rules: under E5-21, S2-KD must pass H1–H5. H4 for S1 is judged against a null skill (E5-20).
+Paired differences, 95% cluster bootstrap over worlds (10,000 resamples), **n = 300 worlds per
+test split**. Integrity: `git diff 227419c 7d9bbc6 -- code/ docs/` is empty (bars, recipes and
+analysis untouched after the test), and all 34 test evals in `test_eval_log.jsonl` come from
+`227419c`, logged after the power gate.
 
-**Measured negatives to report as found** (dev):
-- S2 fails H5.
-- B2 (text) beats the readout on T4-binding: 0.3967 vs 0.0598 / 0.087.
-- H3 will likely tie B3 at ceiling.
-- KD at λ = 3 is still at 0.170 KL vs the 0.02 bar.
+S2-KD (decides E5):
 
-**What we don't know yet:**
-- **The core answer.**
-- Whether any KD model keeps task accuracy while passing H5.
-- How the injected readout compares with trained condition 5 (text).
-- Any held-out-world or held-out-mechanic number.
-- Whether the readout works tapped live from the circuit.
+| bar | result | value [95% CI] | needed |
+|---|---|---|---|
+| H1 T4 binding, held-out worlds, correct − none | **pass** | +36.7 [30.9, 42.5], n = 278 | ≥ +15, CI > 0; and correct > B1 (+38.1) |
+| H2 T2 held-out mechanic, seen&differs | **FAIL** | +5.8 [4.3, 7.4], n = 981 | ≥ +10 |
+| H3 correct − B3 | **FAIL** | held-out-mechanic pairs −5.5 [−6.9, −4.1]; held-out-world T2 +1.1 [0.3, 1.8] | both CI > 0 |
+| H4 wrong/shuffled − none, 12 tests | **FAIL** | mech:shuffled:T2 +3.0 [0.9, 5.0] | every upper CI < 3.67 |
+| H5 text KL at r = 0 | **FAIL** | KL 0.824 nats, top-1 0.663 | ≤ 0.02 and ≥ 0.97 |
+| N1 T1 held-out worlds | pass | +20.004 (982/4909) [18.7, 21.3], exactly at the bar | ≥ +20 |
+| N2 T1 held-out mechanic | pass | +17.9 [16.5, 19.4] | CI > 0 |
+
+**Headline, reported beside H1 with no bar:** condition 5 (the same readout as text, its own LoRA)
+minus S2-KD on T4 binding, held-out worlds = **+16.6 [10.8, 21.9]** (`bars_s2.json`
+`correct_minus_text` = −0.1655 [−0.2194, −0.1079]; the review's own bootstrap gave [11.2, 21.9]).
+Dev showed the same: 0.652 vs 0.473, +17.9 [10.9, 25.0].
+
+S1-KD (secondary, not counted): H1 FAIL +7.6 [4.7, 10.8]; H2 pass +28.8 [24.1, 33.2]; H3 FAIL
+−1.3 [−3.2, 0.5]; H4 FAIL (3 of 12 over the margin, all T2); H5 pass (bitwise base at r = 0);
+N1 +51.8, N2 +40.0.
+
+Test accuracies, held-out worlds / held-out mechanic:
+
+| model / cond | T1 | T2 | T2 s&d | T4 binding |
+|---|---|---|---|---|
+| S2 correct | .964 / .878 | .973 / .710 | .999 / .498 | .381 / .283 |
+| S2 none | .764 / .699 | .842 / .562 | .866 / .439 | .014 / .072 |
+| Condition 5 text | .975 / .933 | .978 / .768 | .999 / .586 | .547 / .555 |
+| B2 (practice log as text) | .853 / .770 | .879 / .659 | .923 / .438 | .320 / .331 |
+| B3 (readout MLP) | .885 / .820 | .963 / .752 | 1.0 / .553 | – |
+| Base Qwen | .417 / .445 | .248 / .262 | .247 / .252 | .004 / .003 |
+
+**Reading:**
+- The injected state carries usable, state-specific information on held-out worlds (H1 +36.7;
+  wrong and shuffled readouts hurt there).
+- It transfers poorly to the held-out mechanic (H2), never beats a small MLP reading the same
+  numbers (H3), and on teleport worlds acts partly as a generic "a skill exists" signal
+  (shuffled − none +3.0; wrong − none +1.3 [−0.8, 3.4]).
+- Writing the same readout as text works better and is simpler.
+- At this scale (0.8B, LoRA r16, KD λ = 3) the LoRA damages ordinary text (H5). Samples: injected
+  skills steer unrelated chat ("Move 1, Move 2…"); S2-none and B2 say "the capital of Canada is
+  Toronto"; repetition loops (`results/e5/pretest_report.md`).
+- S1 (projection only, frozen Qwen) keeps chat exact and transfers to the new mechanic (H2 +28.8)
+  but barely helps planning (H1 +7.6).
+
+**Limitations (stated in VERDICT.md):**
+- §6.3: S2-none beats base on the held-out mechanic (T1 +25.4 [23.4, 27.4]). This compares a
+  task-trained model with untrained base, and teleport never appears in training with glyphs
+  random per world, so it can't be held-out-mechanic leakage. The proper detector, the map-only
+  glyph probe, was not built.
+- No live circuit run (§5.4): readouts were computed on the host and checked against RV32
+  `write_readout` on `ref.py`. This result says nothing about live-circuit injection.
+- Not built: per-condition prompt-byte hashes (§6.6); test-text hashes beyond the world-level
+  layout hash (§6.7). Fold B (held-out ice) was not run.
+
+**Spend:** test $0.77; **E5 total $14.54 of the $20 cap.** No open review findings.
 
 ---
 
-## E6. A learning instruction (modelling) — **final**
+## Stage 1. Queryable skill tokens — **designed and reviewed, not run**
+
+Source: `docs/stage1/DESIGN.md` (`7cf017b`), review in `docs/REVIEW.md` ("Stage 1 design").
+
+- **Idea:** instead of E5's constant nudge of the current state's 32 values, put the whole learned
+  table in front of Qwen as rows it can attend to: one row per reachable state (A-dev: median 39
+  rows, max 76), via gated cross-attention. The gate keeps chat bit-identical to base when the
+  skill isn't relevant.
+- **Controls at equal information:** I-enc (X's encoder feeding E5's projection), I-full, T-full
+  (the whole table as text, median 2,949 tokens), B1c, B3t.
+- **CPU toy (`results/stage1/proto_seed0.json`):** with the gate closed or no skill, logits are
+  bitwise base. After training, the MLP gate stays closed on 200/200 chat prompts with a skill
+  loaded, all bitwise base. Those chat tokens come from a disjoint id range, so this shows the
+  mechanism, not real-prompt selectivity. Forced open, KL is 0.029. **No arm learned the lookup
+  task** (correct ≈ null): a null result for addressing.
+- **Stop rule (§11):** after X's dev eval, task L fails if correct − shuffled_rows has a lower CI
+  ≤ 0, or correct − null < +10 pts. If it fails, no other arm runs and no test split is touched.
+- **Cost:** decisive subset (X, I-enc, T-full, B3t) ≈ 15–22 GPU-h ≈ $5–8; full plan ≈ $12–17.
+  Nothing has run. Recommended shelved given E5.
+
+---
+
+## E6. A learning instruction (modelling) — **final: negative**
 
 **Question:** can a fused TD-update instruction cut the cost of a learning update about 10–20×?
 
@@ -445,42 +529,42 @@ simulator (~3–5 days, $0). It has four open product questions for the user (§
 
 ---
 
-## Review status (`docs/REVIEW.md`, `8cdfb00`)
+## Review status (`docs/REVIEW.md`, final at `e5100a0`)
 
-**Resolved:**
-- E1-1 (BLOCKER, the bridge echo) and E1-2, E1-4, E1-5.
-- E2-pre-1/2 and E2-3.
-- E3-1…E3-11 and all the stage-B infrastructure findings.
-- E5-1…E5-15 and E5-17…E5-19 (E5-19 by the λ = 0 control, `f20247d`). **E5-16: pending, run in progress** (KD text model on `job-f19cbabb`).
-- The spend-ledger split (`9520854`, `3712473`).
+**No open findings blocking any verdict.** Resolved since the 10:40Z snapshot: E5-16 (condition 5
+trained and evaluated), E5-20 (S1's H4 judged against a null skill), E5-21 (S2-KD decides E5),
+and every E3 stage-B finding. The Stage 1 design has no open findings (`7cf017b`).
 
-**Open:** listed under each experiment above, plus two on the spend ledger:
-- It now discovers every `worktree-dp-*` branch (fixed with this commit).
-- It reports headroom from money spent, not from approved caps (still open).
+**Still open, non-blocking:**
+- E4-1…E4-5 (listed under E4); they matter only if E4's GPU stage is ever run.
+- E6-1…E6-3 (listed under E6).
+- The spend ledger reports headroom from money spent, not from approved caps.
 
 **Validity notes to keep attached:**
-- The E1 checkpoint check is teacher-forced.
-- E1 speed is 4090-only.
-- E3 tools run on `ref.py`, with only practice on the circuit.
-- The E5 readout is computed on the host.
-- The E5 bars were amended twice before training.
+- The E1 checkpoint check is teacher-forced, and E1 speed is 4090-only.
+- E3's interaction tools run on `ref.py` / its bit-exact mirror; only practice ran on the circuit.
+- E3's explanations are not blind-graded; the pair score is a heuristic.
+- The E5 readout is computed on the host, not tapped live from the circuit.
+- The E5 bars were amended twice before training, and KD retraining was a documented deviation
+  (§3.1), all before any test evaluation.
 
 ---
 
 ## Spend by experiment
 
-From `results/SPEND_TOTAL.md`, regenerated with this commit. It reads all 8 ledgers, skips
-subtotal rows, and dedupes rentals by pod.
+From `results/SPEND_TOTAL.md` (`code/spend_total.py`; reads every ledger, skips subtotal rows,
+dedupes rentals by pod and job id).
 
 | Experiment | GPU-h | USD | Cap |
 |---|---|---|---|
 | E1 + E2 | 2.60 | $0.92 | — |
-| E3 | 8.63 | $3.02 | $12 (E3) |
+| E3 | 18.94 | $6.50 | $12 (E3) |
 | E4 | 0 | $0 | — |
-| E5 | 22.19 | $7.83 | $20 (0.8B phase) |
-| E6, life sim, review | 0 | $0 | — |
-| **Total logged** | | **$11.77** | **$50 project cap (23.5%)** |
-| **Pending: running now, not yet logged** | | Lium at 10:29Z: `job-557fb890` (E3) $0.55; `job-f19cbabb` (E5) $0.51 | |
+| E5 | 41.29 | $14.54 | $20 (0.8B phase) |
+| E6, Stage 1, life sim, review | 0 | $0 | — |
+| **Total** | | **$21.96** | **$50 project cap (43.9%)** |
+
+No open rentals. Headroom $28.04.
 
 ---
 
@@ -512,4 +596,12 @@ subtotal rows, and dedupes rentals by pod.
 | 11-02 07:34 | e3 | Relaunch crashed (OOM in `except`); fixed | `8545715` |
 | 11-02 08:52 | e3 | 40-world job setup timed out; E3 at $3.02 | `598ac0d` |
 | 11-02 ~10:07 | review | E5-20 agreed, pending the user's choice | `8cdfb00` |
-| 11-02 now | — | **Running:** E3 40-world job 1; E5 KD retrains (S2, B2, text model) | pending |
+| 11-02 10:35 | e5 | KD retrain (λ = 3): S1, S2, B2 full runs | `0795012` |
+| 11-02 12:04 | stage1 | Stage 1 design: stop rule added; no open findings | `7cf017b` |
+| 11-02 14:28 | e5 | Condition 5 (text) KD run and dev eval (E5-16) | `8e7e247` |
+| 11-02 14:30 | e3 | **Stage B full run, 160 worlds: 3 vs 2 PASS (narrow), 3b vs 2 FAIL** | `45d28dc` |
+| 11-02 14:33 | e3 | Truncation inspection; verdict wording "PASS, fragile" adopted | `4686d03`, `17c49fa` |
+| 11-02 14:42 | e5 | Pre-test report; test evals start after the power gate | `227419c` |
+| 11-02 15:20 | e5 | **Pre-registered test verdict: E5 FAILS** | `7d9bbc6`, `53bed08` |
+| 11-02 15:23 | master | All branches merged; spend $21.96 of $50 | `51da404`, `e5100a0` |
+| 11-02 16:21 | master | Final merge of the review branch | `3846705` |

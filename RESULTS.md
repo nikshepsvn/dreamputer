@@ -3,6 +3,12 @@
 Built on Divyansh Agrawal's **QwenPU** and **Qwenputer** (code MIT, weights Apache-2.0 as a
 modification of Qwen3.5-4B). Every number below comes from a run logged in `results/`.
 
+> **Project status (2026-11-02, final):** E1 PASS · E2 measured · E3 PASS, fragile (3b fails) ·
+> E4 CPU stage only · **E5 (the core question) FAILS**: the same skill values as text beat
+> injection by 16.6 pts · E6 negative · Stage 1 designed, not run. Spend $21.96 of $50.
+> This file covers phase 1, E1 and E2 in detail. The consolidated scorecard, every experiment's
+> final numbers and the open options are in [`results/ALL_RESULTS.md`](results/ALL_RESULTS.md).
+
 ## Setup (pinned)
 
 | Item | Value |
