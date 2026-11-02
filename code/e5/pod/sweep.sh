@@ -15,7 +15,8 @@ mkdir -p runs
 export PYTHONUNBUFFERED=1
 export E5_COMMIT=$(cat COMMIT)
 python -I code/e5/pod/verify_code.py TREE || exit 1
-KD="--kd ${KD_LAMBDA:-0} --generic ${GENERIC:-runs/generic.pt}"
+[ -n "${KD_LAMBDA:-}" ] || { echo "KD_LAMBDA not set" >> runs/sweep_${MODE}.status; exit 4; }
+KD="--kd $KD_LAMBDA --generic ${GENERIC:-runs/generic.pt}"
 for S in 0.25 0.5 1 2 4; do
   LL=$(python -c "print(1e-4*$S)"); LP=$(python -c "print(1e-3*$S)")
   OUT=runs/sweep_${MODE}_x${S}

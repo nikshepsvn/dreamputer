@@ -12,3 +12,5 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T05:14:38Z,lium,RTX4090 (lium job job-a1328d70),0.30,0.10,E5 KD lambda step (attempt 1),FAILED: generic text OK; KD training crashed (checkpoint recompute read a swapped readout); fixed with per-part backward; pod removed by the job
 2026-11-02T05:44:47Z,lium,RTX4090 (lium job job-f6ff6e91),0.48,0.17,E5 KD smoke job,OK: KD steps + select-set KL + 4-world eval; pod removed by the job; E5 total $7.03
 2026-11-02T06:16:48Z,lium,RTX4090 (lium job job-7149d5fa),0.53,0.19,E5 KD lambda selection,OK: no lambda met the select-set bar; rule picks 3.0; pod removed by the job; E5 total $7.22
+2026-11-02T06:40:00Z,lium,RTX4090 (lium job; lambda=0 control attempt 1),0.20,0.07,E5 lambda=0 control (E5-19),FAILED at the KL step: job_entry copied inputs as in_generic.pt (bug); pod removed by the job
+2026-11-02T06:33:00Z,lium,4x RTX4090 (lium jobs job-8201394a/a2711efa/70c30ff2/a357fe30),1.00,0.39,E5 KD sweeps attempt 1 (s2 s1 b2 text),STOPPED after 15 min: same input-name bug left KD_LAMBDA empty so sweeps ran with kd=0 (wrong recipe); pods removed by hand; results discarded; E5 total $7.68

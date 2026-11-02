@@ -10,7 +10,7 @@ set -u
 STEP=$1; shift
 mkdir -p /root/dp/runs && cd /root/dp
 tar xzf /root/in_code.tgz && tar xzf /root/in_splits.tgz && cp /root/in_TREE TREE && cp /root/in_COMMIT COMMIT
-for f in generic.pt LAMBDA; do [ -f "/root/in_$f" ] && cp "/root/in_$f" runs/; done
+for f in generic.pt LAMBDA; do [ -f "/root/in_$f" ] && cp "/root/in_$f" "runs/$f"; done
 finish() { tar czf /root/out.tgz --exclude=runs/cache --exclude="runs/sweep_*/final.pt" --exclude="runs/kd_sel/*/final.pt" --exclude="runs/sel_*/sweep_*/final.pt" runs; }
 trap finish EXIT
 pip install -q transformers==5.19.0 accelerate flash-linear-attention datasets \
@@ -20,6 +20,10 @@ echo ALL_DONE > /root/install.log
 python -I code/e5/pod/verify_code.py TREE >> runs/install.log 2>&1 || exit 3
 source code/e5/pod/kd_lib.sh
 export GENERIC=runs/generic.pt
+need_kd() {  # sweep/full/lam0 must have the KD data and weight: fail loudly, never default
+  [ -s "$GENERIC" ] || { echo "missing $GENERIC" >> runs/jobs.status; exit 4; }
+  [ "$1" = nolambda ] || [ -s runs/LAMBDA ] || { echo "missing runs/LAMBDA" >> runs/jobs.status; exit 4; }
+}
 case "$STEP" in
   smoke)  # a few KD steps (generic batch every 2nd step), select-set KL, a 4-world eval
     $J generic python -I code/e5/generic_text.py --out "$GENERIC"
@@ -31,6 +35,7 @@ case "$STEP" in
       --conds none,correct --out runs/smoke/eval
     ;;
   lam0)  # review E5-19: the lambda = 0 control in the identical setting as the lambda sweep
+    need_kd nolambda
     O=runs/kd_sel/lam_0
     $J kdsel_0 python -I code/e5/train.py --mode s2 --train A-train --limit 600 --epochs 2 \
       --tokens-per-batch 16384 --out "$O"
@@ -49,6 +54,7 @@ case "$STEP" in
     python -I code/e5/select_kd.py runs/kd_sel > runs/kd_sel.log 2>&1
     ;;
   sweep)
+    need_kd
     M=$1; C=$2
     export KD_LAMBDA=$(cat runs/LAMBDA)
     bash code/e5/pod/sweep.sh "$M" "$C"
@@ -56,6 +62,7 @@ case "$STEP" in
     python -I code/e5/select_lr.py "runs/sel_$M" "$M" "$C" > "runs/sel_$M.log" 2>&1
     ;;
   full)
+    need_kd
     M=$1; E=$2
     export KD_LAMBDA=$(cat runs/LAMBDA)
     [ -f "/root/in_ckpt_$M.tgz" ] && tar xzf "/root/in_ckpt_$M.tgz"

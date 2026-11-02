@@ -50,11 +50,16 @@ chain() {  # M COND EVALCONDS SWEEP_DL SWEEP_BUD FULL_DL FULL_BUD
   fi
 }
 
-job smoke 40m 0.25 -- smoke || true
-grep -q "smoke_eval exit 0" "$W/out/smoke/runs/jobs.status" 2>/dev/null || { echo "smoke failed" >> "$W/jobs.log"; exit 1; }
-job lambda 2h 0.80 -- lambda || true
-cp "$W/out/lambda/runs/generic.pt" "$W/generic.pt" && cp "$W/out/lambda/runs/LAMBDA" "$W/LAMBDA" \
-  || { echo "lambda step failed" >> "$W/jobs.log"; exit 1; }
+if [ -z "${CHAINS_ONLY:-}" ]; then
+  job smoke 40m 0.25 -- smoke || true
+  grep -q "smoke_eval exit 0" "$W/out/smoke/runs/jobs.status" 2>/dev/null || { echo "smoke failed" >> "$W/jobs.log"; exit 1; }
+  job lambda 2h 0.80 -- lambda || true
+  cp "$W/out/lambda/runs/generic.pt" "$W/generic.pt" && cp "$W/out/lambda/runs/LAMBDA" "$W/LAMBDA" \
+    || { echo "lambda step failed" >> "$W/jobs.log"; exit 1; }
+fi
+[ -s "$W/generic.pt" ] && [ -s "$W/LAMBDA" ] || { echo "no generic.pt / LAMBDA" >> "$W/jobs.log"; exit 1; }
+# review E5-19: the lambda = 0 control in the lambda-selection setting
+job lam0 45m 0.25 "$W/generic.pt:/root/in_generic.pt" -- lam0 &
 chain s2 correct none,correct,wrong,shuffled,b1 1.5h 0.60 3h 1.10 &
 chain s1 correct none,correct,wrong,shuffled 1.5h 0.60 3h 1.10 &
 chain b2 b2 b2 2h 0.75 3.5h 1.30 &
