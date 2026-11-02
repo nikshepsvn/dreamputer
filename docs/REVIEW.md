@@ -1460,3 +1460,45 @@ is unset, and nothing defaults.
   - MINOR: E3 has now lost **≈ $2.46 (≈ 81%) of its $3.02 to failed, idle or aborted runs**: the first pod's failed job 1 plus idle time, 3.43 h ≈ $1.20, then $0.45 + $0.42 + $0.39. Only stage A and the pilot produced results. Consider
     pre-building the venv and model into the input tarball or an image, so each job's setup isn't
     a network gamble.
+
+## Explainer page fact-check (requested by @organizer, ~10:15Z 11-02)
+Source: the organizer's `dreamputer.html` (artifact 4L8Uq8an…). Checked against the repo, this
+review, and `vendor/QwenPU/README.md`, `docs/rv32.md` and `docs/vx.md`. Most numbers are correct.
+The corrections I sent:
+1. **E5 readout path (an overclaim):** "The host reads it straight out of the state" describes the
+   design. In every E5 run so far, the readout is computed on the host from E3's bit-exact mirror
+   (`data.py:readout`). It is verified against RAM written by RV32 `write_readout()` on `ref.py`
+   for all 3,000 test worlds, but it is **not tapped from circuit state** in training or eval.
+   The DeltaNet-state tap was only prototyped (`tap_check`, m1short), and the end-to-end §5.4 run
+   hasn't happened.
+2. **E2:** "about 46 min one at a time" should be ≈ 42.5 min on the best B = 1 executor (fused),
+   or 50.2 min on Triton. So batching is ≈ 4.9× faster (E2-1).
+3. **Takeaways, "verified token for token … on the checkpoint's own layers":** add
+   "teacher-forced". Free-running exactness was shown only on the executor circuit.
+4. **Ch. 3, "a store is one":** only SW is one token. SB/SH are 4 (`V V V SS`, docs/rv32.md
+   record table). Also, QwenPU includes a **bignum unit** (README: "RV32IM + Zba + bignum unit +
+   the vector unit").
+5. **Ch. 5 cost-to-learn:** E1 is 0.61–3.45 min (Triton 12×8 is 3.45), so write "~0.6–3.5 min".
+6. **E5 "controls are mixed … not yet explained":** there is an explanation; see E5-20 below.
+7. **E4:** add that the cheap win-stay/lose-shift baseline (E4-1) hasn't been run either.
+8. **Ch. 6 "pass bars registered before training":** true, but they were amended twice after
+   design review and before any training. Saying so is more accurate.
+Verified correct: 13 + 32 layers, hidden 5,120, 23 kept dims, β ∈ {0, 1} with the key from t−1,
+1.74–1.75 tok/instr, 16 × 64 vector registers, 2.43M → 53K stories260K, E1/E2/E3/E4/E6/phase-1
+figures, the E5 dev tables and the KD table, the S1 H5 numbers, and the credits.
+
+**E5-20 · MAJOR (new, found while fact-checking) · S1's *none* condition is untrained, so H4 is
+ill-posed for S1.**
+- `train.py:180`: `drop = 0.2 if a.mode == "s2" else 0.0`, so **S1 trains with no readout
+  dropout**. With P(0) = 0, S1-none is exactly base Qwen (dev T2 0.256, chance 0.25), which has
+  never seen the task format.
+- Any nonzero readout, even a wrong or shuffled one, carries task-generic signal: the present
+  flag v28 = 4096, seen and terminal flags, value scale. P has learned to turn that into
+  format-correct answers. Hence S1 wrong/shuffled 0.691/0.701 ≫ none 0.256 on T2, and shuffled
+  0.448 > none 0.395 on T1.
+- That isn't "a wrong skill helps". The S1 control is mis-specified: H4 (wrong − none < margin)
+  will fail for S1 by construction.
+- **Fix (before test):** either train S1 with the same 20% readout dropout as S2, so *none* is a
+  trained no-skill state (P(0) = 0 still keeps r = 0 bitwise base, so H5(a) stays exact), or
+  pre-register H4 only for S2-type models and say why. This is a design fix made on dev evidence,
+  so document it as a deviation.
