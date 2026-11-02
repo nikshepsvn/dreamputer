@@ -8,4 +8,5 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02,lium,"1xRTX4090 (lium job run, vllm_compare)",0.39,0.14,E3 vLLM prefix-cache on/off check,"lium job record: 1,393 s, $0.135; pod removed by lium job."
 2026-11-02,lium,"1xRTX4090 (lium job run, vllm_devcal)",0.51,0.18,E3 dev calibration of the turn budget (20 dev worlds),"lium job record: 1,837 s, $0.178; pod removed by lium job. Dev worlds only; never a result."
 2026-11-02,lium,"4x1xRTX4090 (lium job run fullv1-4, parallel)",3.94,1.26,"E3 full stage B, 4 parallel jobs","lium job records: v1 3,406 s $0.331 (ok); v2 3,487 s $0.339 (timed out, output lost); v3 3,489 s $0.339 (timed out, output lost); v4 2,248 s $0.249 (ok). v2/v3 re-run with periodic packing."
-2026-11-02,total E3,,15.64,5.35,,"of the $12 E3 cap"
+2026-11-02,lium,"2x1xRTX4090 (lium job run fullv2/fullv3 re-run, parallel)",3.30,1.15,"E3 full stage B, re-run of jobs 2 and 3","lium job records: v2 5,929 s $0.576, v3 5,944 s $0.577; both timed_out at the 100-min deadline AFTER harness exit 0 (repack loop held the job open; fixed). Outputs complete, pods removed by lium job."
+2026-11-02,total E3,,18.94,6.50,,"of the $12 E3 cap"

@@ -103,3 +103,12 @@ loops.
 **Decision:** keep **max_new_tokens = 1,536**. A truncated turn ends the episode as a failure
 (`error = "truncated"`), in every condition, reported per condition next to every success rate.
 (These dev episodes ran with prefix caching on; the budget question doesn't depend on caching.)
+
+## Result (full run, all 160 worlds; computed only by `aggregate_stage_b.py`)
+
+- **3 vs 2: PASS.** diff 0.156 (26/1 discordant), exact McNemar p = 4.2e-7, bootstrap 95% 0.100–0.219;
+  GPU-s ratio 0.95, decode ratio 0.50.
+- **3b vs 2: FAIL** on margin. diff 0.113 (24/6), p = 0.0014, bootstrap 0.050–0.175; cost ratios 0.96 / 0.61.
+- Not pre-registered, reported beside it: 24 of the 26 3-vs-2 wins are text_exp episodes ended by
+  truncation; excluding truncated worlds the difference is +0.8 points (130 worlds). See
+  `REPORT.md` (stage B) and `stageB_full/sensitivity.json`.

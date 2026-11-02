@@ -1,0 +1,685 @@
+{
+ "command": "code/e3/harness.py --model vllm:/root/models/Qwen3.5-4B --backend mirror --worlds 40 --skip 0 --batch-size 32 --schedule refill --no-prefix-cache --practice-costs results/e3/gpu_practice/summary.json --out results/e3/stageB_full_v_job1",
+ "model": "vllm:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": [
+  "test",
+  "testb"
+ ],
+ "glyphs": "random",
+ "worlds": 40,
+ "world_ids": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039
+ ],
+ "budget": 800,
+ "dreams": 10,
+ "practice_seed": 1,
+ "attempts": 3,
+ "build": {
+  "elf": "e3_bridge.elf",
+  "sha256": "4f3e7827b3a2e6d5d25f2e64c2a18fa04c20c4de4c4058f5b9b12d7e8f3fee26",
+  "build_id": "0x8e5d2b4f",
+  "bank_hash": "0x97e645ec",
+  "skill_addr": 12288,
+  "stage_addr": 17408,
+  "skill_bytes": 4840,
+  "skill_version": 1,
+  "text": 26352,
+  "rodata": 27458,
+  "bss": 1792,
+  "bank_files": [
+   "test.random_glyphs.jsonl",
+   "testb.random_glyphs.jsonl",
+   "dev.random_glyphs.jsonl"
+  ]
+ },
+ "text_token_count": "tokenizer",
+ "seconds": 2539.4,
+ "conditions": {
+  "alone": {
+   "n": 40,
+   "success_any": 0.625,
+   "success_any_ci95": [
+    0.47,
+    0.758
+   ],
+   "success_first": 0.6,
+   "median_moves_when_solved": 12,
+   "median_real_interactions": 15,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 15,
+   "median_text_prefill_tokens": 1590,
+   "median_text_decode_tokens": 1369,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 4.977,
+   "median_practice_gpu_seconds_batch_share": null,
+   "median_practice_gpu_seconds_alone": null,
+   "explain_keyword_recall_mean": 0.175,
+   "explain_pair_recall_mean": 0.113,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 18,
+     "success_any": 0.778,
+     "ci95": [
+      0.548,
+      0.91
+     ]
+    },
+    "oneway": {
+     "n": 3,
+     "success_any": 0.333,
+     "ci95": [
+      0.061,
+      0.792
+     ]
+    },
+    "teleport": {
+     "n": 15,
+     "success_any": 0.667,
+     "ci95": [
+      0.417,
+      0.848
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 0.25,
+     "ci95": [
+      0.046,
+      0.699
+     ]
+    },
+    "keydoor": {
+     "n": 13,
+     "success_any": 0.308,
+     "ci95": [
+      0.127,
+      0.576
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 4,
+   "episodes_ended_by_truncation": 4,
+   "errors": 4
+  },
+  "text_exp": {
+   "n": 40,
+   "success_any": 0.725,
+   "success_any_ci95": [
+    0.572,
+    0.839
+   ],
+   "success_first": 0.7,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 808,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 8,
+   "median_text_prefill_tokens": 7412,
+   "median_text_decode_tokens": 1918,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 10.093,
+   "median_practice_gpu_seconds_batch_share": 25.419,
+   "median_practice_gpu_seconds_alone": 149.308,
+   "explain_keyword_recall_mean": 0.2,
+   "explain_pair_recall_mean": 0.113,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 18,
+     "success_any": 0.889,
+     "ci95": [
+      0.672,
+      0.969
+     ]
+    },
+    "oneway": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 15,
+     "success_any": 0.667,
+     "ci95": [
+      0.417,
+      0.848
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 0.75,
+     "ci95": [
+      0.301,
+      0.954
+     ]
+    },
+    "keydoor": {
+     "n": 13,
+     "success_any": 0.538,
+     "ci95": [
+      0.291,
+      0.768
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 11,
+   "episodes_ended_by_truncation": 11,
+   "errors": 11
+  },
+  "practice": {
+   "n": 40,
+   "success_any": 0.95,
+   "success_any_ci95": [
+    0.835,
+    0.986
+   ],
+   "success_first": 0.95,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 808,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 8,
+   "median_text_prefill_tokens": 964,
+   "median_text_decode_tokens": 675,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 1.794,
+   "median_practice_gpu_seconds_batch_share": 25.419,
+   "median_practice_gpu_seconds_alone": 149.308,
+   "explain_keyword_recall_mean": 0.65,
+   "explain_pair_recall_mean": 0.637,
+   "explain_copied_firmware_text": 3,
+   "firmware_explanation_pair_recall_mean": 0.4,
+   "per_mechanic": {
+    "ice": {
+     "n": 18,
+     "success_any": 0.944,
+     "ci95": [
+      0.742,
+      0.99
+     ]
+    },
+    "oneway": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 15,
+     "success_any": 1.0,
+     "ci95": [
+      0.796,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 13,
+     "success_any": 0.846,
+     "ci95": [
+      0.578,
+      0.957
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 0,
+   "episodes_ended_by_truncation": 0,
+   "errors": 0
+  },
+  "practice_text": {
+   "n": 40,
+   "success_any": 0.9,
+   "success_any_ci95": [
+    0.769,
+    0.96
+   ],
+   "success_first": 0.9,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 808,
+   "median_experience_moves": 800,
+   "median_inherited_experience_moves": 0,
+   "median_act_calls": 8,
+   "median_text_prefill_tokens": 1094,
+   "median_text_decode_tokens": 741,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 3.176,
+   "median_practice_gpu_seconds_batch_share": 25.419,
+   "median_practice_gpu_seconds_alone": 149.308,
+   "explain_keyword_recall_mean": 0.7,
+   "explain_pair_recall_mean": 0.675,
+   "explain_copied_firmware_text": 2,
+   "firmware_explanation_pair_recall_mean": 0.4,
+   "per_mechanic": {
+    "ice": {
+     "n": 18,
+     "success_any": 0.889,
+     "ci95": [
+      0.672,
+      0.969
+     ]
+    },
+    "oneway": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 15,
+     "success_any": 0.933,
+     "ci95": [
+      0.702,
+      0.988
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 13,
+     "success_any": 0.769,
+     "ci95": [
+      0.497,
+      0.918
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 4,
+   "episodes_ended_by_truncation": 4,
+   "errors": 4
+  },
+  "restored": {
+   "n": 40,
+   "success_any": 0.95,
+   "success_any_ci95": [
+    0.835,
+    0.986
+   ],
+   "success_first": 0.95,
+   "median_moves_when_solved": 8,
+   "median_real_interactions": 8,
+   "median_experience_moves": 0,
+   "median_inherited_experience_moves": 800,
+   "median_act_calls": 8,
+   "median_text_prefill_tokens": 772,
+   "median_text_decode_tokens": 556,
+   "median_total_trace_tokens": null,
+   "median_total_seconds": 1.422,
+   "median_practice_gpu_seconds_batch_share": 25.419,
+   "median_practice_gpu_seconds_alone": 149.308,
+   "explain_keyword_recall_mean": 0.05,
+   "explain_pair_recall_mean": 0.0,
+   "explain_copied_firmware_text": 0,
+   "firmware_explanation_pair_recall_mean": null,
+   "per_mechanic": {
+    "ice": {
+     "n": 18,
+     "success_any": 0.944,
+     "ci95": [
+      0.742,
+      0.99
+     ]
+    },
+    "oneway": {
+     "n": 3,
+     "success_any": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "teleport": {
+     "n": 15,
+     "success_any": 1.0,
+     "ci95": [
+      0.796,
+      1.0
+     ]
+    },
+    "lava": {
+     "n": 4,
+     "success_any": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "keydoor": {
+     "n": 13,
+     "success_any": 0.846,
+     "ci95": [
+      0.578,
+      0.957
+     ]
+    }
+   },
+   "episodes_with_oom_split_turns": 0,
+   "episodes_with_truncated_turns": 0,
+   "episodes_ended_by_truncation": 0,
+   "errors": 0
+  }
+ },
+ "blind_explanations": 200,
+ "splits_by_condition": {},
+ "gpu_practice_costs_attached": 160,
+ "batch_layout": {
+  "per_condition": {
+   "alone": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039
+    ]
+   },
+   "text_exp": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039
+    ]
+   },
+   "practice": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039
+    ]
+   },
+   "practice_text": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039
+    ]
+   },
+   "restored": {
+    "batch_size": 32,
+    "schedule": "refill",
+    "order": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039
+    ]
+   }
+  },
+  "model": {
+   "server": "vllm",
+   "vllm": "0.32.0",
+   "dtype": "bfloat16",
+   "temperature": 0.0,
+   "max_new_tokens": 1536,
+   "max_model_len": 32768,
+   "enable_prefix_caching": false,
+   "mamba_cache_mode": null,
+   "prompt_tokens": 21444769,
+   "cached_tokens": 0,
+   "prefix_cache_hit_rate": 0.0,
+   "stop": [
+    "</tool_call>"
+   ],
+   "oom_splits": 0,
+   "split_log": []
+  }
+ },
+ "sleep": "not run (needs GPU LoRA)"
+}
