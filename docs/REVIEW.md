@@ -1397,3 +1397,24 @@ is unset, and nothing defaults.
   fixed and relaunched. The agent is checking a live log for kd = 3 before trusting the third
   attempt. When it lands I'll check that each sweep's `summary.json` records `kd: 3.0` and the
   generic path.
+
+## E3 relaunch job 1 crashed (OOM); retry fix (`8545715`; reviewed ~07:45Z 11-02)
+- **Cause (from `run.log`, as described):** an 8-row turn OOM'd and halved to 8 → 4 → 2 → 1. The
+  single row (world 1013, cond 1, turn 139) still OOM'd with 22.71 GiB held, because the retry ran
+  *inside* the `except` block, whose traceback kept the failed forward's activations alive. The
+  diagnosis is right, and so is the fix: retry after the except block with gc + `empty_cache`, and
+  pre-split any batch over 24,000 padded prompt tokens (deterministic, a function of the prompts,
+  and logged). A single row that can't fit now raises. Fake-model tests cover the paths. ✓
+- **Spend:** $0.424 for this job, so E3 is at $2.63 of $12. The 46 condition-1 episodes are
+  discarded wholesale. Clean, for the same reasons as before.
+- **MINOR · make "starts fresh" structural.** The output dir is still `stageB_full_r2_job1`, and
+  `harness.py` resumes from `episodes_partial.jsonl` whenever `run_args.json` matches, which it
+  would for this relaunch. Bump the dir name (e.g. `r3`), or assert that the input tarball
+  contains no partial for this dir, so old-code episodes can't be resumed into the results by
+  accident.
+- **Planning:** the README measures **~57 s per finished episode** (condition 1, batch 8, refill).
+  At that rate a job of 80 worlds × 5 conditions = 400 episodes takes ≈ **6.3 h**, and condition
+  2's longer prompts will likely be slower. The bounded job's deadline is 225 min. So each
+  80-world half will need **~2 bounded runs** chained through resume (each under 4 h ✓). Projected
+  E3 total ≈ $2.63 + 2 × 6.3 h × $0.35 ≈ **$7**, within $12. Re-plan the job count in
+  `GPU_PLAN.md`, rather than discovering it at the deadline.
