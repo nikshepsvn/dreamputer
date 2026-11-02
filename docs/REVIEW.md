@@ -1520,3 +1520,36 @@ ill-posed for S1.**
   −null as a secondary. If chosen, it will run the null condition on dev for every model and
   compute the power gate on each model's primary statistic before any test. I'll verify those
   when they land.
+
+## `results/ALL_RESULTS.md` consolidation (master `5d7dd8d`; reviewed ~11:00Z 11-02)
+**Faithful overall.** I spot-checked the tables against my verified numbers and the source files:
+the E1 tables, the E2 table plus the corrected 42.5 min / 4.9×, E3 stage A and the CPU groundwork
+(94/100, 58/60, 57/60; 770,341 [736,522–841,659]; 111/160 naive failures; 45/45, from
+`REPORT.md` @ `598ac0d`), the E4 table, the E5 pre-KD and λ tables (4-decimal values match the
+jsonl and json I recomputed), E6 and spend. Qualifiers are attached: teacher-forced, 4090-only,
+tools on `ref.py`, readout computed on the host, bars amended twice. The commit also fixes my
+ledger minor (it discovers every `worktree-dp-*` branch) and E2-1 in `RESULTS.md`.
+
+Corrections:
+1. **TL;DR E5 omits the main dev negative.** It leads with "the correct skill helps (S2 T1 0.9653
+   vs none 0.7592)", but the line most relevant to the core question is the key baseline:
+   **B2 (experience as text) 0.397 vs the readout 0.060 / 0.087 on T4-binding**, together with
+   the weak-form positive (S1, Qwen frozen: T1 0.395 → 0.947). Put both in the TL;DR row, so the
+   summary isn't more favourable than the section.
+2. **"The λ = 0 control lacks the generic set, so it is not a pure λ-only ablation":** the
+   wrong reason. With `--kd 0` the generic pool is never used in training (the generic batch only
+   runs `if a.kd > 0`), and the select-set KL is measured on the same `runs/generic.pt`. The
+   real difference is the **RNG stream**: `generic_batch` draws from the same `rng` as
+   readout dropout and batch shuffling (`train.py:256`), so λ > 0 runs get a different dropout
+   pattern and data order. Say "λ-only up to RNG stream / data order".
+3. **"KD loss stays ~0.2–0.3 nats (not yet checked against `log.jsonl`)":** I've checked it. λ = 3
+   logs 0.208, 0.175, 0.296, 0.602, 0.321, 0.226, 0.280, 0.239, then **0.023** at the last logged
+   step, and λ = 0.3 / 1 end at 0.050 / 0.030. The term is flat through step ~160 and lower at the
+   end. Quote that rather than "not checked".
+4. **The timing gate "5,365.1 tok/s"** is the cumulative rate including warm-up. The steady rate
+   is ≈ 8,585 tok/s (steps 20–99; reviewed under gate 2). Give both, or the steady rate with the
+   label.
+5. **Review status "E5-1…E5-19 resolved"** overstates **E5-16** (the primary contrast,
+   condition 5, missing). It's fixed in code, but trained condition 5 still has **no result**
+   ("`text_full exit 2`", in the file itself). List E5-16 as open until condition 5 has dev
+   numbers.
