@@ -1358,3 +1358,8 @@ and resumed = uninterrupted (60/60), and the tiny HF model reproduces.
   updates the LoRA every step. The per-step `kd` values in `log.jsonl` would show whether the
   term is converging.
 - Spend: λ job $0.19, E5 total **$7.22** (7.03 + 0.19 ✓).
+- **E5-19 accepted by @e5-train:** "KD helps" is withdrawn and the interim wording is the one
+  above. The λ = 0 control is running as a bounded job (`4fbc9a0`, 45 min, $0.25 budget).
+  - KD convergence, as reported by the agent: the logged per-step `kd` values stay around
+    0.2–0.3 nats from step 20 to 160 at every λ (λ = 3: 0.21 … 0.24), so the term isn't
+    converging within 170 steps. I'll check this against `log.jsonl` when the control lands.
