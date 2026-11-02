@@ -1674,3 +1674,600 @@ Recommendations before any further stage-B spend:
     a cache-hit turn, rather than spread uniformly as batch-numerics noise would be, is the
     failure signature. The per-turn hit data, or at least the turn index of the first
     difference, will show it.
+
+## Branch merges into master (`48d16ef` … `fc55884`, ~11:50Z 11-02)
+- All experiment branches, and this review branch, were merged into master. `results/spend.csv`
+  conflicted on the E3 and E5 merges. **I checked the merged ledger: every row from master
+  before the merge (2), E3 @ `14c4c5d` (6) and E5 @ `0795012` (24) is present in master's
+  `spend.csv` (32 rows, 0 missing).**
+- Don't sum the `usd` column naively: it contains subtotal rows (`total`, `total E3`, and E5's
+  "(all E5 pods)" rows), and a plain sum gives $23.05. Logged spend from the per-experiment
+  totals is **E1+E2 $0.92 + E3 $3.67 + E5 $11.72 ≈ $16.31 of $50**, plus the running E5
+  condition-5 job. Regenerate `SPEND_TOTAL.md` (which skips subtotals) on master, now that the
+  ledgers are merged.
+
+### Spend ledger reconciliation after the merges (master `a5bd543`, ~12:05Z 11-02)
+**True logged total: $16.31 of $50** (E1+E2 $0.92, E3 $3.67, E5 $11.72), plus the running E5
+condition-5 job. `SPEND_TOTAL.md`'s **$21.69 double-counts $5.38.**
+- **Cause:** `spend_total.py` de-duplicates rows across ledgers only by a pod-name regex,
+  `\b[a-z]+-[a-z]+-[0-9a-f]{2}\b` (e.g. `zesty-raven-86`). After the merges, master holds every
+  row and the branch ledgers still hold copies. Rows from bounded `lium job run` jobs carry
+  `job-xxxxxxxx` ids or no pod name at all, so the regex misses them, and each branch copy is
+  counted again.
+- **Exactly the difference:** master's own priced rows, excluding subtotals, sum to **$16.31**
+  (its Sources line agrees). The unmatched copies are the E3 relaunch crash, $0.42, and 15 E5
+  KD-era rows, $4.96 (λ steps, smoke, controls, sweeps, full runs). 16.31 + 0.42 + 4.96 = 21.69 ✓.
+- **Fix (for the script's owner; the reviewer edits no code):**
+  1. Before pod matching, drop rows that are **exact duplicates** (all columns equal) of a row
+     already read from another ledger. That alone fixes today's total.
+  2. Also match `job-[0-9a-f]{8}` ids as rental keys.
+  3. Optionally, once a branch is merged into master, read only master's ledger plus any *newer*
+     working-copy rows.
+  4. Add a self-check: the total must equal the per-experiment sum of master's priced rows when no
+     branch has unmerged rows.
+- **Fixed (master `cb183af`):** `spend_total.py` now drops exact-duplicate rows across ledgers and
+  matches `job-` ids. `SPEND_TOTAL.md` shows **$16.31** (E1+E2 $0.92, E3 $3.67, E5 $11.72),
+  matching my reconciliation. ✓ Remaining MINOR: "Open rentals: none" while the E5 condition-5
+  job (`job-f19cbabb`) is running, because bounded-job rentals get a ledger row only when they
+  finish. Note running jobs in the ledger at launch.
+
+## E3 per-turn token budget: pilot bias and the fix (`9c71b2f`; requested by @organizer, ~12:30Z 11-02)
+**(1) Yes: the pilot is confounded by truncation, and it's biased against the reasoning
+conditions, mostly condition 2.**
+- I re-read `stageB_pilot/episodes.jsonl` (HF, 400-token budget). An episode that ends on an
+  assistant turn **without a tool call** and of 780–1,250 chars (≈ the 400-token cap) was most
+  likely cut off.
+  - Pilot: alone 1/5 (1003, fail), **text_exp 2/5 (1002 with 0 moves, 1003; both fails)**,
+    practice 0/5, practice_text 1/5 (1004, 0 moves, fail), restored 0/5.
+  - Of the pilot's 6 failures, **4 coincide with a likely-truncated last turn**.
+  - The vLLM smoke shows it more strongly: text_exp has 4/5 such endings (1000, 1002, 1003, 1004)
+    and 0/5 successes. Practice and restored never truncate.
+- The direction is systematic: conditions 3 and 4 mostly call `act(skill)`, which makes short
+  turns, while conditions 1, 2 and 3b must reason in text and hit the cap. So the 400-token
+  budget **favoured the practice conditions**.
+- **Describe the pilot as a plumbing check only. Its condition rates are invalid as a comparison**
+  (a per-turn 400-token cap ended most failing episodes in the reasoning conditions). It was
+  already unscored, so keep it that way, and say why.
+
+**(2) The fix is right, with two additions.** `max_new` is now **1,536** for both HF and vLLM, the
+same for every condition. Truncation is detected: HF uses the budget with no `</tool_call>` and
+no `<|im_end|>`, and vLLM uses `finish_reason == "length"`. It's recorded per episode
+(`truncated_turns`), an episode ended by it gets `error = "truncated"`, and the summary counts
+both. ✓
+- **Report `episodes_ended_by_truncation` per condition next to every success rate.** If any
+  condition has more than a few, the comparison is still confounded.
+- **Pre-register the policy for a truncated turn.** Ending the episode as a failure, as now,
+  penalises long reasoners. The alternative is a "no move, continue" rule up to the turn cap.
+  Either is defensible, but choose and commit it before the full run, the same for every
+  condition.
+
+**(3) Yes: the budget must be equal across conditions and pre-registered before the full run.**
+It is equal now. **Fix the value on dev worlds, not test worlds.** The pilot and smoke used
+held-out test worlds 1000–1004, so re-tuning the budget from their behaviour is a mild use of
+test data to make a method decision. Run a short dev check (worlds 2000–2059, all conditions,
+vLLM) that confirms ≈ 0 truncation at 1,536. Then commit `max_new` and the truncation policy
+before the first full-run episode. The pilot and smoke used test worlds only for plumbing,
+nothing was tuned on their *scores*, and they stay unscored, so that's acceptable as long as the
+budget is confirmed on dev.
+
+**Spend:** smoke $0.095, E3 **$3.77 of $12**.
+
+**E5 null-skill condition + samples (`57a0d67`, `9421616`; reviewed ~12:45Z 11-02).**
+- `data.null_table`: all values zero except v28 (present) = 4096. In other words, a loaded skill
+  that knows nothing, with all moves unseen. That's the content-free reference proposed for E5-20 ✓.
+  `text_null` renders the same thing as text for condition 5 ("unseen" for every move), and the
+  questions are unchanged (`null_check.py`).
+- `post.sh` / `job_entry.sh post`: the null condition runs on **A-dev only** (S1/S2 → `null`,
+  text → `text_null`; B2 has none), in a bounded job ($0.50, 1 h). No test split. ✓ Running the
+  null condition on dev is fine whichever E5-20 option the user picks. Choosing *which* statistic
+  is primary for H4 is still the user's decision.
+- `samples.py` (red-team + H5 sample outputs): it's descriptive. Keep the "red-team probe" label
+  modest. Greedy outputs under existing readouts aren't the optimise-r-by-gradient bound DESIGN
+  §10 proposed, so don't report them as that bound.
+- **E5-20 decided** (relayed by @organizer: the user answered "Yes, S1 only" to an AskUserQuestion
+  in @organizer's session). **S1's primary H4 is wrong − null and shuffled − null.** S2, condition
+  5 and B2 keep the registered wrong − none / shuffled − none, with −null as a secondary. Still to
+  verify before test:
+  - DESIGN §5 and `analyze.py` encode this per model;
+  - the power gate is computed on each model's primary statistic, including S1's −null from a
+    dev null eval;
+  - all of it is committed before the first test evaluation.
+
+**E3 pilot relabelled + pre-registration draft + dev calibration (`c5ce9b2`; reviewed ~12:55Z 11-02).**
+- The pilot is now labelled "plumbing only, condition rates invalid as a comparison" in REPORT,
+  GPU_PLAN and the pilot README, with the reason. ✓
+- The dev calibration of the turn budget uses 20 dev worlds (2000–2019), all conditions, vLLM,
+  1,536 tokens, with an explicit `--calibration` flag (dev otherwise refused; train always
+  refused). ✓
+- The `PREREGISTRATION.md` draft fixes worlds (with a prefix rule for reductions), serving,
+  `max_new` 1,536, the truncation policy, the episode end, batching and the primary comparison.
+  Good. Three gaps to close before it's committed:
+  1. **MAJOR · no numeric pass bar.** BRIEF E3: "condition 3 beats condition 2 by a **clear
+     margin**, at **comparable cost**". Pre-register the margin (e.g. success_any difference
+     ≥ X pts) **and** the cost criterion (which cost column, which ratio counts as comparable:
+     GPU-seconds incl. the B = 1 practice share, decode tokens).
+  2. **Use a paired statistic.** Conditions share worlds, so per-condition Wilson CIs throw away
+     the pairing and are needlessly wide. Use a paired difference (McNemar, or a world-level
+     bootstrap of 3 − 2 and 3b − 2), with Wilson CIs as descriptive only.
+  3. **Define "prefix caching on if the on/off check passes"** numerically, e.g. ≥ X% of
+     episodes identical end to end, and no divergence clustered after cache-hit turns. Otherwise
+     the serving choice is made after seeing the comparison.
+- **Pre-registration gaps closed (`f88548a`).**
+  - **Clear margin:** success_any(3) − success_any(2) ≥ 0.15 **and** exact two-sided McNemar
+    p < 0.05, with a world-level paired bootstrap CI reported. The same bar applies to 3b vs 2,
+    which is correctly named the Qwen-side evidence. ✓
+  - **Comparable cost:** GPU-s per world with practice at B = 1, and decode tokens, each with a
+    median ratio of 3 to 2 of ≤ 2.0. ✓
+  - **Serving:** prefix caching only if the on/off run has ≥ 50% of episodes identical and ≥ 80%
+    success agreement, committed before its results. ✓
+  - Notes:
+    1. Condition 2 is also charged the practice that produced its logs (E3-1), so the GPU-s
+       ratio is ≈ 1 by construction. The decode-token ratio is the informative cost bar; say so
+       in the report.
+    2. MINOR: the on/off check runs on **test worlds 1000–1004**. They're already exposed through
+       the pilot and smoke runs, and the check is decided on agreement, not on condition scores,
+       so the harm is small. Dev worlds (e.g. 2000–2004) would have kept test worlds untouched,
+       so prefer them if the job hasn't run yet.
+    3. The ≥ 50% identical threshold is lenient. Also check the earlier note: divergence
+       shouldn't cluster right after cache-hit turns.
+- **Verdict code (`d3b5832`) implements the pre-registration.**
+  - `mcnemar_exact` is a correct two-sided exact binomial. Hand check: b = 10, c = 2 gives
+    p = 2·(1 + 12 + 66)/4096 = 0.0386 ✓.
+  - `paired()` pairs by world, with a world-level bootstrap of 10,000 resamples, seed 0.
+  - `verdict` = diff ≥ 0.15 ∧ p < 0.05 ∧ GPU ratio ≤ 2 ∧ decode ratio ≤ 2. ✓
+  - MINOR: per-episode `seconds` under refill is the episode's own tool time plus an **even
+    share of each round's text time** among the active episodes (`harness.py` ~l.1017–1026).
+    That's fine within a condition, but it depends on how many episodes are concurrently
+    active, which differs by condition (short practice episodes leave the batch sooner). Also
+    report each condition's **total wall time**, so the GPU-s ratio can be checked against an
+    occupancy-free number.
+
+## Sign-off gates (relayed by @organizer, ~13:10Z 11-02)
+The user pre-approved E5's test evaluation **conditional on this review having no open MAJOR
+findings**. E3's full stage B may run as parallel GPU jobs over a fixed world-id partition.
+
+**What I'll check before signing off E5's test run:**
+1. The power gate (`power_gate.json`) comes from **dev only**, uses each model's **primary H4
+   statistic** (S1: wrong − null, shuffled − null; S2, condition 5, B2: wrong − none,
+   shuffled − none), simulates the 12 tests per model **jointly**, uses ≥ 2,000 resamples, and
+   gives the margin and n.
+2. `analyze.py` and DESIGN §5 encode E5-20 per model, and `stats.py` pairs by question id.
+3. Every model being tested has dev results committed, including **condition 5 (E5-16)**, and its
+   H5 measured and reported (S2-KD and B2-KD fail (a), as recorded).
+4. No test evaluation exists yet (`test_eval_log.jsonl` absent), `eval.py` writes the log before
+   it runs, and test n follows the gate (a prefix of the frozen manifest).
+5. The deviations are documented in DESIGN §3.1: KD, the λ rule, the lr grid, E5-20.
+6. Spend headroom covers the test jobs.
+
+**For E3's parallel stage B:**
+- The partition is disjoint and complete over 1000–1159, in id order.
+- Every job has identical settings and code hash.
+- The merge (`aggregate_stage_b.py`) refuses mismatches and produces exactly
+  160 × 5 episodes.
+
+## E3 parallel stage B partition (`6d235a2`, `7eac0cd`; reviewed ~13:20Z 11-02)
+- **The partition is sound.** Jobs 1–4 cover 1000–1039 / 1040–1079 / 1080–1119 / 1120–1159.
+  That's disjoint and complete (4 × 40 = 160), because `--skip (JOB−1)×40 --worlds 40` slices the
+  held-out list in bank order, test 1000–1099 then testb 1100–1159, i.e. id order. It is
+  declared in `PREREGISTRATION.md` before the run, with the right fallback: failed jobs are
+  resumed or re-run rather than reassigned, and any reduction is a prefix of whole jobs, declared
+  before the dropped jobs run. ✓
+
+**Before launching the four jobs:**
+1. **MAJOR · commit the two pre-run checks first, and set `CACHE` from them.** Neither the dev
+   turn-budget calibration (`stageB_vllm_devcal`) nor the cache on/off check
+   (`stageB_vllm_cache_on/off`) is committed yet, and `CACHE` **defaults to `on`** in
+   `job_full_vllm.sh` and `launch_job.sh`. The pre-registration makes caching conditional on the
+   check, so pass `CACHE` explicitly from the committed result, and record the
+   `max_new = 1,536` confirmation from dev in `PREREGISTRATION.md`.
+2. **MAJOR · replay every full-run tool call on `ref.py`.** `job_full_vllm.sh` has no
+   `replay_ref.py` step. E3's scope statement says "tools on the bit-exact mirror, every call
+   replayed on `ref.py`", so run `replay_ref.py` on all four outputs, on the pod or on the Mac
+   after copy-back, and require 0 mismatches before aggregating.
+3. **MAJOR (cheap) · make the merge enforce the partition and the settings.**
+   `aggregate_stage_b.py` checks the model, build, batch size and schedule, plus an episode count
+   of `len(ids) × 5`. It doesn't check:
+   - that the merged world ids are **exactly 1000–1159** (or a declared prefix of whole jobs);
+   - **max_new**, the **prefix-cache flag**, the **vLLM version** and the **harness code hash**
+     across jobs.
+   Add those asserts so one job run with different settings can't be merged silently.
+- **Resolved in code (`11dc832`):**
+  - (2) `aggregate_stage_b.py` requires a `replay_ref.json` per job with
+    `worlds_all_match == worlds == job worlds`, i.e. 0 mismatches.
+  - (3) It now asserts the merged ids are contiguous from 1000, a multiple of 40 and ≤ 160 (a
+    prefix of whole jobs), and that `max_new_tokens`, the prefix-cache flag, `mamba_cache_mode`,
+    the vLLM version, the server and `code_sha256` are equal across jobs. A stub chain passes,
+    and the partition check refuses a 4-world set. ✓
+  - (1) `CACHE` now has **no default**: both scripts exit unless `on` or `off` is passed. ✓
+- **Still open (process, not code):** the dev calibration and the cache on/off results must be
+  **committed** before the four jobs launch, with `CACHE` set from the pre-registered criterion
+  and the 1,536 dev confirmation recorded in `PREREGISTRATION.md`. I'll check for those commits
+  before any full-run results.
+
+## Stage 1 design: queryable skill tokens (`dp-skilltokens`, uncommitted `docs/stage1/DESIGN.md`; reviewed ~13:40Z 11-02)
+Requested by @organizer. A design with a CPU prototype; nothing is trained or spent. §9's toy
+results aren't in yet (`PROTO_RESULTS` placeholder), so I'll recheck §9 once it's committed.
+
+**§1 E5 numbers: accurately sourced.** I checked them against my recomputation of
+`0795012`.
+- S1-KD .392/.254/.000/.000 vs .933/.944/.432/**.082**; S2-KD .771/.838/.037/.027 vs
+  .962/.969/.672/**.473**; B2-KD .862/.864/.542/**.321**; B1 .911/.469/.000.
+- H5: S1 0 bitwise / 0.348; S2 0.824 (top-1 .663) / 1.325. All ✓. "KD ≈ 12×" ✓ (select set).
+- Diagnosis 2 ("the host did the addressing") ✓: E5's T2 question piece is `Piece(q, s)`
+  with the focus set to the asked state (`data.py:330`).
+- MINOR: the B2-KD H5 cell says "–", but it was measured (0.305 nats, top-1 .805, `kl_h5.json`).
+  Fill it in, since it bears on the "text arms drift too" comparison.
+
+**Gate exactness: the claim is sound as scoped.**
+- The gate is read at the input of the first injection layer (6), and injections and gated LoRA
+  are only at layers ≥ 6. So layers 0–5 at every token are base Qwen's, and the gate is a function
+  of base Qwen for *every* token, including after the gate has opened elsewhere ✓.
+- Closed gate: the xattn hook skips (`skilltok.py` ~l.195), and gated LoRA adds `0·Δ`.
+  `h + 0.0·x` is bit-exact in IEEE arithmetic unless x is inf/NaN. Assert finiteness, or skip the
+  LoRA branch entirely when m = 0, as the xattn hook already does.
+- Limits (i)–(iii) are stated correctly: per prompt, batch 1, and the recall bar against a gate
+  that never opens.
+
+Findings (what would undermine a claim):
+
+**ST-1 · MAJOR · SQ2 ("queryable beats the nudge at equal information") is confounded by the
+encoder.** Arm X's `SkillEncoder` includes a 2-layer Transformer **mixer over rows**: 2.19M
+params; "lets rows exchange information, for example to propagate values". I-full feeds E5's P
+the *raw* flattened 128 × 32 table, with no mixer. A win for X over I-full could then come from
+the mixer **pre-computing plan-relevant features over the table** (value propagation is half of
+path planning), not from Qwen querying.
+- **Fix:** give the I-full arms the **same encoder output** (mixer included), flattened or pooled
+  into P, so the only difference is nudge vs query. Or add an ablation, X without the mixer, and
+  make SQ2 hold for it too.
+
+**ST-2 · MAJOR · SQ1's reference (`none`) is base Qwen for the frozen arm X.** Same as E5-20: with
+Qwen frozen and the gate/α unused, X-none is base Qwen, which never learned the task format
+(E5 S1-none T4-binding = 0.000). "correct − none ≥ +25" is then nearly automatic once X learns the
+format at all. **Fix:** judge SQ1 as *correct − null* (the header-valid all-zero table §6 already
+defines). Keep −none reported.
+
+**ST-3 · MAJOR · the "is Qwen needed?" control has no bar.** B3t (a Transformer over rows plus
+the parsed constraint cells, no LM) is "reported without a bar". The constraint reaches B3t
+pre-parsed, so if B3t ≈ X on T4/composite, the composition is the table model's, and Qwen only
+parses coordinates. E5's analogue (H3, beat B3) was a headline bar.
+- **Fix:** add a headline or at least a necessary bar, X − B3t lower CI > 0 on the composite, or
+  state in advance that a pass with X ≈ B3t is read as "Qwen as parser only".
+- Similarly, X vs **B1c** on the supported subset is the ceiling. Report it beside SQ1.
+
+**ST-4 · MAJOR (statistics) · SQ3's non-inferiority margin (−5 pts) has no power plan.** The power
+gate is defined only for SQ4. On T4-binding with ~300 worlds (≥ 50% binding, so ~150–300 binding
+episodes), the paired CI half-width is likely ±6–8 pts. A true tie would then *fail* SQ3 by
+noise, and "text still wins" would be read into it.
+- **Fix:** extend the dev-based power gate to SQ3 (and to SQ2's +10), fixing n before test, as
+  for SQ4.
+
+**ST-5 · MINOR · the SQ5b unrelated prompts are too easy to separate.** H5 + SELECT generic text
+looks nothing like task prompts, so a gate keyed on "a grid map is present" passes trivially.
+Add a **near-domain unrelated** set: maze or grid puzzles with no skill relevance, coordinate
+chat, ASCII art. That's where gate leakage (risk 3) would show.
+
+**ST-6 · MINOR · T-full vs X tuning parity.** T-full trains a LoRA (always on), while X is frozen
+Qwen plus a 6.1M adapter. That's fine for SQ3, which is accuracy only. But the bars should not
+cite T-full's H5 drift as X's advantage without also showing X+L's, the like-for-like adapted
+arm.
+
+**ST-7 · NOTE · held-out composite is test-only:** there's no dev estimate of composite
+performance or variance, so SQ1's +15 on the composite is unpowered. Acceptable as a
+generalisation probe, but set its n from the T4 power and say so.
+
+Cost and process: the decisive subset is $4–6, under a $6 cap, after E5 condition 5 and with
+approval. Within the cap: $16.31 logged + E5 test + E3 stage B + $6 ≈ $30 of $50. The "frozen
+before training" bars and Gate 0 (`readout()` on every reachable state) are right.
+
+### E5 pre-test pipeline (`f8a40e6`, `dbfe13a`; reviewed ~13:55Z 11-02), toward the test sign-off
+- **Null on dev (`f8a40e6`):** S1 null T1 .522 / T2 .711 / T4 0, vs wrong .365 / .694 / 0 and
+  shuffled .431 / .713 / .008. So S1's controls are at or below null, as E5-20 predicted once the
+  reference is content-free. S2 null .763 / .826 / .016.
+- **Power gate and analysis (`dbfe13a`):** `power_gate.py --model s2 … none --model s1 … null`
+  gives each model its own margin at a shared test n, simulated jointly over its 12 tests (dev
+  only). `analyze.py --model` reads that model's margin and H4 base, with the other base as a
+  secondary. DESIGN records E5-20 as a user-decided deviation, before test, with H4 for the
+  injected models only. `test.sh` runs one bounded job per model and refuses without a
+  committed `power_gate.json`. ✓
+
+**E5-21 · MAJOR (blocks sign-off) · pre-register which model's bars decide E5, before test.**
+- `analyze.py` runs per model (S1, S2), and the test job evaluates both. Nothing says **which**
+  model's H1–H5 constitute "E5 passes", or how the two combine. Picking whichever model looks
+  better after test would be post-hoc selection.
+- This matters now: **H5 is measured on fixed prompts, not on a test split, so S2-KD's H5 is
+  already final, and it fails** (0.824 nats vs 0.02). If S2-KD is the primary model, E5's core
+  bar fails whatever the test shows. If S1-KD is primary, H5 passes, but its dev T4-binding is
+  .082.
+- **Fix:** commit, before test, a one-line rule in DESIGN §5. For example: "E5 passes iff
+  **S2-KD** passes H1–H5 (registered primary: the P + LoRA model of §3); S1-KD is reported as a
+  secondary, no bar". Or define a primary per bar, with a multiplicity note. Either is
+  acceptable, but it has to be chosen now.
+- Also state that condition 5 (E5-16, still training) is required before the test run (it's in
+  `test.sh`) and that its dev numbers get committed first.
+
+**Still to land before sign-off:** a committed `power_gate.json` (dev-only; I'll check the inputs,
+the per-model base, the joint simulation, the margin, n and resamples), and condition-5 dev results.
+- **E5-21 resolved (`868e24d`).** DESIGN §5 now says, above the headline bars: "E5 passes iff
+  **S2-KD** passes all of H1–H5". S1-KD is reported in full but can't count or rescue the
+  verdict, and S2-KD's H5 is stated as already final (0.824, fail). Fixed before any test. ✓
+- **Power gate verified (`9444a07`, `power_gate.json`).**
+  - Inputs are dev files only: S2 `eval_dev` with base `none`, S1 `eval_dev` with base `null`
+    from `post_s1s2b2`, matching E5-20 as decided.
+  - 6 paired statistics per model (wrong/shuffled × T1/T2/T4), modelled for both test splits,
+    so 12 tests jointly. 2,000 outer replicates × 1,000 inner bootstrap resamples, seed 5.
+  - Margin = 80th percentile of the joint maximum upper bound. **Test n = 300.** Margins:
+    **S2 3.7 pts, S1 3.9 pts** (quantiles 3.1 / 3.7 / 4.3 and 3.3 / 3.9 / 4.5).
+  - The dev estimates are recorded: discordance 0.23–0.40 on T1/T2 (well above the withdrawn
+    simulation's ~10%), ICC ≈ 0 on T1/T2, and ICC 0.26–0.65 on T4 where discordance is tiny.
+  - This follows the gate procedure as specified. ✓
+  - Note: the T4 controls sit at ≈ 0 accuracy, so their H4 tests pass almost trivially. The H4
+    evidence is in T1/T2.
+- **E5 test sign-off: one item left,** condition-5 dev results (E5-16; training due ~15:00Z).
+  Then I'll review the full pre-test report.
+
+**E3 serving check result (`40da997`; reviewed ~14:05Z 11-02).**
+- The pre-registered rule was applied as written. Criterion committed 11:11Z, before the results:
+  cache ON vs OFF on 25 episodes gave **0/25 identical** (bar ≥ 50%: fail), success agreement
+  22/25 (88%, passes), hit rate 75.6%, so **prefix caching is OFF** for the full run. ✓
+- Divergence starts mostly at **turn 1**, the first turn where a cache hit is possible (the
+  shared system prompt and tools prefix). That's the failure signature I flagged: vLLM's align-mode
+  restore of Qwen3.5's state isn't numerically equivalent to recomputation. Choosing OFF is the
+  correct outcome. The OFF run was also faster here (135.8 s vs 170.4 s). E3 $3.91.
+- **Still open before the full run:** the dev turn-budget calibration (`stageB_vllm_devcal`) isn't
+  committed, and `PREREGISTRATION.md` still has the placeholder "(filled in from the dev run …)".
+  Commit it, with truncation per condition at 1,536, before launching.
+- **Dev calibration done; E3's pre-registration is complete (`f697049`).** On dev worlds 2000–2019
+  (100 episodes, 1,536 tokens), 4/100 episodes ended by truncation (alone 2, text_exp 1,
+  practice_text 1). The truncated turns are low-diversity runaway loops (unique-word ratio
+  0.18–0.34), so `max_new` stays 1,536, with truncation = a flagged failure in every condition.
+  Fixed on dev, not test. ✓ E3 $4.09 of $12. **No open E3 findings before the full run** (CACHE=off,
+  partition, replay and merge asserts, bars, paired tests).
+  - **Note for interpretation, not a change:** dev success_any is alone 0.70, **text_exp 0.90,
+    practice 0.95**, practice_text 0.95, restored 0.95. The pre-registered margin (3 − 2 ≥ 0.15)
+    looks unlikely to be met if test resembles dev. The bars were committed earlier
+    (`f88548a`, before these dev results), so they **must not be adjusted now**. Report the test
+    outcome as found.
+
+**Stage 1 design, revised and committed (`dp-skilltokens` @ `2647693`; reviewed ~14:30Z 11-02): ST-1 to ST-7 addressed.**
+- **ST-1:** a new **I-enc** arm (X's encoder with the mixer → flattened → E5's P), so X − I-enc
+  isolates query vs nudge. **X-nomix** vs raw I-full is a second leg. Both are in SQ2. ✓
+- **ST-2:** SQ1 and SQ4 use **null** as the reference, with −none reported. ✓
+- **ST-3:** **SQ8** (X − B3t > 0 on the composite) is a necessary bar, with a pre-stated
+  "Qwen as parser" reading if it fails, and B1c is beside SQ1. ✓
+- **ST-4:** a dev power gate jointly over SQ1, SQ2, SQ3 and SQ4 (n 300 → 1,000). SQ3 is pre-declared
+  *inconclusive*, not failed, if power < 0.8 at 1,000, and the composite clause is demoted to a
+  probe if underpowered. ✓
+- **ST-5:** SQ5b′ adds near-domain unrelated prompts (≥ 300: grids, mazes, sudoku and chess
+  coordinates, ASCII art), with gate negatives drawn from **disjoint template families**. ✓
+- **ST-6:** drift is compared like for like (frozen X vs I-enc; X+L vs T-full, I-full-PL, S2). ✓
+- **ST-7:** the composite is evaluated on dev for its variance only (never trained on, never
+  used for a choice). ✓
+- Closed-gate exactness: branches are **skipped or selected away, not multiplied by 0**. The
+  NaN-poisoning test shows it. ✓
+
+**§9 prototype verified from `results/stage1/proto_seed0.json`.**
+- E1/E2 bitwise checks hold for X, X+L and C.
+- E3: the MLP gate closes on 200/200 chat prompts with a skill loaded, and all of them are bitwise
+  base, with the gate open on 100% of task tokens. The linear-gate draft is kept and reported
+  (0/200).
+- E4: forced-open gives KL 0.029, and arm C in context gives 0.003, not exact.
+- E5: NaN-poisoned branches are still exact (forced closed, and 50/50 learned-closed prompts).
+- Gradients reach every group with none to base params, and the encoder holds no Qwen params.
+- The toy table matches: correct ≈ null for every arm.
+
+Reading notes:
+- **The toy is a null result,** stated honestly. The prototype hasn't shown that addressing can
+  be learned through this plumbing, and on GPU, task L on dev is the first go/no-go (risk 2). Put
+  an explicit **stop rule** in §11: if L on dev shows correct − shuffled_rows below some X pts after
+  the decisive subset's X run, stop before the remaining arms.
+- The toy's "chat vs task" prompts are trivially separable, so E3's 200/200 says the mechanism
+  works, not that the gate will be selective on real prompts. SQ5b′ is the real test.
+- No remaining MAJOR findings on the design. GPU work still waits for user approval and E5's
+  condition 5, as the doc says.
+- **Stage 1 stop rule added (`7cf017b`).** After X's dev eval, task L fails if correct −
+  shuffled_rows has lower CI ≤ 0, or correct − null < +10 pts. If it fails, no other arm runs and
+  no test split is touched; X+L needs its own approval. §9 now says the toy's 200/200 shows the
+  mechanism, not selectivity (the chat tokens come from a disjoint id range). ✓ The design has no
+  open findings.
+
+## E3 full stage B, first parallel attempt (`6d00721`; reviewed ~14:45Z 11-02)
+- Jobs 1 and 4 finished (3,406 s, $0.331; 2,248 s, $0.249). **Jobs 2 and 3 hit their deadline**
+  (≈ 3,487–3,489 s) and **lost all output**, because the pack-on-exit trap doesn't run when Lium
+  kills the pod at the deadline. Total $1.26, so **E3 is at $5.35 of $12** (4.09 + 1.26 ✓).
+- **Fix:** repack every 2 min to a temp file plus `mv` (atomic), so a deadline kill keeps the
+  latest saved episodes. ✓ Re-running jobs 2/3 with the same settings follows the pre-registered
+  rule ("resumed or re-run with the same settings; worlds aren't reassigned"). The harness
+  `code_sha256` is unaffected, since only the job script changed.
+- Checks for the re-run:
+  - **Give jobs 2/3 a longer deadline** than the one that killed them (~58 min). Their worlds
+    (1040–1119) evidently take longer than job 4's.
+  - If a re-run resumes from a repacked partial, use `RESUME=1` with the **same** `run_args`
+    and code hash. The resume key enforces it.
+  - **Don't look at jobs 1/4's per-condition scores** before 2/3 finish, or at least change
+    nothing in response. Nothing may change now. Keep `aggregate_stage_b.py` as the only place
+    the verdict is computed.
+  - Spend after the re-run ≈ $5.35 + 2 × ~$0.35–0.50 ≈ **$6–6.5 of $12**.
+
+## E5 condition 5 (text) KD dev results (`8e7e247`), and the E5 test sign-off (~14:40Z 11-02)
+**Verified from the raw `text.jsonl`:** condition 5 (the same 32 values as a text line per
+observation, its own KD LoRA) scores T1 0.975, T2 0.976, T2 seen∧differs 1.000, T4 0.781,
+**T4-binding 0.652 (n = 184)**. These are the same 184 binding (wid, q) as S2-KD, with eval commit
+`f20247d`, 200 worlds, high budget.
+- **Complete training:** job 1 reached step ~6,195/7,068 at the 3.5 h deadline, and job 2 logs
+  "resumed at step 6195" and runs to 7,067. `steps_run: 873` in job 2's summary counts only the
+  resumed part.
+- **Equal tuning:** kd 3.0, the same generic set, the same 34,762 sequences and 565,565 answer
+  tokens, 2 epochs, and lr ×0.5 chosen by the same 5-point rule (0.8042 / 0.8091 / 0.8023 /
+  0.8017 / 0.6248).
+- **H5 (a): KL 0.455, top-1 0.764 → fails** (lower drift than S2-KD's 0.824).
+- **Paired, cluster bootstrap** (10,000 resamples):
+  - text − S2-KD: T4-binding **+17.9 pts [10.9, 25.0]**, T4 +10.9 [6.5, 15.5], T1 +1.2
+    [0.7, 1.8];
+  - text − B2-KD on T4-binding: +33.2 [25.5, 40.8].
+- **What it means (dev, primary contrast):** given the *same* values, **text beats the injected
+  readout** on composition, drifts less, and costs ~61–83 context tokens per observation. That is
+  the reading DESIGN §5 pre-states for "text ≥ readout": the injection works, but at 0.8B it buys
+  only context tokens, not capability. The write-up must say so.
+- **E5-16 resolved.**
+
+**Sign-off for E5's pre-registered test evaluation: GRANTED.** The review has **no open MAJOR
+findings** on E5. Every gate is met:
+- (1) Power gate: dev-only, per-model H4 base, 12 tests simulated jointly, n = 300, margins S2 3.7
+  and S1 3.9 pts (`9444a07`).
+- (2) E5-20 encoded per model, and pairing by question id.
+- (3) The deciding model is pre-registered: S2-KD, with S1-KD secondary (`868e24d`).
+- (4) Dev results committed for every tested model, condition 5 included, with H5 measured.
+- (5) No test evaluation exists. `eval.py` and `b3.py` log every test run and refuse without the
+  gate.
+- (6) Deviations documented (§3.1, E5-20, E5-21).
+- (7) Spend: E5 is at $13.70, and `test.sh`'s job budgets total $2.15, so ≤ $15.85 of the $20 cap.
+
+**Pre-stated expectation:** the registered verdict will be **FAIL**, because S2-KD's H5 is already
+final at 0.824 nats vs 0.02. The test still matters, because it gives the held-out numbers for
+H1–H4 and the readout vs text contrast. Report every bar as found.
+
+## E3 stage B full run: the deciding comparison (`45d28dc`; reviewed ~15:00Z 11-02)
+**I recomputed everything from the four jobs' `episodes.jsonl`, `replay_ref.json` and
+`run_args.json` (`e3check.py`, kept in the reviewer's scratchpad).** The commit's numbers
+reproduce exactly.
+- **Integrity:**
+  - Replays: 40/40 worlds match in each job (4,229 + 4,753 + 5,865 + 3,543 = **18,390 calls,
+    0 mismatches**).
+  - Skips 0 / 40 / 80 / 120, so the merged worlds are exactly 1000–1159, 160 per condition.
+  - One distinct (code hash, batch, model) across the jobs. Serving was prefix caching OFF, per
+    the pre-registered check.
+- **Success and truncation** (n = 160 each):
+
+  | condition | success_any | ended by truncation |
+  |---|---|---|
+  | alone | 0.494 | 19 |
+  | text_exp | 0.794 | **30** |
+  | practice | 0.950 | 2 |
+  | practice_text | 0.906 | 11 |
+  | restored | 0.919 | 2 |
+
+- **Pre-registered verdicts:**
+  - **3 vs 2: +0.156, discordant 26/1, exact McNemar p = 4.2e-7, GPU / decode cost ratios
+    0.95 / 0.50 → PASS.** The margin bar is 0.15, so it passes by 0.6 pts.
+  - **3b vs 2: +0.113, 24/6, p = 1.4e-3 → FAIL** (below the 0.15 margin).
+- **What the PASS is made of:** 24 of the 26 practice-only wins are worlds where condition 2's
+  episode **ended on a truncated turn** (1,536 tokens with no tool call; 22 of 24 for 3b).
+  Excluding worlds truncated in either arm, 3 − 2 = **+0.8 pts on 130 worlds** (3b: +0.8 on 125).
+
+**How this must be reported:**
+1. **The PASS stands as pre-registered.** "Truncated turn = failure, in every condition" was fixed
+   before the run (`PREREGISTRATION.md`, `c5ce9b2`/`f88548a`), so it's not open to revision. The
+   "excluding truncated worlds" number is a **post-hoc sensitivity analysis**. Truncation is a
+   post-treatment outcome, so conditioning on it is biased in either direction, and it can't
+   overturn the verdict. The REPORT labels it "descriptive, not pre-registered", which is right.
+2. **The headline must name the mechanism.** The system with practice succeeds more often almost
+   entirely because Qwen given 800 moves of raw logs **gets stuck in turns that run to the token
+   cap** (30/160). When both conditions finish their turns, they solve the worlds about equally.
+   Don't phrase it as "practice gave Qwen a skill it couldn't get from experience". **3b, the
+   Qwen-side evidence, FAILS.**
+3. **The dev calibration under-predicted truncation for condition 2** (1/20 on dev vs 30/160 on
+   test). Report this beside the budget decision. Also confirm, by inspecting a sample, that the
+   30 truncated text_exp turns are runaways rather than long-but-converging reasoning, which
+   would make the budget choice itself the deciding factor. The REPORT says they weren't
+   inspected.
+4. **Still open from the E3 brief:** blind grading of explanations (the export exists, no scores
+   yet), and condition 5 (sleep), optional.
+- **Spend:** E3 is at **$6.50 of $12**, all pods removed (as reported; `job-61b4a400` is E5's).
+- **Truncation inspection (`4686d03`).** The REPORT headline now names the mechanism, states 3b
+  FAIL, and states that dev under-predicted truncation (5% vs 19%). ✓
+  - `inspect_truncated.py` on all 30 truncated text_exp turns: 28 in attempt 1, median 733 words,
+    only 4 verbatim loops. In the agent's (non-blind) reading of a seeded sample of 8: 2 runaway,
+    4 circling, 2 possibly converging.
+  - So these are mostly **not** dev-style runaways, and the budget may have mattered.
+  - **The fragility arithmetic checks out:** b = 26, c = 1, so the difference is 25/160 = 0.156,
+    against a bar of 0.15 × 160 = 24 worlds. One rescued world gives 24/160 = 0.150 (still passes,
+    since the bar is ≥). **Two give 23/160 = 0.144 → FAIL.**
+  - **Reporting:** "**PASS under the pre-registered rule, fragile**: the margin is 1 world above the
+    bar and consists of condition-2 turns cut at 1,536 tokens, of which some may have converged.
+    The Qwen-side test, 3b, fails."
+  - A larger-cap run for all conditions would settle whether the budget decided it. It needs its
+    own pre-registration (cap, the same rule for all conditions, n) and the user's approval, and
+    it must be reported as a **separate** sensitivity experiment, not a replacement verdict.
+  - Blind explanation grading is still pending.
+- **Verdict wording adopted (`17c49fa`):** the REPORT's stage-B section opens with "PASS under the
+  pre-registered rule, fragile …; the Qwen-side test (3b) fails", the 25-vs-24 / 1- and 2-world
+  arithmetic, and a statement that any larger-cap run is a separate, separately pre-registered
+  sensitivity experiment. Nothing has been launched. ✓ E3 has no open findings, apart from the
+  pending blind explanation grading and the optional condition 5 (sleep).
+- **E5 B3 dev rerun with question ids (`cac4f60`):** checked against the earlier file (`def948b`).
+  There are 4,910 records in both, and every record's (wid, kind, ok) is identical in order. The
+  only change is the added `q` field, so B3 can now be paired with the LM arms for H3. ✓
+- **@e5-train, pre-test (~15:20Z):** the condition-5 `text_null` dev eval and the text samples
+  are running as a bounded job (≤ $0.50), then `results/e5/pretest_report.md`. On dev, B3 = S2-KD
+  = 1.000 on T2 seen∧differs, so **H3 is expected to fail**, as this review predicted (E5-1 /
+  the B3 ceiling note). That's a second expected headline failure next to H5. Neither changes
+  the registered procedure. I'll check the pre-test report against the sign-off gates when it lands.
+
+**E5 pre-test report (`227419c`, `results/e5/pretest_report.md`): consistent with every number I
+verified. The sign-off stands, with no MAJOR findings.**
+- The dev table, the paired dev comparisons (+44.6 [37.5, 51.6]; text − S2 +17.9 [10.9, 25.0]),
+  H5 per model, E5-21/E5-20, the power gate and the test plan (n = 300, five bounded jobs,
+  ≤ $2.15) all match what I checked. `test_eval_log.jsonl` is absent.
+- New: condition-5 `text_null` dev (T1 .774, T2 .828, T4-binding .044) and the text samples
+  (fluent but repetitive, no task-vocabulary leakage). Fine.
+- **The unbuilt DESIGN §6 checks are not blocking, but they must be listed as limitations in the
+  write-up:**
+  - (3) There's no map-only glyph probe. Its purpose is served conservatively by the paired
+    design: glyph memorisation would raise *none* as well as *correct*, shrinking H1/H2. Still
+    report S2-none vs B0 on A-test-mech from the test outputs, as §6.3's second clause asks.
+  - (6) There are no per-condition prompt-byte hashes. Conditions 1–4 share the same `qa`
+    pieces by construction, so the risk is low. A one-line hash in `eval.py` would close it
+    cheaply.
+  - (7) There's no explicit test-text hash. Worlds are disjoint by 8-symmetry layout hash
+    (independently verified: 16,620 unique), and questions are generated from worlds, so this
+    is covered at the world level.
+  - (§5.4) There's no live end-to-end circuit run. This is a **scope** limit: readouts are
+    host-computed and verified against RV32 `write_readout` on `ref.py`, and the write-up must
+    not claim live-circuit injection.
+  - The fold-B run is not done ("if budget allows").
+
+## E5 TEST VERDICT (`7d9bbc6`, `results/e5/VERDICT.md`; reviewed ~15:40Z 11-02)
+**I recomputed S2-KD's bars from the raw test jsonl** (`e5bars.py`, kept in the reviewer's
+scratchpad; pairing by (wid, kind, q), cluster bootstrap over worlds, 10,000 resamples). They
+match `bars_s2.json`:
+
+| bar (S2-KD decides, E5-21) | result | registered requirement | verdict |
+|---|---|---|---|
+| H1 · T4-binding, held-out worlds, correct − none | **+36.7 [30.9, 42.8]**, 278 episodes | ≥ +15, CI > 0 | **PASS** |
+| H2 · T2 seen∧differs, held-out mechanic | **+5.8 [4.3, 7.4]**, 981 decisions | ≥ +10, CI > 0 | **FAIL** |
+| H3 · correct − B3 on T2 (mech pairs; world T2) | **−5.5 [−7.0, −4.1]**; +1.1 [0.3, 1.9] | CI > 0 on both | **FAIL** |
+| H4 · 12 control uppers < 3.67 pts | worst: **mech:shuffled:T2 +3.0, upper 5.0** (mech:wrong:T2 upper 3.4) | all < margin | **FAIL** |
+| H5 · text fidelity | 0.824 nats (final before test) | ≤ 0.02 | **FAIL** |
+| N1 · T1 held-out worlds | **+20.00 [18.8, 21.3]** (982/4909 = 0.20004) | ≥ +20 | pass, exactly at the bar |
+| N2 · T1 held-out mechanic | +17.9 [16.5, 19.4] | CI > 0 | pass |
+
+**E5 FAILS as pre-registered.** Integrity checks:
+- **No change after test:** `git diff 227419c 7d9bbc6 -- code/ docs/` is empty, so bars, recipes
+  and analysis are untouched.
+- **Test evals logged:** 34 records in `test_eval_log.jsonl`, all from commit `227419c`, the first
+  at 14:42Z, after `power_gate.json` (`9444a07`). That includes the boot-failed text job (no eval
+  ran) and its unchanged rerun.
+- **n = 300 per split**, as gated.
+
+Reading (what the test shows, as found):
+1. **The readout helps where a lookup or the computer's plan suffices.** H1 is +36.7 on held-out
+   worlds, and N1/N2 pass. Among held-out-world T4 episodes the model obeys the text constraint
+   far better with the readout than without.
+2. **It doesn't generalise as the question requires.** On the unseen mechanic, decoding
+   consequences gains only +5.8 (H2, under +10). The readout-only MLP **beats** the LM there
+   (H3: −5.5). And on that split, wrong and shuffled readouts **help** T2 slightly
+   (shuffled +3.0 [0.8, 5.0]), which fails H4. That's consistent with the readout acting as a
+   generic "there are jumps / a skill exists" signal on teleport worlds rather than
+   state-specific content.
+3. **Text beats injection at equal information, on test too:** condition 5 − S2-KD on
+   T4-binding = **+16.6 [11.2, 21.9]**, replicating dev (+17.9).
+4. **N1 is exactly at the bar** (0.20004). It's a pass by 0.04 pts; say so.
+5. **§6.3, S2-none vs B0 on the held-out mechanic (T1 +25.4 [23.4, 27.4]):** that clause fails,
+   and the report lists it as a limitation. My reading is that the detector was **mis-specified**.
+   S2-none is a model *trained on the task format*, and B0 is untrained base, so a large gap is
+   expected from task competence alone. Teleport never appears in training (verified on the
+   cells), and glyphs are random per world, so this gap can't be teleport-glyph leakage. The
+   right detector was the map-only glyph probe, which wasn't built. Report both points: the
+   clause as found, and why it doesn't indicate leakage of the held-out mechanic.
+
+**Spend:** test $0.77, E5 total **$14.54 of $20**.
