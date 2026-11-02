@@ -1,0 +1,7 @@
+verify_code: 31 files, 0 differ
+usage: train.py [-h] --mode {s1,s2,text,b2} [--train TRAIN] [--limit LIMIT]
+                --out OUT [--epochs EPOCHS] [--lr-lora LR_LORA]
+                [--lr-proj LR_PROJ] [--tokens-per-batch TOKENS_PER_BATCH]
+                [--drop DROP] [--timing TIMING] [--max-hours MAX_HOURS]
+                [--resume] [--seed SEED] [--allow-fallback] [--cpu]
+train.py: error: argument --lr-lora: invalid float value: ''

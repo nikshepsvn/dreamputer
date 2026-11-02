@@ -7,3 +7,27 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02,lium,"1xRTX4090 (lium job run, pod job-a53df352 = eager-matrix-31)",1.1,0.39,E3 stage B 40-world job 1 (aborted in setup),"uv sync took >52 min on this node (slow network); removed by me; lium rm: 1.1 h ~ $0.39 (Lium estimate). No episodes. Job script now times out setup after 25 min."
 2026-11-02,lium,"1xRTX4090 (lium job run, pod job-557fb890 = calm-raven-fd)",1.9,0.65,E3 stage B 40-world job 1 attempt 2 (paused),"~08:58Z-~10:50Z; lium rm: 1.9 h ~ $0.65 (Lium estimate). Paused as far slower than projected: 35/40 condition-1 episodes in 77 min (~130 s each); kept, not used in results."
 2026-11-02,total E3,,10.53,3.67,,"of the $12 E3 cap"
+2026-11-01T18:45:32Z,lium,RTX4090 (eager-matrix-09; pod e5-train),,,E5 0.8B phase pod RENTED at $0.35/h,running; auto-terminate at $19 (2026-11-04T01:02Z); final hours/usd added at removal
+2026-11-01T19:34:02Z,lium,RTX4090 (zesty-raven-86; pod e5-train2 / brave-matrix-e8),,,E5 0.8B phase second pod RENTED at $0.35/h (text + B2 models),running; auto-terminate at $8; final hours/usd added at removal
+2026-11-01T19:37:19Z,lium,(both E5 pods),,,combined cap guard,code/e5/pod/spend_guard.py removes calm-fox-13 and brave-matrix-e8 when their combined spend reaches $19.50 (log: results/e5/gpu/spend_guard.log); pod backstops $19/$8 cannot be lowered in place (lium has no edit)
+2026-11-01T19:39:58Z,lium,RTX4090 (eager-matrix-09; pod e5-train / calm-fox-13),0.904,0.32,E5 kernel install + timing run (gate 2) + S2 lr sweep,REMOVED: GPU lost on the host after the S2 sweep (nvidia-smi: no devices; lium reset-gpu failed); s2_full never started training
+2026-11-01T19:40:36Z,lium,RTX4090 (lunar-shark-1b; pod e5-train3 / cosmic-matrix-8d),,,E5 replacement for pod 1 RENTED at $0.35/h (S2 + S1),running; auto-terminate at $11; spend guard restarted with prior $0.32 over brave-matrix-e8 + cosmic-matrix-8d
+2026-11-02T04:50:00Z,lium,RTX4090 (lunar-shark-1b; pod e5-train3 / cosmic-matrix-8d),9.1,3.19,E5 S2 full + S1 sweep/full + dev evals + KL,REMOVED; queue finished ~23:00Z and the pod then idled ~6 h (Mac-side monitors paused while the Mac slept)
+2026-11-02T04:50:00Z,lium,RTX4090 (zesty-raven-86; pod e5-train2 / brave-matrix-e8),9.2,3.23,E5 B2 sweep/full + base/zero-shot dev evals (text sweep failed: missing runs/ dir),REMOVED; idled after its queue as well
+2026-11-02T04:50:00Z,lium,(all E5 pods),,6.74,E5 0.8B phase total so far (0.32 + 3.19 + 3.23),no pods running
+2026-11-02T04:52:25Z,lium,RTX4090 (golden-fox-f5; pod e5-kdA / eager-wolf-08),,,E5 KD retrain pod A RENTED at $0.35/h (lambda selection; S2; S1; B2),running; TTL 12 h (server-side auto-terminate 16:52Z); volume e5-kdA-runs
+2026-11-02T04:57:00Z,lium,RTX4090 (pods e5-kdA eager-wolf-08 + e5-kdB noble-matrix-0c),0.07,0.02,E5 KD retrain pods (rented with TTL + volumes),REMOVED after ~5 min: volumes did not mount; switching to bounded lium job run per review; E5 total $6.76
+2026-11-02T05:14:38Z,lium,RTX4090 (lium job job-a1328d70),0.30,0.10,E5 KD lambda step (attempt 1),FAILED: generic text OK; KD training crashed (checkpoint recompute read a swapped readout); fixed with per-part backward; pod removed by the job
+2026-11-02T05:44:47Z,lium,RTX4090 (lium job job-f6ff6e91),0.48,0.17,E5 KD smoke job,OK: KD steps + select-set KL + 4-world eval; pod removed by the job; E5 total $7.03
+2026-11-02T06:16:48Z,lium,RTX4090 (lium job job-7149d5fa),0.53,0.19,E5 KD lambda selection,OK: no lambda met the select-set bar; rule picks 3.0; pod removed by the job; E5 total $7.22
+2026-11-02T06:40:00Z,lium,RTX4090 (lium job; lambda=0 control attempt 1),0.20,0.07,E5 lambda=0 control (E5-19),FAILED at the KL step: job_entry copied inputs as in_generic.pt (bug); pod removed by the job
+2026-11-02T06:33:00Z,lium,4x RTX4090 (lium jobs job-8201394a/a2711efa/70c30ff2/a357fe30),1.00,0.39,E5 KD sweeps attempt 1 (s2 s1 b2 text),STOPPED after 15 min: same input-name bug left KD_LAMBDA empty so sweeps ran with kd=0 (wrong recipe); pods removed by hand; results discarded; E5 total $7.68
+2026-11-02T06:45:57Z,lium,RTX4090 (lium job; lambda=0 control attempt 2),0.21,0.08,E5 lambda=0 control (E5-19),OK: select-set KL r=0 1.989 (top-1 0.388); skill loaded 10.27; pod removed by the job
+2026-11-02T06:38:52Z,lium,4x RTX4090 (lium jobs; sweeps attempt 2),0.20,0.07,E5 KD sweeps attempt 2,FAILED in 3 min: need_kd read an unset $1 under set -u; pods removed by the jobs; E5 total $7.83
+2026-11-02T07:25:41Z,lium,RTX4090 (lium job job-3eb14939),0.63,0.22,E5 KD lr sweep S1 (lambda=3),OK; pod removed by the job
+2026-11-02T07:36:33Z,lium,RTX4090 (lium job job-72879dcc),0.81,0.28,E5 KD lr sweep S2 (lambda=3),OK; pod removed by the job
+2026-11-02T08:02:44Z,lium,RTX4090 (lium job job-fc0128a5),1.25,0.44,E5 KD lr sweep B2 (lambda=3),OK; pod removed by the job
+2026-11-02T09:01:56Z,lium,RTX4090 (lium job job-602de9c8),2.24,0.83,E5 KD lr sweep condition 5 text (lambda=3),OK; pod removed by the job
+2026-11-02T08:35:25Z,lium,RTX4090 (lium job job-71922ebe),1.16,0.40,E5 KD full S1 + dev eval + H5,OK; pod removed by the job
+2026-11-02T10:17:43Z,lium,RTX4090 (lium job job-e2c8a1c6),2.68,0.94,E5 KD full S2 + dev eval + H5,OK; pod removed by the job
+2026-11-02T10:17:34Z,lium,RTX4090 (lium job job-3bb4b270),2.24,0.78,E5 KD full B2 + dev eval + H5,OK; pod removed by the job; E5 total $11.72 (text full job-f19cbabb still running; budget $1.40 + resume $0.90)

@@ -1,0 +1,25 @@
+{
+ "rule": "KD weight selection (documented deviation, docs/e5/DESIGN.md \u00a73.1). Rule, fixed before any KD\nrun: for lambda in (0.3, 1, 3), S2 trained on 10% of A-train (600 worlds, 2 epochs, design lrs\nLoRA 1e-4 / P 1e-3) is measured on generic_text.py's SELECT set (never the H5 prompts). The\nchosen lambda is the smallest with (a) mean KL(base || model, r = 0) <= 0.02 nats and top-1\nagreement >= 0.97 on that set; if none qualifies, the largest. The same lambda is used for all\nfour models (S1, S2, condition 5, B2).",
+ "rows": {
+  "0.3": {
+   "a_kl_mean": 0.1521,
+   "a_top1_mean": 0.80935,
+   "b_kl_mean": 1.21781,
+   "b_top1_mean": 0.55255
+  },
+  "1.0": {
+   "a_kl_mean": 0.15633,
+   "a_top1_mean": 0.81118,
+   "b_kl_mean": 0.79368,
+   "b_top1_mean": 0.63814
+  },
+  "3.0": {
+   "a_kl_mean": 0.17038,
+   "a_top1_mean": 0.80066,
+   "b_kl_mean": 0.63513,
+   "b_top1_mean": 0.67127
+  }
+ },
+ "qualifying": [],
+ "chosen": 3.0
+}

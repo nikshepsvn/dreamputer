@@ -1,0 +1,47 @@
+{
+ "seed": 0,
+ "note": "tiny random Qwen3.5 (4 layers, d=64): plumbing only",
+ "t1_init_identical_to_base": true,
+ "train_s": 122.2,
+ "loss_first_last": [
+  6.311,
+  5.118
+ ],
+ "t3_base_weights_compared": 55,
+ "t3_base_weights_total": 56,
+ "t3_base_unchanged": true,
+ "t3_trainable_names_are_lora_only": true,
+ "t2_zero_readout_lora_off_identical": true,
+ "t5_kl_base_vs_lora_zero_readout": 0.029181765392422676,
+ "t4_toy_accuracy": {
+  "none": 0.21799999475479126,
+  "correct": 0.9079999923706055,
+  "wrong": 0.26600000262260437,
+  "shuffled": 0.24400000274181366
+ },
+ "t4_chance": 0.25,
+ "param_counts": [
+  {
+   "model": "Qwen3.5-0.8B",
+   "base_params": 752393024,
+   "lora_rank": 16,
+   "lora_modules": 150,
+   "lora_params": 10223616,
+   "proj_hidden": 256,
+   "inject_layers": 3,
+   "proj_params": 794624,
+   "trainable_frac": 0.014644261241847985
+  },
+  {
+   "model": "Qwen3.5-2B",
+   "base_params": 1881825088,
+   "lora_rank": 16,
+   "lora_modules": 150,
+   "lora_params": 15630336,
+   "proj_hidden": 256,
+   "inject_layers": 3,
+   "proj_params": 1581056,
+   "trainable_frac": 0.009146116772357538
+  }
+ ]
+}

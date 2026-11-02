@@ -1,0 +1,6 @@
+text_full exit 2
+text_full_dev exit 1
+b2_full exit 0
+b2_full_dev exit 0
+base_dev exit 0
+QUEUE2_DONE

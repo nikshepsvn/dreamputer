@@ -1,0 +1,18 @@
+verify_code: 31 files, 0 differ
+code/e5/pod/sweep.sh: line 18: runs/sweep_text_x0.5.log: No such file or directory
+code/e5/pod/sweep.sh: line 20: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 21: runs/sweep_text_x0.5.eval.log: No such file or directory
+code/e5/pod/sweep.sh: line 23: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 18: runs/sweep_text_x1.log: No such file or directory
+code/e5/pod/sweep.sh: line 20: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 21: runs/sweep_text_x1.eval.log: No such file or directory
+code/e5/pod/sweep.sh: line 23: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 18: runs/sweep_text_x2.log: No such file or directory
+code/e5/pod/sweep.sh: line 20: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 21: runs/sweep_text_x2.eval.log: No such file or directory
+code/e5/pod/sweep.sh: line 23: runs/sweep_text.status: No such file or directory
+code/e5/pod/sweep.sh: line 25: runs/sweep_text.status: No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/sel_text/selection.json'
+verify_code: 31 files, 0 differ

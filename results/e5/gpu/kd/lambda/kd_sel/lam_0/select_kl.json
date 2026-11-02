@@ -1,0 +1,9 @@
+{
+ "ckpt": "runs/kd_sel/lam_0/final.pt",
+ "select": "runs/generic.pt",
+ "n": 128,
+ "a_kl_mean": 1.989088298752904,
+ "a_top1_mean": 0.38803474756423384,
+ "b_kl_mean": 10.270004503428936,
+ "b_top1_mean": 0.002647662622621283
+}

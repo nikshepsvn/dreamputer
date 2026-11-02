@@ -1,0 +1,8 @@
+{
+ "seed": 0,
+ "n_params": 53,
+ "per_part_ckpt_equals_no_ckpt": true,
+ "max_abs_diff": 1.862645149230957e-09,
+ "old_single_backward_with_ckpt": "RuntimeError: The size of tensor a (12) must match the size of tensor b (9) at non-singleton dimension 1",
+ "old_single_backward_same_shapes": "different gradients (silent)"
+}

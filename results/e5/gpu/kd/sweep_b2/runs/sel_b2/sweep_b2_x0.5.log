@@ -1,0 +1,26 @@
+data: 3467 sequences, 2703345 tokens, 56655 answer tokens, 0s
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3197.66it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3176.86it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/root/dp/code/e5/train.py:327: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  kd_val = float(kd)
+{"step": 0, "of": 342, "loss": 1.8945, "kd": 0.0, "tok_s": 3939.7, "elapsed_s": 6.2, "mem_gb": 5.11}
+{"step": 20, "of": 342, "loss": 1.2221, "kd": 0.09237, "tok_s": 8177.3, "elapsed_s": 46.0, "mem_gb": 5.59}
+{"step": 40, "of": 342, "loss": 1.1695, "kd": 0.10196, "tok_s": 8616.5, "elapsed_s": 85.2, "mem_gb": 5.59}
+{"step": 60, "of": 342, "loss": 1.0595, "kd": 0.11044, "tok_s": 8797.9, "elapsed_s": 124.7, "mem_gb": 5.71}
+{"step": 80, "of": 342, "loss": 1.27, "kd": 0.14351, "tok_s": 8902.1, "elapsed_s": 163.5, "mem_gb": 5.71}
+{"step": 100, "of": 342, "loss": 1.0445, "kd": 0.14598, "tok_s": 8899.8, "elapsed_s": 203.5, "mem_gb": 5.71}
+{"step": 120, "of": 342, "loss": 0.8332, "kd": 0.15229, "tok_s": 8905.0, "elapsed_s": 243.6, "mem_gb": 5.71}
+{"step": 140, "of": 342, "loss": 0.922, "kd": 0.13979, "tok_s": 8910.1, "elapsed_s": 283.4, "mem_gb": 5.71}
+{"step": 160, "of": 342, "loss": 0.8224, "kd": 0.12529, "tok_s": 8899.9, "elapsed_s": 323.8, "mem_gb": 5.8}
+{"step": 180, "of": 342, "loss": 0.9405, "kd": 0.1643, "tok_s": 8930.5, "elapsed_s": 363.0, "mem_gb": 5.8}
+{"step": 200, "of": 342, "loss": 0.8398, "kd": 0.13523, "tok_s": 8948.7, "elapsed_s": 401.1, "mem_gb": 5.8}
+{"step": 220, "of": 342, "loss": 0.6979, "kd": 0.11964, "tok_s": 8955.4, "elapsed_s": 441.0, "mem_gb": 5.8}
+{"step": 240, "of": 342, "loss": 0.78, "kd": 0.10618, "tok_s": 8941.7, "elapsed_s": 481.7, "mem_gb": 5.8}
+{"step": 260, "of": 342, "loss": 0.6996, "kd": 0.1157, "tok_s": 8941.6, "elapsed_s": 522.0, "mem_gb": 5.8}
+{"step": 280, "of": 342, "loss": 0.6794, "kd": 0.11288, "tok_s": 8953.2, "elapsed_s": 561.3, "mem_gb": 5.8}
+{"step": 300, "of": 342, "loss": 0.8497, "kd": 0.09795, "tok_s": 8976.6, "elapsed_s": 599.7, "mem_gb": 5.8}
+{"step": 320, "of": 342, "loss": 0.6221, "kd": 0.1316, "tok_s": 8988.4, "elapsed_s": 638.7, "mem_gb": 5.8}
+{"step": 340, "of": 342, "loss": 0.5159, "kd": 0.1015, "tok_s": 8998.5, "elapsed_s": 678.1, "mem_gb": 5.8}
+{"step": 341, "of": 342, "loss": 0.603, "kd": 0.01457, "tok_s": 9000.7, "elapsed_s": 679.7, "mem_gb": 5.8}
+{"mode": "b2", "train": "A-train", "limit": 600, "sequences": 3467, "tokens_per_epoch": 2703345, "answer_tokens_per_epoch": 56655, "steps": 342, "steps_run": 342, "tokens_run": 6117733, "seconds": 679.7, "tok_s": 9000.7, "kernel_fallbacks": [], "lr_lora": 5e-05, "lr_proj": 0.0005, "drop": 0.0, "seed": 0, "kd": 3.0, "generic": "runs/generic.pt", "kd_every": 4, "kd_positions": 512, "epochs": 2.0, "tokens_per_batch": 16384, "projected_full_run_h": 0.167, "argv": ["code/e5/train.py", "--mode", "b2", "--train", "A-train", "--limit", "600", "--epochs", "2", "--lr-lora", "5e-05", "--lr-proj", "0.0005", "--tokens-per-batch", "16384", "--kd", "3.0", "--generic", "runs/generic.pt", "--out", "runs/sweep_b2_x0.5"]}

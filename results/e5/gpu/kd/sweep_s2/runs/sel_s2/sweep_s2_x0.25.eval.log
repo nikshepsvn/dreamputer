@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 6704.92it/s]
+correct {"T1": {"n": 1631, "acc": 0.8142}, "T2": {"n": 800, "acc": 0.9137}, "T2_seen_differs": {"n": 335, "acc": 0.9403}, "T4": {"n": 193, "acc": 0.1399}, "T4_binding": {"n": 93, "acc": 0.0645}, "seconds": 57.4}

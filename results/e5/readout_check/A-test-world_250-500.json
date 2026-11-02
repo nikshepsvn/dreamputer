@@ -1,0 +1,3028 @@
+{
+ "elf_sha256": "8f82987c27fa87eaf3e54272e260f8aa9d5863868545845d46eb817bd0493f1d",
+ "budget": 800,
+ "worlds": [
+  {
+   "split": "A-test-world",
+   "wid": 120250,
+   "bank_id": 1,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 855296
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120251,
+   "bank_id": 2,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 804759
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120252,
+   "bank_id": 3,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 833855
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120253,
+   "bank_id": 4,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 44,
+   "mismatched_words": 0,
+   "trace_tokens": 857322
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120254,
+   "bank_id": 5,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 813269
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120255,
+   "bank_id": 6,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 810686
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120256,
+   "bank_id": 7,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 819628
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120257,
+   "bank_id": 8,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 795213
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120258,
+   "bank_id": 9,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 819950
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120259,
+   "bank_id": 10,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 826351
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120260,
+   "bank_id": 11,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 803022
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120261,
+   "bank_id": 12,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 815447
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120262,
+   "bank_id": 13,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 830934
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120263,
+   "bank_id": 14,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 853523
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120264,
+   "bank_id": 15,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 811739
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120265,
+   "bank_id": 16,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 799064
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120266,
+   "bank_id": 17,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 828618
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120267,
+   "bank_id": 18,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 862708
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120268,
+   "bank_id": 19,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 803884
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120269,
+   "bank_id": 20,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 834897
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120270,
+   "bank_id": 21,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 805187
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120271,
+   "bank_id": 22,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 817646
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120272,
+   "bank_id": 23,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 829847
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120273,
+   "bank_id": 24,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 810131
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120274,
+   "bank_id": 25,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 833109
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120275,
+   "bank_id": 26,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 817456
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120276,
+   "bank_id": 27,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 802705
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120277,
+   "bank_id": 28,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 804439
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120278,
+   "bank_id": 29,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 809846
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120279,
+   "bank_id": 30,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 46,
+   "mismatched_words": 0,
+   "trace_tokens": 870789
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120280,
+   "bank_id": 31,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 813000
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120281,
+   "bank_id": 32,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 822741
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120282,
+   "bank_id": 33,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 839304
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120283,
+   "bank_id": 34,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 830782
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120284,
+   "bank_id": 35,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 823365
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120285,
+   "bank_id": 36,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 839491
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120286,
+   "bank_id": 37,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 860975
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120287,
+   "bank_id": 38,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 812877
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120288,
+   "bank_id": 39,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 815156
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120289,
+   "bank_id": 40,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 807391
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120290,
+   "bank_id": 41,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 818963
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120291,
+   "bank_id": 42,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 808744
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120292,
+   "bank_id": 43,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 814487
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120293,
+   "bank_id": 44,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 817201
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120294,
+   "bank_id": 45,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 805964
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120295,
+   "bank_id": 46,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 826652
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120296,
+   "bank_id": 47,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 810875
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120297,
+   "bank_id": 48,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 821986
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120298,
+   "bank_id": 49,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 816974
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120299,
+   "bank_id": 50,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 827120
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120300,
+   "bank_id": 51,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 844097
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120301,
+   "bank_id": 52,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 807003
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120302,
+   "bank_id": 53,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 809435
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120303,
+   "bank_id": 54,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 803836
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120304,
+   "bank_id": 55,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 822560
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120305,
+   "bank_id": 56,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 832015
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120306,
+   "bank_id": 57,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 840236
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120307,
+   "bank_id": 58,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 836056
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120308,
+   "bank_id": 59,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 808821
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120309,
+   "bank_id": 60,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 820056
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120310,
+   "bank_id": 61,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 850913
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120311,
+   "bank_id": 62,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 807289
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120312,
+   "bank_id": 63,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 817208
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120313,
+   "bank_id": 64,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 812459
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120314,
+   "bank_id": 65,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 827524
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120315,
+   "bank_id": 66,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 48,
+   "mismatched_words": 0,
+   "trace_tokens": 870184
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120316,
+   "bank_id": 67,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 50,
+   "mismatched_words": 0,
+   "trace_tokens": 877736
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120317,
+   "bank_id": 68,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 853078
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120318,
+   "bank_id": 69,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 819223
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120319,
+   "bank_id": 70,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 809462
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120320,
+   "bank_id": 71,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 837111
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120321,
+   "bank_id": 72,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 812025
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120322,
+   "bank_id": 73,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 827266
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120323,
+   "bank_id": 74,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 816955
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120324,
+   "bank_id": 75,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 800193
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120325,
+   "bank_id": 76,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 824850
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120326,
+   "bank_id": 77,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 799036
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120327,
+   "bank_id": 78,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 821352
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120328,
+   "bank_id": 79,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 794077
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120329,
+   "bank_id": 80,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 810143
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120330,
+   "bank_id": 81,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 825380
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120331,
+   "bank_id": 82,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 27,
+   "mismatched_words": 0,
+   "trace_tokens": 814986
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120332,
+   "bank_id": 83,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 45,
+   "mismatched_words": 0,
+   "trace_tokens": 853958
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120333,
+   "bank_id": 84,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 835466
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120334,
+   "bank_id": 85,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 814649
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120335,
+   "bank_id": 86,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 798910
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120336,
+   "bank_id": 87,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 841749
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120337,
+   "bank_id": 88,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 818838
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120338,
+   "bank_id": 89,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 817494
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120339,
+   "bank_id": 90,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 845784
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120340,
+   "bank_id": 91,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 837120
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120341,
+   "bank_id": 92,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 843953
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120342,
+   "bank_id": 93,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 868626
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120343,
+   "bank_id": 94,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 52,
+   "mismatched_words": 0,
+   "trace_tokens": 880776
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120344,
+   "bank_id": 95,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 819890
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120345,
+   "bank_id": 96,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 812347
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120346,
+   "bank_id": 97,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 839503
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120347,
+   "bank_id": 98,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 808511
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120348,
+   "bank_id": 99,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 833653
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120349,
+   "bank_id": 100,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 829196
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120350,
+   "bank_id": 101,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 800450
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120351,
+   "bank_id": 102,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 853596
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120352,
+   "bank_id": 103,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 807946
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120353,
+   "bank_id": 104,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 817117
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120354,
+   "bank_id": 105,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 817454
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120355,
+   "bank_id": 106,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 816398
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120356,
+   "bank_id": 107,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 822830
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120357,
+   "bank_id": 108,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 812786
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120358,
+   "bank_id": 109,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 828374
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120359,
+   "bank_id": 110,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 819962
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120360,
+   "bank_id": 111,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 847624
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120361,
+   "bank_id": 112,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 824324
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120362,
+   "bank_id": 113,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 850425
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120363,
+   "bank_id": 114,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 830735
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120364,
+   "bank_id": 115,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 820425
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120365,
+   "bank_id": 116,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 819224
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120366,
+   "bank_id": 117,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 815709
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120367,
+   "bank_id": 118,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 816787
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120368,
+   "bank_id": 119,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 815592
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120369,
+   "bank_id": 120,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 834259
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120370,
+   "bank_id": 121,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 831617
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120371,
+   "bank_id": 122,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 830003
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120372,
+   "bank_id": 123,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 820214
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120373,
+   "bank_id": 124,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 813489
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120374,
+   "bank_id": 125,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 829340
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120375,
+   "bank_id": 126,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 821444
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120376,
+   "bank_id": 127,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 807801
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120377,
+   "bank_id": 128,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 855377
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120378,
+   "bank_id": 129,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 822533
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120379,
+   "bank_id": 130,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 850830
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120380,
+   "bank_id": 131,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 810793
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120381,
+   "bank_id": 132,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 820094
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120382,
+   "bank_id": 133,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 808947
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120383,
+   "bank_id": 134,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 836548
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120384,
+   "bank_id": 135,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 841560
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120385,
+   "bank_id": 136,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 810662
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120386,
+   "bank_id": 137,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 818189
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120387,
+   "bank_id": 138,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 834611
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120388,
+   "bank_id": 139,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 829968
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120389,
+   "bank_id": 140,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 806675
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120390,
+   "bank_id": 141,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 47,
+   "mismatched_words": 0,
+   "trace_tokens": 861369
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120391,
+   "bank_id": 142,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 817894
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120392,
+   "bank_id": 143,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 813395
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120393,
+   "bank_id": 144,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 821742
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120394,
+   "bank_id": 145,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 826876
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120395,
+   "bank_id": 146,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 849342
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120396,
+   "bank_id": 147,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 840259
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120397,
+   "bank_id": 148,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 812049
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120398,
+   "bank_id": 149,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 820275
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120399,
+   "bank_id": 150,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 820914
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120400,
+   "bank_id": 151,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 840996
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120401,
+   "bank_id": 152,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 822642
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120402,
+   "bank_id": 153,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 824130
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120403,
+   "bank_id": 154,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 820378
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120404,
+   "bank_id": 155,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 820791
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120405,
+   "bank_id": 156,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 809983
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120406,
+   "bank_id": 157,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 47,
+   "mismatched_words": 0,
+   "trace_tokens": 852713
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120407,
+   "bank_id": 158,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 800910
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120408,
+   "bank_id": 159,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 809085
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120409,
+   "bank_id": 160,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 842869
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120410,
+   "bank_id": 161,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 825237
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120411,
+   "bank_id": 162,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 846055
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120412,
+   "bank_id": 163,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 814489
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120413,
+   "bank_id": 164,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 813704
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120414,
+   "bank_id": 165,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 829529
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120415,
+   "bank_id": 166,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 817455
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120416,
+   "bank_id": 167,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 808725
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120417,
+   "bank_id": 168,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 836572
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120418,
+   "bank_id": 169,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 821216
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120419,
+   "bank_id": 170,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 859122
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120420,
+   "bank_id": 171,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 807258
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120421,
+   "bank_id": 172,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 848139
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120422,
+   "bank_id": 173,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 821282
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120423,
+   "bank_id": 174,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 845488
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120424,
+   "bank_id": 175,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 813442
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120425,
+   "bank_id": 176,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 813823
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120426,
+   "bank_id": 177,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 819235
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120427,
+   "bank_id": 178,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 835781
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120428,
+   "bank_id": 179,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 831659
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120429,
+   "bank_id": 180,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 808909
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120430,
+   "bank_id": 181,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 822420
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120431,
+   "bank_id": 182,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 805836
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120432,
+   "bank_id": 183,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 49,
+   "mismatched_words": 0,
+   "trace_tokens": 879609
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120433,
+   "bank_id": 184,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 809158
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120434,
+   "bank_id": 185,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 845006
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120435,
+   "bank_id": 186,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 810096
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120436,
+   "bank_id": 187,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 862734
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120437,
+   "bank_id": 188,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 830173
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120438,
+   "bank_id": 189,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 840684
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120439,
+   "bank_id": 190,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 829370
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120440,
+   "bank_id": 191,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 52,
+   "mismatched_words": 0,
+   "trace_tokens": 879596
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120441,
+   "bank_id": 192,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 825816
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120442,
+   "bank_id": 193,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 837535
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120443,
+   "bank_id": 194,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 822179
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120444,
+   "bank_id": 195,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 812844
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120445,
+   "bank_id": 196,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 817449
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120446,
+   "bank_id": 197,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 824097
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120447,
+   "bank_id": 198,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 826158
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120448,
+   "bank_id": 199,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 816295
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120449,
+   "bank_id": 200,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 820734
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120450,
+   "bank_id": 201,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 858332
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120451,
+   "bank_id": 202,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 808307
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120452,
+   "bank_id": 203,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 822907
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120453,
+   "bank_id": 204,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 850810
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120454,
+   "bank_id": 205,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 831100
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120455,
+   "bank_id": 206,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 839291
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120456,
+   "bank_id": 207,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 819820
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120457,
+   "bank_id": 208,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 829183
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120458,
+   "bank_id": 209,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 802077
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120459,
+   "bank_id": 210,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 814257
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120460,
+   "bank_id": 211,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 45,
+   "mismatched_words": 0,
+   "trace_tokens": 854677
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120461,
+   "bank_id": 212,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 832913
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120462,
+   "bank_id": 213,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 844213
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120463,
+   "bank_id": 214,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 826243
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120464,
+   "bank_id": 215,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 813497
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120465,
+   "bank_id": 216,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 809963
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120466,
+   "bank_id": 217,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 43,
+   "mismatched_words": 0,
+   "trace_tokens": 856032
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120467,
+   "bank_id": 218,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 822353
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120468,
+   "bank_id": 219,
+   "mechanics": [
+    "oneway",
+    "lava"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 825782
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120469,
+   "bank_id": 220,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 814577
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120470,
+   "bank_id": 221,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 35,
+   "mismatched_words": 0,
+   "trace_tokens": 832031
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120471,
+   "bank_id": 222,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 813667
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120472,
+   "bank_id": 223,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 831195
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120473,
+   "bank_id": 224,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 813892
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120474,
+   "bank_id": 225,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 37,
+   "mismatched_words": 0,
+   "trace_tokens": 845586
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120475,
+   "bank_id": 226,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 843790
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120476,
+   "bank_id": 227,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 823128
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120477,
+   "bank_id": 228,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 868050
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120478,
+   "bank_id": 229,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 41,
+   "mismatched_words": 0,
+   "trace_tokens": 866971
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120479,
+   "bank_id": 230,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 40,
+   "mismatched_words": 0,
+   "trace_tokens": 838020
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120480,
+   "bank_id": 231,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 817866
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120481,
+   "bank_id": 232,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 823350
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120482,
+   "bank_id": 233,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 38,
+   "mismatched_words": 0,
+   "trace_tokens": 822704
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120483,
+   "bank_id": 234,
+   "mechanics": [
+    "oneway",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 856165
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120484,
+   "bank_id": 235,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 806370
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120485,
+   "bank_id": 236,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 820541
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120486,
+   "bank_id": 237,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 811913
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120487,
+   "bank_id": 238,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 28,
+   "mismatched_words": 0,
+   "trace_tokens": 794788
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120488,
+   "bank_id": 239,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 33,
+   "mismatched_words": 0,
+   "trace_tokens": 829461
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120489,
+   "bank_id": 240,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 47,
+   "mismatched_words": 0,
+   "trace_tokens": 873614
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120490,
+   "bank_id": 241,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 31,
+   "mismatched_words": 0,
+   "trace_tokens": 825797
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120491,
+   "bank_id": 242,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 39,
+   "mismatched_words": 0,
+   "trace_tokens": 842797
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120492,
+   "bank_id": 243,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 30,
+   "mismatched_words": 0,
+   "trace_tokens": 815623
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120493,
+   "bank_id": 244,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 42,
+   "mismatched_words": 0,
+   "trace_tokens": 872580
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120494,
+   "bank_id": 245,
+   "mechanics": [
+    "oneway",
+    "keydoor"
+   ],
+   "calls": 36,
+   "mismatched_words": 0,
+   "trace_tokens": 839532
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120495,
+   "bank_id": 246,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 824677
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120496,
+   "bank_id": 247,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 793185
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120497,
+   "bank_id": 248,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 26,
+   "mismatched_words": 0,
+   "trace_tokens": 830757
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120498,
+   "bank_id": 249,
+   "mechanics": [
+    "oneway"
+   ],
+   "calls": 32,
+   "mismatched_words": 0,
+   "trace_tokens": 820695
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120499,
+   "bank_id": 250,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 34,
+   "mismatched_words": 0,
+   "trace_tokens": 837561
+  }
+ ],
+ "calls": 8878,
+ "words_compared": 301852,
+ "nonzero_words_compared": 166852,
+ "calls_with_skill": 7878,
+ "key_state_readouts": 2120,
+ "mismatches": 0,
+ "first_mismatch": null,
+ "seconds": 679.5,
+ "argv": [
+  "code/e5/readout_check.py",
+  "--splits",
+  "A-test-world:250-500",
+  "--budget",
+  "800",
+  "--json",
+  "results/e5/readout_check/A-test-world_250-500.json"
+ ]
+}

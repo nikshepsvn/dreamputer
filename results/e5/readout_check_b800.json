@@ -1,0 +1,380 @@
+{
+ "elf_sha256": "127bc83c19122fcf6f8317ceef3ce556bb1804d35a1337f16741aa7d4614b054",
+ "budget": 800,
+ "worlds": [
+  {
+   "split": "A-dev",
+   "wid": 110000,
+   "bank_id": 1,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 788698
+  },
+  {
+   "split": "A-dev",
+   "wid": 110001,
+   "bank_id": 2,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 820612
+  },
+  {
+   "split": "A-dev",
+   "wid": 110002,
+   "bank_id": 3,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 793530
+  },
+  {
+   "split": "A-dev",
+   "wid": 110003,
+   "bank_id": 4,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 807977
+  },
+  {
+   "split": "A-dev",
+   "wid": 110004,
+   "bank_id": 5,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 815219
+  },
+  {
+   "split": "A-dev",
+   "wid": 110005,
+   "bank_id": 6,
+   "mechanics": [
+    "ice",
+    "lava"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 786801
+  },
+  {
+   "split": "A-dev",
+   "wid": 110006,
+   "bank_id": 7,
+   "mechanics": [
+    "ice",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 799850
+  },
+  {
+   "split": "A-dev",
+   "wid": 110007,
+   "bank_id": 8,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 833629
+  },
+  {
+   "split": "A-dev",
+   "wid": 110008,
+   "bank_id": 9,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 783925
+  },
+  {
+   "split": "A-dev",
+   "wid": 110009,
+   "bank_id": 10,
+   "mechanics": [
+    "ice",
+    "lava",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 774720
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120000,
+   "bank_id": 11,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 22,
+   "mismatched_words": 0,
+   "trace_tokens": 794089
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120001,
+   "bank_id": 12,
+   "mechanics": [
+    "lava",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 784500
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120002,
+   "bank_id": 13,
+   "mechanics": [
+    "lava"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 774297
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120003,
+   "bank_id": 14,
+   "mechanics": [
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 810181
+  },
+  {
+   "split": "A-test-world",
+   "wid": 120004,
+   "bank_id": 15,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 21,
+   "mismatched_words": 0,
+   "trace_tokens": 809107
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130000,
+   "bank_id": 16,
+   "mechanics": [
+    "teleport"
+   ],
+   "calls": 22,
+   "mismatched_words": 0,
+   "trace_tokens": 833752
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130001,
+   "bank_id": 17,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "calls": 22,
+   "mismatched_words": 0,
+   "trace_tokens": 799924
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130002,
+   "bank_id": 18,
+   "mechanics": [
+    "teleport",
+    "lava"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 803767
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130003,
+   "bank_id": 19,
+   "mechanics": [
+    "teleport",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 815892
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130004,
+   "bank_id": 20,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 792299
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130005,
+   "bank_id": 21,
+   "mechanics": [
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 804103
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130006,
+   "bank_id": 22,
+   "mechanics": [
+    "ice",
+    "teleport"
+   ],
+   "calls": 21,
+   "mismatched_words": 0,
+   "trace_tokens": 831357
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130007,
+   "bank_id": 23,
+   "mechanics": [
+    "oneway",
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 811002
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130008,
+   "bank_id": 24,
+   "mechanics": [
+    "oneway",
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 798780
+  },
+  {
+   "split": "A-test-mech",
+   "wid": 130009,
+   "bank_id": 25,
+   "mechanics": [
+    "oneway",
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 850280
+  },
+  {
+   "split": "B-test-mech",
+   "wid": 230000,
+   "bank_id": 26,
+   "mechanics": [
+    "ice"
+   ],
+   "calls": 21,
+   "mismatched_words": 0,
+   "trace_tokens": 808338
+  },
+  {
+   "split": "B-test-mech",
+   "wid": 230001,
+   "bank_id": 27,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "lava"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 790429
+  },
+  {
+   "split": "B-test-mech",
+   "wid": 230002,
+   "bank_id": 28,
+   "mechanics": [
+    "ice",
+    "oneway",
+    "teleport"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 814203
+  },
+  {
+   "split": "B-test-mech",
+   "wid": 230003,
+   "bank_id": 29,
+   "mechanics": [
+    "ice",
+    "oneway"
+   ],
+   "calls": 22,
+   "mismatched_words": 0,
+   "trace_tokens": 800059
+  },
+  {
+   "split": "B-test-mech",
+   "wid": 230004,
+   "bank_id": 30,
+   "mechanics": [
+    "ice",
+    "teleport",
+    "keydoor"
+   ],
+   "calls": 23,
+   "mismatched_words": 0,
+   "trace_tokens": 836940
+  }
+ ],
+ "calls": 680,
+ "words_compared": 23120,
+ "nonzero_words_compared": 12015,
+ "calls_with_skill": 560,
+ "mismatches": 0,
+ "first_mismatch": null,
+ "seconds": 63.0,
+ "argv": [
+  "code/e5/readout_check.py",
+  "--splits",
+  "A-dev:10,A-test-world:5,A-test-mech:10,B-test-mech:5",
+  "--budget",
+  "800",
+  "--acts",
+  "12",
+  "--json",
+  "results/e5/readout_check_b800.json"
+ ]
+}

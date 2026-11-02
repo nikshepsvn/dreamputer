@@ -1,0 +1,104 @@
+{
+ "split": "A-dev",
+ "n_worlds": 200,
+ "budget": "high",
+ "mode": "s1",
+ "ckpt": "runs/s1_kd/final.pt",
+ "ckpt_sha256": "f79db111f55271b1e7087a615f39ea1eca828effe34ce8e0fc8125816772eb8c",
+ "commit": "f20247d2b985a7238829164fd2d66752d7861c09",
+ "conds": {
+  "none": {
+   "T1": {
+    "n": 3310,
+    "acc": 0.3918
+   },
+   "T2": {
+    "n": 1600,
+    "acc": 0.2544
+   },
+   "T2_seen_differs": {
+    "n": 678,
+    "acc": 0.2345
+   },
+   "T4": {
+    "n": 384,
+    "acc": 0.0
+   },
+   "T4_binding": {
+    "n": 184,
+    "acc": 0.0
+   },
+   "seconds": 81.0
+  },
+  "correct": {
+   "T1": {
+    "n": 3310,
+    "acc": 0.9332
+   },
+   "T2": {
+    "n": 1600,
+    "acc": 0.9437
+   },
+   "T2_seen_differs": {
+    "n": 678,
+    "acc": 0.9764
+   },
+   "T4": {
+    "n": 384,
+    "acc": 0.4323
+   },
+   "T4_binding": {
+    "n": 184,
+    "acc": 0.0815
+   },
+   "seconds": 51.4
+  },
+  "wrong": {
+   "T1": {
+    "n": 3310,
+    "acc": 0.365
+   },
+   "T2": {
+    "n": 1600,
+    "acc": 0.6944
+   },
+   "T2_seen_differs": {
+    "n": 678,
+    "acc": 0.4882
+   },
+   "T4": {
+    "n": 384,
+    "acc": 0.0
+   },
+   "T4_binding": {
+    "n": 184,
+    "acc": 0.0
+   },
+   "seconds": 47.2
+  },
+  "shuffled": {
+   "T1": {
+    "n": 3310,
+    "acc": 0.4308
+   },
+   "T2": {
+    "n": 1600,
+    "acc": 0.7125
+   },
+   "T2_seen_differs": {
+    "n": 678,
+    "acc": 0.5103
+   },
+   "T4": {
+    "n": 384,
+    "acc": 0.0078
+   },
+   "T4_binding": {
+    "n": 184,
+    "acc": 0.0054
+   },
+   "seconds": 46.0
+  }
+ },
+ "wrong_nondegenerate_state_frac": 0.9015
+}
