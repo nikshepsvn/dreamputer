@@ -1191,3 +1191,6 @@ the commit reproduce.
   B2 trains on long logs that contain the full trajectories (including routes around cells),
   which is close to what T4 needs. That is still "the same experience as text", so it's a fair
   baseline. Report it as such and don't explain it away.
+- **E3 (`64c047f`):** the OOM-split minor is resolved. Each split logs (world, condition, turn)
+  per row, episodes carry `oom_split_turns`, and the summary counts affected episodes. Pod
+  self-removal (recommendation 4) has been requested by @organizer and is not yet committed.
