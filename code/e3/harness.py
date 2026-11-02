@@ -1222,6 +1222,8 @@ def main() -> None:
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=1,
                     help="episodes per lockstep batch (fixed, logged layout per condition)")
+    ap.add_argument("--calibration", action="store_true",
+                    help="allow the dev split (settings calibration; never a result)")
     ap.add_argument("--no-prefix-cache", action="store_true",
                     help="vllm: disable prefix caching (the check that caching is exact enough)")
     ap.add_argument("--schedule", default="chunks", choices=("chunks", "refill"),
@@ -1240,7 +1242,9 @@ def main() -> None:
     build = json.loads((build_dir / "e3_bridge.json").read_text())
     bank = [w for sp in SPLIT_FILES for w in WL.load_split(WORLDS / f"{sp}{suffix}.jsonl")]
     want = args.splits.split(",")
-    assert not {"dev", "train"} & set(want), "play held-out splits only"
+    # results come from held-out splits only; dev is allowed for calibration runs, explicitly
+    assert "train" not in want and ("dev" not in want or args.calibration), \
+        "play held-out splits only (dev needs --calibration)"
     ws = [w for w in bank if w.split in want]
     ws = ws[args.skip:]
     ws = ws[: args.worlds] if args.worlds else ws

@@ -164,7 +164,9 @@ stage C runs whole episodes inside the merged model.
 Each episode lasts **until the first success or k = 3 failed attempts**, the same for every
 condition. The explanation question is asked right after that point (after the first success,
 or after the last failed attempt). A backstop cap of `52 × k + 20` turns exists but shouldn't
-bind. The pilot ran under the older rule (episodes could continue after success), so pilot
+bind. The pilot ran under the older rule (episodes could continue after success) and with a
+400-token per-turn cap. It is **plumbing only: its condition rates are invalid as a comparison**
+(the cap ended most failures in the reasoning conditions). Pilot
 explanations are kept but unscored.
 
 ## Caveats and open items

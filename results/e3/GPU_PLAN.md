@@ -124,7 +124,7 @@ every chip token run on the compiled layers is checked against `ref.py`.
 | Run | Outcome | Cost |
 |---|---|---|
 | Stage A | done, exact (160/160 rows, 5/5 circuit read-backs) | included in the first pod |
-| Pilot (5 worlds, batch 5) | done (unscored) | included in the first pod |
+| Pilot (5 worlds, batch 5) | done; **plumbing only, condition rates invalid as a comparison** (a 400-token per-turn cap ended most failures in the reasoning conditions) | included in the first pod |
 | Full B job 1 (80 worlds, batch 16, chunks) | CUDA OOM at 2 h 20 min, nothing saved; I missed the crash for ~1 h | first pod total **$1.76** (5.02 h) |
 | Retry job 1 (batch 8, chunks) | paused: one episode looped past its last attempt to the 400-turn cap, holding a chunk for 44 min | **$0.45** |
 | Relaunch job 1 (refill, batch 8) | crashed at 58 min: the OOM retry ran inside `except`, which kept activations alive | **$0.42** |
