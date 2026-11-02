@@ -2202,3 +2202,26 @@ reproduce exactly.
   = 1.000 on T2 seen∧differs, so **H3 is expected to fail**, as this review predicted (E5-1 /
   the B3 ceiling note). That's a second expected headline failure next to H5. Neither changes
   the registered procedure. I'll check the pre-test report against the sign-off gates when it lands.
+
+**E5 pre-test report (`227419c`, `results/e5/pretest_report.md`): consistent with every number I
+verified. The sign-off stands, with no MAJOR findings.**
+- The dev table, the paired dev comparisons (+44.6 [37.5, 51.6]; text − S2 +17.9 [10.9, 25.0]),
+  H5 per model, E5-21/E5-20, the power gate and the test plan (n = 300, five bounded jobs,
+  ≤ $2.15) all match what I checked. `test_eval_log.jsonl` is absent.
+- New: condition-5 `text_null` dev (T1 .774, T2 .828, T4-binding .044) and the text samples
+  (fluent but repetitive, no task-vocabulary leakage). Fine.
+- **The unbuilt DESIGN §6 checks are not blocking, but they must be listed as limitations in the
+  write-up:**
+  - (3) There's no map-only glyph probe. Its purpose is served conservatively by the paired
+    design: glyph memorisation would raise *none* as well as *correct*, shrinking H1/H2. Still
+    report S2-none vs B0 on A-test-mech from the test outputs, as §6.3's second clause asks.
+  - (6) There are no per-condition prompt-byte hashes. Conditions 1–4 share the same `qa`
+    pieces by construction, so the risk is low. A one-line hash in `eval.py` would close it
+    cheaply.
+  - (7) There's no explicit test-text hash. Worlds are disjoint by 8-symmetry layout hash
+    (independently verified: 16,620 unique), and questions are generated from worlds, so this
+    is covered at the world level.
+  - (§5.4) There's no live end-to-end circuit run. This is a **scope** limit: readouts are
+    host-computed and verified against RV32 `write_readout` on `ref.py`, and the write-up must
+    not claim live-circuit injection.
+  - The fold-B run is not done ("if budget allows").
