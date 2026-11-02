@@ -1772,3 +1772,23 @@ budget is confirmed on dev.
   - the power gate is computed on each model's primary statistic, including S1's −null from a
     dev null eval;
   - all of it is committed before the first test evaluation.
+
+**E3 pilot relabelled + pre-registration draft + dev calibration (`c5ce9b2`; reviewed ~12:55Z 11-02).**
+- The pilot is now labelled "plumbing only, condition rates invalid as a comparison" in REPORT,
+  GPU_PLAN and the pilot README, with the reason. ✓
+- The dev calibration of the turn budget uses 20 dev worlds (2000–2019), all conditions, vLLM,
+  1,536 tokens, with an explicit `--calibration` flag (dev otherwise refused; train always
+  refused). ✓
+- The `PREREGISTRATION.md` draft fixes worlds (with a prefix rule for reductions), serving,
+  `max_new` 1,536, the truncation policy, the episode end, batching and the primary comparison.
+  Good. Three gaps to close before it's committed:
+  1. **MAJOR · no numeric pass bar.** BRIEF E3: "condition 3 beats condition 2 by a **clear
+     margin**, at **comparable cost**". Pre-register the margin (e.g. success_any difference
+     ≥ X pts) **and** the cost criterion (which cost column, which ratio counts as comparable:
+     GPU-seconds incl. the B = 1 practice share, decode tokens).
+  2. **Use a paired statistic.** Conditions share worlds, so per-condition Wilson CIs throw away
+     the pairing and are needlessly wide. Use a paired difference (McNemar, or a world-level
+     bootstrap of 3 − 2 and 3b − 2), with Wilson CIs as descriptive only.
+  3. **Define "prefix caching on if the on/off check passes"** numerically, e.g. ≥ X% of
+     episodes identical end to end, and no divergence clustered after cache-hit turns. Otherwise
+     the serving choice is made after seeing the comparison.
