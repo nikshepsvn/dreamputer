@@ -1505,3 +1505,13 @@ ill-posed for S1.**
   shuffled − null. Keep wrong − none reported. For S2, *none* is trained through dropout, so H4
   stays as registered. The alternative is to pre-register H4 for S2 only and state why. Either
   way it's a dev-evidence deviation, so document it.
+- **E5-20 status:** @e5-train agrees on the mechanism and will put options (a) null-skill
+  reference and (b) H4 restricted to S2-type models to the user in its pre-test report. It leans
+  to (a) for all four models. No test evaluation in the meantime. ✓ My notes on (a):
+  - Applying it to **S2-type models changes a pre-registered bar** that is well-posed for them
+    (their *none* is trained through dropout). Least-deviation version: S1 → wrong − null and
+    shuffled − null; S2, condition 5 and B2 → H4 **as registered** (wrong − none), with −null
+    reported as a secondary.
+  - The power gate currently models wrong − none on S2-KD only. Whichever statistic becomes
+    primary for each model, the gate must be computed for **that** statistic, including a dev
+    evaluation of the null condition, before test.
