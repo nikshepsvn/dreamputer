@@ -28,6 +28,55 @@ def load(run: Path) -> tuple[dict, list[dict]]:
     return s, eps
 
 
+def mcnemar_exact(b: int, c: int) -> float:
+    """Two-sided exact McNemar p-value for b, c discordant pairs (binomial, p = 1/2)."""
+    from math import comb
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    p = sum(comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * p)
+
+
+def paired(eps: list[H.Episode], a: str, b: str, n_boot: int = 10000, seed: int = 0) -> dict:
+    """Condition a vs b on the same worlds: success difference, exact McNemar, world bootstrap."""
+    sa = {e.world: e.success_any for e in eps if e.condition == a}
+    sb = {e.world: e.success_any for e in eps if e.condition == b}
+    ws = sorted(set(sa) & set(sb))
+    d = [int(sa[w]) - int(sb[w]) for w in ws]
+    nb = sum(1 for w in ws if sa[w] and not sb[w])
+    nc = sum(1 for w in ws if sb[w] and not sa[w])
+    rng = random.Random(seed)
+    boots = sorted(sum(d[rng.randrange(len(d))] for _ in d) / len(d) for _ in range(n_boot)) if d else [0]
+    return {"worlds": len(ws), "diff": round(sum(d) / max(len(d), 1), 4),
+            f"only_{a}": nb, f"only_{b}": nc, "mcnemar_p": round(mcnemar_exact(nb, nc), 6),
+            "bootstrap_ci95": [round(boots[int(0.025 * n_boot)], 4), round(boots[int(0.975 * n_boot) - 1], 4)]}
+
+
+def cost_ratio(eps: list[H.Episode], a: str, b: str) -> dict:
+    """Pre-registered cost: per-world medians of GPU-s (B=1 practice + episode time) and decode."""
+    def med(v):
+        v = sorted(v)
+        return v[len(v) // 2] if v else None
+
+    def gpu(e):
+        return (e.practice_gpu_seconds_alone or 0) + e.seconds
+
+    ga, gb = med([gpu(e) for e in eps if e.condition == a]), med([gpu(e) for e in eps if e.condition == b])
+    da = med([e.text_decode_tokens for e in eps if e.condition == a])
+    db = med([e.text_decode_tokens for e in eps if e.condition == b])
+    return {"gpu_s_median": [ga, gb], "gpu_ratio": round(ga / gb, 3) if ga and gb else None,
+            "decode_median": [da, db], "decode_ratio": round(da / db, 3) if da and db else None}
+
+
+def verdict(p: dict, c: dict) -> str:
+    margin = p["diff"] >= 0.15 and p["mcnemar_p"] < 0.05
+    cheap = (c["gpu_ratio"] is not None and c["gpu_ratio"] <= 2.0
+             and c["decode_ratio"] is not None and c["decode_ratio"] <= 2.0)
+    return "PASS" if margin and cheap else "FAIL"
+
+
 def to_episode(d: dict) -> H.Episode:
     fields = H.Episode.__dataclass_fields__
     return H.Episode(**{k: v for k, v in d.items() if k in fields})
@@ -61,6 +110,12 @@ def main() -> None:
                "batch_layout": {j: s["batch_layout"] for j, (s, _) in zip(a.jobs, runs)},
                "job_seconds": {j: s["seconds"] for j, (s, _) in zip(a.jobs, runs)},
                "conditions": H.summarize(eps, worlds)}
+    # pre-registered comparison (results/e3/PREREGISTRATION.md)
+    summary["preregistered"] = {}
+    for cond in ("practice", "practice_text"):
+        pr, cr = paired(eps, cond, "text_exp"), cost_ratio(eps, cond, "text_exp")
+        summary["preregistered"][f"{cond}_vs_text_exp"] = {"paired": pr, "cost": cr,
+                                                          "verdict": verdict(pr, cr)}
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     # blind grading: full jobs + pilot
     items = [(j, d) for j, (_, e) in zip(a.jobs, runs) for d in e]
