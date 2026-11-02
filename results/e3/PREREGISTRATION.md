@@ -13,6 +13,24 @@ Committed before any full-run episode, after the dev calibration below. Fixed fo
 | Batching | refill, batch 32 (condition 2: same), layout logged; no mixing of backends or schedules within a condition |
 | Primary comparison | condition 3 vs condition 2 (experience as text), and condition 3b vs 2, on success_any per world. Explanations scored blind (the pilot's unscored) |
 
+## Parallel partition (declared before the run)
+
+The full run is split into 4 bounded Lium jobs running in parallel, by world id:
+
+| Job | Worlds |
+|---|---|
+| 1 | 1000–1039 |
+| 2 | 1040–1079 |
+| 3 | 1080–1119 |
+| 4 | 1120–1159 |
+
+Every job uses the same serving settings and batch layout (`code/e3/pod/job_full_vllm.sh`).
+`aggregate_stage_b.py` merges them and refuses mismatched model, build, batch size or schedule.
+
+If a job fails, it is resumed or re-run with the same settings; worlds aren't reassigned or
+dropped. If the $12 cap forces a reduction, the reduced set is the **prefix of whole jobs in this
+order** (1, then 2, …), declared before any episode of the dropped jobs runs.
+
 ## Pass bar (BRIEF E3: "condition 3 beats condition 2 by a clear margin on held-out worlds, at comparable cost")
 
 **Clear margin:** both of the following.
