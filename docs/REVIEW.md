@@ -2197,3 +2197,8 @@ reproduce exactly.
 - **E5 B3 dev rerun with question ids (`cac4f60`):** checked against the earlier file (`def948b`).
   There are 4,910 records in both, and every record's (wid, kind, ok) is identical in order. The
   only change is the added `q` field, so B3 can now be paired with the LM arms for H3. ✓
+- **@e5-train, pre-test (~15:20Z):** the condition-5 `text_null` dev eval and the text samples
+  are running as a bounded job (≤ $0.50), then `results/e5/pretest_report.md`. On dev, B3 = S2-KD
+  = 1.000 on T2 seen∧differs, so **H3 is expected to fail**, as this review predicted (E5-1 /
+  the B3 ceiling note). That's a second expected headline failure next to H5. Neither changes
+  the registered procedure. I'll check the pre-test report against the sign-off gates when it lands.
