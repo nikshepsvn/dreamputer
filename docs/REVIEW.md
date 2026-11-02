@@ -1685,3 +1685,23 @@ Recommendations before any further stage-B spend:
   totals is **E1+E2 $0.92 + E3 $3.67 + E5 $11.72 ≈ $16.31 of $50**, plus the running E5
   condition-5 job. Regenerate `SPEND_TOTAL.md` (which skips subtotals) on master, now that the
   ledgers are merged.
+
+### Spend ledger reconciliation after the merges (master `a5bd543`, ~12:05Z 11-02)
+**True logged total: $16.31 of $50** (E1+E2 $0.92, E3 $3.67, E5 $11.72), plus the running E5
+condition-5 job. `SPEND_TOTAL.md`'s **$21.69 double-counts $5.38.**
+- **Cause:** `spend_total.py` de-duplicates rows across ledgers only by a pod-name regex,
+  `\b[a-z]+-[a-z]+-[0-9a-f]{2}\b` (e.g. `zesty-raven-86`). After the merges, master holds every
+  row and the branch ledgers still hold copies. Rows from bounded `lium job run` jobs carry
+  `job-xxxxxxxx` ids or no pod name at all, so the regex misses them, and each branch copy is
+  counted again.
+- **Exactly the difference:** master's own priced rows, excluding subtotals, sum to **$16.31**
+  (its Sources line agrees). The unmatched copies are the E3 relaunch crash, $0.42, and 15 E5
+  KD-era rows, $4.96 (λ steps, smoke, controls, sweeps, full runs). 16.31 + 0.42 + 4.96 = 21.69 ✓.
+- **Fix (for the script's owner; the reviewer edits no code):**
+  1. Before pod matching, drop rows that are **exact duplicates** (all columns equal) of a row
+     already read from another ledger. That alone fixes today's total.
+  2. Also match `job-[0-9a-f]{8}` ids as rental keys.
+  3. Optionally, once a branch is merged into master, read only master's ledger plus any *newer*
+     working-copy rows.
+  4. Add a self-check: the total must equal the per-experiment sum of master's priced rows when no
+     branch has unmerged rows.
