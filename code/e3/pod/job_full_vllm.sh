@@ -16,8 +16,11 @@ case "${CACHE:-unset}" in  # no default: the pre-registered serving check decide
   *) echo "CACHE must be on or off (got '${CACHE:-unset}')"; exit 5 ;;
 esac
 mkdir -p $OUT
-pack() { tar -czf /root/e3_out.tgz -C /root/dp "$OUT" 2>/dev/null; }
+pack() { tar -czf /root/e3_out.tmp.tgz -C /root/dp "$OUT" 2>/dev/null && mv /root/e3_out.tmp.tgz /root/e3_out.tgz; }
 trap pack EXIT
+# repack every 2 min: if the deadline kills the pod, the latest saved episodes are still copied
+# back (jobs 2 and 3 of the first full run lost everything that way)
+( while true; do sleep 120; pack; done ) &
 echo "=== start $(date -u +%FT%TZ) job=$JOB skip=$SKIP cache=$CACHE" | tee $OUT/job.out
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | tee -a $OUT/job.out
 timeout 1500 bash -c 'uv venv -q /root/vllm_env --python 3.12 && uv pip install -q --python /root/vllm_env/bin/python "vllm==0.32.0"' \
