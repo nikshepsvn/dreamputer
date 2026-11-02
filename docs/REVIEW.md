@@ -1252,3 +1252,9 @@ removal, as E3 now does, rather than long-lived pods watched from the Mac.
   - If a sweep job hits its deadline, no `selection.json` is written and that chain stops with a
     log line. That's a safe failure, but report any chain that stopped, rather than leaving that
     model out silently.
+- **Project ledger refresh (master `3712473`):** it now skips subtotal rows and de-dupes rentals
+  by pod. **$9.44 logged** (E1+E2 $0.92, E3 $1.76, E5 $6.76; 0.92 + 1.76 + 6.76 = 9.44 ✓), with
+  no open rentals as of 04:57Z.
+- Committed worst case from the job bounds I reviewed: E3 retry ≤ $4.96 total, E5 KD ≤ $16.66
+  total, so the project is ≤ **$22.5 of $50**. The ledger still reports spent, not committed,
+  headroom (my earlier minor).
