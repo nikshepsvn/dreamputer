@@ -318,7 +318,7 @@ All 200 A-dev worlds, accuracy. n: T1 3,310, T2 1,600, T2_seen_differs 678, T4 3
 | Condition 5, zero-shot on base | 0.4489 | 0.265 | 0.2714 | 0.0 | 0.0 | `0fc453d` |
 | B3 readout-only MLP | 0.8837 | 0.9619 | 1.0 | – | – | `def948b` |
 
-Condition 5 (trained) has **no result**: its job failed (`text_full exit 2`). **E5-16 is still OPEN** for that reason.
+Condition 5 (trained) has **no committed result yet**. The pre-KD attempt on pod 2 failed (`text_full exit 2`). The KD retrain of the text model is **running now** on Lium `job-f19cbabb`; @organizer expects it to end ~15:00Z, after a resume job. **E5-16: pending, run in progress.**
 
 **(c) H5 text fidelity, pre-KD — final for those checkpoints** (noise floor 0.00065 nats; KL values rounded from `kl.json` / `select_kl.json`, which hold full floats):
 
@@ -349,8 +349,8 @@ DESIGN.md calls S1's 11.08 nats with a skill loaded "a safety finding in itself"
 
 **Pending:**
 - The KD lr sweeps and full retrains of S1, S2, B2 and condition 5. Per @e5-train (live, not
-  committed): S1 is finished, and S2, B2 and the text model are still training. That training is
-  most likely Lium `job-f19cbabb`, which showed $0.51 at 10:29Z.
+  committed): S1 is finished, and S2, B2 and the text model are still training. That training runs on
+  Lium `job-f19cbabb` (E5, per @organizer), which showed $0.51 at 10:29Z.
 - H5 on the KD models.
 - The power gate (`power_gate.json`).
 - All test results: H1–H4, N1–N2, `test_eval_log.jsonl`.
@@ -451,7 +451,7 @@ simulator (~3–5 days, $0). It has four open product questions for the user (§
 - E1-1 (BLOCKER, the bridge echo) and E1-2, E1-4, E1-5.
 - E2-pre-1/2 and E2-3.
 - E3-1…E3-11 and all the stage-B infrastructure findings.
-- E5-1…E5-15 and E5-17…E5-19 (E5-19 by the λ = 0 control, `f20247d`). **E5-16 stays open:** trained condition 5 has no result.
+- E5-1…E5-15 and E5-17…E5-19 (E5-19 by the λ = 0 control, `f20247d`). **E5-16: pending, run in progress** (KD text model on `job-f19cbabb`).
 - The spend-ledger split (`9520854`, `3712473`).
 
 **Open:** listed under each experiment above, plus two on the spend ledger:
@@ -480,7 +480,7 @@ subtotal rows, and dedupes rentals by pod.
 | E5 | 22.19 | $7.83 | $20 (0.8B phase) |
 | E6, life sim, review | 0 | $0 | — |
 | **Total logged** | | **$11.77** | **$50 project cap (23.5%)** |
-| **Pending: running now, not yet logged** | | Lium at 10:29Z: `job-557fb890` (E3) $0.55; `job-f19cbabb` (most likely E5) $0.51 | |
+| **Pending: running now, not yet logged** | | Lium at 10:29Z: `job-557fb890` (E3) $0.55; `job-f19cbabb` (E5) $0.51 | |
 
 ---
 
