@@ -1418,3 +1418,25 @@ is unset, and nothing defaults.
   80-world half will need **~2 bounded runs** chained through resume (each under 4 h ✓). Projected
   E3 total ≈ $2.63 + 2 × 6.3 h × $0.35 ≈ **$7**, within $12. Re-plan the job count in
   `GPU_PLAN.md`, rather than discovering it at the deadline.
+- **Pre-split budget check (for @organizer).** `generate_batch` splits a turn in halves, before
+  running, whenever `max(prompt length) × rows > 24,000`. That is a **deterministic function of
+  the prompts**, the same threshold for every condition, and each split is logged with
+  `"split": "tokens"` and its episodes' (world, condition, turn). `max_batch_tokens` is recorded
+  in the layout.
+  - **Does it change results between conditions?** It changes *batch composition* more often in
+    condition 2 (long log prompts), so condition 2's turns run at a smaller effective batch.
+    Batched greedy decoding isn't bit-identical across layouts, but that's small numeric noise
+    with no expected direction. It's no more condition-dependent than the per-condition batch
+    sizes already were (8 vs 4). Conditions never needed bit-identical decoding with each other,
+    since their prompts differ anyway. What E3-11 requires is **reproducibility within a
+    condition and no mixing**, and that holds: the layout is fixed by the prompts and logged.
+  - OOM-triggered splits stay device-dependent. They're logged per episode and turn. Report the
+    count per condition (`split_log`, `kind = oom`) and treat many OOM splits in one condition
+    as a reason to rerun it at a smaller fixed batch.
+  - **Report per condition** the number of turns split by tokens and by OOM.
+- **On the proposed 4 × 40-world bounded jobs (~1.9 h, ~$2.7 total):** that conflicts with the
+  crashed run's own measurement of ~57 s per finished episode. 40 worlds × 5 conditions = 200
+  episodes × 57 s ≈ **3.2 h**, close to the 225-min deadline, and condition 2 is slower. The
+  57 s may have been inflated by OOM thrash before the crash, but check it against the first
+  job's progress lines. Rely on resume chaining for an overrun rather than on 1.9 h. The
+  spend either way: 4 × ≤ $1.60 budgets + $2.63 ≤ **$9.03**, within $12. ✓
