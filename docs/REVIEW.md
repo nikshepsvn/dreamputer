@@ -1810,3 +1810,14 @@ budget is confirmed on dev.
        so prefer them if the job hasn't run yet.
     3. The ≥ 50% identical threshold is lenient. Also check the earlier note: divergence
        shouldn't cluster right after cache-hit turns.
+- **Verdict code (`d3b5832`) implements the pre-registration.**
+  - `mcnemar_exact` is a correct two-sided exact binomial. Hand check: b = 10, c = 2 gives
+    p = 2·(1 + 12 + 66)/4096 = 0.0386 ✓.
+  - `paired()` pairs by world, with a world-level bootstrap of 10,000 resamples, seed 0.
+  - `verdict` = diff ≥ 0.15 ∧ p < 0.05 ∧ GPU ratio ≤ 2 ∧ decode ratio ≤ 2. ✓
+  - MINOR: per-episode `seconds` under refill is the episode's own tool time plus an **even
+    share of each round's text time** among the active episodes (`harness.py` ~l.1017–1026).
+    That's fine within a condition, but it depends on how many episodes are concurrently
+    active, which differs by condition (short practice episodes leave the batch sooner). Also
+    report each condition's **total wall time**, so the GPU-s ratio can be checked against an
+    occupancy-free number.
