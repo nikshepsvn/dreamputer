@@ -1987,3 +1987,20 @@ before training" bars and Gate 0 (`readout()` on every reachable state) are righ
 
 **Still to land before sign-off:** a committed `power_gate.json` (dev-only; I'll check the inputs,
 the per-model base, the joint simulation, the margin, n and resamples), and condition-5 dev results.
+- **E5-21 resolved (`868e24d`).** DESIGN §5 now says, above the headline bars: "E5 passes iff
+  **S2-KD** passes all of H1–H5". S1-KD is reported in full but can't count or rescue the
+  verdict, and S2-KD's H5 is stated as already final (0.824, fail). Fixed before any test. ✓
+- **Power gate verified (`9444a07`, `power_gate.json`).**
+  - Inputs are dev files only: S2 `eval_dev` with base `none`, S1 `eval_dev` with base `null`
+    from `post_s1s2b2`, matching E5-20 as decided.
+  - 6 paired statistics per model (wrong/shuffled × T1/T2/T4), modelled for both test splits,
+    so 12 tests jointly. 2,000 outer replicates × 1,000 inner bootstrap resamples, seed 5.
+  - Margin = 80th percentile of the joint maximum upper bound. **Test n = 300.** Margins:
+    **S2 3.7 pts, S1 3.9 pts** (quantiles 3.1 / 3.7 / 4.3 and 3.3 / 3.9 / 4.5).
+  - The dev estimates are recorded: discordance 0.23–0.40 on T1/T2 (well above the withdrawn
+    simulation's ~10%), ICC ≈ 0 on T1/T2, and ICC 0.26–0.65 on T4 where discordance is tiny.
+  - This follows the gate procedure as specified. ✓
+  - Note: the T4 controls sit at ≈ 0 accuracy, so their H4 tests pass almost trivially. The H4
+    evidence is in T1/T2.
+- **E5 test sign-off: one item left,** condition-5 dev results (E5-16; training due ~15:00Z).
+  Then I'll review the full pre-test report.
