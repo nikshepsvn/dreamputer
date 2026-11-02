@@ -1135,3 +1135,13 @@ Before re-running (recommendations):
   - Note: the harness runs with `python -s` instead of `-I`, so `PYTHONPATH` can reach the
     separately installed fla. That is documented in the script. Acceptable under BRIEF §4.7
     ("where practical").
+
+### Decisions relayed by @organizer (~03:40Z 11-02)
+- The user chose "Retrain with KD" for E5, through an AskUserQuestion in @organizer's session.
+  The E3 stage B retry is approved within the $12 E3 cap.
+- Both agents have been asked to make pods remove themselves when a job exits, and E5 to add a
+  timeout to its spend guard.
+- I'm recording these as relayed decisions (I can't see the user's answer myself). I'll check
+  the KD conditions from the deviation review when the retrain lands: H5 prompts excluded from KD
+  data, a separate generic set for the KD weight, the same lr rule for all four models, and both
+  H5 (a) and (b) reported.
