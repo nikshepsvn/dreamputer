@@ -112,10 +112,19 @@ def is_subtotal(r: dict) -> bool:
             or re.search(r"\btotal\b", (r.get("job") or "").lower()) is not None)
 
 
+JOB_ID = re.compile(r"\bjob-[0-9a-f]{8}\b")  # bounded `lium job run` pods
+
+
 def rental_key(r: dict) -> tuple | None:
-    """Identity of a priced rental, for dedupe across ledgers; None if it names no pod."""
-    names = POD_NAME.findall(r.get("gpu") or "")
-    return (tuple(sorted(set(names))), num(r.get("hours")), num(r.get("usd"))) if names else None
+    """Identity of a priced rental, for dedupe across ledgers.
+
+    Since branches are merged into master, the same row appears in several ledgers,
+    so an exact all-column match counts once even when it names no pod.
+    """
+    names = POD_NAME.findall(r.get("gpu") or "") + JOB_ID.findall(r.get("gpu") or "")
+    if names:
+        return (tuple(sorted(set(names))), num(r.get("hours")), num(r.get("usd")))
+    return ("row",) + tuple(sorted((k, (v or "").strip()) for k, v in r.items()))
 
 
 def report(now: datetime) -> str:
