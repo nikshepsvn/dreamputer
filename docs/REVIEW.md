@@ -1457,6 +1457,6 @@ is unset, and nothing defaults.
   slow node and was removed by hand ($0.39, no episodes). E3 is now at **$3.02 of $12**
   (2.63 + 0.39 ✓). `job_b.sh` now bounds setup with `timeout`: 25 min for setup, 10 for fla,
   15 for the Qwen download, exiting 4 so the job ends and the pod is removed. ✓
-  - MINOR: E3 has now lost **$1.66 (55%) of its spend to failed or aborted runs**. Consider
+  - MINOR: E3 has now lost **≈ $2.46 (≈ 81%) of its $3.02 to failed, idle or aborted runs**: the first pod's failed job 1 plus idle time, 3.43 h ≈ $1.20, then $0.45 + $0.42 + $0.39. Only stage A and the pilot produced results. Consider
     pre-building the venv and model into the input tarball or an image, so each job's setup isn't
     a network gamble.
