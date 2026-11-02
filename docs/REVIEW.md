@@ -2225,3 +2225,49 @@ verified. The sign-off stands, with no MAJOR findings.**
     host-computed and verified against RV32 `write_readout` on `ref.py`, and the write-up must
     not claim live-circuit injection.
   - The fold-B run is not done ("if budget allows").
+
+## E5 TEST VERDICT (`7d9bbc6`, `results/e5/VERDICT.md`; reviewed ~15:40Z 11-02)
+**I recomputed S2-KD's bars from the raw test jsonl** (`e5bars.py`, kept in the reviewer's
+scratchpad; pairing by (wid, kind, q), cluster bootstrap over worlds, 10,000 resamples). They
+match `bars_s2.json`:
+
+| bar (S2-KD decides, E5-21) | result | registered requirement | verdict |
+|---|---|---|---|
+| H1 · T4-binding, held-out worlds, correct − none | **+36.7 [30.9, 42.8]**, 278 episodes | ≥ +15, CI > 0 | **PASS** |
+| H2 · T2 seen∧differs, held-out mechanic | **+5.8 [4.3, 7.4]**, 981 decisions | ≥ +10, CI > 0 | **FAIL** |
+| H3 · correct − B3 on T2 (mech pairs; world T2) | **−5.5 [−7.0, −4.1]**; +1.1 [0.3, 1.9] | CI > 0 on both | **FAIL** |
+| H4 · 12 control uppers < 3.67 pts | worst: **mech:shuffled:T2 +3.0, upper 5.0** (mech:wrong:T2 upper 3.4) | all < margin | **FAIL** |
+| H5 · text fidelity | 0.824 nats (final before test) | ≤ 0.02 | **FAIL** |
+| N1 · T1 held-out worlds | **+20.00 [18.8, 21.3]** (982/4909 = 0.20004) | ≥ +20 | pass, exactly at the bar |
+| N2 · T1 held-out mechanic | +17.9 [16.5, 19.4] | CI > 0 | pass |
+
+**E5 FAILS as pre-registered.** Integrity checks:
+- **No change after test:** `git diff 227419c 7d9bbc6 -- code/ docs/` is empty, so bars, recipes
+  and analysis are untouched.
+- **Test evals logged:** 34 records in `test_eval_log.jsonl`, all from commit `227419c`, the first
+  at 14:42Z, after `power_gate.json` (`9444a07`). That includes the boot-failed text job (no eval
+  ran) and its unchanged rerun.
+- **n = 300 per split**, as gated.
+
+Reading (what the test shows, as found):
+1. **The readout helps where a lookup or the computer's plan suffices.** H1 is +36.7 on held-out
+   worlds, and N1/N2 pass. Among held-out-world T4 episodes the model obeys the text constraint
+   far better with the readout than without.
+2. **It doesn't generalise as the question requires.** On the unseen mechanic, decoding
+   consequences gains only +5.8 (H2, under +10). The readout-only MLP **beats** the LM there
+   (H3: −5.5). And on that split, wrong and shuffled readouts **help** T2 slightly
+   (shuffled +3.0 [0.8, 5.0]), which fails H4. That's consistent with the readout acting as a
+   generic "there are jumps / a skill exists" signal on teleport worlds rather than
+   state-specific content.
+3. **Text beats injection at equal information, on test too:** condition 5 − S2-KD on
+   T4-binding = **+16.6 [11.2, 21.9]**, replicating dev (+17.9).
+4. **N1 is exactly at the bar** (0.20004). It's a pass by 0.04 pts; say so.
+5. **§6.3, S2-none vs B0 on the held-out mechanic (T1 +25.4 [23.4, 27.4]):** that clause fails,
+   and the report lists it as a limitation. My reading is that the detector was **mis-specified**.
+   S2-none is a model *trained on the task format*, and B0 is untrained base, so a large gap is
+   expected from task competence alone. Teleport never appears in training (verified on the
+   cells), and glyphs are random per world, so this gap can't be teleport-glyph leakage. The
+   right detector was the map-only glyph probe, which wasn't built. Report both points: the
+   clause as found, and why it doesn't indicate leakage of the held-out mechanic.
+
+**Spend:** test $0.77, E5 total **$14.54 of $20**.
