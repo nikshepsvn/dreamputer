@@ -1199,3 +1199,42 @@ the commit reproduce.
   the server, so it holds if the Mac sleeps. Output is copied back even on failure (an EXIT
   trap), and the job resumes from a partial output folder. Spend bound: 2 jobs × $1.60 + $1.76
   already spent = **≤ $4.96, within the $12 E3 cap**, and each job is under 4 h. ✓
+
+## E5 KD retrain plan (`52352de`, DESIGN §3.1; reviewed ~05:20Z 11-02, before any KD model is evaluated)
+
+**Conditions from my deviation review, checked in code:**
+- (1) H5 exclusion: `generic_text.py` drops any sample that shares an 8-token window with an H5
+  prompt plus base continuation, or contains an H5 prompt string. It asserts no overlap in pool
+  or select, and that pool ∩ select = ∅. ✓ (but see E5-18)
+- (2) Separate selection set: λ ∈ {0.3, 1, 3} is chosen by `select_kd.py` on WikiText-103
+  validation plus Alpaca rows 40,000+, never on H5. The rule (smallest λ with KL ≤ 0.02 and
+  top-1 ≥ 0.97, else the largest) was fixed before the runs, and the same λ is used for all four
+  models. ✓
+- (3) H5 (a) and (b) are reported for every model. ✓
+- (4) lr is re-swept for all four models on ×{0.25, 0.5, 1, 2, 4} with the same rule
+  (`sweep.sh`), which addresses E5-17. ✓
+- (5) The bars are unchanged and the first-round runs are kept as reported negatives. S1 H5(b)
+  is flagged as a safety finding, and B2 0.397 vs 0.06–0.09 is stated plainly in DESIGN §3.1. ✓
+- E5-16: `sweep.sh` now creates `runs/`, and condition 5 is in the retrain. ✓
+- The spend guard has 60 s and 120 s timeouts. ✓ The decision not to use the pre-registered
+  skill-gated fallback is justified in §3.1 (it would break the shared weights across
+  none/correct/wrong/shuffled). That's a sound reason, and it's documented.
+
+**E5-18 · MAJOR (cheap to check) · the 8-gram ban probably removes all of the Alpaca chat data.**
+- The H5 chat prompts are encoded with `apply_chat_template(..., add_generation_prompt=True,
+  enable_thinking=False)` (`kl_check.encode`). So the banned 8-grams include **template-only
+  windows**, e.g. `<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n`.
+- Every Alpaca sample is built with the same template, so `clean()` will drop it. `clean()`
+  doesn't assert a minimum count, so the "generic mix" may silently become WikiText-only. KD
+  would then never see chat-formatted text, which is exactly what half the H5 prompts are.
+- **Check:** `stats["pool"]["chat"]` and `stats["select"]["chat"]` in `runs/generic.pt` (and
+  `dropped_for_h5_overlap`).
+- **Fix:** ban only 8-grams that contain at least one non-special, non-template token (or build
+  the ban from the H5 prompt *text* and continuation tokens without the template). Assert
+  chat ≥ ~90% of the requested n.
+
+**Spend (E5 so far): $6.74 logged** (pod 1 $0.32, pod 2 $3.23, pod 3 $3.19). About 6 h of that per pod was
+**idle** after the queues finished, while the Mac slept, about $4 wasted. The remaining E5 cap is
+≈ $13.26. The retrain (3 λ runs + 4 × 5 lr points + 4 full runs + evals, with the KD teacher
+forward adding ~30–50%) should fit, but use bounded `lium job run` jobs with server-side
+removal, as E3 now does, rather than long-lived pods watched from the Mac.
