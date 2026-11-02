@@ -1,0 +1,2 @@
+{"time": "2026-11-02T14:51:00Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "2c26a6bdb5819d7161b38e6744d7a6957e77d3b6b38f6f39fc3a5af0c847ee79", "split": "A-test-world", "n": 300, "cond": "b2"}
+{"time": "2026-11-02T14:57:00Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "2c26a6bdb5819d7161b38e6744d7a6957e77d3b6b38f6f39fc3a5af0c847ee79", "split": "A-test-mech", "n": 300, "cond": "b2"}

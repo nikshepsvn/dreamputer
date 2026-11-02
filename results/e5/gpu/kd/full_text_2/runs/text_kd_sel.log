@@ -1,0 +1,4 @@
+verify_code: 44 files, 0 differ
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 20855.84it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 21964.74it/s]
+{"ckpt": "runs/text_kd/final.pt", "select": "runs/generic.pt", "n": 128, "a_kl_mean": 0.30909656011499465, "a_top1_mean": 0.758350919932127, "b_kl_mean": 0.30909656011499465, "b_top1_mean": 0.758350919932127}

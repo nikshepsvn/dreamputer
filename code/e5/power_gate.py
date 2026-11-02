@@ -16,7 +16,12 @@ P(joint pass | all nulls true) >= 0.8 is the 80th percentile of the maximum. If 
 
 Also reported per statistic: dev mean difference, discordance, decisions per world, ICC(1).
 
-  python3 -I code/e5/power_gate.py --dev runs/s2_full/eval_dev --out results/e5/power_gate.json
+Review E5-20 (user decision 2026-11-02): S1's "none" is base Qwen by construction, so S1's H4
+compares against "null" (a valid skill with every value 0); every other model keeps "none".
+Each model under H4 gets its own margin; the test n is shared.
+
+  python3 -I code/e5/power_gate.py --model s2 DEV_S2 DEV_S2/none.jsonl \
+      --model s1 DEV_S1 DEV_S1_NULL/null.jsonl --out results/e5/power_gate.json
 """
 from __future__ import annotations
 
@@ -87,39 +92,49 @@ def simulate(S, N, n: int, reps: int, inner: int, rng) -> np.ndarray:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dev", required=True, help="eval.py output dir on A-dev")
+    ap.add_argument("--model", nargs=3, action="append", required=True,
+                    metavar=("LABEL", "CTL_DIR", "BASE_JSONL"),
+                    help="one model under H4: dir with wrong/shuffled.jsonl on A-dev, and the "
+                         "primary comparison's base (none.jsonl; null.jsonl for S1, review E5-20)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--reps", type=int, default=2000)
     ap.add_argument("--inner", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=5)
     a = ap.parse_args()
-    d = Path(a.dev)
-    none = ST.load(d / "none.jsonl")
-    ctls = {c: ST.load(d / f"{c}.jsonl") for c in CTLS}
-    S, N, cols, info = dev_matrix(none, ctls)
+    models = {}
+    for label, d, base in a.model:
+        ref = ST.load(Path(base))
+        ctls = {c: ST.load(Path(d) / f"{c}.jsonl") for c in CTLS}
+        S, N, cols, info = dev_matrix(ref, ctls)
+        models[label] = {"S": S, "N": N, "res": {
+            "ctl_dir": d, "base": base, "base_cond": Path(base).stem, "statistics": cols,
+            "per_statistic": info, "tried": {}}}
     rng = np.random.default_rng(a.seed)
-    res = {"dev": str(d), "reps": a.reps, "inner": a.inner, "seed": a.seed, "statistics": cols,
-           "per_statistic": info, "tried": {}}
+    res = {"reps": a.reps, "inner": a.inner, "seed": a.seed, "models": {}}
     chosen = None
     for n in NS:
-        mx = simulate(S, N, n, a.reps, a.inner, rng)
-        margin = float(np.quantile(mx, 0.8))
-        res["tried"][str(n)] = {"margin_p80_joint": round(margin, 4),
-                                "max_upper_quantiles": [round(float(q), 4) for q in
-                                                        np.quantile(mx, [0.5, 0.8, 0.95])]}
-        print(n, res["tried"][str(n)], flush=True)
-        if margin <= 0.05:
-            chosen = (n, margin)
+        ok = True
+        for label, m in models.items():
+            mx = simulate(m["S"], m["N"], n, a.reps, a.inner, rng)
+            margin = float(np.quantile(mx, 0.8))
+            m["res"]["tried"][str(n)] = {"margin_p80_joint": round(margin, 4),
+                                         "max_upper_quantiles": [round(float(q), 4) for q in
+                                                                 np.quantile(mx, [0.5, 0.8, 0.95])]}
+            print(label, n, m["res"]["tried"][str(n)], flush=True)
+            ok &= margin <= 0.05
+        if ok:
+            chosen = n
             break
-    if chosen is None:
-        chosen = (NS[-1], res["tried"][str(NS[-1])]["margin_p80_joint"])
-    res["test_n"], res["margin"] = chosen[0], round(chosen[1], 4)
-    res["margin_points"] = round(100 * chosen[1], 1)
-    res["rule"] = ("margin = 80th percentile, over simulated null replicates, of the maximum of "
-                   "the 12 H4 upper bounds; smallest n in (300, 500, 700, 1000) with margin <= "
-                   "5 points, else n = 1000 and the margin it needs")
+    res["test_n"] = chosen or NS[-1]
+    for label, m in models.items():
+        mg = m["res"]["tried"][str(res["test_n"])]["margin_p80_joint"]
+        res["models"][label] = {**m["res"], "margin": mg, "margin_points": round(100 * mg, 1)}
+    res["rule"] = ("per model, margin = 80th percentile, over simulated null replicates, of the "
+                   "maximum of its 12 H4 upper bounds; test n = smallest in (300, 500, 700, 1000) "
+                   "with every model's margin <= 5 points, else n = 1000 and the margins it needs")
     Path(a.out).write_text(json.dumps(res, indent=1))
-    print(json.dumps({"test_n": res["test_n"], "margin_points": res["margin_points"]}))
+    print(json.dumps({"test_n": res["test_n"],
+                      **{k: v["margin_points"] for k, v in res["models"].items()}}))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
-"""E5 evaluation (docs/e5/DESIGN.md §5): conditions none / correct / wrong / shuffled (injected),
-text (condition 5, its own LoRA, or zero-shot on base), base (B0), plus B1 (computer alone).
+"""E5 evaluation (docs/e5/DESIGN.md §5): conditions none / correct / wrong / shuffled / null
+(injected; null = a valid skill with every value 0, review E5-20), text and text_null
+(condition 5, its own LoRA, or zero-shot on base), base (B0), plus B1 (computer alone).
 
 T1 and T2: one teacher-forced pass over the qa sequence; each answer is the argmax over its
 candidate tokens (scored choice). T4: closed loop, batched over worlds in lockstep: the model
@@ -48,6 +49,8 @@ def cond_source(cond: str, i: int, bundles: list[dict]) -> tuple[np.ndarray, dic
         return b["table"], ident
     if cond in ("none", "base", "b2"):
         return np.zeros_like(b["table"]), ident
+    if cond in ("null", "text_null"):  # review E5-20
+        return D.null_table(b["table"]), ident
     g = random.Random(f"e5-eval:{cond}:{b['wid']}")
     if cond == "shuffled":
         perm = list(states)
@@ -98,7 +101,8 @@ def score_qa(model, inj, tok, bundles, cond, device, bs) -> list[dict]:
         chunk = list(range(k, min(k + bs, len(bundles))))
         seqs, rs, metas = [], [], []
         for i in chunk:
-            pieces, items = bundles[i][{"text": "qa_text", "b2": "qa_b2"}.get(cond, "qa")]
+            pieces, items = bundles[i][{"text": "qa_text", "text_null": "qa_text_null",
+                                        "b2": "qa_b2"}.get(cond, "qa")]
             ids, focus, _, starts = D.tokenize(tok, pieces)
             tab, smap = cond_source(cond, i, bundles)
             seqs.append(ids)
@@ -135,8 +139,8 @@ def run_t4(model, inj, tok, bundles, cond, device, bs, worlds) -> list[dict]:
             if not live:
                 break
             for x in live:
-                if cond == "text":
-                    tab, _ = cond_source("correct", x["i"], bundles)
+                if cond in ("text", "text_null"):
+                    tab, _ = cond_source("correct" if cond == "text" else "null", x["i"], bundles)
                     t = tok.encode(" " + D.render_readout(x["w"], tab[x["s"]]), add_special_tokens=False)
                     x["ids"] += t
                     x["focus"] += [x["s"]] * len(t)
@@ -258,6 +262,8 @@ def main() -> None:
     for w in worlds:
         b = D.world_bundle(w, a.budget, 0)
         b["qa_text"] = D.world_bundle(w, a.budget, 0, text=True)["qa"]
+        if "text_null" in conds:
+            b["qa_text_null"] = D.world_bundle(w, a.budget, 0, text_null=True)["qa"]
         b2 = D.world_bundle(w, a.budget, 0, b2=True)
         b["qa_b2"], b["prefix_b2"] = b2["qa"], b2["prefix"]
         bundles.append(b)
@@ -292,7 +298,7 @@ def main() -> None:
                       "binding": c["binding"], "q": f"T4-{j}"} for b, w in zip(bundles, worlds)
                      for j, c in enumerate(b["t4"])]
         else:
-            if inj is None and cond not in ("none", "base", "text", "b2"):
+            if inj is None and cond not in ("none", "base", "text", "text_null", "b2"):
                 raise SystemExit(f"condition {cond} needs an injection checkpoint")
             recs = score_qa(model, inj, tok, bundles, cond, device, a.bs)
             recs += run_t4(model, inj, tok, bundles, cond, device, a.bs, worlds)

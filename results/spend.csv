@@ -37,3 +37,9 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02,lium,"4x1xRTX4090 (lium job run fullv1-4, parallel)",3.94,1.26,"E3 full stage B, 4 parallel jobs","lium job records: v1 3,406 s $0.331 (ok); v2 3,487 s $0.339 (timed out, output lost); v3 3,489 s $0.339 (timed out, output lost); v4 2,248 s $0.249 (ok). v2/v3 re-run with periodic packing."
 2026-11-02,lium,"2x1xRTX4090 (lium job run fullv2/fullv3 re-run, parallel)",3.30,1.15,"E3 full stage B, re-run of jobs 2 and 3","lium job records: v2 5,929 s $0.576, v3 5,944 s $0.577; both timed_out at the 100-min deadline AFTER harness exit 0 (repack loop held the job open; fixed). Outputs complete, pods removed by lium job."
 2026-11-02,total E3,,18.94,6.50,,"of the $12 E3 cap"
+2026-11-02T11:40:00Z,lium,RTX4090 (lium job; post_s1s2b2),0.28,0.10,E5 null condition (E5-20) S1/S2 dev + samples/red-team,OK; pod removed by the job; E5 total $11.82
+2026-11-02T12:59:15Z,lium,RTX4090 (lium job job-f19cbabb),3.95,1.38,E5 KD full condition 5 text (train to 3.5 h deadline; checkpointed),OK; pod removed by the job
+2026-11-02T14:26:11Z,lium,RTX4090 (lium job job-61b4a400),1.44,0.50,E5 KD full condition 5 text resume + dev eval + H5,OK; pod removed by the job; E5 total $13.70
+2026-11-02T14:41:25Z,lium,RTX4090 (lium job job-40277ce3),0.21,0.07,E5 condition 5 text_null dev eval + text samples,OK; pod removed by the job; E5 total $13.77
+2026-11-02T15:16:55Z,lium,RTX4090 (lium jobs job-f805c383 job-ba33178f job-ecd7e9c5 job-a89deb67),1.72,0.60,E5 test eval S2/S1/B2/base (n=300 both A splits),OK; pods removed by the jobs
+2026-11-02T15:18:27Z,lium,RTX4090 (lium jobs job-2fe36fa6; job-f9446dfa boot_failed $0),0.49,0.17,E5 test eval condition 5 text (n=300 both A splits),OK; pod removed by the job; E5 total $14.54

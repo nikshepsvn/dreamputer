@@ -338,6 +338,14 @@ argmax-copying fails.
 T4 episodes per world), with a 95% **cluster bootstrap over worlds** (10,000 resamples) and
 paired conditions.
 
+**Which model decides (review E5-21; fixed 2026-11-02, before any test evaluation).** E5 passes
+iff **S2-KD** (P + LoRA, the brief's "plus a LoRA if needed") passes all of H1–H5. S1-KD (P only)
+is secondary: its bars are computed and reported in full, but they do not count toward the
+verdict and cannot rescue it, so there is one primary test per bar. H5 is not a test-split
+measurement (fixed prompts), so S2-KD's H5 result is already final: KL 0.824 nats, top-1 0.663,
+fail (`results/e5/gpu/kd/full_s2/runs/s2_kd/kl_h5.json`). The test evaluation still runs as
+registered and every bar is reported as found.
+
 Headline (all must hold):
 
 - **H1 · T4 compose, constraint-binding subset** (episodes where the learner's greedy route
@@ -359,6 +367,17 @@ Headline (all must hold):
   The margin is provisionally +3 points; its final value, or the number of test worlds, is
   fixed by the dev-based power gate below, before any test evaluation. Wrong uses header-valid
   blocks (condition 3).
+  **Deviation (review E5-20, decided by the user on 2026-11-02 from dev evidence, before any
+  test evaluation).** For S1, *none* is base Qwen by construction (P is bias-free, so P(0) = 0,
+  and S1 has no LoRA or readout dropout). Any loaded readout, even a wrong one, carries
+  task-generic signal (present flag, value scale), so wrong − none is large for S1 whether or
+  not wrong skills help (KD dev: T2 none 0.254, wrong 0.694). S1's H4 therefore compares against
+  **null**, a valid skill with every value 0 (present = 1, all moves unseen;
+  `data.null_table`): wrong − null and shuffled − null. S2 keeps H4 as registered
+  (wrong − none), because S2 learns *none* through readout dropout. The other base is reported
+  as a secondary for both (no bar). H4 applies to the injected models (S1, S2) only:
+  condition 5 and B2 have no wrong / shuffled conditions. The power gate gives each a margin
+  at a shared test n. The other bars are unchanged.
 - **H5 · Text fidelity** holds (§7).
 
 Necessary but not headline:

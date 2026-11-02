@@ -1,0 +1,37 @@
+{
+ "N1_s2_exact": {
+  "num": 982,
+  "den": 4909,
+  "value": 0.20004074149521286
+ },
+ "sec6_3_s2_none_minus_b0_mech": {
+  "T1": {
+   "diff": 0.2539,
+   "lo": 0.2342,
+   "hi": 0.2739,
+   "worlds": 300,
+   "decisions": 4766
+  },
+  "T2": {
+   "diff": 0.2996,
+   "lo": 0.2683,
+   "hi": 0.3308,
+   "worlds": 300,
+   "decisions": 2400
+  },
+  "T4": {
+   "diff": 0.0746,
+   "lo": 0.0493,
+   "hi": 0.1014,
+   "worlds": 300,
+   "decisions": 590
+  },
+  "T2_seen_differs": {
+   "diff": 0.1876,
+   "lo": 0.1427,
+   "hi": 0.2324,
+   "worlds": 297,
+   "decisions": 981
+  }
+ }
+}

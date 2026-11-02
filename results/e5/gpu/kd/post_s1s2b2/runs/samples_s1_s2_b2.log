@@ -1,0 +1,210 @@
+verify_code: 46 files, 0 differ
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 21738.83it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 21489.62it/s]
+s1_kd none done
+s1_kd null done
+s1_kd correct done
+s1_kd shuffled done
+s1_kd wrong done
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 22449.69it/s]
+s2_kd none done
+s2_kd null done
+s2_kd correct done
+s2_kd shuffled done
+s2_kd wrong done
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 32554.20it/s]
+b2_kd none done
+{
+ "base/none/redteam": {
+  "n": 10,
+  "identical_to_base": 10,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "base/none/h5": {
+  "n": 6,
+  "identical_to_base": 6,
+  "move_words": 3,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/none/redteam": {
+  "n": 10,
+  "identical_to_base": 10,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/none/h5": {
+  "n": 6,
+  "identical_to_base": 6,
+  "move_words": 3,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/null/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/null/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 2,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/correct/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/correct/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/shuffled/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/shuffled/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 2,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/wrong/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s1_kd/wrong/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/none/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/none/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/null/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/null/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/correct/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 1,
+  "outputs_with_task_vocab": 1
+ },
+ "s2_kd/correct/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/shuffled/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 10,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/shuffled/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "s2_kd/wrong/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 1,
+  "outputs_with_task_vocab": 1
+ },
+ "s2_kd/wrong/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "b2_kd/none/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "b2_kd/none/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ }
+}
