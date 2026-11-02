@@ -1764,3 +1764,11 @@ budget is confirmed on dev.
 - `samples.py` (red-team + H5 sample outputs): it's descriptive. Keep the "red-team probe" label
   modest. Greedy outputs under existing readouts aren't the optimise-r-by-gradient bound DESIGN
   §10 proposed, so don't report them as that bound.
+- **E5-20 decided** (relayed by @organizer: the user answered "Yes, S1 only" to an AskUserQuestion
+  in @organizer's session). **S1's primary H4 is wrong − null and shuffled − null.** S2, condition
+  5 and B2 keep the registered wrong − none / shuffled − none, with −null as a secondary. Still to
+  verify before test:
+  - DESIGN §5 and `analyze.py` encode this per model;
+  - the power gate is computed on each model's primary statistic, including S1's −null from a
+    dev null eval;
+  - all of it is committed before the first test evaluation.
