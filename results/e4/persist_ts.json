@@ -1,0 +1,436 @@
+{
+ "meta": {
+  "learner": "ts",
+  "flags": [
+   "-DALGO=2"
+  ],
+  "seeds": [
+   1,
+   20
+  ],
+  "n_recall": 1000,
+  "command": "vendor/QwenPU/.venv/bin/python -I code/e4/persist_e4.py --seeds 1-20 --learner ts"
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "learn_accepted_correct": [
+    642,
+    683
+   ],
+   "restored_accepted_correct": [
+    666,
+    721
+   ],
+   "restored_tokens": 269524,
+   "restored_tokens_per_decision": 269.524,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    289,
+    157
+   ]
+  },
+  {
+   "seed": 2,
+   "learn_accepted_correct": [
+    656,
+    691
+   ],
+   "restored_accepted_correct": [
+    838,
+    1000
+   ],
+   "restored_tokens": 269136,
+   "restored_tokens_per_decision": 269.136,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    200,
+    0
+   ]
+  },
+  {
+   "seed": 3,
+   "learn_accepted_correct": [
+    677,
+    697
+   ],
+   "restored_accepted_correct": [
+    698,
+    747
+   ],
+   "restored_tokens": 269397,
+   "restored_tokens_per_decision": 269.397,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    328,
+    224
+   ]
+  },
+  {
+   "seed": 4,
+   "learn_accepted_correct": [
+    670,
+    743
+   ],
+   "restored_accepted_correct": [
+    834,
+    1000
+   ],
+   "restored_tokens": 269483,
+   "restored_tokens_per_decision": 269.483,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    197,
+    0
+   ]
+  },
+  {
+   "seed": 5,
+   "learn_accepted_correct": [
+    661,
+    702
+   ],
+   "restored_accepted_correct": [
+    696,
+    760
+   ],
+   "restored_tokens": 269766,
+   "restored_tokens_per_decision": 269.766,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    230,
+    60
+   ]
+  },
+  {
+   "seed": 6,
+   "learn_accepted_correct": [
+    716,
+    755
+   ],
+   "restored_accepted_correct": [
+    882,
+    1000
+   ],
+   "restored_tokens": 268466,
+   "restored_tokens_per_decision": 268.466,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    494,
+    467
+   ]
+  },
+  {
+   "seed": 7,
+   "learn_accepted_correct": [
+    662,
+    742
+   ],
+   "restored_accepted_correct": [
+    837,
+    1000
+   ],
+   "restored_tokens": 269155,
+   "restored_tokens_per_decision": 269.155,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    201,
+    0
+   ]
+  },
+  {
+   "seed": 8,
+   "learn_accepted_correct": [
+    667,
+    737
+   ],
+   "restored_accepted_correct": [
+    845,
+    1000
+   ],
+   "restored_tokens": 269099,
+   "restored_tokens_per_decision": 269.099,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    203,
+    0
+   ]
+  },
+  {
+   "seed": 9,
+   "learn_accepted_correct": [
+    673,
+    734
+   ],
+   "restored_accepted_correct": [
+    845,
+    1000
+   ],
+   "restored_tokens": 269114,
+   "restored_tokens_per_decision": 269.114,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    204,
+    0
+   ]
+  },
+  {
+   "seed": 10,
+   "learn_accepted_correct": [
+    668,
+    713
+   ],
+   "restored_accepted_correct": [
+    675,
+    736
+   ],
+   "restored_tokens": 268969,
+   "restored_tokens_per_decision": 268.969,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    392,
+    278
+   ]
+  },
+  {
+   "seed": 11,
+   "learn_accepted_correct": [
+    622,
+    685
+   ],
+   "restored_accepted_correct": [
+    691,
+    774
+   ],
+   "restored_tokens": 268988,
+   "restored_tokens_per_decision": 268.988,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    396,
+    304
+   ]
+  },
+  {
+   "seed": 12,
+   "learn_accepted_correct": [
+    648,
+    745
+   ],
+   "restored_accepted_correct": [
+    833,
+    1000
+   ],
+   "restored_tokens": 269530,
+   "restored_tokens_per_decision": 269.53,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    244,
+    51
+   ]
+  },
+  {
+   "seed": 13,
+   "learn_accepted_correct": [
+    659,
+    712
+   ],
+   "restored_accepted_correct": [
+    692,
+    769
+   ],
+   "restored_tokens": 269136,
+   "restored_tokens_per_decision": 269.136,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    298,
+    157
+   ]
+  },
+  {
+   "seed": 14,
+   "learn_accepted_correct": [
+    680,
+    739
+   ],
+   "restored_accepted_correct": [
+    855,
+    1000
+   ],
+   "restored_tokens": 269573,
+   "restored_tokens_per_decision": 269.573,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    204,
+    0
+   ]
+  },
+  {
+   "seed": 15,
+   "learn_accepted_correct": [
+    689,
+    734
+   ],
+   "restored_accepted_correct": [
+    857,
+    1000
+   ],
+   "restored_tokens": 269645,
+   "restored_tokens_per_decision": 269.645,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    401,
+    301
+   ]
+  },
+  {
+   "seed": 16,
+   "learn_accepted_correct": [
+    736,
+    800
+   ],
+   "restored_accepted_correct": [
+    863,
+    1000
+   ],
+   "restored_tokens": 270382,
+   "restored_tokens_per_decision": 270.382,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    253,
+    58
+   ]
+  },
+  {
+   "seed": 17,
+   "learn_accepted_correct": [
+    688,
+    734
+   ],
+   "restored_accepted_correct": [
+    721,
+    768
+   ],
+   "restored_tokens": 269794,
+   "restored_tokens_per_decision": 269.794,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    226,
+    53
+   ]
+  },
+  {
+   "seed": 18,
+   "learn_accepted_correct": [
+    676,
+    726
+   ],
+   "restored_accepted_correct": [
+    695,
+    750
+   ],
+   "restored_tokens": 269576,
+   "restored_tokens_per_decision": 269.576,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    196,
+    0
+   ]
+  },
+  {
+   "seed": 19,
+   "learn_accepted_correct": [
+    697,
+    741
+   ],
+   "restored_accepted_correct": [
+    856,
+    1000
+   ],
+   "restored_tokens": 269684,
+   "restored_tokens_per_decision": 269.684,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    407,
+    303
+   ]
+  },
+  {
+   "seed": 20,
+   "learn_accepted_correct": [
+    720,
+    790
+   ],
+   "restored_accepted_correct": [
+    856,
+    1000
+   ],
+   "restored_tokens": 270157,
+   "restored_tokens_per_decision": 270.157,
+   "empty": "no skill stored",
+   "empty_exit": 2,
+   "wrong_user": "REFUSED: skill header mismatch (task/format/user)",
+   "wrong_user_exit": 3,
+   "wrong_user_nocheck_accepted_correct": [
+    241,
+    53
+   ]
+  }
+ ]
+}
