@@ -391,7 +391,7 @@ a state other than the agent's and forbids one move.
 |---|---|
 | E1 · X and X+L at init, skill loaded, gate forced open → logits == base | **bitwise equal** (tanh(0) = 0) |
 | E2 · no skill → == base, for X, X+L and C | **bitwise equal**, all three |
-| E3 · after training (MLP gate), 200 chat prompts **with a skill loaded**: gate closed on every token | **200 / 200**. All 200 bitwise equal to base. Gate open on 100% of task tokens |
+| E3 · after training (MLP gate), 200 chat prompts **with a skill loaded**: gate closed on every token | **200 / 200**. All 200 bitwise equal to base. Gate open on 100% of task tokens. *This shows the mechanism, not real-prompt selectivity.* The toy's chat tokens come from a disjoint id range (400–511), so they are trivially separable from task tokens. Whether the gate stays closed on real, near-domain prompts is what SQ5b′ tests |
 | E3 · same, the first draft's linear gate | 0 / 200 closed (36% of chat tokens open), so no chat prompt was exact. The closed ⇒ exact implication held vacuously |
 | E4 · the same chat prompts with the gate **forced open** | not exact: 0 / 200 equal, KL 0.029. The gate is what makes it exact |
 | E4 · arm C, skill in context, chat prompts | not exact: 0 / 200 equal, KL 0.0031 |
@@ -481,13 +481,23 @@ $PY code/stage1/gate_probe.py --json results/stage1/gate_probe_seed0.json
 ## 11. Order of work after approval
 
 1. (CPU, $0) Gate 0: `readout()` vs firmware on every reachable state. Build the stage-1 task
-   data from E5's frozen splits, with leakage asserts reused from E5. That includes the 4 binding
-   T4 and 2 composite episodes for each of the 1,000 worlds per test split, and the near-domain
+   data from E5's frozen splits, with leakage asserts reused from E5. That includes the up-to-4
+   binding T4 and 2 composite episodes for each of the 1,000 worlds per test split, and the near-domain
    gate prompts split by template family. Commit these bars and a task manifest with hashes.
 2. Wait for E5's condition-5 result and record it next to §7.
-3. With approval: timing check, then the decisive subset (sweeps → full → dev eval → power gate
-   → commit → test eval).
-4. Report. Then decide on the remaining arms.
+3. With approval: the timing check, then **X first** (lr sweep → full run → A-dev eval).
+4. **Stop rule, fixed now.** Task L, the off-focus lookup, is the precondition for everything
+   else (risk 2). After X's dev eval, task L **fails** if either of these holds on A-dev:
+   - X *correct* − *shuffled_rows* has a lower 95% cluster-bootstrap CI ≤ 0;
+   - X *correct* − *null* is below +10 pts.
+
+   If L fails, **no other arm is run**: not I-enc, T-full, B3t, or the remaining arms. Stage 1
+   stops there and is reported as "frozen 0.8B does not address skill rows through
+   cross-attention". X+L, the pre-planned fallback, would need its own approval. No test split
+   is touched.
+5. If L passes: the rest of the decisive subset (I-enc, T-full, B3t: sweeps → full → dev eval),
+   then the power gate → commit → test eval.
+6. Report. Then decide on the remaining arms.
 
 ## 12. Files
 
