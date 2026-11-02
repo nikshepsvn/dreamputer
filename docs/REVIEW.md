@@ -1270,3 +1270,8 @@ removal, as E3 now does, rather than long-lived pods watched from the Mac.
   - MINOR: add a unit check that the gradient with checkpointing equals the gradient without
     it, for one mixed step on the tiny model. That would catch this class of hook/recompute bug
     directly.
+- **Checkpoint-gradient test added (`b0e9b5d`), closing my minor.** `ckpt_grad_test.json`: on a
+  tiny random Qwen3.5 on CPU, the per-part backward matches no-checkpointing on all 53 trained
+  tensors (max abs diff 1.9e-9). The old single-backward pattern either crashes (a size mismatch
+  of 12 vs 9) or, with equal shapes, gives silently different gradients. That confirms both the
+  bug and the fix.
