@@ -2194,3 +2194,6 @@ reproduce exactly.
   arithmetic, and a statement that any larger-cap run is a separate, separately pre-registered
   sensitivity experiment. Nothing has been launched. ✓ E3 has no open findings, apart from the
   pending blind explanation grading and the optional condition 5 (sleep).
+- **E5 B3 dev rerun with question ids (`cac4f60`):** checked against the earlier file (`def948b`).
+  There are 4,910 records in both, and every record's (wid, kind, ok) is identical in order. The
+  only change is the added `q` field, so B3 can now be paired with the LM arms for H3. ✓
