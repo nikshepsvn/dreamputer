@@ -1,0 +1,11 @@
+train text x0.25 exit 0
+eval text x0.25 exit 0
+train text x0.5 exit 0
+eval text x0.5 exit 0
+train text x1 exit 0
+eval text x1 exit 0
+train text x2 exit 0
+eval text x2 exit 0
+train text x4 exit 0
+eval text x4 exit 0
+SWEEP_DONE

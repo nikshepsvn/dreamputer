@@ -1,0 +1,10 @@
+{"step": 0, "of": 170, "loss": 2.3131, "kd": 0.0, "tok_s": 7060.8, "elapsed_s": 3.4, "mem_gb": 5.46}
+{"step": 20, "of": 170, "loss": 1.2359, "kd": 0.22382, "tok_s": 10666.5, "elapsed_s": 35.7, "mem_gb": 6.34}
+{"step": 40, "of": 170, "loss": 2.3107, "kd": 0.66079, "tok_s": 10983.4, "elapsed_s": 67.7, "mem_gb": 6.34}
+{"step": 60, "of": 170, "loss": 1.5431, "kd": 0.4061, "tok_s": 11110.2, "elapsed_s": 98.5, "mem_gb": 6.61}
+{"step": 80, "of": 170, "loss": 1.158, "kd": 0.54753, "tok_s": 11078.3, "elapsed_s": 131.2, "mem_gb": 6.61}
+{"step": 100, "of": 170, "loss": 1.1906, "kd": 0.21622, "tok_s": 11079.6, "elapsed_s": 163.8, "mem_gb": 6.61}
+{"step": 120, "of": 170, "loss": 1.32, "kd": 0.19889, "tok_s": 11080.6, "elapsed_s": 196.3, "mem_gb": 6.61}
+{"step": 140, "of": 170, "loss": 0.9054, "kd": 0.14826, "tok_s": 11094.6, "elapsed_s": 228.4, "mem_gb": 6.65}
+{"step": 160, "of": 170, "loss": 1.0456, "kd": 0.17316, "tok_s": 11095.4, "elapsed_s": 260.2, "mem_gb": 6.65}
+{"step": 169, "of": 170, "loss": 1.0274, "kd": 0.06955, "tok_s": 11122.4, "elapsed_s": 273.5, "mem_gb": 6.65}

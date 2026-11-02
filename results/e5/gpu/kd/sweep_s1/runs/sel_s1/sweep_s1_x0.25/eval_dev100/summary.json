@@ -1,0 +1,34 @@
+{
+ "split": "A-dev",
+ "n_worlds": 100,
+ "budget": "high",
+ "mode": "s1",
+ "ckpt": "runs/sweep_s1_x0.25/final.pt",
+ "ckpt_sha256": "62a609e01dfc7500472776e61dc13dc0bdee76871a7fa25aa7b4353c13d717c9",
+ "commit": "f20247d2b985a7238829164fd2d66752d7861c09",
+ "conds": {
+  "correct": {
+   "T1": {
+    "n": 1631,
+    "acc": 0.7682
+   },
+   "T2": {
+    "n": 800,
+    "acc": 0.85
+   },
+   "T2_seen_differs": {
+    "n": 335,
+    "acc": 0.8836
+   },
+   "T4": {
+    "n": 193,
+    "acc": 0.0829
+   },
+   "T4_binding": {
+    "n": 93,
+    "acc": 0.0538
+   },
+   "seconds": 38.9
+  }
+ }
+}

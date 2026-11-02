@@ -1,0 +1,17 @@
+data: 3467 sequences, 1343485 tokens, 56655 answer tokens, 0s
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 15072.68it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/root/dp/code/e5/train.py:327: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  kd_val = float(kd)
+{"step": 0, "of": 170, "loss": 2.3131, "kd": 0.0, "tok_s": 7084.2, "elapsed_s": 3.4, "mem_gb": 5.46}
+{"step": 20, "of": 170, "loss": 3.761, "kd": 0.976, "tok_s": 10671.8, "elapsed_s": 35.7, "mem_gb": 6.34}
+{"step": 40, "of": 170, "loss": 6.5184, "kd": 1.95746, "tok_s": 10986.5, "elapsed_s": 67.7, "mem_gb": 6.34}
+{"step": 60, "of": 170, "loss": 3.1571, "kd": 1.1467, "tok_s": 11113.6, "elapsed_s": 98.4, "mem_gb": 6.61}
+{"step": 80, "of": 170, "loss": 1.8431, "kd": 0.92742, "tok_s": 11080.3, "elapsed_s": 131.2, "mem_gb": 6.61}
+{"step": 100, "of": 170, "loss": 1.8844, "kd": 0.51099, "tok_s": 11078.7, "elapsed_s": 163.8, "mem_gb": 6.61}
+{"step": 120, "of": 170, "loss": 1.6628, "kd": 0.34172, "tok_s": 11078.5, "elapsed_s": 196.3, "mem_gb": 6.61}
+{"step": 140, "of": 170, "loss": 1.0368, "kd": 0.24709, "tok_s": 11091.2, "elapsed_s": 228.5, "mem_gb": 6.65}
+{"step": 160, "of": 170, "loss": 1.1421, "kd": 0.25539, "tok_s": 11091.4, "elapsed_s": 260.3, "mem_gb": 6.65}
+{"step": 169, "of": 170, "loss": 1.1054, "kd": 0.0744, "tok_s": 11118.2, "elapsed_s": 273.6, "mem_gb": 6.65}
+{"mode": "s1", "train": "A-train", "limit": 600, "sequences": 3467, "tokens_per_epoch": 1343485, "answer_tokens_per_epoch": 56655, "steps": 170, "steps_run": 170, "tokens_run": 3042313, "seconds": 273.6, "tok_s": 11118.1, "kernel_fallbacks": [], "lr_lora": 0.0004, "lr_proj": 0.004, "drop": 0.0, "seed": 0, "kd": 3.0, "generic": "runs/generic.pt", "kd_every": 4, "kd_positions": 512, "epochs": 2.0, "tokens_per_batch": 16384, "projected_full_run_h": 0.067, "argv": ["code/e5/train.py", "--mode", "s1", "--train", "A-train", "--limit", "600", "--epochs", "2", "--lr-lora", "0.0004", "--lr-proj", "0.004", "--tokens-per-batch", "16384", "--kd", "3.0", "--generic", "runs/generic.pt", "--out", "runs/sweep_s1_x4"]}

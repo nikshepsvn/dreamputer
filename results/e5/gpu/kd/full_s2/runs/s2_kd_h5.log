@@ -1,0 +1,18 @@
+verify_code: 44 files, 0 differ
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 13607.38it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 14638.53it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 16279.27it/s]
+{
+ "ckpt": "runs/s2_kd/final.pt",
+ "mode": "s2",
+ "n_prompts": 16,
+ "n_new": 32,
+ "kl_noise_floor_mean": 0.0006470608150266344,
+ "a_kl_no_skill_mean": 0.8239541742950678,
+ "a_top1_no_skill_mean": 0.663414066657424,
+ "a_bitwise_identical": false,
+ "b_kl_readout_every_token_mean": 1.32480363920331,
+ "b_top1_readout_every_token_mean": 0.5986818093806505,
+ "noise_floor_note": "loose: sdpa vs eager changes only the full-attention layers",
+ "a_pass": false
+}

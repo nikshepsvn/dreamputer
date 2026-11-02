@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+data: 3467 sequences, 1343485 tokens, 56655 answer tokens, 19s
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 6766.92it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/root/dp/code/e5/train.py:327: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  kd_val = float(kd)
+{"step": 0, "of": 170, "loss": 2.3143, "kd": 0.0, "tok_s": 255.7, "elapsed_s": 95.2, "mem_gb": 5.5}
+{"step": 20, "of": 170, "loss": 1.1069, "kd": 0.08056, "tok_s": 1585.1, "elapsed_s": 240.1, "mem_gb": 6.45}
+{"step": 40, "of": 170, "loss": 0.8633, "kd": 0.05651, "tok_s": 2457.8, "elapsed_s": 302.4, "mem_gb": 6.45}
+{"step": 60, "of": 170, "loss": 0.8196, "kd": 0.06966, "tok_s": 2807.8, "elapsed_s": 389.6, "mem_gb": 6.72}
+{"step": 80, "of": 170, "loss": 0.8801, "kd": 0.0686, "tok_s": 3110.1, "elapsed_s": 467.4, "mem_gb": 6.72}
+{"step": 100, "of": 170, "loss": 0.8373, "kd": 0.05412, "tok_s": 3536.5, "elapsed_s": 513.1, "mem_gb": 6.72}
+{"step": 120, "of": 170, "loss": 0.8967, "kd": 0.04538, "tok_s": 3916.8, "elapsed_s": 555.2, "mem_gb": 6.72}
+{"step": 140, "of": 170, "loss": 0.7502, "kd": 0.04283, "tok_s": 4229.8, "elapsed_s": 599.1, "mem_gb": 6.76}
+{"step": 160, "of": 170, "loss": 0.8389, "kd": 0.04719, "tok_s": 4490.2, "elapsed_s": 642.9, "mem_gb": 6.76}
+{"step": 169, "of": 170, "loss": 0.7599, "kd": 0.01316, "tok_s": 4593.7, "elapsed_s": 662.3, "mem_gb": 6.76}
+{"mode": "s2", "train": "A-train", "limit": 600, "sequences": 3467, "tokens_per_epoch": 1343485, "answer_tokens_per_epoch": 56655, "steps": 170, "steps_run": 170, "tokens_run": 3042313, "seconds": 662.3, "tok_s": 4593.7, "kernel_fallbacks": [], "lr_lora": 2.5e-05, "lr_proj": 0.00025, "drop": 0.2, "seed": 0, "kd": 3.0, "generic": "runs/generic.pt", "kd_every": 4, "kd_positions": 512, "epochs": 2.0, "tokens_per_batch": 16384, "projected_full_run_h": 0.162, "argv": ["code/e5/train.py", "--mode", "s2", "--train", "A-train", "--limit", "600", "--epochs", "2", "--lr-lora", "2.5e-05", "--lr-proj", "0.00025", "--tokens-per-batch", "16384", "--kd", "3.0", "--generic", "runs/generic.pt", "--out", "runs/sweep_s2_x0.25"]}

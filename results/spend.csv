@@ -16,3 +16,10 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T06:33:00Z,lium,4x RTX4090 (lium jobs job-8201394a/a2711efa/70c30ff2/a357fe30),1.00,0.39,E5 KD sweeps attempt 1 (s2 s1 b2 text),STOPPED after 15 min: same input-name bug left KD_LAMBDA empty so sweeps ran with kd=0 (wrong recipe); pods removed by hand; results discarded; E5 total $7.68
 2026-11-02T06:45:57Z,lium,RTX4090 (lium job; lambda=0 control attempt 2),0.21,0.08,E5 lambda=0 control (E5-19),OK: select-set KL r=0 1.989 (top-1 0.388); skill loaded 10.27; pod removed by the job
 2026-11-02T06:38:52Z,lium,4x RTX4090 (lium jobs; sweeps attempt 2),0.20,0.07,E5 KD sweeps attempt 2,FAILED in 3 min: need_kd read an unset $1 under set -u; pods removed by the jobs; E5 total $7.83
+2026-11-02T07:25:41Z,lium,RTX4090 (lium job job-3eb14939),0.63,0.22,E5 KD lr sweep S1 (lambda=3),OK; pod removed by the job
+2026-11-02T07:36:33Z,lium,RTX4090 (lium job job-72879dcc),0.81,0.28,E5 KD lr sweep S2 (lambda=3),OK; pod removed by the job
+2026-11-02T08:02:44Z,lium,RTX4090 (lium job job-fc0128a5),1.25,0.44,E5 KD lr sweep B2 (lambda=3),OK; pod removed by the job
+2026-11-02T09:01:56Z,lium,RTX4090 (lium job job-602de9c8),2.24,0.83,E5 KD lr sweep condition 5 text (lambda=3),OK; pod removed by the job
+2026-11-02T08:35:25Z,lium,RTX4090 (lium job job-71922ebe),1.16,0.40,E5 KD full S1 + dev eval + H5,OK; pod removed by the job
+2026-11-02T10:17:43Z,lium,RTX4090 (lium job job-e2c8a1c6),2.68,0.94,E5 KD full S2 + dev eval + H5,OK; pod removed by the job
+2026-11-02T10:17:34Z,lium,RTX4090 (lium job job-3bb4b270),2.24,0.78,E5 KD full B2 + dev eval + H5,OK; pod removed by the job; E5 total $11.72 (text full job-f19cbabb still running; budget $1.40 + resume $0.90)
