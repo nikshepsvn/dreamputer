@@ -6,8 +6,9 @@ Two disjoint sets, tokenised for Qwen3.5:
   select  the set the KD weight is chosen on: 64 WikiText-103 validation chunks + 64 Alpaca
           examples (rows 40,000+), never the H5 prompts
 Neither may contain the 16 H5 textcheck prompts or base Qwen's greedy continuations of them:
-any sample sharing an 8-token window with an H5 prompt + continuation, or containing an H5
-prompt string, is dropped, and the result is asserted.
+any sample sharing an 8-token window with an H5 prompt's text or its continuation (template
+tokens excluded, review E5-18), or containing either as a string, is dropped; the result is
+asserted, and so is that >= 90% of each requested half survives.
 
   python -I code/e5/generic_text.py --out runs/generic.pt
 """
@@ -27,18 +28,23 @@ import train as TR  # noqa: E402
 NGRAM = 8
 
 
-def h5_sequences(tok) -> list[list[int]]:
+def h5_content(tok) -> tuple[list[list[int]], list[str]]:
+    """The H5 prompts' own text tokens and base Qwen's continuation tokens, WITHOUT the chat
+    template (review E5-18: template-only 8-grams would match every chat sample)."""
     from transformers import AutoModelForCausalLM
     m = AutoModelForCausalLM.from_pretrained(TR.MODEL, dtype=torch.bfloat16).to("cuda").eval()
-    out = []
+    seqs, texts = [], []
     with torch.no_grad():
         for k, t in KC.PROMPTS:
             ids = KC.encode(tok, k, t)
-            out.append(m.generate(torch.tensor([ids], device="cuda"), max_new_tokens=KC.N_NEW,
-                                  do_sample=False)[0].tolist())
+            g = m.generate(torch.tensor([ids], device="cuda"), max_new_tokens=KC.N_NEW,
+                           do_sample=False)[0].tolist()
+            cont = g[len(ids):]
+            seqs += [tok(t, add_special_tokens=False).input_ids, cont]
+            texts += [t, tok.decode(cont, skip_special_tokens=True).strip()]
     del m
     torch.cuda.empty_cache()
-    return out
+    return seqs, [x for x in texts if len(x) >= 12]
 
 
 def grams(ids: list[int]) -> set[tuple]:
@@ -90,9 +96,8 @@ def main() -> None:
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(TR.MODEL)
     rng = random.Random("e5-generic")
-    h5 = h5_sequences(tok)
+    h5, texts = h5_content(tok)
     banned = set().union(*(grams(s) for s in h5))
-    texts = [t for _, t in KC.PROMPTS] + [tok.decode(s[-KC.N_NEW:]) for s in h5]
     sets, stats = {}, {}
     for name, raw, chat, n in (("pool", wiki_chunks("train", tok, 3000, rng),
                                 alpaca(range(0, 10000), tok, 3000, rng), 3000),
@@ -103,10 +108,12 @@ def main() -> None:
         sets[name] = r + c
         stats[name] = {"raw": len(r), "chat": len(c), "dropped_for_h5_overlap": d1 + d2,
                        "tokens": sum(len(s) for s in r + c)}
+        # the filter must not silently empty either half (review E5-18)
+        assert len(r) >= 0.9 * n and len(c) >= 0.9 * n, (name, len(r), len(c), n)
     pool_grams = set().union(*(grams(s) for s in sets["pool"]))
     sel_keys = {tuple(s) for s in sets["select"]}
     assert not any(tuple(s) in sel_keys for s in sets["pool"]), "pool and select overlap"
-    for s in h5:  # the review's condition: H5 prompts and continuations are not KD data
+    for s in h5:  # the review's condition: H5 prompt text and continuations are not KD data
         assert not (grams(s) & pool_grams), "H5 text in the KD pool"
         assert not (grams(s) & set().union(*(grams(x) for x in sets["select"]))), "H5 in select"
     torch.save({"pool": sets["pool"], "select": sets["select"], "stats": stats,

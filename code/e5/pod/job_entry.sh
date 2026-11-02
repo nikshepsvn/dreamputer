@@ -1,0 +1,59 @@
+#!/bin/bash
+# One bounded `lium job run` step of the KD retrain (removed server-side at its deadline).
+#   bash /root/in_job_entry.sh STEP [ARGS]
+# Inputs /root/in_*: code.tgz (git archive), splits.tgz, TREE, COMMIT, the causal-conv1d
+# wheel, and optionally generic.pt, LAMBDA, sel_<M>.json, ckpt_<M>.tgz. Writes /root/out.tgz
+# (runs/ without the data cache), whatever happens.
+# STEPS: lambda | sweep M COND | full M EVALCONDS (one train.py call, <= 3.5 h; evaluates if it
+# finished)
+set -u
+STEP=$1; shift
+mkdir -p /root/dp/runs && cd /root/dp
+tar xzf /root/in_code.tgz && tar xzf /root/in_splits.tgz && cp /root/in_TREE TREE && cp /root/in_COMMIT COMMIT
+for f in generic.pt LAMBDA; do [ -f "/root/in_$f" ] && cp "/root/in_$f" runs/; done
+finish() { tar czf /root/out.tgz --exclude=runs/cache --exclude="runs/sweep_*/final.pt" --exclude="runs/kd_sel/*/final.pt" --exclude="runs/sel_*/sweep_*/final.pt" runs; }
+trap finish EXIT
+pip install -q transformers==5.19.0 accelerate flash-linear-attention datasets \
+  /root/causal_conv1d-1.7.0-cp312-cp312-linux_x86_64.whl > runs/install.log 2>&1 \
+  || MAX_JOBS=32 pip install -q --no-build-isolation causal-conv1d >> runs/install.log 2>&1
+echo ALL_DONE > /root/install.log
+python -I code/e5/pod/verify_code.py TREE >> runs/install.log 2>&1 || exit 3
+source code/e5/pod/kd_lib.sh
+export GENERIC=runs/generic.pt
+case "$STEP" in
+  lambda)
+    $J generic python -I code/e5/generic_text.py --out "$GENERIC"
+    for L in 0.3 1.0 3.0; do
+      O=runs/kd_sel/lam_$L
+      $J "kdsel_$L" python -I code/e5/train.py --mode s2 --train A-train --limit 600 --epochs 2 \
+        --kd "$L" --generic "$GENERIC" --tokens-per-batch 16384 --out "$O"
+      $J "kdsel_${L}_kl" python -I code/e5/kl_check.py --ckpt "$O/final.pt" \
+        --select "$GENERIC" --out "$O/select_kl.json"
+    done
+    python -I code/e5/select_kd.py runs/kd_sel > runs/kd_sel.log 2>&1
+    ;;
+  sweep)
+    M=$1; C=$2
+    export KD_LAMBDA=$(cat runs/LAMBDA)
+    bash code/e5/pod/sweep.sh "$M" "$C"
+    mkdir -p "runs/sel_$M" && cp -r runs/sweep_${M}_x* "runs/sel_$M/"
+    python -I code/e5/select_lr.py "runs/sel_$M" "$M" "$C" > "runs/sel_$M.log" 2>&1
+    ;;
+  full)
+    M=$1; E=$2
+    export KD_LAMBDA=$(cat runs/LAMBDA)
+    [ -f "/root/in_ckpt_$M.tgz" ] && tar xzf "/root/in_ckpt_$M.tgz"
+    read LL LP < <(lr "/root/in_sel_$M.json")
+    $J "${M}_kd_train" python -I code/e5/train.py --mode "$M" --train A-train --epochs 2 \
+      --lr-lora "$LL" --lr-proj "$LP" --tokens-per-batch 16384 --kd "$KD_LAMBDA" \
+      --generic "$GENERIC" --out "runs/${M}_kd" --resume
+    if [ -f "runs/${M}_kd/final.pt" ]; then
+      $J "${M}_kd_dev" python -I code/e5/eval.py --ckpt "runs/${M}_kd/final.pt" --split A-dev \
+        --conds "$E" --out "runs/${M}_kd/eval_dev"
+      $J "${M}_kd_h5" python -I code/e5/kl_check.py --ckpt "runs/${M}_kd/final.pt" \
+        --out "runs/${M}_kd/kl_h5.json"
+      $J "${M}_kd_sel" python -I code/e5/kl_check.py --ckpt "runs/${M}_kd/final.pt" \
+        --select "$GENERIC" --out "runs/${M}_kd/kl_select.json"
+    fi
+    ;;
+esac

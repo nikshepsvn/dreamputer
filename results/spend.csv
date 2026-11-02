@@ -7,3 +7,5 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T04:50:00Z,lium,RTX4090 (lunar-shark-1b; pod e5-train3 / cosmic-matrix-8d),9.1,3.19,E5 S2 full + S1 sweep/full + dev evals + KL,REMOVED; queue finished ~23:00Z and the pod then idled ~6 h (Mac-side monitors paused while the Mac slept)
 2026-11-02T04:50:00Z,lium,RTX4090 (zesty-raven-86; pod e5-train2 / brave-matrix-e8),9.2,3.23,E5 B2 sweep/full + base/zero-shot dev evals (text sweep failed: missing runs/ dir),REMOVED; idled after its queue as well
 2026-11-02T04:50:00Z,lium,(all E5 pods),,6.74,E5 0.8B phase total so far (0.32 + 3.19 + 3.23),no pods running
+2026-11-02T04:52:25Z,lium,RTX4090 (golden-fox-f5; pod e5-kdA / eager-wolf-08),,,E5 KD retrain pod A RENTED at $0.35/h (lambda selection; S2; S1; B2),running; TTL 12 h (server-side auto-terminate 16:52Z); volume e5-kdA-runs
+2026-11-02T04:57:00Z,lium,RTX4090 (pods e5-kdA eager-wolf-08 + e5-kdB noble-matrix-0c),0.07,0.02,E5 KD retrain pods (rented with TTL + volumes),REMOVED after ~5 min: volumes did not mount; switching to bounded lium job run per review; E5 total $6.76
