@@ -43,10 +43,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import sys
-import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -549,7 +549,7 @@ class HFModel:
         import transformers
         return {"padding_side": "left", "dtype": str(self.model.dtype), "device": self.dev,
                 "deltanet_kernels": self.kernels(),
-                "loader": self.loader,
+                "loader": self.loader, "oom_splits": self.oom_splits,
                 "do_sample": False, "max_new_tokens": self.max_new,
                 "torch": self.torch.__version__, "transformers": transformers.__version__}
 
@@ -565,12 +565,27 @@ class HFModel:
         cut = text.find("</tool_call>")  # one tool call per turn
         return text[:cut + len("</tool_call>")] if cut >= 0 else text.split("<|im_end|>")[0]
 
+    oom_splits = 0
+
     def generate_batch(self, batch: list[list[dict]], tools: list[dict]) -> list[str]:
-        enc = self.tok([self._prompt(m, tools) for m in batch], return_tensors="pt",
-                       padding=True, add_special_tokens=False).to(self.dev)
-        with self.torch.no_grad():
-            out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
-                                      pad_token_id=self.tok.pad_token_id)
+        """On CUDA out of memory, the batch is split in halves (recursively) for that turn.
+        This changes that turn's batch composition, so every split is printed and counted
+        (layout()["oom_splits"]); the fixed layout holds otherwise."""
+        try:
+            enc = self.tok([self._prompt(m, tools) for m in batch], return_tensors="pt",
+                           padding=True, add_special_tokens=False).to(self.dev)
+            with self.torch.no_grad():
+                out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+                                          pad_token_id=self.tok.pad_token_id)
+        except self.torch.OutOfMemoryError:
+            enc = out = None
+            self.torch.cuda.empty_cache()
+            if len(batch) == 1:
+                raise
+            self.oom_splits += 1
+            print(json.dumps({"oom_split": len(batch), "total_splits": self.oom_splits}), flush=True)
+            h = len(batch) // 2
+            return self.generate_batch(batch[:h], tools) + self.generate_batch(batch[h:], tools)
         n = enc["input_ids"].shape[1]
         return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
 
@@ -789,13 +804,18 @@ def produce_experience(w: WL.World, make_backend: Callable[[], ToolBackend],
 
 def run_condition(cond: str, ws: list[WL.World], build: dict, make_backend: Callable,
                   model_factory: Callable, args, skill_dir: Path, exps: dict[int, Experience],
-                  layout: dict) -> list[Episode]:
-    """One condition over the worlds in id order, in fixed chunks of --batch-size."""
+                  layout: dict, sink: Path, done: set) -> list[Episode]:
+    """One condition over the worlds in id order, in fixed chunks (--batch-size, or
+    --batch-size-text-exp for condition 2's long prompts). Each finished chunk is appended to
+    `sink` at once; chunks already in `done` (a resumed run) are skipped, not re-run."""
     order = sorted(ws, key=lambda w: w.wid)
-    chunks = [order[i:i + args.batch_size] for i in range(0, len(order), args.batch_size)]
-    layout[cond] = {"batch_size": args.batch_size, "chunks": [[w.wid for w in c] for c in chunks]}
+    bs = args.batch_size_text_exp if cond == "text_exp" and args.batch_size_text_exp else args.batch_size
+    chunks = [order[i:i + bs] for i in range(0, len(order), bs)]
+    layout[cond] = {"batch_size": bs, "chunks": [[w.wid for w in c] for c in chunks]}
     eps: list[Episode] = []
     for bi, chunk in enumerate(chunks):
+        if all((w.wid, cond) in done for w in chunk):
+            continue
         runs, models = [], []
         for w in chunk:
             model, be = model_factory(w, cond), make_backend()
@@ -836,17 +856,36 @@ def run_condition(cond: str, ws: list[WL.World], build: dict, make_backend: Call
                 if out.startswith("saved"):
                     SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
             eps.append(ep)
+        with sink.open("a") as f:  # the chunk is safe on disk before the next one starts
+            for ep in eps[-len(chunk):]:
+                f.write(json.dumps(ep.__dict__) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
     return eps
 
 
+def to_episode(d: dict) -> Episode:
+    return Episode(**{k: v for k, v in d.items() if k in Episode.__dataclass_fields__})
+
+
 def run_all(ws: list[WL.World], build: dict, make_backend: Callable, model_factory: Callable,
-            args, skill_dir: Path) -> tuple[list[Episode], dict]:
+            args, out: Path) -> tuple[list[Episode], dict]:
+    """Every condition; resumable: episodes already in OUT/episodes_partial.jsonl are kept and
+    their chunks skipped, and condition 4 restores the skill files kept in OUT/skills."""
     layout: dict = {}
+    sink, skill_dir = out / "episodes_partial.jsonl", out / "skills"
+    skill_dir.mkdir(exist_ok=True)
+    prior = [to_episode(json.loads(l)) for l in sink.open()] if sink.exists() else []
+    done = {(e.world, e.condition) for e in prior}
+    if prior:
+        print(json.dumps({"resumed_episodes": len(prior)}), flush=True)
     exps = {w.wid: produce_experience(w, make_backend, args.budget) for w in ws}
-    eps: list[Episode] = []
+    eps: list[Episode] = list(prior)
     for cond in CONDITIONS:  # 4 after 3: it restores 3's saved skills
         eps += run_condition(cond, ws, build, make_backend, model_factory, args, skill_dir,
-                             exps, layout)
+                             exps, layout, sink, done)
+    order = {c: i for i, c in enumerate(CONDITIONS)}
+    eps.sort(key=lambda e: (order[e.condition], e.world))
     return eps, layout
 
 
@@ -988,6 +1027,8 @@ def main() -> None:
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=1,
                     help="episodes per lockstep batch (fixed, logged layout per condition)")
+    ap.add_argument("--batch-size-text-exp", type=int, default=0,
+                    help="batch for condition 2 (long log prompts); 0 = --batch-size")
     ap.add_argument("--build", default=None,
                     help="default: code/e3/build (random glyphs) or code/e3/build_plain")
     ap.add_argument("--out", default=str(ROOT / "results" / "e3" / "harness_stub"))
@@ -1011,8 +1052,14 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    with tempfile.TemporaryDirectory() as td:
-        eps, layout = run_all(ws, build, make_backend, model_factory, args, Path(td))
+    key = {k: getattr(args, k) for k in ("model", "backend", "splits", "glyphs", "worlds", "skip",
+                                         "budget", "attempts", "batch_size", "batch_size_text_exp")}
+    key["build_id"] = build["build_id"]
+    argf = out / "run_args.json"
+    if argf.exists() and json.loads(argf.read_text()) != key:  # never resume into another layout
+        raise SystemExit(f"{out} holds a run with other arguments: {argf.read_text()}")
+    argf.write_text(json.dumps(key, indent=1) + "\n")
+    eps, layout = run_all(ws, build, make_backend, model_factory, args, out)
     gpu_attached = attach_gpu_costs(eps, Path(args.practice_costs)) if args.practice_costs else 0
     with (out / "episodes.jsonl").open("w") as f:
         for ep in eps:
