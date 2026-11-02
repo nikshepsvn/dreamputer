@@ -1,0 +1,47 @@
+{
+ "split": "A-dev",
+ "n_worlds": 50,
+ "budget": "high",
+ "skill_rows_reachable": {
+  "median": 39.0,
+  "min": 17,
+  "max": 76,
+  "mean": 40.3
+ },
+ "skill_rows_with_any_seen_action": {
+  "median": 32.0,
+  "min": 15,
+  "max": 66,
+  "mean": 35.7
+ },
+ "tokens_full_table_text_e5_format_2dp": {
+  "median": 2934.0,
+  "min": 1288,
+  "max": 6200,
+  "mean": 3196.3
+ },
+ "tokens_full_table_text_lossless_q12": {
+  "median": 2949.0,
+  "min": 1171,
+  "max": 6260,
+  "mean": 3218.5
+ },
+ "tokens_cond5_one_line": {
+  "median": 83.0,
+  "min": 61,
+  "max": 83,
+  "mean": 79.0
+ },
+ "tokens_b2_practice_log": {
+  "median": 591.5,
+  "min": 496,
+  "max": 735,
+  "mean": 587.7
+ },
+ "tokens_map_header": {
+  "median": 74.5,
+  "min": 66,
+  "max": 89,
+  "mean": 76.1
+ }
+}
