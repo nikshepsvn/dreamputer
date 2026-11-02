@@ -631,24 +631,30 @@ class VLLMModel:
     Batched greedy decoding is still not bit-identical across batch layouts: the layout is
     logged as for HF."""
 
-    def __init__(self, path: str, max_new: int = 400, max_len: int = 32768) -> None:
+    def __init__(self, path: str, max_new: int = 400, max_len: int = 32768,
+                 prefix_caching: bool = True) -> None:
         import vllm
         from vllm import LLM, SamplingParams
         self.vllm_version = vllm.__version__
-        self.llm = LLM(model=path, dtype="bfloat16", seed=0, max_model_len=max_len,
-                       enable_prefix_caching=True, mamba_cache_mode="align",
+        self.prefix_caching = prefix_caching
+        cache = {"enable_prefix_caching": True, "mamba_cache_mode": "align"} if prefix_caching \
+            else {"enable_prefix_caching": False}
+        self.llm = LLM(model=path, dtype="bfloat16", seed=0, max_model_len=max_len, **cache,
                        gpu_memory_utilization=0.88, limit_mm_per_prompt={"image": 0, "video": 0})
         self.tok = self.llm.get_tokenizer()
         self.sp = SamplingParams(temperature=0.0, max_tokens=max_new, stop=["</tool_call>"],
                                  include_stop_str_in_output=True)
         self.name, self.max_new, self.max_len = f"vllm:{path}", max_new, max_len
         self.split_log: list = []  # (no batch splits: vLLM schedules memory itself)
-        self.truncated = 0
+        self.prompt_tokens = self.cached_tokens = 0  # prefix-cache hit rate
 
     def layout(self) -> dict:
         return {"server": "vllm", "vllm": self.vllm_version, "dtype": "bfloat16",
                 "temperature": 0.0, "max_new_tokens": self.max_new, "max_model_len": self.max_len,
-                "enable_prefix_caching": True, "mamba_cache_mode": "align",
+                "enable_prefix_caching": self.prefix_caching,
+                "mamba_cache_mode": "align" if self.prefix_caching else None,
+                "prompt_tokens": self.prompt_tokens, "cached_tokens": self.cached_tokens,
+                "prefix_cache_hit_rate": round(self.cached_tokens / max(self.prompt_tokens, 1), 4),
                 "stop": ["</tool_call>"], "oom_splits": 0, "split_log": []}
 
     def count_tokens(self, text: str) -> int:
@@ -663,6 +669,8 @@ class VLLMModel:
         outs = self.llm.generate([self._prompt(m, tools) for m in batch], self.sp, use_tqdm=False)
         texts = []
         for o in outs:
+            self.prompt_tokens += len(o.prompt_token_ids or [])
+            self.cached_tokens += getattr(o, "num_cached_tokens", 0) or 0
             t = o.outputs[0].text
             texts.append(t.split("<|im_end|>")[0] if "</tool_call>" not in t else t)
         return texts
@@ -1177,7 +1185,7 @@ def make_models(args) -> Callable:
         hf_factory.layout = hf.layout  # type: ignore[attr-defined]
         return hf_factory
     if args.model.startswith("vllm:"):
-        vm = VLLMModel(args.model[5:])
+        vm = VLLMModel(args.model[5:], prefix_caching=not args.no_prefix_cache)
 
         def vllm_factory(w: WL.World, cond: str) -> VLLMModel:
             return vm
@@ -1198,6 +1206,8 @@ def main() -> None:
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=1,
                     help="episodes per lockstep batch (fixed, logged layout per condition)")
+    ap.add_argument("--no-prefix-cache", action="store_true",
+                    help="vllm: disable prefix caching (the check that caching is exact enough)")
     ap.add_argument("--schedule", default="chunks", choices=("chunks", "refill"),
                     help="refill: a finished episode's slot goes to the next world at once")
     ap.add_argument("--batch-size-text-exp", type=int, default=0,
@@ -1227,7 +1237,7 @@ def main() -> None:
     t0 = time.time()
     key = {k: getattr(args, k) for k in ("model", "backend", "splits", "glyphs", "worlds", "skip",
                                          "budget", "attempts", "batch_size", "batch_size_text_exp",
-                                         "schedule")}
+                                         "schedule", "no_prefix_cache")}
     key["build_id"] = build["build_id"]
     # the code that shapes episodes: a resume after any change to it is refused
     key["code_sha256"] = hashlib.sha256(b"".join(
