@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/root/dp/code/e5/select_lr.py", line 27, in <module>
+    main()
+  File "/root/dp/code/e5/select_lr.py", line 15, in main
+    c = json.loads((d / f"sweep_{mode}_x{s}" / "eval_dev100" / "summary.json").read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/sel_text/sweep_text_x0.5/eval_dev100/summary.json'

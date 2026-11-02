@@ -1,0 +1,28 @@
+{
+ "mode": "s1",
+ "cond": "correct",
+ "rule": "Apply the sweep selection rule (code/e5/pod/sweep.sh): highest mean of T1, T2, T4 accuracy\non the first 100 A-dev worlds under the model's own condition; ties go to the smaller scale.",
+ "rows": {
+  "0.5": {
+   "T1": 0.8749,
+   "T2": 0.8612,
+   "T4": 0.2539,
+   "mean": 0.6633
+  },
+  "1": {
+   "T1": 0.8915,
+   "T2": 0.8625,
+   "T4": 0.3368,
+   "mean": 0.6969
+  },
+  "2": {
+   "T1": 0.8774,
+   "T2": 0.58,
+   "T4": 0.3472,
+   "mean": 0.6015
+  }
+ },
+ "chosen_scale": 1.0,
+ "lr_lora": 0.0001,
+ "lr_proj": 0.001
+}
