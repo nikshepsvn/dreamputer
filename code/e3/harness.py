@@ -622,6 +622,55 @@ class HFModel:
         return self.generate_batch([messages], tools)[0]
 
 
+class VLLMModel:
+    """Qwen3.5 served by vLLM (offline LLM): continuous batching, plus automatic prefix
+    caching that carries the attention KV cache and the DeltaNet recurrent state of a
+    conversation's earlier turns (mamba_cache_mode="align": a hit resumes at a block boundary).
+    So a turn prefills only its new tokens instead of the whole conversation (the HF path's
+    cost). Same chat template; greedy; generation stops at </tool_call> (as the HF path cut).
+    Batched greedy decoding is still not bit-identical across batch layouts: the layout is
+    logged as for HF."""
+
+    def __init__(self, path: str, max_new: int = 400, max_len: int = 32768) -> None:
+        import vllm
+        from vllm import LLM, SamplingParams
+        self.vllm_version = vllm.__version__
+        self.llm = LLM(model=path, dtype="bfloat16", seed=0, max_model_len=max_len,
+                       enable_prefix_caching=True, mamba_cache_mode="align",
+                       gpu_memory_utilization=0.88, limit_mm_per_prompt={"image": 0, "video": 0})
+        self.tok = self.llm.get_tokenizer()
+        self.sp = SamplingParams(temperature=0.0, max_tokens=max_new, stop=["</tool_call>"],
+                                 include_stop_str_in_output=True)
+        self.name, self.max_new, self.max_len = f"vllm:{path}", max_new, max_len
+        self.split_log: list = []  # (no batch splits: vLLM schedules memory itself)
+        self.truncated = 0
+
+    def layout(self) -> dict:
+        return {"server": "vllm", "vllm": self.vllm_version, "dtype": "bfloat16",
+                "temperature": 0.0, "max_new_tokens": self.max_new, "max_model_len": self.max_len,
+                "enable_prefix_caching": True, "mamba_cache_mode": "align",
+                "stop": ["</tool_call>"], "oom_splits": 0, "split_log": []}
+
+    def count_tokens(self, text: str) -> int:
+        return len(self.tok(text, add_special_tokens=False)["input_ids"])
+
+    def _prompt(self, messages: list[dict], tools: list[dict]) -> str:
+        return self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True,
+                                            tokenize=False, enable_thinking=False)
+
+    def generate_batch(self, batch: list[list[dict]], tools: list[dict],
+                       tags: list | None = None) -> list[str]:
+        outs = self.llm.generate([self._prompt(m, tools) for m in batch], self.sp, use_tqdm=False)
+        texts = []
+        for o in outs:
+            t = o.outputs[0].text
+            texts.append(t.split("<|im_end|>")[0] if "</tool_call>" not in t else t)
+        return texts
+
+    def generate(self, messages: list[dict], tools: list[dict]) -> str:
+        return self.generate_batch([messages], tools)[0]
+
+
 # ---------- an episode: one model, one world, one condition ----------
 
 @dataclass
@@ -1127,6 +1176,13 @@ def make_models(args) -> Callable:
             return hf
         hf_factory.layout = hf.layout  # type: ignore[attr-defined]
         return hf_factory
+    if args.model.startswith("vllm:"):
+        vm = VLLMModel(args.model[5:])
+
+        def vllm_factory(w: WL.World, cond: str) -> VLLMModel:
+            return vm
+        vllm_factory.layout = vm.layout  # type: ignore[attr-defined]
+        return vllm_factory
     raise SystemExit(f"unknown model {args.model}")
 
 
