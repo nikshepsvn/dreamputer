@@ -10,7 +10,7 @@ JOB=$1
 IN=$2
 D=results/e3/stageB_retry_dl
 mkdir -p "$D"
-lium job run "bash /root/job_b.sh" --gpu RTX4090 --budget 1.6 --deadline 3h45m \
+lium job run "bash /root/job_b.sh" --gpu RTX4090 --budget 1.6 --deadline 225m \
   --max-price-per-gpu-hour 0.40 --env "JOB=$JOB" \
   --input "$IN:/root/e3_input.tgz" --input "code/e3/pod/job_b.sh:/root/job_b.sh" \
   --output "/root/e3_out.tgz:$D/job${JOB}_out.tgz" --format json \
