@@ -2069,3 +2069,21 @@ Reading notes:
   no test split is touched; X+L needs its own approval. §9 now says the toy's 200/200 shows the
   mechanism, not selectivity (the chat tokens come from a disjoint id range). ✓ The design has no
   open findings.
+
+## E3 full stage B, first parallel attempt (`6d00721`; reviewed ~14:45Z 11-02)
+- Jobs 1 and 4 finished (3,406 s, $0.331; 2,248 s, $0.249). **Jobs 2 and 3 hit their deadline**
+  (≈ 3,487–3,489 s) and **lost all output**, because the pack-on-exit trap doesn't run when Lium
+  kills the pod at the deadline. Total $1.26, so **E3 is at $5.35 of $12** (4.09 + 1.26 ✓).
+- **Fix:** repack every 2 min to a temp file plus `mv` (atomic), so a deadline kill keeps the
+  latest saved episodes. ✓ Re-running jobs 2/3 with the same settings follows the pre-registered
+  rule ("resumed or re-run with the same settings; worlds aren't reassigned"). The harness
+  `code_sha256` is unaffected, since only the job script changed.
+- Checks for the re-run:
+  - **Give jobs 2/3 a longer deadline** than the one that killed them (~58 min). Their worlds
+    (1040–1119) evidently take longer than job 4's.
+  - If a re-run resumes from a repacked partial, use `RESUME=1` with the **same** `run_args`
+    and code hash. The resume key enforces it.
+  - **Don't look at jobs 1/4's per-condition scores** before 2/3 finish, or at least change
+    nothing in response. Nothing may change now. Keep `aggregate_stage_b.py` as the only place
+    the verdict is computed.
+  - Spend after the re-run ≈ $5.35 + 2 × ~$0.35–0.50 ≈ **$6–6.5 of $12**.
