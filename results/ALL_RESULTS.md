@@ -35,7 +35,9 @@ Explainers:
 | **E2** | How many learners run side by side? | **final** (no pass bar) | 105/105 rows exact in every run. Useful tok/s saturates near B = 32: 24,782 at B = 64 (Triton). 64 skills in 8.7 min vs 42.5 min one at a time (≈ 4.9×, corrected per review E2-1). (`6265e4a`) |
 | **E3** | Does practice beat the same experience given as text, on hidden-rule worlds? | **pending** | Stage A is final: 160/160 batched 800-move practices exact on the circuit, 5/5 skill-block read-backs equal (`6eeb231`). Stage B (Qwen3.5-4B, conditions 1–4): pilot only (n = 5, plumbing, not citable as rates); the first 40-world job is **running now**. The pass bar is untested. |
 | **E4** | Does an exact on-machine bandit learn preferences faster than Qwen with text notes? | **CPU stage final; pass bar pending** | `ucb_c025`: 0.806 expected acceptance over the last 200 vs a 0.850 oracle, t80 208 interactions, drift recovery 112 interactions; 780 learner tokens per decision (`fd6cfa5`). The text-memory baseline (needs Qwen) has not run, so the pass bar is unevaluated. |
-| **E5** | Can Qwen's layers use computer-written skill state without text? (the core question) | **pending (dev-only so far)** | Pre-KD dev: the correct skill helps (S2 T1 0.9653 vs none 0.7592), and wrong/shuffled hurt. But S2 **fails H5** text fidelity (KL 14.03 nats), and S1 with a skill loaded drifts 11.08 nats. A KD retrain is under way: no λ in {0.3, 1, 3} met the KL bar, so the rule picked 3.0. No test-set result exists. The E5-20 control choice is waiting for the user. |
+| **E5** | Can Qwen's layers use computer-written skill state without text? (the core question) | **pending (dev-only so far)** | Pre-KD dev only:
+- **For:** the correct skill helps. S1 (frozen Qwen, P only) T1 0.3952 → 0.9471; S2 T1 0.7592 → 0.9653. Wrong and shuffled skills hurt.
+- **Against:** on T4-binding, B2 (experience as text) scores **0.3967**, the readout only **0.0598** (S2) / **0.087** (S1). S2 **fails H5** text fidelity (KL 14.03 nats). S1 with a skill loaded drifts 11.08 nats. A KD retrain is under way: no λ in {0.3, 1, 3} met the KL bar, so the rule picked 3.0. No test-set result exists. The E5-20 control choice is waiting for the user. |
 | **E6** | Can a fused TD-update instruction cut learning cost 10–20×? | **final (modelling)** | Bit-identical in 120/120 configs, but only **1.08–1.23×** fewer trace tokens (bracket 1.04–1.30×). Even a free TD op would give at most 1.17–1.52×. Recommendation: don't build the TD-op circuit. (`60c1a35`) |
 | side | Dreamputer × life sim | exploration only | Design doc. Nothing built, run or spent. (`53b341e`) |
 
@@ -316,7 +318,7 @@ All 200 A-dev worlds, accuracy. n: T1 3,310, T2 1,600, T2_seen_differs 678, T4 3
 | Condition 5, zero-shot on base | 0.4489 | 0.265 | 0.2714 | 0.0 | 0.0 | `0fc453d` |
 | B3 readout-only MLP | 0.8837 | 0.9619 | 1.0 | – | – | `def948b` |
 
-Condition 5 (trained) has **no result**: its job failed (`text_full exit 2`).
+Condition 5 (trained) has **no result**: its job failed (`text_full exit 2`). **E5-16 is still OPEN** for that reason.
 
 **(c) H5 text fidelity, pre-KD — final for those checkpoints** (noise floor 0.00065 nats; KL values rounded from `kl.json` / `select_kl.json`, which hold full floats):
 
@@ -331,17 +333,17 @@ DESIGN.md calls S1's 11.08 nats with a skill loaded "a safety finding in itself"
 
 | λ | KL at r = 0 | top-1 at r = 0 | KL, skill loaded | top-1, skill loaded | Commit |
 |---|---|---|---|---|---|
-| 0 (control; no generic set) | 1.9891 | 0.3880 | 10.2700 | 0.0026 | `f20247d` |
+| 0 (control) | 1.9891 | 0.3880 | 10.2700 | 0.0026 | `f20247d` |
 | 0.3 | 0.1521 | 0.80935 | 1.21781 | 0.55255 | `c5c0c54` |
 | 1.0 | 0.15633 | 0.81118 | 0.79368 | 0.63814 | `c5c0c54` |
 | 3.0 (chosen by rule; none qualified) | 0.17038 | 0.80066 | 0.63513 | 0.67127 | `c5c0c54` |
 
 - Review wording: KD cuts drift "≈ 12× at r = 0, 8–16× with a skill loaded; no λ reaches the 0.02 bar".
 - Do not cite "KD helps".
-- The λ = 0 control lacks the generic set, so it is not a pure λ-only ablation.
+- The λ = 0 control is λ-only up to the RNG stream and data order: `generic_batch` shares its RNG with dropout and shuffle (review).
 
 **Other committed numbers:**
-- Timing gate: 5,365.1 tok/s, no kernel fallbacks (`5c765b7`).
+- Timing gate (`timing_s2.log`, `5c765b7`): no kernel fallbacks. The 5,365.1 tok/s is cumulative over 100 steps including warm-up: 164.7 at step 0, still rising at step 99. The steady rate is ≈ 8,585 tok/s (review's figure).
 - Checkpointing gradient test: max abs diff 1.86e-9 (`b0e9b5d`).
 - The tiny-model plumbing toy is "not evidence about real Qwen".
 
@@ -364,7 +366,9 @@ DESIGN.md calls S1's 11.08 nats with a skill loaded "a safety finding in itself"
   - Recommendation: S1 on −null; S2, condition 5 and B2 on the registered wrong − none, with −null
     as a secondary.
 - The sweep deadline can leave no `selection.json`, so a stopped chain must be reported.
-- KD loss stays ~0.2–0.3 nats (not yet checked against `log.jsonl`).
+- KD loss is checked against `log.jsonl` (`kd_sel/lam_*/log.jsonl`, `c5c0c54`):
+  - λ = 3: 0.208, 0.175, 0.296, 0.602, 0.321, 0.226, 0.280, 0.239 at steps 20–160, then 0.023 at the last logged step (169).
+  - λ = 0.3 and λ = 1 end at 0.05 and 0.03.
 - DESIGN's "200 teleport-only" is 60 in the first 300 worlds.
 - Power-gate details: the inner resamples, and dev has no held-out mechanic.
 
@@ -447,7 +451,7 @@ simulator (~3–5 days, $0). It has four open product questions for the user (§
 - E1-1 (BLOCKER, the bridge echo) and E1-2, E1-4, E1-5.
 - E2-pre-1/2 and E2-3.
 - E3-1…E3-11 and all the stage-B infrastructure findings.
-- E5-1…E5-19 (E5-19 by the λ = 0 control, `f20247d`).
+- E5-1…E5-15 and E5-17…E5-19 (E5-19 by the λ = 0 control, `f20247d`). **E5-16 stays open:** trained condition 5 has no result.
 - The spend-ledger split (`9520854`, `3712473`).
 
 **Open:** listed under each experiment above, plus two on the spend ledger:
