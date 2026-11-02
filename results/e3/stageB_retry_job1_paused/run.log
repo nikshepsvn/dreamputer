@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 670/723 [00:00<00:00, 6680.11it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6833.92it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+{"progress": "alone", "chunk": 0, "of": 10, "episodes": 8, "seconds": 201.7, "decode_tokens": 9471, "decode_tok_per_s": 46.9}
+{"progress": "alone", "chunk": 1, "of": 10, "episodes": 8, "seconds": 435.5, "decode_tokens": 16728, "decode_tok_per_s": 38.4}
+{"progress": "alone", "chunk": 2, "of": 10, "episodes": 8, "seconds": 288.6, "decode_tokens": 13960, "decode_tok_per_s": 48.4}
+{"progress": "alone", "chunk": 3, "of": 10, "episodes": 8, "seconds": 2660.4, "decode_tokens": 30237, "decode_tok_per_s": 11.4}

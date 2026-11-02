@@ -1,0 +1,8 @@
+=== stage A start 2026-11-01T18:43:11Z
+=== stage A exit 0 2026-11-01T19:56:59Z
+  "all_exact": true,
+  "all_outputs_match": true,
+  "gpu_seconds_total": 4065.3,
+   "all_exact": true,
+  "all_readbacks_equal": true,
+STAGE_A_DONE

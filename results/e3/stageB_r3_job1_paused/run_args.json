@@ -1,0 +1,15 @@
+{
+ "model": "hf:/root/models/Qwen3.5-4B",
+ "backend": "mirror",
+ "splits": "test,testb",
+ "glyphs": "random",
+ "worlds": 40,
+ "skip": 0,
+ "budget": 800,
+ "attempts": 3,
+ "batch_size": 8,
+ "batch_size_text_exp": 4,
+ "schedule": "refill",
+ "build_id": "0x8e5d2b4f",
+ "code_sha256": "57fc0b401c69f883b534989ab3c60a03998a6297a21a80ab3ef00ecff1170675"
+}

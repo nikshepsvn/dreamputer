@@ -1,0 +1,164 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 116/723 [00:00<00:00, 1157.65it/s]Loading weights:  32%|███▏      | 232/723 [00:00<00:00, 991.68it/s] Loading weights:  46%|████▌     | 333/723 [00:00<00:00, 962.62it/s]Loading weights:  59%|█████▉    | 430/723 [00:00<00:00, 922.75it/s]Loading weights:  74%|███████▍  | 537/723 [00:00<00:00, 970.80it/s]Loading weights:  91%|█████████ | 658/723 [00:00<00:00, 1028.32it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1030.34it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+{"progress": "alone", "done": 1, "of": 40, "world": 1001, "elapsed_s": 319.9, "decode_tok_per_s_so_far": 3.4}
+{"progress": "alone", "done": 2, "of": 40, "world": 1005, "elapsed_s": 381.1, "decode_tok_per_s_so_far": 5.1}
+{"progress": "alone", "done": 3, "of": 40, "world": 1006, "elapsed_s": 450.0, "decode_tok_per_s_so_far": 6.0}
+{"progress": "alone", "done": 4, "of": 40, "world": 1002, "elapsed_s": 523.2, "decode_tok_per_s_so_far": 6.9}
+{"progress": "alone", "done": 5, "of": 40, "world": 1000, "elapsed_s": 594.4, "decode_tok_per_s_so_far": 7.8}
+{"progress": "alone", "done": 6, "of": 40, "world": 1008, "elapsed_s": 594.4, "decode_tok_per_s_so_far": 9.0}
+{"progress": "alone", "done": 7, "of": 40, "world": 1007, "elapsed_s": 623.5, "decode_tok_per_s_so_far": 11.4}
+{"progress": "alone", "done": 8, "of": 40, "world": 1004, "elapsed_s": 711.9, "decode_tok_per_s_so_far": 11.4}
+{"progress": "alone", "done": 9, "of": 40, "world": 1010, "elapsed_s": 756.4, "decode_tok_per_s_so_far": 11.6}
+{"split": "tokens", "rows": 8, "total_splits": 1, "episodes": [[1003, "alone", 22], [1009, "alone", 12], [1011, "alone", 8], [1012, "alone", 6], [1013, "alone", 6], [1014, "alone", 5], [1015, "alone", 2], [1016, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 2, "episodes": [[1003, "alone", 23], [1009, "alone", 13], [1011, "alone", 9], [1012, "alone", 7], [1013, "alone", 7], [1014, "alone", 6], [1015, "alone", 3], [1016, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 3, "episodes": [[1003, "alone", 24], [1009, "alone", 14], [1011, "alone", 10], [1012, "alone", 8], [1013, "alone", 8], [1014, "alone", 7], [1015, "alone", 4], [1016, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 4, "episodes": [[1003, "alone", 25], [1009, "alone", 15], [1011, "alone", 11], [1012, "alone", 9], [1013, "alone", 9], [1014, "alone", 8], [1015, "alone", 5], [1016, "alone", 4]]}
+{"split": "tokens", "rows": 8, "total_splits": 5, "episodes": [[1003, "alone", 26], [1009, "alone", 16], [1011, "alone", 12], [1012, "alone", 10], [1013, "alone", 10], [1014, "alone", 9], [1015, "alone", 6], [1016, "alone", 5]]}
+{"progress": "alone", "done": 10, "of": 40, "world": 1003, "elapsed_s": 1028.3, "decode_tok_per_s_so_far": 11.1}
+{"progress": "alone", "done": 11, "of": 40, "world": 1012, "elapsed_s": 1060.3, "decode_tok_per_s_so_far": 11.5}
+{"progress": "alone", "done": 12, "of": 40, "world": 1016, "elapsed_s": 1096.4, "decode_tok_per_s_so_far": 12.4}
+{"split": "tokens", "rows": 8, "total_splits": 6, "episodes": [[1009, "alone", 20], [1011, "alone", 16], [1013, "alone", 14], [1014, "alone", 13], [1015, "alone", 10], [1017, "alone", 3], [1018, "alone", 2], [1019, "alone", 1]]}
+{"progress": "alone", "done": 13, "of": 40, "world": 1011, "elapsed_s": 1202.3, "decode_tok_per_s_so_far": 12.1}
+{"split": "tokens", "rows": 8, "total_splits": 7, "episodes": [[1009, "alone", 21], [1013, "alone", 15], [1014, "alone", 14], [1015, "alone", 11], [1017, "alone", 4], [1018, "alone", 3], [1019, "alone", 2], [1020, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 8, "episodes": [[1009, "alone", 22], [1013, "alone", 16], [1014, "alone", 15], [1015, "alone", 12], [1017, "alone", 5], [1018, "alone", 4], [1019, "alone", 3], [1020, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 9, "episodes": [[1009, "alone", 23], [1013, "alone", 17], [1014, "alone", 16], [1015, "alone", 13], [1017, "alone", 6], [1018, "alone", 5], [1019, "alone", 4], [1020, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 10, "episodes": [[1009, "alone", 24], [1013, "alone", 18], [1014, "alone", 17], [1015, "alone", 14], [1017, "alone", 7], [1018, "alone", 6], [1019, "alone", 5], [1020, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 11, "episodes": [[1009, "alone", 25], [1013, "alone", 19], [1014, "alone", 18], [1015, "alone", 15], [1017, "alone", 8], [1018, "alone", 7], [1019, "alone", 6], [1020, "alone", 4]]}
+{"split": "tokens", "rows": 8, "total_splits": 12, "episodes": [[1009, "alone", 26], [1013, "alone", 20], [1014, "alone", 19], [1015, "alone", 16], [1017, "alone", 9], [1018, "alone", 8], [1019, "alone", 7], [1020, "alone", 5]]}
+{"split": "tokens", "rows": 8, "total_splits": 13, "episodes": [[1009, "alone", 27], [1013, "alone", 21], [1014, "alone", 20], [1015, "alone", 17], [1017, "alone", 10], [1018, "alone", 9], [1019, "alone", 8], [1020, "alone", 6]]}
+{"split": "tokens", "rows": 8, "total_splits": 14, "episodes": [[1009, "alone", 28], [1013, "alone", 22], [1014, "alone", 21], [1015, "alone", 18], [1017, "alone", 11], [1018, "alone", 10], [1019, "alone", 9], [1020, "alone", 7]]}
+{"split": "tokens", "rows": 8, "total_splits": 15, "episodes": [[1009, "alone", 29], [1013, "alone", 23], [1014, "alone", 22], [1015, "alone", 19], [1017, "alone", 12], [1018, "alone", 11], [1019, "alone", 10], [1020, "alone", 8]]}
+{"split": "tokens", "rows": 8, "total_splits": 16, "episodes": [[1009, "alone", 30], [1013, "alone", 24], [1014, "alone", 23], [1015, "alone", 20], [1017, "alone", 13], [1018, "alone", 12], [1019, "alone", 11], [1020, "alone", 9]]}
+{"progress": "alone", "done": 14, "of": 40, "world": 1017, "elapsed_s": 1650.1, "decode_tok_per_s_so_far": 9.4}
+{"split": "tokens", "rows": 8, "total_splits": 17, "episodes": [[1009, "alone", 31], [1013, "alone", 25], [1014, "alone", 24], [1015, "alone", 21], [1018, "alone", 13], [1019, "alone", 12], [1020, "alone", 10], [1021, "alone", 0]]}
+{"progress": "alone", "done": 15, "of": 40, "world": 1009, "elapsed_s": 1682.7, "decode_tok_per_s_so_far": 11.2}
+{"split": "tokens", "rows": 8, "total_splits": 18, "episodes": [[1013, "alone", 27], [1014, "alone", 26], [1015, "alone", 23], [1018, "alone", 15], [1019, "alone", 14], [1020, "alone", 12], [1021, "alone", 2], [1022, "alone", 1]]}
+{"progress": "alone", "done": 16, "of": 40, "world": 1021, "elapsed_s": 1757.5, "decode_tok_per_s_so_far": 11.1}
+{"split": "tokens", "rows": 8, "total_splits": 19, "episodes": [[1013, "alone", 28], [1014, "alone", 27], [1015, "alone", 24], [1018, "alone", 16], [1019, "alone", 15], [1020, "alone", 13], [1022, "alone", 2], [1023, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 20, "episodes": [[1013, "alone", 29], [1014, "alone", 28], [1015, "alone", 25], [1018, "alone", 17], [1019, "alone", 16], [1020, "alone", 14], [1022, "alone", 3], [1023, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 21, "episodes": [[1013, "alone", 30], [1014, "alone", 29], [1015, "alone", 26], [1018, "alone", 18], [1019, "alone", 17], [1020, "alone", 15], [1022, "alone", 4], [1023, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 22, "episodes": [[1013, "alone", 31], [1014, "alone", 30], [1015, "alone", 27], [1018, "alone", 19], [1019, "alone", 18], [1020, "alone", 16], [1022, "alone", 5], [1023, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 23, "episodes": [[1013, "alone", 32], [1014, "alone", 31], [1015, "alone", 28], [1018, "alone", 20], [1019, "alone", 19], [1020, "alone", 17], [1022, "alone", 6], [1023, "alone", 4]]}
+{"split": "tokens", "rows": 8, "total_splits": 24, "episodes": [[1013, "alone", 33], [1014, "alone", 32], [1015, "alone", 29], [1018, "alone", 21], [1019, "alone", 20], [1020, "alone", 18], [1022, "alone", 7], [1023, "alone", 5]]}
+{"progress": "alone", "done": 17, "of": 40, "world": 1018, "elapsed_s": 2062.1, "decode_tok_per_s_so_far": 10.3}
+{"split": "tokens", "rows": 8, "total_splits": 25, "episodes": [[1013, "alone", 34], [1014, "alone", 33], [1015, "alone", 30], [1019, "alone", 21], [1020, "alone", 19], [1022, "alone", 8], [1023, "alone", 6], [1024, "alone", 0]]}
+{"progress": "alone", "done": 18, "of": 40, "world": 1020, "elapsed_s": 2089.4, "decode_tok_per_s_so_far": 10.9}
+{"split": "tokens", "rows": 8, "total_splits": 26, "episodes": [[1013, "alone", 35], [1014, "alone", 34], [1015, "alone", 31], [1019, "alone", 22], [1022, "alone", 9], [1023, "alone", 7], [1024, "alone", 1], [1025, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 27, "episodes": [[1013, "alone", 36], [1014, "alone", 35], [1015, "alone", 32], [1019, "alone", 23], [1022, "alone", 10], [1023, "alone", 8], [1024, "alone", 2], [1025, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 28, "episodes": [[1013, "alone", 37], [1014, "alone", 36], [1015, "alone", 33], [1019, "alone", 24], [1022, "alone", 11], [1023, "alone", 9], [1024, "alone", 3], [1025, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 29, "episodes": [[1013, "alone", 38], [1014, "alone", 37], [1015, "alone", 34], [1019, "alone", 25], [1022, "alone", 12], [1023, "alone", 10], [1024, "alone", 4], [1025, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 30, "episodes": [[1013, "alone", 39], [1014, "alone", 38], [1015, "alone", 35], [1019, "alone", 26], [1022, "alone", 13], [1023, "alone", 11], [1024, "alone", 5], [1025, "alone", 4]]}
+{"progress": "alone", "done": 19, "of": 40, "world": 1023, "elapsed_s": 2272.1, "decode_tok_per_s_so_far": 10.4}
+{"split": "tokens", "rows": 8, "total_splits": 31, "episodes": [[1013, "alone", 40], [1014, "alone", 39], [1015, "alone", 36], [1019, "alone", 27], [1022, "alone", 14], [1024, "alone", 6], [1025, "alone", 5], [1026, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 32, "episodes": [[1013, "alone", 41], [1014, "alone", 40], [1015, "alone", 37], [1019, "alone", 28], [1022, "alone", 15], [1024, "alone", 7], [1025, "alone", 6], [1026, "alone", 1]]}
+{"progress": "alone", "done": 20, "of": 40, "world": 1015, "elapsed_s": 2376.4, "decode_tok_per_s_so_far": 10.8}
+{"progress": "alone", "done": 21, "of": 40, "world": 1022, "elapsed_s": 2376.4, "decode_tok_per_s_so_far": 11.5}
+{"split": "tokens", "rows": 8, "total_splits": 33, "episodes": [[1013, "alone", 42], [1014, "alone", 41], [1019, "alone", 29], [1024, "alone", 8], [1025, "alone", 7], [1026, "alone", 2], [1027, "alone", 0], [1028, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 34, "episodes": [[1013, "alone", 43], [1014, "alone", 42], [1019, "alone", 30], [1024, "alone", 9], [1025, "alone", 8], [1026, "alone", 3], [1027, "alone", 1], [1028, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 35, "episodes": [[1013, "alone", 44], [1014, "alone", 43], [1019, "alone", 31], [1024, "alone", 10], [1025, "alone", 9], [1026, "alone", 4], [1027, "alone", 2], [1028, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 36, "episodes": [[1013, "alone", 45], [1014, "alone", 44], [1019, "alone", 32], [1024, "alone", 11], [1025, "alone", 10], [1026, "alone", 5], [1027, "alone", 3], [1028, "alone", 3]]}
+{"progress": "alone", "done": 22, "of": 40, "world": 1014, "elapsed_s": 2608.0, "decode_tok_per_s_so_far": 12.0}
+{"progress": "alone", "done": 23, "of": 40, "world": 1025, "elapsed_s": 2608.0, "decode_tok_per_s_so_far": 12.4}
+{"split": "tokens", "rows": 8, "total_splits": 37, "episodes": [[1013, "alone", 46], [1019, "alone", 33], [1024, "alone", 12], [1026, "alone", 6], [1027, "alone", 4], [1028, "alone", 4], [1029, "alone", 0], [1030, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 38, "episodes": [[1013, "alone", 47], [1019, "alone", 34], [1024, "alone", 13], [1026, "alone", 7], [1027, "alone", 5], [1028, "alone", 5], [1029, "alone", 1], [1030, "alone", 1]]}
+{"progress": "alone", "done": 24, "of": 40, "world": 1024, "elapsed_s": 2678.8, "decode_tok_per_s_so_far": 12.4}
+{"progress": "alone", "done": 25, "of": 40, "world": 1028, "elapsed_s": 2678.8, "decode_tok_per_s_so_far": 12.6}
+{"split": "tokens", "rows": 8, "total_splits": 39, "episodes": [[1013, "alone", 48], [1019, "alone", 35], [1026, "alone", 8], [1027, "alone", 6], [1029, "alone", 2], [1030, "alone", 2], [1031, "alone", 0], [1032, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 40, "episodes": [[1013, "alone", 49], [1019, "alone", 36], [1026, "alone", 9], [1027, "alone", 7], [1029, "alone", 3], [1030, "alone", 3], [1031, "alone", 1], [1032, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 41, "episodes": [[1013, "alone", 50], [1019, "alone", 37], [1026, "alone", 10], [1027, "alone", 8], [1029, "alone", 4], [1030, "alone", 4], [1031, "alone", 2], [1032, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 42, "episodes": [[1013, "alone", 51], [1019, "alone", 38], [1026, "alone", 11], [1027, "alone", 9], [1029, "alone", 5], [1030, "alone", 5], [1031, "alone", 3], [1032, "alone", 3]]}
+{"progress": "alone", "done": 26, "of": 40, "world": 1026, "elapsed_s": 2882.2, "decode_tok_per_s_so_far": 12.0}
+{"split": "tokens", "rows": 8, "total_splits": 43, "episodes": [[1013, "alone", 52], [1019, "alone", 39], [1027, "alone", 10], [1029, "alone", 6], [1030, "alone", 6], [1031, "alone", 4], [1032, "alone", 4], [1033, "alone", 0]]}
+{"progress": "alone", "done": 27, "of": 40, "world": 1027, "elapsed_s": 2911.4, "decode_tok_per_s_so_far": 12.1}
+{"split": "tokens", "rows": 8, "total_splits": 44, "episodes": [[1013, "alone", 53], [1019, "alone", 40], [1029, "alone", 7], [1030, "alone", 7], [1031, "alone", 5], [1032, "alone", 5], [1033, "alone", 1], [1034, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 45, "episodes": [[1013, "alone", 54], [1019, "alone", 41], [1029, "alone", 8], [1030, "alone", 8], [1031, "alone", 6], [1032, "alone", 6], [1033, "alone", 2], [1034, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 46, "episodes": [[1013, "alone", 55], [1019, "alone", 42], [1029, "alone", 9], [1030, "alone", 9], [1031, "alone", 7], [1032, "alone", 7], [1033, "alone", 3], [1034, "alone", 2]]}
+{"progress": "alone", "done": 28, "of": 40, "world": 1034, "elapsed_s": 3033.7, "decode_tok_per_s_so_far": 11.8}
+{"split": "tokens", "rows": 8, "total_splits": 47, "episodes": [[1013, "alone", 56], [1019, "alone", 43], [1029, "alone", 10], [1030, "alone", 10], [1031, "alone", 8], [1032, "alone", 8], [1033, "alone", 4], [1035, "alone", 0]]}
+{"progress": "alone", "done": 29, "of": 40, "world": 1030, "elapsed_s": 3088.9, "decode_tok_per_s_so_far": 11.9}
+{"split": "tokens", "rows": 8, "total_splits": 48, "episodes": [[1013, "alone", 57], [1019, "alone", 44], [1029, "alone", 11], [1031, "alone", 9], [1032, "alone", 9], [1033, "alone", 5], [1035, "alone", 1], [1036, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 49, "episodes": [[1013, "alone", 58], [1019, "alone", 45], [1029, "alone", 12], [1031, "alone", 10], [1032, "alone", 10], [1033, "alone", 6], [1035, "alone", 2], [1036, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 50, "episodes": [[1013, "alone", 59], [1019, "alone", 46], [1029, "alone", 13], [1031, "alone", 11], [1032, "alone", 11], [1033, "alone", 7], [1035, "alone", 3], [1036, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 51, "episodes": [[1013, "alone", 60], [1019, "alone", 47], [1029, "alone", 14], [1031, "alone", 12], [1032, "alone", 12], [1033, "alone", 8], [1035, "alone", 4], [1036, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 52, "episodes": [[1013, "alone", 61], [1019, "alone", 48], [1029, "alone", 15], [1031, "alone", 13], [1032, "alone", 13], [1033, "alone", 9], [1035, "alone", 5], [1036, "alone", 4]]}
+{"split": "tokens", "rows": 8, "total_splits": 53, "episodes": [[1013, "alone", 62], [1019, "alone", 49], [1029, "alone", 16], [1031, "alone", 14], [1032, "alone", 14], [1033, "alone", 10], [1035, "alone", 6], [1036, "alone", 5]]}
+{"split": "tokens", "rows": 8, "total_splits": 54, "episodes": [[1013, "alone", 63], [1019, "alone", 50], [1029, "alone", 17], [1031, "alone", 15], [1032, "alone", 15], [1033, "alone", 11], [1035, "alone", 7], [1036, "alone", 6]]}
+{"progress": "alone", "done": 30, "of": 40, "world": 1035, "elapsed_s": 3411.3, "decode_tok_per_s_so_far": 11.0}
+{"split": "tokens", "rows": 8, "total_splits": 55, "episodes": [[1013, "alone", 64], [1019, "alone", 51], [1029, "alone", 18], [1031, "alone", 16], [1032, "alone", 16], [1033, "alone", 12], [1036, "alone", 7], [1037, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 56, "episodes": [[1013, "alone", 65], [1019, "alone", 52], [1029, "alone", 19], [1031, "alone", 17], [1032, "alone", 17], [1033, "alone", 13], [1036, "alone", 8], [1037, "alone", 1]]}
+{"split": "tokens", "rows": 8, "total_splits": 57, "episodes": [[1013, "alone", 66], [1019, "alone", 53], [1029, "alone", 20], [1031, "alone", 18], [1032, "alone", 18], [1033, "alone", 14], [1036, "alone", 9], [1037, "alone", 2]]}
+{"split": "tokens", "rows": 8, "total_splits": 58, "episodes": [[1013, "alone", 67], [1019, "alone", 54], [1029, "alone", 21], [1031, "alone", 19], [1032, "alone", 19], [1033, "alone", 15], [1036, "alone", 10], [1037, "alone", 3]]}
+{"split": "tokens", "rows": 8, "total_splits": 59, "episodes": [[1013, "alone", 68], [1019, "alone", 55], [1029, "alone", 22], [1031, "alone", 20], [1032, "alone", 20], [1033, "alone", 16], [1036, "alone", 11], [1037, "alone", 4]]}
+{"split": "tokens", "rows": 8, "total_splits": 60, "episodes": [[1013, "alone", 69], [1019, "alone", 56], [1029, "alone", 23], [1031, "alone", 21], [1032, "alone", 21], [1033, "alone", 17], [1036, "alone", 12], [1037, "alone", 5]]}
+{"split": "tokens", "rows": 8, "total_splits": 61, "episodes": [[1013, "alone", 70], [1019, "alone", 57], [1029, "alone", 24], [1031, "alone", 22], [1032, "alone", 22], [1033, "alone", 18], [1036, "alone", 13], [1037, "alone", 6]]}
+{"split": "tokens", "rows": 8, "total_splits": 62, "episodes": [[1013, "alone", 71], [1019, "alone", 58], [1029, "alone", 25], [1031, "alone", 23], [1032, "alone", 23], [1033, "alone", 19], [1036, "alone", 14], [1037, "alone", 7]]}
+{"progress": "alone", "done": 31, "of": 40, "world": 1029, "elapsed_s": 3718.9, "decode_tok_per_s_so_far": 10.4}
+{"split": "tokens", "rows": 8, "total_splits": 63, "episodes": [[1013, "alone", 72], [1019, "alone", 59], [1031, "alone", 24], [1032, "alone", 24], [1033, "alone", 20], [1036, "alone", 15], [1037, "alone", 8], [1038, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 64, "episodes": [[1013, "alone", 73], [1019, "alone", 60], [1031, "alone", 25], [1032, "alone", 25], [1033, "alone", 21], [1036, "alone", 16], [1037, "alone", 9], [1038, "alone", 1]]}
+{"progress": "alone", "done": 32, "of": 40, "world": 1036, "elapsed_s": 3807.3, "decode_tok_per_s_so_far": 10.5}
+{"split": "tokens", "rows": 8, "total_splits": 65, "episodes": [[1013, "alone", 74], [1019, "alone", 61], [1031, "alone", 26], [1032, "alone", 26], [1033, "alone", 22], [1037, "alone", 10], [1038, "alone", 2], [1039, "alone", 0]]}
+{"split": "tokens", "rows": 8, "total_splits": 66, "episodes": [[1013, "alone", 75], [1019, "alone", 62], [1031, "alone", 27], [1032, "alone", 27], [1033, "alone", 23], [1037, "alone", 11], [1038, "alone", 3], [1039, "alone", 1]]}
+{"split": "tokens", "rows": 4, "total_splits": 67, "episodes": [[1013, "alone", 75], [1019, "alone", 62], [1031, "alone", 27], [1032, "alone", 27]]}
+{"split": "tokens", "rows": 8, "total_splits": 68, "episodes": [[1013, "alone", 76], [1019, "alone", 63], [1031, "alone", 28], [1032, "alone", 28], [1033, "alone", 24], [1037, "alone", 12], [1038, "alone", 4], [1039, "alone", 2]]}
+{"split": "tokens", "rows": 4, "total_splits": 69, "episodes": [[1013, "alone", 76], [1019, "alone", 63], [1031, "alone", 28], [1032, "alone", 28]]}
+{"split": "tokens", "rows": 8, "total_splits": 70, "episodes": [[1013, "alone", 77], [1019, "alone", 64], [1031, "alone", 29], [1032, "alone", 29], [1033, "alone", 25], [1037, "alone", 13], [1038, "alone", 5], [1039, "alone", 3]]}
+{"split": "tokens", "rows": 4, "total_splits": 71, "episodes": [[1013, "alone", 77], [1019, "alone", 64], [1031, "alone", 29], [1032, "alone", 29]]}
+{"progress": "alone", "done": 33, "of": 40, "world": 1038, "elapsed_s": 3976.0, "decode_tok_per_s_so_far": 10.2}
+{"split": "tokens", "rows": 7, "total_splits": 72, "episodes": [[1013, "alone", 78], [1019, "alone", 65], [1031, "alone", 30], [1032, "alone", 30], [1033, "alone", 26], [1037, "alone", 14], [1039, "alone", 4]]}
+{"split": "tokens", "rows": 7, "total_splits": 73, "episodes": [[1013, "alone", 79], [1019, "alone", 66], [1031, "alone", 31], [1032, "alone", 31], [1033, "alone", 27], [1037, "alone", 15], [1039, "alone", 5]]}
+{"split": "tokens", "rows": 7, "total_splits": 74, "episodes": [[1013, "alone", 80], [1019, "alone", 67], [1031, "alone", 32], [1032, "alone", 32], [1033, "alone", 28], [1037, "alone", 16], [1039, "alone", 6]]}
+{"split": "tokens", "rows": 7, "total_splits": 75, "episodes": [[1013, "alone", 81], [1019, "alone", 68], [1031, "alone", 33], [1032, "alone", 33], [1033, "alone", 29], [1037, "alone", 17], [1039, "alone", 7]]}
+{"split": "tokens", "rows": 7, "total_splits": 76, "episodes": [[1013, "alone", 82], [1019, "alone", 69], [1031, "alone", 34], [1032, "alone", 34], [1033, "alone", 30], [1037, "alone", 18], [1039, "alone", 8]]}
+{"split": "tokens", "rows": 7, "total_splits": 77, "episodes": [[1013, "alone", 83], [1019, "alone", 70], [1031, "alone", 35], [1032, "alone", 35], [1033, "alone", 31], [1037, "alone", 19], [1039, "alone", 9]]}
+{"split": "tokens", "rows": 7, "total_splits": 78, "episodes": [[1013, "alone", 84], [1019, "alone", 71], [1031, "alone", 36], [1032, "alone", 36], [1033, "alone", 32], [1037, "alone", 20], [1039, "alone", 10]]}
+{"split": "tokens", "rows": 7, "total_splits": 79, "episodes": [[1013, "alone", 85], [1019, "alone", 72], [1031, "alone", 37], [1032, "alone", 37], [1033, "alone", 33], [1037, "alone", 21], [1039, "alone", 11]]}
+{"split": "tokens", "rows": 7, "total_splits": 80, "episodes": [[1013, "alone", 86], [1019, "alone", 73], [1031, "alone", 38], [1032, "alone", 38], [1033, "alone", 34], [1037, "alone", 22], [1039, "alone", 12]]}
+{"split": "tokens", "rows": 7, "total_splits": 81, "episodes": [[1013, "alone", 87], [1019, "alone", 74], [1031, "alone", 39], [1032, "alone", 39], [1033, "alone", 35], [1037, "alone", 23], [1039, "alone", 13]]}
+{"split": "tokens", "rows": 7, "total_splits": 82, "episodes": [[1013, "alone", 88], [1019, "alone", 75], [1031, "alone", 40], [1032, "alone", 40], [1033, "alone", 36], [1037, "alone", 24], [1039, "alone", 14]]}
+{"progress": "alone", "done": 34, "of": 40, "world": 1039, "elapsed_s": 4440.2, "decode_tok_per_s_so_far": 9.5}
+{"split": "tokens", "rows": 6, "total_splits": 83, "episodes": [[1013, "alone", 89], [1019, "alone", 76], [1031, "alone", 41], [1032, "alone", 41], [1033, "alone", 37], [1037, "alone", 25]]}
+{"split": "tokens", "rows": 6, "total_splits": 84, "episodes": [[1013, "alone", 90], [1019, "alone", 77], [1031, "alone", 42], [1032, "alone", 42], [1033, "alone", 38], [1037, "alone", 26]]}
+{"split": "tokens", "rows": 6, "total_splits": 85, "episodes": [[1013, "alone", 91], [1019, "alone", 78], [1031, "alone", 43], [1032, "alone", 43], [1033, "alone", 39], [1037, "alone", 27]]}
+{"split": "tokens", "rows": 6, "total_splits": 86, "episodes": [[1013, "alone", 92], [1019, "alone", 79], [1031, "alone", 44], [1032, "alone", 44], [1033, "alone", 40], [1037, "alone", 28]]}
+{"progress": "alone", "done": 35, "of": 40, "world": 1033, "elapsed_s": 4609.2, "decode_tok_per_s_so_far": 9.8}
+{"split": "tokens", "rows": 5, "total_splits": 87, "episodes": [[1013, "alone", 93], [1019, "alone", 80], [1031, "alone", 45], [1032, "alone", 45], [1037, "alone", 29]]}
+{"split": "tokens", "rows": 5, "total_splits": 88, "episodes": [[1013, "alone", 94], [1019, "alone", 81], [1031, "alone", 46], [1032, "alone", 46], [1037, "alone", 30]]}
+{"split": "tokens", "rows": 5, "total_splits": 89, "episodes": [[1013, "alone", 95], [1019, "alone", 82], [1031, "alone", 47], [1032, "alone", 47], [1037, "alone", 31]]}
+{"split": "tokens", "rows": 5, "total_splits": 90, "episodes": [[1013, "alone", 96], [1019, "alone", 83], [1031, "alone", 48], [1032, "alone", 48], [1037, "alone", 32]]}
+{"split": "tokens", "rows": 5, "total_splits": 91, "episodes": [[1013, "alone", 97], [1019, "alone", 84], [1031, "alone", 49], [1032, "alone", 49], [1037, "alone", 33]]}
+{"split": "tokens", "rows": 5, "total_splits": 92, "episodes": [[1013, "alone", 98], [1019, "alone", 85], [1031, "alone", 50], [1032, "alone", 50], [1037, "alone", 34]]}
+{"split": "tokens", "rows": 5, "total_splits": 93, "episodes": [[1013, "alone", 99], [1019, "alone", 86], [1031, "alone", 51], [1032, "alone", 51], [1037, "alone", 35]]}
+{"split": "tokens", "rows": 5, "total_splits": 94, "episodes": [[1013, "alone", 100], [1019, "alone", 87], [1031, "alone", 52], [1032, "alone", 52], [1037, "alone", 36]]}
+{"split": "tokens", "rows": 5, "total_splits": 95, "episodes": [[1013, "alone", 101], [1019, "alone", 88], [1031, "alone", 53], [1032, "alone", 53], [1037, "alone", 37]]}
+{"split": "tokens", "rows": 5, "total_splits": 96, "episodes": [[1013, "alone", 102], [1019, "alone", 89], [1031, "alone", 54], [1032, "alone", 54], [1037, "alone", 38]]}
+{"split": "tokens", "rows": 5, "total_splits": 97, "episodes": [[1013, "alone", 103], [1019, "alone", 90], [1031, "alone", 55], [1032, "alone", 55], [1037, "alone", 39]]}
+{"split": "tokens", "rows": 5, "total_splits": 98, "episodes": [[1013, "alone", 104], [1019, "alone", 91], [1031, "alone", 56], [1032, "alone", 56], [1037, "alone", 40]]}
+{"split": "tokens", "rows": 5, "total_splits": 99, "episodes": [[1013, "alone", 105], [1019, "alone", 92], [1031, "alone", 57], [1032, "alone", 57], [1037, "alone", 41]]}
+{"split": "tokens", "rows": 5, "total_splits": 100, "episodes": [[1013, "alone", 106], [1019, "alone", 93], [1031, "alone", 58], [1032, "alone", 58], [1037, "alone", 42]]}
+{"split": "tokens", "rows": 5, "total_splits": 101, "episodes": [[1013, "alone", 107], [1019, "alone", 94], [1031, "alone", 59], [1032, "alone", 59], [1037, "alone", 43]]}
+{"split": "tokens", "rows": 5, "total_splits": 102, "episodes": [[1013, "alone", 108], [1019, "alone", 95], [1031, "alone", 60], [1032, "alone", 60], [1037, "alone", 44]]}
+{"split": "tokens", "rows": 5, "total_splits": 103, "episodes": [[1013, "alone", 109], [1019, "alone", 96], [1031, "alone", 61], [1032, "alone", 61], [1037, "alone", 45]]}
+{"split": "tokens", "rows": 5, "total_splits": 104, "episodes": [[1013, "alone", 110], [1019, "alone", 97], [1031, "alone", 62], [1032, "alone", 62], [1037, "alone", 46]]}
+{"split": "tokens", "rows": 5, "total_splits": 105, "episodes": [[1013, "alone", 111], [1019, "alone", 98], [1031, "alone", 63], [1032, "alone", 63], [1037, "alone", 47]]}
+{"split": "tokens", "rows": 5, "total_splits": 106, "episodes": [[1013, "alone", 112], [1019, "alone", 99], [1031, "alone", 64], [1032, "alone", 64], [1037, "alone", 48]]}
+{"split": "tokens", "rows": 5, "total_splits": 107, "episodes": [[1013, "alone", 113], [1019, "alone", 100], [1031, "alone", 65], [1032, "alone", 65], [1037, "alone", 49]]}
+{"split": "tokens", "rows": 5, "total_splits": 108, "episodes": [[1013, "alone", 114], [1019, "alone", 101], [1031, "alone", 66], [1032, "alone", 66], [1037, "alone", 50]]}
+{"split": "tokens", "rows": 5, "total_splits": 109, "episodes": [[1013, "alone", 115], [1019, "alone", 102], [1031, "alone", 67], [1032, "alone", 67], [1037, "alone", 51]]}
+{"split": "tokens", "rows": 5, "total_splits": 110, "episodes": [[1013, "alone", 116], [1019, "alone", 103], [1031, "alone", 68], [1032, "alone", 68], [1037, "alone", 52]]}
+{"split": "tokens", "rows": 5, "total_splits": 111, "episodes": [[1013, "alone", 117], [1019, "alone", 104], [1031, "alone", 69], [1032, "alone", 69], [1037, "alone", 53]]}
+{"split": "tokens", "rows": 5, "total_splits": 112, "episodes": [[1013, "alone", 118], [1019, "alone", 105], [1031, "alone", 70], [1032, "alone", 70], [1037, "alone", 54]]}
+{"split": "tokens", "rows": 5, "total_splits": 113, "episodes": [[1013, "alone", 119], [1019, "alone", 106], [1031, "alone", 71], [1032, "alone", 71], [1037, "alone", 55]]}
+{"split": "tokens", "rows": 5, "total_splits": 114, "episodes": [[1013, "alone", 120], [1019, "alone", 107], [1031, "alone", 72], [1032, "alone", 72], [1037, "alone", 56]]}
+{"split": "tokens", "rows": 5, "total_splits": 115, "episodes": [[1013, "alone", 121], [1019, "alone", 108], [1031, "alone", 73], [1032, "alone", 73], [1037, "alone", 57]]}
+{"split": "tokens", "rows": 5, "total_splits": 116, "episodes": [[1013, "alone", 122], [1019, "alone", 109], [1031, "alone", 74], [1032, "alone", 74], [1037, "alone", 58]]}
+{"split": "tokens", "rows": 5, "total_splits": 117, "episodes": [[1013, "alone", 123], [1019, "alone", 110], [1031, "alone", 75], [1032, "alone", 75], [1037, "alone", 59]]}
+{"split": "tokens", "rows": 5, "total_splits": 118, "episodes": [[1013, "alone", 124], [1019, "alone", 111], [1031, "alone", 76], [1032, "alone", 76], [1037, "alone", 60]]}
+{"split": "tokens", "rows": 5, "total_splits": 119, "episodes": [[1013, "alone", 125], [1019, "alone", 112], [1031, "alone", 77], [1032, "alone", 77], [1037, "alone", 61]]}
+{"split": "tokens", "rows": 5, "total_splits": 120, "episodes": [[1013, "alone", 126], [1019, "alone", 113], [1031, "alone", 78], [1032, "alone", 78], [1037, "alone", 62]]}
+{"split": "tokens", "rows": 5, "total_splits": 121, "episodes": [[1013, "alone", 127], [1019, "alone", 114], [1031, "alone", 79], [1032, "alone", 79], [1037, "alone", 63]]}
+{"split": "tokens", "rows": 5, "total_splits": 122, "episodes": [[1013, "alone", 128], [1019, "alone", 115], [1031, "alone", 80], [1032, "alone", 80], [1037, "alone", 64]]}
+{"split": "tokens", "rows": 5, "total_splits": 123, "episodes": [[1013, "alone", 129], [1019, "alone", 116], [1031, "alone", 81], [1032, "alone", 81], [1037, "alone", 65]]}
+{"split": "tokens", "rows": 5, "total_splits": 124, "episodes": [[1013, "alone", 130], [1019, "alone", 117], [1031, "alone", 82], [1032, "alone", 82], [1037, "alone", 66]]}
+{"split": "tokens", "rows": 5, "total_splits": 125, "episodes": [[1013, "alone", 131], [1019, "alone", 118], [1031, "alone", 83], [1032, "alone", 83], [1037, "alone", 67]]}
+{"split": "tokens", "rows": 5, "total_splits": 126, "episodes": [[1013, "alone", 132], [1019, "alone", 119], [1031, "alone", 84], [1032, "alone", 84], [1037, "alone", 68]]}

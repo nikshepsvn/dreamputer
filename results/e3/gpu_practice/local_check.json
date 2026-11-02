@@ -1,0 +1,65 @@
+{
+ "worlds": 160,
+ "exact_rows": 160,
+ "skill_files_pass_host_check": 160,
+ "blocks_equal_mirror": 160,
+ "responses_equal_mirror": 160,
+ "readbacks": [
+  {
+   "world": 1122,
+   "equal": true
+  },
+  {
+   "world": 1131,
+   "equal": true
+  },
+  {
+   "world": 1151,
+   "equal": true
+  },
+  {
+   "world": 1091,
+   "equal": true
+  },
+  {
+   "world": 1087,
+   "equal": true
+  }
+ ],
+ "batch_seconds": [
+  795.228,
+  798.984,
+  811.354,
+  818.905,
+  840.822
+ ],
+ "gpu_seconds_total": 4065.3,
+ "useful_tok_per_s": [
+  29600.5,
+  29917.8,
+  29656.3,
+  29628.4,
+  29387.9
+ ],
+ "per_world_gpu_seconds_batch_share_median": 25.3,
+ "per_world_gpu_seconds_alone_median": 148.8,
+ "alone_calibration": {
+  "exec": "fused",
+  "runs": [
+   {
+    "world": 1049,
+    "seconds": 142.235,
+    "trace_tokens": 718925,
+    "exact": true
+   },
+   {
+    "world": 1159,
+    "seconds": 142.659,
+    "trace_tokens": 719471,
+    "exact": true
+   }
+  ],
+  "all_exact": true,
+  "seconds_per_token": 0.00019806367648408365
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "alone": {
+  "n": 4,
+  "success_any": 0.75,
+  "success_any_ci95": [
+   0.301,
+   0.954
+  ],
+  "success_first": 0.75,
+  "median_moves_when_solved": 8,
+  "median_real_interactions": 11,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 11,
+  "median_text_prefill_tokens": 526,
+  "median_text_decode_tokens": 275,
+  "median_total_trace_tokens": 21335,
+  "median_total_seconds": 0.235,
+  "explain_keyword_recall_mean": 0.0,
+  "explain_pair_recall_mean": 0.0,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "errors": 0
+ },
+ "text_exp": {
+  "n": 4,
+  "success_any": 0.75,
+  "success_any_ci95": [
+   0.301,
+   0.954
+  ],
+  "success_first": 0.75,
+  "median_moves_when_solved": 6,
+  "median_real_interactions": 807,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 7,
+  "median_text_prefill_tokens": 3032,
+  "median_text_decode_tokens": 187,
+  "median_total_trace_tokens": 803644,
+  "median_total_seconds": 8.111,
+  "explain_keyword_recall_mean": 0.0,
+  "explain_pair_recall_mean": 0.0,
+  "explain_copied_firmware_text": 0,
+  "firmware_explanation_pair_recall_mean": null,
+  "errors": 0
+ },
+ "practice": {
+  "n": 4,
+  "success_any": 1.0,
+  "success_any_ci95": [
+   0.51,
+   1.0
+  ],
+  "success_first": 1.0,
+  "median_moves_when_solved": 7,
+  "median_real_interactions": 807,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 7,
+  "median_text_prefill_tokens": 586,
+  "median_text_decode_tokens": 279,
+  "median_total_trace_tokens": 779285,
+  "median_total_seconds": 12.672,
+  "explain_keyword_recall_mean": 0.25,
+  "explain_pair_recall_mean": 0.25,
+  "explain_copied_firmware_text": 4,
+  "firmware_explanation_pair_recall_mean": 0.25,
+  "errors": 0
+ },
+ "practice_text": {
+  "n": 4,
+  "success_any": 1.0,
+  "success_any_ci95": [
+   0.51,
+   1.0
+  ],
+  "success_first": 1.0,
+  "median_moves_when_solved": 7,
+  "median_real_interactions": 807,
+  "median_experience_moves": 800,
+  "median_inherited_experience_moves": 0,
+  "median_act_calls": 7,
+  "median_text_prefill_tokens": 584,
+  "median_text_decode_tokens": 279,
+  "median_total_trace_tokens": 778669,
+  "median_total_seconds": 10.931,
+  "explain_keyword_recall_mean": 0.25,
+  "explain_pair_recall_mean": 0.25,
+  "explain_copied_firmware_text": 4,
+  "firmware_explanation_pair_recall_mean": 0.25,
+  "errors": 0
+ },
+ "restored": {
+  "n": 4,
+  "success_any": 1.0,
+  "success_any_ci95": [
+   0.51,
+   1.0
+  ],
+  "success_first": 1.0,
+  "median_moves_when_solved": 7,
+  "median_real_interactions": 7,
+  "median_experience_moves": 0,
+  "median_inherited_experience_moves": 800,
+  "median_act_calls": 7,
+  "median_text_prefill_tokens": 568,
+  "median_text_decode_tokens": 280,
+  "median_total_trace_tokens": 143438,
+  "median_total_seconds": 1.647,
+  "explain_keyword_recall_mean": 0.25,
+  "explain_pair_recall_mean": 0.25,
+  "explain_copied_firmware_text": 4,
+  "firmware_explanation_pair_recall_mean": 0.25,
+  "errors": 0
+ }
+}

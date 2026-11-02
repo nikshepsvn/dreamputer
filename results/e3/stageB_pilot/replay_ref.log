@@ -1,0 +1,10 @@
+{
+ "command": "code/e3/replay_ref.py results/e3/stageB_pilot --jobs 24",
+ "run": "results/e3/stageB_pilot",
+ "build_id": "0x8e5d2b4f",
+ "worlds": 5,
+ "episodes": 25,
+ "calls_replayed": 248,
+ "worlds_all_match": 5,
+ "seconds": 6.3
+}

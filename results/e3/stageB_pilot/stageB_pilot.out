@@ -1,0 +1,8 @@
+=== stage B stageB_pilot start 2026-11-01T19:59:35Z worlds=5 batch=5
+1 MiB, 0 %
+=== harness exit 0 2026-11-01T20:08:35Z
+=== replay exit 0 2026-11-01T20:08:41Z
+ "worlds": 5,
+ "calls_replayed": 248,
+ "worlds_all_match": 5,
+STAGE_B_DONE

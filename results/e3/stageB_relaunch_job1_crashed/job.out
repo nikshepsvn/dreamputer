@@ -1,0 +1,5 @@
+=== stage B stageB_full_r2_job1 start 2026-11-02T06:22:39Z worlds=80 batch=8
+1 MiB, 0 %
+=== harness exit 1 2026-11-02T07:20:18Z
+=== replay exit 1 2026-11-02T07:20:18Z
+STAGE_B_DONE
