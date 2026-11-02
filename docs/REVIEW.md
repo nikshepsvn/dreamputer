@@ -1238,3 +1238,17 @@ the commit reproduce.
 ≈ $13.26. The retrain (3 λ runs + 4 × 5 lr points + 4 full runs + evals, with the KD teacher
 forward adding ~30–50%) should fit, but use bounded `lium job run` jobs with server-side
 removal, as E3 now does, rather than long-lived pods watched from the Mac.
+- **E5-18 resolved (`13c3c98`).** The ban is now built from the H5 prompt *text* tokens and base's
+  continuation tokens only, with template tokens excluded. The code asserts that ≥ 90% of each
+  half (WikiText and Alpaca) survives, so the mix can't silently become WikiText-only.
+- **Bounded jobs (`orchestrate.sh`):** every step is a `lium job run` with a server-side budget
+  and deadline. λ runs first, then four parallel sweep → full chains. I summed the budgets: λ
+  0.80 + S2 1.70 + S1 1.70 + B2 2.05 + text 2.75 (+0.90 for an optional second text job) =
+  **$9.90**, and $6.76 spent + $9.90 = **$16.66 worst case, under the $20 E5 cap** ✓. Up to 4 RTX
+  4090 pods run at once, which is within the "≤ one 80 GB GPU" rule (none is larger).
+  - MINOR: the `text` full job's deadline is exactly **4h**. BRIEF §4 says "ask before any
+    single job **over** 4 GPU-hours", so this is at the limit, not over it. Fine, but it leaves
+    no setup margin. The checkpoint/resume second job (`full_text_2`) covers an overrun. ✓
+  - If a sweep job hits its deadline, no `selection.json` is written and that chain stops with a
+    log line. That's a safe failure, but report any chain that stopped, rather than leaving that
+    model out silently.
