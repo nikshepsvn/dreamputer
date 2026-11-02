@@ -119,6 +119,33 @@ every chip token run on the compiled layers is checked against `ref.py`.
   checks Qwen's tool-call format. Then scale or re-plan. If the batched run is projected above 4 h,
   split it into jobs under 4 h each.
 
+## Stage B: what happened, and the re-plan (2026-11-02)
+
+| Run | Outcome | Cost |
+|---|---|---|
+| Stage A | done, exact (160/160 rows, 5/5 circuit read-backs) | included in the first pod |
+| Pilot (5 worlds, batch 5) | done (unscored) | included in the first pod |
+| Full B job 1 (80 worlds, batch 16, chunks) | CUDA OOM at 2 h 20 min, nothing saved; I missed the crash for ~1 h | first pod total **$1.76** (5.02 h) |
+| Retry job 1 (batch 8, chunks) | paused: one episode looped past its last attempt to the 400-turn cap, holding a chunk for 44 min | **$0.45** |
+| Relaunch job 1 (refill, batch 8) | crashed at 58 min: the OOM retry ran inside `except`, which kept activations alive | **$0.42** |
+| **E3 total** | | **$2.63** of $12 |
+
+**Measured speed** (relaunch job 1, 46 condition-1 episodes): ~57 s wall time per condition-1
+episode at refill batch 8, ~20 decode tok/s. Condition 1 has the longest episodes; condition 2 has
+the longest prompts.
+
+**Re-plan:** stage B as **bounded 40-world jobs** (`lium job run`: 225-min deadline, server-side
+removal, outputs copied back on any exit, resumable).
+
+- **Per job:** 40 worlds × 5 conditions = 200 episodes. That's ≤ ~3.2 h at 57 s per episode
+  (likely less: conditions 3, 3b and 4 are short), plus ~12 min of setup.
+- **If a job hits its deadline:** a follow-up bounded run resumes it from the copied-back
+  `episodes_partial.jsonl` (`RESUME=1`, same arguments, checked by `run_args.json`).
+- **Projection for all 160 worlds:** 4 jobs × ≤ ~$1.3 (≤ $5.2). E3 would total about $5–8 of
+  $12, depending on how many resume runs are needed.
+- **Approval:** per the user, the first 40-world job runs first; its numbers are reported before
+  any more.
+
 ## Stage C (optional): in-circuit demo (40–80 GB card)
 
 - **What:** the merged QwenPU checkpoint (26.7 GB) with `e3_bridge.elf` loaded as RvChat firmware,
