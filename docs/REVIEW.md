@@ -1958,3 +1958,32 @@ generalisation probe, but set its n from the T4 power and say so.
 Cost and process: the decisive subset is $4–6, under a $6 cap, after E5 condition 5 and with
 approval. Within the cap: $16.31 logged + E5 test + E3 stage B + $6 ≈ $30 of $50. The "frozen
 before training" bars and Gate 0 (`readout()` on every reachable state) are right.
+
+### E5 pre-test pipeline (`f8a40e6`, `dbfe13a`; reviewed ~13:55Z 11-02), toward the test sign-off
+- **Null on dev (`f8a40e6`):** S1 null T1 .522 / T2 .711 / T4 0, vs wrong .365 / .694 / 0 and
+  shuffled .431 / .713 / .008. So S1's controls are at or below null, as E5-20 predicted once the
+  reference is content-free. S2 null .763 / .826 / .016.
+- **Power gate and analysis (`dbfe13a`):** `power_gate.py --model s2 … none --model s1 … null`
+  gives each model its own margin at a shared test n, simulated jointly over its 12 tests (dev
+  only). `analyze.py --model` reads that model's margin and H4 base, with the other base as a
+  secondary. DESIGN records E5-20 as a user-decided deviation, before test, with H4 for the
+  injected models only. `test.sh` runs one bounded job per model and refuses without a
+  committed `power_gate.json`. ✓
+
+**E5-21 · MAJOR (blocks sign-off) · pre-register which model's bars decide E5, before test.**
+- `analyze.py` runs per model (S1, S2), and the test job evaluates both. Nothing says **which**
+  model's H1–H5 constitute "E5 passes", or how the two combine. Picking whichever model looks
+  better after test would be post-hoc selection.
+- This matters now: **H5 is measured on fixed prompts, not on a test split, so S2-KD's H5 is
+  already final, and it fails** (0.824 nats vs 0.02). If S2-KD is the primary model, E5's core
+  bar fails whatever the test shows. If S1-KD is primary, H5 passes, but its dev T4-binding is
+  .082.
+- **Fix:** commit, before test, a one-line rule in DESIGN §5. For example: "E5 passes iff
+  **S2-KD** passes H1–H5 (registered primary: the P + LoRA model of §3); S1-KD is reported as a
+  secondary, no bar". Or define a primary per bar, with a multiplicity note. Either is
+  acceptable, but it has to be chosen now.
+- Also state that condition 5 (E5-16, still training) is required before the test run (it's in
+  `test.sh`) and that its dev numbers get committed first.
+
+**Still to land before sign-off:** a committed `power_gate.json` (dev-only; I'll check the inputs,
+the per-model base, the joint simulation, the margin, n and resamples), and condition-5 dev results.
