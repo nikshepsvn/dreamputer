@@ -1663,3 +1663,14 @@ Recommendations before any further stage-B spend:
     fixed layout. Log the vLLM prefix-cache hit rate, and treat reproducibility as "same layout,
     same version, same transcripts within numeric noise". All conditions must use the same
     backend: `aggregate_stage_b.py` already refuses to mix models (`hf:` vs `vllm:`). ✓
+- **Cache on/off check added (`14c4c5d`).** `job_vllm_compare.sh` runs the same worlds twice on
+  one node, with prefix caching ON (align mode) and OFF (`--no-prefix-cache`). `compare_cache.py`
+  reports, per episode, the first differing assistant turn, whether the first 20 tokens agree
+  there, whether success agrees, and the ON run's cache hit rate. Same node and same worlds
+  isolate the cache. ✓ Still open:
+  - MINOR: neither `job_vllm_compare.sh` nor `job_vllm_smoke.sh` runs `replay_ref.py`. Add it
+    (on the pod, or on the Mac after copy-back) before any vLLM run is used for results.
+  - Reading the result: if episodes diverge, check *where*. Divergence concentrated right after
+    a cache-hit turn, rather than spread uniformly as batch-numerics noise would be, is the
+    failure signature. The per-turn hit data, or at least the turn index of the first
+    difference, will show it.
