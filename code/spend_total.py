@@ -7,7 +7,9 @@ worktree's working copy differs (rows not committed yet), the working copy wins,
 newer record. Only dollars actually logged in the usd column count as "logged". Rows with no usd
 that record a rental at a $/h rate, and that no later priced row closes (same pod/node name),
 are "open": their cost so far is estimated as hours since the rental time x rate, and shown
-separately. Rows the ledgers mark as totals are skipped (they are recomputed here).
+separately. Subtotal rows (provider "total ...", or "total" in the job) are skipped and listed,
+since they restate rows above them. A priced row naming the same pods with the same hours and USD
+as one already counted (e.g. copied into another branch's ledger) is counted once.
 """
 import argparse
 import csv
@@ -96,20 +98,38 @@ def rental_time_from_notes(r: dict) -> datetime | None:
     return datetime.fromisoformat(f"{d.group(0)}T{m.group(1)}:{m.group(2)}:{m.group(3) or '00'}+00:00")
 
 
+def is_subtotal(r: dict) -> bool:
+    return ((r.get("provider") or "").strip().lower().startswith("total")
+            or re.search(r"\btotal\b", (r.get("job") or "").lower()) is not None)
+
+
+def rental_key(r: dict) -> tuple | None:
+    """Identity of a priced rental, for dedupe across ledgers; None if it names no pod."""
+    names = POD_NAME.findall(r.get("gpu") or "")
+    return (tuple(sorted(set(names))), num(r.get("hours")), num(r.get("usd"))) if names else None
+
+
 def report(now: datetime) -> str:
     lines = [f"# Project GPU spend", "",
              f"Generated {now:%Y-%m-%d %H:%M}Z by `code/spend_total.py` (re-run to refresh). "
              f"Cap: ${CAP_USD:.0f} total (brief section 4).", ""]
     per_exp: dict[str, list[float]] = {}
-    src_rows, opens = [], []
+    src_rows, opens, skipped, seen = [], [], [], set()
     for label, branch, tree in SOURCES:
         rows, origin = load(branch, tree)
-        rows = [r for r in rows if (r.get("provider") or "").strip().lower() != "total"]
+        skipped += [(label, r, "subtotal") for r in rows if is_subtotal(r)]
+        rows = [r for r in rows if not is_subtotal(r)]
         logged = 0.0
         for r in rows:
             usd, hrs = num(r.get("usd")), num(r.get("hours"))
             if usd is None:
                 continue
+            key = rental_key(r)
+            if key and key in seen:
+                skipped.append((label, r, "duplicate of a row already counted"))
+                continue
+            if key:
+                seen.add(key)
             logged += usd
             e = per_exp.setdefault(experiment(r.get("job", "")), [0.0, 0.0])
             e[0] += hrs or 0.0
@@ -139,6 +159,13 @@ def report(now: datetime) -> str:
                          f"${x['rate']:.2f}/h | {hours} | {usd} |")
         lines += ["", "Estimates assume each pod is still running now; a pod removed without a "
                   "priced row is over-counted. Check with `lium ps` before relying on them."]
+    else:
+        lines.append("None.")
+    lines += ["", "## Rows not counted", ""]
+    if skipped:
+        lines += ["| Ledger | Job | GPU | USD | Why |", "|---|---|---|---:|---|"]
+        lines += [f"| {l} | {r.get('job') or r.get('provider', '')} | {r.get('gpu', '')} | "
+                  f"{r.get('usd', '')} | {why} |" for l, r, why in skipped]
     else:
         lines.append("None.")
     lines += ["", "## Sources", "", "| Ledger | Read from | Rows | Logged USD |", "|---|---|---:|---:|"]
