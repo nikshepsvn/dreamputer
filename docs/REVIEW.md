@@ -1275,3 +1275,51 @@ removal, as E3 now does, rather than long-lived pods watched from the Mac.
   tensors (max abs diff 1.9e-9). The old single-backward pattern either crashes (a size mismatch
   of 12 vs 9) or, with equal shapes, gives silently different gradients. That confirms both the
   bug and the fix.
+
+## E3 retry job 1 paused; new end rule + refill schedule (`4ce0c2d`; reviewed ~06:20Z 11-02, before relaunch)
+
+Requested by @organizer: is the new end rule identical across conditions, does it change scoring
+vs the pilot and pre-registration, and is discarding the 32 episodes clean?
+
+**The end rule is identical across all conditions. ✓**
+- `EpisodeRun.feed` (shared by the serial and batched drivers) ends an episode when
+  `ep.success_any`, or when the last allowed attempt has ended (`attempts ≥ allowed`, no attempt
+  running, and the response says FAILURE or "no attempts left"). It also ends on a non-tool reply
+  (unchanged), or at the backstop cap `attempts × (ATTEMPT_CAP + 2) + 20` = 176 turns for k = 3.
+- Nothing in the rule branches on `cond`. The cap leaves room for all 150 moves, 3 starts, and
+  the practice, explain or load setup calls that conditions 3, 3b and 4 need, within the +20.
+  So no condition is cut short before its allowed play.
+
+**What is scored doesn't change. Only the cost columns do, and uniformly. ✓ (with one note)**
+- Success metrics are unaffected. `success_any`, `success_first` (success on attempt 1) and
+  `success_moves` (the *first* success's moves) are fixed at the first success. Under the old
+  rule, play after a success couldn't change them, and after the k-th attempt `start` already
+  returned "no attempts left", so the old extra turns (world 1031's 250) were pure dead time.
+- Cost columns get lower for any episode that used to keep going: `act_calls`,
+  `real_interactions`, decode/prefill tokens and seconds. The rule is the same for every
+  condition and the pilot never enters a table (`aggregate_stage_b.py`), so comparisons stay
+  fair. **State in the write-up** that "real interactions" means "until the first success or k
+  failed attempts".
+- **Note on explanations:** `EXPLAIN_Q` is now asked right after the first success. Under the old
+  rule, a model that chose to keep exploring after succeeding could have explained with more
+  experience. This applies uniformly, but the pilot's explanations (which are in the blind set,
+  flagged `pilot_duplicate`, not scored) come from the old rule. Keep them unscored, as now.
+- Pre-registration (BRIEF E3: "k attempts with success/failure feedback") is respected: still
+  k = 3 and the same prompt text.
+
+**Discarding the 32 condition-1 episodes is clean. ✓**
+- All 32 are dropped wholesale, by rule (old end rule and schedule), not by outcome. Only
+  condition 1 had run, so there was no cross-condition result to peek at.
+- The relaunch writes to a **new** output dir (`stageB_full_r2_jobN`, `job_b.sh`), so it can't
+  resume from the paused partial. The fix was triggered by a behavioural pathology (a stalled
+  loop), not by scores.
+
+**Refill schedule:** deterministic and logged per episode. The stub shows refill = chunks (60/60)
+and resumed = uninterrupted (60/60), and the tiny HF model reproduces.
+- MINOR: `aggregate_stage_b.py` asserts that the model, build and per-condition batch size match
+  across jobs, but **not the schedule**. Add `assert schedule equal`, so a chunked job can't be
+  merged with a refill job.
+
+**Spend:** the paused job cost ~$0.45. E3 total is $2.21 of its $12 cap. ✓
+
+**Verdict:** OK to relaunch.
