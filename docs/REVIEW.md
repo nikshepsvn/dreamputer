@@ -2271,3 +2271,13 @@ Reading (what the test shows, as found):
    clause as found, and why it doesn't indicate leakage of the held-out mechanic.
 
 **Spend:** test $0.77, E5 total **$14.54 of $20**.
+- **VERDICT.md updated (`53bed08`).** §6.3 is now framed as task-trained vs untrained, with no
+  held-out-mechanic leakage possible and the glyph probe named as the missing detector. The
+  generic-signal note gives shuffled − none +3.0 [0.9, 5.0] and wrong − none +1.3 [−0.8, 3.4], with
+  the CI of the wrong control correctly stated as including 0. (My bootstrap gave [0.8, 5.0] and
+  [−1.0, 3.4]: the same within resampling noise.) ✓
+
+## Master after the final merges (`51da404`, ~15:25Z 11-02)
+- The E3, E5, review and Stage 1 branches are merged into master. `SPEND_TOTAL.md` was regenerated:
+  **$21.96 of $50** (E1+E2 $0.92 + E3 $6.50 + E5 $14.54 = 21.96 ✓, matching each experiment's
+  own reported total), with no open rentals.
