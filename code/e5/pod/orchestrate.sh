@@ -50,6 +50,8 @@ chain() {  # M COND EVALCONDS SWEEP_DL SWEEP_BUD FULL_DL FULL_BUD
   fi
 }
 
+job smoke 40m 0.25 -- smoke || true
+grep -q "smoke_eval exit 0" "$W/out/smoke/runs/jobs.status" 2>/dev/null || { echo "smoke failed" >> "$W/jobs.log"; exit 1; }
 job lambda 2h 0.80 -- lambda || true
 cp "$W/out/lambda/runs/generic.pt" "$W/generic.pt" && cp "$W/out/lambda/runs/LAMBDA" "$W/LAMBDA" \
   || { echo "lambda step failed" >> "$W/jobs.log"; exit 1; }

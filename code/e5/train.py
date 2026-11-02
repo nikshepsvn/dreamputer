@@ -309,29 +309,35 @@ def main() -> None:
             warm = min(1.0, (step + 1) / 50)
             pg["lr"] = lr0 * warm * 0.5 * (1 + math.cos(math.pi * frac))
         ids, att, lab, r = collate(exs, groups[step], tables_t, device, drop, rng)
+        # Gradient checkpointing recomputes layers during backward, and the injection hooks read
+        # inj.readout then: so each part (task batch, generic KD batch) gets its own backward,
+        # with its own readout in place; gradients accumulate before the step.
+        opt.zero_grad(set_to_none=True)
         if inj is not None:
             inj.readout = r
+        kd_val = 0.0
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=not a.cpu):
             h = model.model(input_ids=ids, attention_mask=att).last_hidden_state
             loss = answer_ce(h, model, lab)
-            kd_val = 0.0
             if a.kd > 0:
-                h_t = teacher_hidden(model, lora, inj, ids, att)
+                h_t = teacher_hidden(model, lora, inj, ids, att)  # restores inj.readout = r
                 mask = att[:, :-1].bool() & (lab[:, 1:] == -100) & att[:, 1:].bool()
                 kd = kd_term(model, h, h_t, mask, kd_gen)
-                if step % a.kd_every == 0:
-                    gi, ga, gr = generic_batch(pool, rng, tables_t, device, a.tokens_per_batch // 2)
-                    if inj is not None:
-                        inj.readout = gr
-                    hg = model.model(input_ids=gi, attention_mask=ga).last_hidden_state
-                    hg_t = teacher_hidden(model, lora, inj, gi, ga)
-                    gm = ga[:, :-1].bool() & ga[:, 1:].bool()
-                    kd = kd + kd_term(model, hg, hg_t, gm, kd_gen)
-                    tok_seen += int(ga.sum())
                 loss = loss + a.kd * kd
                 kd_val = float(kd)
-        opt.zero_grad(set_to_none=True)
         loss.backward()
+        if a.kd > 0 and step % a.kd_every == 0:
+            gi, ga, gr = generic_batch(pool, rng, tables_t, device, a.tokens_per_batch // 2)
+            if inj is not None:
+                inj.readout = gr
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=not a.cpu):
+                hg = model.model(input_ids=gi, attention_mask=ga).last_hidden_state
+                hg_t = teacher_hidden(model, lora, inj, gi, ga)  # restores inj.readout = gr
+                gm = ga[:, :-1].bool() & ga[:, 1:].bool()
+                kdg = kd_term(model, hg, hg_t, gm, kd_gen)
+            (a.kd * kdg).backward()
+            kd_val += float(kdg)
+            tok_seen += int(ga.sum())
         torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], 1.0)
         opt.step()
         if not a.allow_fallback and fallbacks:

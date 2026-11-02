@@ -21,6 +21,15 @@ python -I code/e5/pod/verify_code.py TREE >> runs/install.log 2>&1 || exit 3
 source code/e5/pod/kd_lib.sh
 export GENERIC=runs/generic.pt
 case "$STEP" in
+  smoke)  # a few KD steps (generic batch every 2nd step), select-set KL, a 4-world eval
+    $J generic python -I code/e5/generic_text.py --out "$GENERIC"
+    $J smoke_train python -I code/e5/train.py --mode s2 --train A-train --limit 4 --epochs 1 \
+      --kd 1.0 --kd-every 2 --generic "$GENERIC" --tokens-per-batch 8192 --out runs/smoke
+    $J smoke_kl python -I code/e5/kl_check.py --ckpt runs/smoke/final.pt --select "$GENERIC" \
+      --out runs/smoke/select_kl.json
+    $J smoke_eval python -I code/e5/eval.py --ckpt runs/smoke/final.pt --split A-dev --n 4 \
+      --conds none,correct --out runs/smoke/eval
+    ;;
   lambda)
     $J generic python -I code/e5/generic_text.py --out "$GENERIC"
     for L in 0.3 1.0 3.0; do
