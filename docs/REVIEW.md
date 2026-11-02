@@ -2189,3 +2189,8 @@ reproduce exactly.
     own pre-registration (cap, the same rule for all conditions, n) and the user's approval, and
     it must be reported as a **separate** sensitivity experiment, not a replacement verdict.
   - Blind explanation grading is still pending.
+- **Verdict wording adopted (`17c49fa`):** the REPORT's stage-B section opens with "PASS under the
+  pre-registered rule, fragile …; the Qwen-side test (3b) fails", the 25-vs-24 / 1- and 2-world
+  arithmetic, and a statement that any larger-cap run is a separate, separately pre-registered
+  sensitivity experiment. Nothing has been launched. ✓ E3 has no open findings, apart from the
+  pending blind explanation grading and the optional condition 5 (sleep).
