@@ -1325,3 +1325,36 @@ and resumed = uninterrupted (60/60), and the tiny HF model reproduces.
 **Verdict:** OK to relaunch.
 - **Schedule minor resolved (`190ed54`):** `aggregate_stage_b.py` now refuses to merge jobs whose
   per-condition schedule (refill vs chunks) differs, as well as batch size.
+
+## E5 KD weight selection (`c5c0c54`; reviewed ~06:45Z 11-02)
+- **E5-18 fix confirmed in data:** `generic.log` shows pool raw 3,000 / chat **3,000** (only 2
+  dropped for H5 overlap) and select 64 / 64. The chat half survived.
+- **The rule was applied as fixed:** `selection.json` shows no λ met KL ≤ 0.02 and top-1 ≥ 0.97 at
+  r = 0 on the select set (128 sequences). So the rule takes the largest, **λ = 3.0** ✓. Same value
+  for all four models, per the rule.
+
+  | λ | KL r = 0 | top-1 r = 0 | KL skill loaded | top-1 skill loaded |
+  |---|---|---|---|---|
+  | 0.3 | 0.152 | 0.809 | 1.218 | 0.553 |
+  | 1.0 | 0.156 | 0.811 | 0.794 | 0.638 |
+  | 3.0 | 0.170 | 0.801 | 0.635 | 0.671 |
+
+- **E5-19 · MAJOR (claim vs evidence) · "KD helps" isn't shown yet for r = 0.** The commit compares
+  these numbers with the no-KD S2's **14.03 nats**. That figure is on the **H5 prompts**, for the
+  **full** run with a different lr. These are on the **select set**, at **10%** of the data, with
+  design lrs. Different set, data size and lr.
+  - Within the λ sweep, the r = 0 drift is flat or rising (0.152 → 0.170), so λ doesn't control
+    it. With a skill loaded it does fall (1.22 → 0.64).
+  - **Fix:** add a **λ = 0 point in the identical setting** (S2, 10% of A-train, design lrs,
+    select set). Cheap: one 10% run, about $0.06. Then "KD reduces drift" is a like-for-like
+    statement. Don't use the H5 prompts for this; they're the test.
+  - Until then the defensible statement is: "with KD, select-set KL at r = 0 is ≈ 0.15–0.17 for
+    every λ tried, above the 0.02 bar".
+- **Expectation, not a result:** with r = 0 drift around 0.15–0.17 on generic text, **S2-KD will
+  likely fail H5(a)** on the QwenPU prompts too. S1 (P only) stays bitwise-exact at r = 0 by
+  construction. The bar is registered, so don't move it. Report H5 per model as measured.
+- Possible reason λ doesn't move the r = 0 drift, to check rather than assume: KD covers only 512
+  sampled positions per batch, with a generic batch every 4th step, while the answer-token loss
+  updates the LoRA every step. The per-step `kd` values in `log.jsonl` would show whether the
+  term is converging.
+- Spend: λ job $0.19, E5 total **$7.22** (7.03 + 0.19 ✓).
