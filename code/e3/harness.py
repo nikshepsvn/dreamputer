@@ -664,13 +664,16 @@ class EpisodeRun:
 
     def __init__(self, model_name: str, count: Callable[[str], int], backend: ToolBackend,
                  w: WL.World, cond: str, budget: int, attempts: int, logs: str = "",
-                 max_turns: int = 400) -> None:
+                 max_turns: int | None = None) -> None:
         self.ep = Episode(w.wid, cond, model_name, type(backend).__name__, budget, attempts)
         self.w, self.cond, self.backend, self.count = w, cond, backend, count
         self.tools = [TOOLS[t] for t in COND_TOOLS[cond]]
         self.msgs = [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": task_prompt(w, cond, budget, attempts, logs)}]
-        self.turns_left, self.explaining, self.done = max_turns, False, False
+        # enough for every allowed move plus setup calls; a backstop, not the normal end
+        cap = max_turns or attempts * (M.ATTEMPT_CAP + 2) + 20
+        self.turns_left, self.explaining, self.done = cap, False, False
+        self.running = False  # an attempt is in progress
         self.secs, self.tr0 = 0.0, backend.trace_tokens
 
     def next_messages(self) -> list[dict]:
@@ -687,10 +690,21 @@ class EpisodeRun:
         else:
             tc = parse_tool_call(out)
             self.turns_left -= 1
+            resp = ""
             if tc is not None:
-                self.msgs.append({"role": "tool", "content": _respond(ep, self.backend, self.cond, tc)})
-            if tc is None or self.turns_left <= 0:
-                if tc is not None:
+                resp = _respond(ep, self.backend, self.cond, tc)
+                self.msgs.append({"role": "tool", "content": resp})
+                if resp.startswith("world "):
+                    self.running = True
+                elif "SUCCESS" in resp or "FAILURE" in resp:
+                    self.running = False
+            # the episode is over at the first success, or when the last attempt has ended
+            # (job 1 of the retry lost 44 min to an episode that kept calling tools after its
+            # 3rd attempt, until a 400-turn cap)
+            over = ep.success_any or (ep.attempts >= ep.attempts_allowed and not self.running
+                                      and ("FAILURE" in resp or "no attempts left" in resp))
+            if tc is None or over or self.turns_left <= 0:
+                if tc is not None and not over:
                     ep.error = "turn limit"
                 self.msgs.append({"role": "user", "content": EXPLAIN_Q})
                 self.explaining = True
@@ -711,7 +725,7 @@ class EpisodeRun:
 
 
 def run_episode(model: Model, backend: ToolBackend, w: WL.World, cond: str, budget: int,
-                attempts: int, logs: str = "", max_turns: int = 400) -> Episode:
+                attempts: int, logs: str = "", max_turns: int | None = None) -> Episode:
     run = EpisodeRun(model.name, model.count_tokens, backend, w, cond, budget, attempts, logs,
                      max_turns)
     t0 = time.time()
@@ -719,36 +733,6 @@ def run_episode(model: Model, backend: ToolBackend, w: WL.World, cond: str, budg
         run.feed(model.generate(run.next_messages(), run.tools))
     run.ep.seconds = round(time.time() - t0, 3)
     return run.ep
-
-
-def run_lockstep(runs: list[EpisodeRun], models: list) -> float:
-    """Episodes of one condition in lockstep: each round, every unfinished episode's next turn
-    in one generate_batch (if all share one batching model) or one by one. Returns seconds."""
-    t0 = time.time()
-    shared = models[0] if all(m is models[0] for m in models) else None
-    while True:
-        active = [i for i, r in enumerate(runs) if not r.done]
-        if not active:
-            break
-        prompts = [runs[i].next_messages() for i in active]
-        if shared is not None and hasattr(shared, "generate_batch"):
-            # tags: (world, condition, turn) of each row, so OOM splits can be traced
-            tags = [[runs[i].ep.world, runs[i].ep.condition,
-                     sum(m["role"] == "assistant" for m in runs[i].msgs)] for i in active]
-            n0 = len(getattr(shared, "split_log", []))
-            outs = shared.generate_batch(prompts, runs[active[0]].tools, tags)
-            for ev in getattr(shared, "split_log", [])[n0:]:
-                for t in ev["episodes"]:
-                    for i in active:
-                        ep_i = runs[i].ep
-                        if t and ep_i.world == t[0] and ep_i.condition == t[1] \
-                                and t[2] not in ep_i.oom_split_turns:  # nested splits: once
-                            ep_i.oom_split_turns.append(t[2])
-        else:
-            outs = [models[i].generate(p, runs[i].tools) for i, p in zip(active, prompts)]
-        for i, o in zip(active, outs):
-            runs[i].feed(o)
-    return time.time() - t0
 
 
 def finish_costs(ep: Episode, exp_moves: int = 0, exp_trace: int | None = None,
@@ -820,65 +804,141 @@ def produce_experience(w: WL.World, make_backend: Callable[[], ToolBackend],
     return Experience(experience_log(w, log), len(log), trace, secs, [body, out])
 
 
+def step_round(runs: list[EpisodeRun], models: list) -> float:
+    """One turn for every given (unfinished) episode: one generate_batch if they share a batching
+    model, else one by one. Returns the round's seconds."""
+    t0 = time.time()
+    shared = models[0] if all(m is models[0] for m in models) else None
+    prompts = [r.next_messages() for r in runs]
+    if shared is not None and hasattr(shared, "generate_batch"):
+        # tags: (world, condition, turn) of each row, so OOM splits can be traced
+        tags = [[r.ep.world, r.ep.condition, sum(m["role"] == "assistant" for m in r.msgs)]
+                for r in runs]
+        n0 = len(getattr(shared, "split_log", []))
+        outs = shared.generate_batch(prompts, runs[0].tools, tags)
+        for ev in getattr(shared, "split_log", [])[n0:]:
+            for t in ev["episodes"]:
+                for r in runs:
+                    if t and r.ep.world == t[0] and r.ep.condition == t[1] \
+                            and t[2] not in r.ep.oom_split_turns:  # nested splits: once
+                        r.ep.oom_split_turns.append(t[2])
+    else:
+        outs = [m.generate(p, r.tools) for m, r, p in zip(models, runs, prompts)]
+    for r, o in zip(runs, outs):
+        r.feed(o)
+    return time.time() - t0
+
+
+def run_lockstep(runs: list[EpisodeRun], models: list) -> float:
+    """Episodes in lockstep until all are done. Returns seconds."""
+    t0 = time.time()
+    while True:
+        active = [i for i, r in enumerate(runs) if not r.done]
+        if not active:
+            break
+        step_round([runs[i] for i in active], [models[i] for i in active])
+    return time.time() - t0
+
+
+def _new_run(w: WL.World, cond: str, build: dict, make_backend: Callable, model_factory: Callable,
+             args, skill_dir: Path, exps: dict) -> tuple[EpisodeRun, object]:
+    model, be = model_factory(w, cond), make_backend()
+    staged = None
+    if cond == "restored":
+        path = skill_dir / f"w{w.wid}.skill"
+        if path.exists():
+            staged = SF.load(path, f"w{w.wid}", w, build)
+            be.stage(staged)
+    logs = exps[w.wid].logs if cond == "text_exp" else ""
+    run = EpisodeRun(model.name, model.count_tokens, be, w, cond, args.budget, args.attempts, logs)
+    if staged is not None:
+        run.ep.staged_skill_sha256 = hashlib.sha256(staged).hexdigest()
+        run.ep.inherited_experience_moves = M.Skill.from_bytes(staged).budget
+    return run, model
+
+
+def _finish_run(w: WL.World, run: EpisodeRun, cond: str, build: dict, skill_dir: Path,
+                exps: dict, sink: Path) -> Episode:
+    ep = run.ep
+    if cond == "text_exp":
+        x = exps[w.wid]
+        finish_costs(ep, x.moves, x.trace, x.seconds)
+        ep.experience_call = x.call
+    else:
+        finish_costs(ep, inherited=ep.inherited_experience_moves)
+    if cond == "practice":  # the host saves the skill for condition 4
+        be = run.backend
+        out = be.call(M.tool_call_text("save_skill", name=f"w{w.wid}"))
+        ep.tool_log.append([M.tool_call_text("save_skill", name=f"w{w.wid}"), out])
+        if out.startswith("saved"):
+            SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
+    with sink.open("a") as f:  # safe on disk at once (resumable)
+        f.write(json.dumps(ep.__dict__) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    return ep
+
+
 def run_condition(cond: str, ws: list[WL.World], build: dict, make_backend: Callable,
                   model_factory: Callable, args, skill_dir: Path, exps: dict[int, Experience],
                   layout: dict, sink: Path, done: set) -> list[Episode]:
-    """One condition over the worlds in id order, in fixed chunks (--batch-size, or
-    --batch-size-text-exp for condition 2's long prompts). Each finished chunk is appended to
-    `sink` at once; chunks already in `done` (a resumed run) are skipped, not re-run."""
-    order = sorted(ws, key=lambda w: w.wid)
+    """One condition over the worlds in id order, batch --batch-size (--batch-size-text-exp for
+    condition 2's long prompts). Schedule:
+      chunks: fixed chunks in lockstep (a chunk waits for its slowest episode);
+      refill: up to bs episodes at a time; when one finishes, the next world in id order takes
+              its slot (deterministic for a given setup; each episode's entry round and slot are
+              logged in batch_slot = [entry order, entry round]).
+    Every finished episode is appended to `sink` at once; episodes in `done` are skipped."""
+    order = [w for w in sorted(ws, key=lambda w: w.wid) if (w.wid, cond) not in done]
     bs = args.batch_size_text_exp if cond == "text_exp" and args.batch_size_text_exp else args.batch_size
-    chunks = [order[i:i + bs] for i in range(0, len(order), bs)]
-    layout[cond] = {"batch_size": bs, "chunks": [[w.wid for w in c] for c in chunks]}
+    sched = getattr(args, "schedule", "chunks")
+    layout[cond] = {"batch_size": bs, "schedule": sched, "order": [w.wid for w in order]}
     eps: list[Episode] = []
-    for bi, chunk in enumerate(chunks):
-        if all((w.wid, cond) in done for w in chunk):
-            continue
-        runs, models = [], []
-        for w in chunk:
-            model, be = model_factory(w, cond), make_backend()
-            staged = None
-            if cond == "restored":
-                path = skill_dir / f"w{w.wid}.skill"
-                if path.exists():
-                    staged = SF.load(path, f"w{w.wid}", w, build)
-                    be.stage(staged)
-            logs = exps[w.wid].logs if cond == "text_exp" else ""
-            run = EpisodeRun(model.name, model.count_tokens, be, w, cond, args.budget,
-                             args.attempts, logs)
-            if staged is not None:
-                run.ep.staged_skill_sha256 = hashlib.sha256(staged).hexdigest()
-                run.ep.inherited_experience_moves = M.Skill.from_bytes(staged).budget
-            runs.append(run)
-            models.append(model)
-        secs = run_lockstep(runs, models)
-        dec = sum(r.ep.text_decode_tokens for r in runs)
-        print(json.dumps({"progress": cond, "chunk": bi, "of": len(chunks), "episodes": len(runs),
-                          "seconds": round(secs, 1), "decode_tokens": dec,
-                          "decode_tok_per_s": round(dec / max(secs, 1e-9), 1)}), flush=True)
-        for row, (w, run) in enumerate(zip(chunk, runs)):
-            ep = run.ep
-            ep.batch_slot = [bi, row]
-            # wall time: the chunk's text time shared evenly + this episode's own tool time
-            ep.seconds = round((secs - sum(r.secs for r in runs)) / len(runs) + run.secs, 3)
-            if cond == "text_exp":
-                x = exps[w.wid]
-                finish_costs(ep, x.moves, x.trace, x.seconds)
-                ep.experience_call = x.call
+    if sched == "chunks":
+        chunks = [order[i:i + bs] for i in range(0, len(order), bs)]
+        for bi, chunk in enumerate(chunks):
+            pairs = [_new_run(w, cond, build, make_backend, model_factory, args, skill_dir, exps)
+                     for w in chunk]
+            runs, models = [p[0] for p in pairs], [p[1] for p in pairs]
+            secs = run_lockstep(runs, models)
+            dec = sum(r.ep.text_decode_tokens for r in runs)
+            print(json.dumps({"progress": cond, "chunk": bi, "of": len(chunks), "episodes": len(runs),
+                              "seconds": round(secs, 1), "decode_tokens": dec,
+                              "decode_tok_per_s": round(dec / max(secs, 1e-9), 1)}), flush=True)
+            for row, (w, run) in enumerate(zip(chunk, runs)):
+                run.ep.batch_slot = [bi, row]
+                # wall time: the chunk's text time shared evenly + this episode's own tool time
+                run.ep.seconds = round((secs - sum(r.secs for r in runs)) / len(runs) + run.secs, 3)
+                eps.append(_finish_run(w, run, cond, build, skill_dir, exps, sink))
+        return eps
+    queue = list(order)
+    active: list[tuple[WL.World, EpisodeRun, object, float]] = []  # world, run, model, share
+    rnd, t_cond, dec0 = 0, time.time(), 0
+    while queue or active:
+        while queue and len(active) < bs:
+            w = queue.pop(0)
+            run, model = _new_run(w, cond, build, make_backend, model_factory, args, skill_dir, exps)
+            run.ep.batch_slot = [len(order) - len(queue) - 1, rnd]
+            active.append((w, run, model, 0.0))
+        pre = [a[1].secs for a in active]
+        secs = step_round([a[1] for a in active], [a[2] for a in active])
+        tool = sum(a[1].secs - p0 for a, p0 in zip(active, pre))  # this round's tool time
+        share = max(secs - tool, 0.0) / len(active)  # this round's text time, shared evenly
+        active = [(w, r, m, s + share) for w, r, m, s in active]
+        rnd += 1
+        still = []
+        for w, run, model, s in active:
+            if run.done:
+                run.ep.seconds = round(s + run.secs, 3)
+                eps.append(_finish_run(w, run, cond, build, skill_dir, exps, sink))
+                dec0 += run.ep.text_decode_tokens
+                print(json.dumps({"progress": cond, "done": len(eps), "of": len(order),
+                                  "world": w.wid, "elapsed_s": round(time.time() - t_cond, 1),
+                                  "decode_tok_per_s_so_far": round(dec0 / max(time.time() - t_cond, 1e-9), 1)}),
+                      flush=True)
             else:
-                finish_costs(ep, inherited=ep.inherited_experience_moves)
-            if cond == "practice":  # the host saves the skill for condition 4
-                be = run.backend
-                out = be.call(M.tool_call_text("save_skill", name=f"w{w.wid}"))
-                ep.tool_log.append([M.tool_call_text("save_skill", name=f"w{w.wid}"), out])
-                if out.startswith("saved"):
-                    SF.save(skill_dir / f"w{w.wid}.skill", be.skill_bytes(), f"w{w.wid}", w, build)
-            eps.append(ep)
-        with sink.open("a") as f:  # the chunk is safe on disk before the next one starts
-            for ep in eps[-len(chunk):]:
-                f.write(json.dumps(ep.__dict__) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
+                still.append((w, run, model, s))
+        active = still
     return eps
 
 
@@ -1046,6 +1106,8 @@ def main() -> None:
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=1,
                     help="episodes per lockstep batch (fixed, logged layout per condition)")
+    ap.add_argument("--schedule", default="chunks", choices=("chunks", "refill"),
+                    help="refill: a finished episode's slot goes to the next world at once")
     ap.add_argument("--batch-size-text-exp", type=int, default=0,
                     help="batch for condition 2 (long log prompts); 0 = --batch-size")
     ap.add_argument("--build", default=None,
@@ -1072,7 +1134,8 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     key = {k: getattr(args, k) for k in ("model", "backend", "splits", "glyphs", "worlds", "skip",
-                                         "budget", "attempts", "batch_size", "batch_size_text_exp")}
+                                         "budget", "attempts", "batch_size", "batch_size_text_exp",
+                                         "schedule")}
     key["build_id"] = build["build_id"]
     argf = out / "run_args.json"
     if argf.exists() and json.loads(argf.read_text()) != key:  # never resume into another layout

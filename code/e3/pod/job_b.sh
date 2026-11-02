@@ -8,7 +8,7 @@
 set -u
 mkdir -p /root/dp && tar -xzf /root/e3_input.tgz -C /root/dp
 cd /root/dp
-OUT=stageB_full_r_job$JOB
+OUT=stageB_full_r2_job$JOB
 SKIP=$(( (JOB - 1) * 80 ))
 mkdir -p results/e3/$OUT
 pack() { tar -czf /root/e3_out.tgz -C /root/dp "results/e3/$OUT" results/e3/pod 2>/dev/null; }

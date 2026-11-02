@@ -89,6 +89,22 @@ def test_text_exp_counts_experience_moves():
     assert ep.real_interactions == 809 and ep.experience_moves == 800
 
 
+def test_episode_ends_after_last_attempt():
+    """A model that keeps calling tools after its last attempt (retry job 1, world 1031) must be
+    stopped at once, not at a turn cap."""
+    bank = WL.load_split(WD / "test.random_glyphs.jsonl")
+    w = bank[31]
+    be = H.MirrorBackend(bank, {"build_id": "0x0", "bank_hash": "0x0"})
+    run = H.EpisodeRun("t", len, be, w, "alone", 800, 1)
+    run.feed(H.call_text("start", world_id=w.wid))
+    turns = 1
+    while not run.explaining and turns < 200:
+        run.feed(H.call_text("act", move="up"))  # bumps the edge until out of moves
+        turns += 1
+    assert run.explaining and run.ep.error is None, (turns, run.ep.error)
+    assert turns <= M.ATTEMPT_CAP + 1
+
+
 def _practiced(wid=1003):
     bank = WL.load_split(WD / "test.jsonl") + WL.load_split(WD / "dev.jsonl")
     build = {"build_id": "0x12345678", "bank_hash": "0x0badf00d", "sha256": "e" * 64}
