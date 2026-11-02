@@ -1449,3 +1449,7 @@ is unset, and nothing defaults.
   - MINOR: `run_args.json` (the resume key) covers the model, args and `build_id`, but **not the
     harness code version**. A `RESUME=1` after a harness change would join episodes from two code
     versions into one condition. Add the commit hash, or a hash of `code/e3/`, to the resume key.
+- **Resolved (`e4badec`):** the resume key now includes `code_sha256` over `harness.py`,
+  `mirror.py`, `worlds.py` and `skillfile.py`, so a resume after any change to them is refused.
+  The summary reports `splits_by_condition` with `tokens` and `oom` counts. E3 has no open
+  findings before its first 40-world job.
