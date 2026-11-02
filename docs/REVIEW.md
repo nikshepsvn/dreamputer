@@ -1674,3 +1674,14 @@ Recommendations before any further stage-B spend:
     a cache-hit turn, rather than spread uniformly as batch-numerics noise would be, is the
     failure signature. The per-turn hit data, or at least the turn index of the first
     difference, will show it.
+
+## Branch merges into master (`48d16ef` … `fc55884`, ~11:50Z 11-02)
+- All experiment branches, and this review branch, were merged into master. `results/spend.csv`
+  conflicted on the E3 and E5 merges. **I checked the merged ledger: every row from master
+  before the merge (2), E3 @ `14c4c5d` (6) and E5 @ `0795012` (24) is present in master's
+  `spend.csv` (32 rows, 0 missing).**
+- Don't sum the `usd` column naively: it contains subtotal rows (`total`, `total E3`, and E5's
+  "(all E5 pods)" rows), and a plain sum gives $23.05. Logged spend from the per-experiment
+  totals is **E1+E2 $0.92 + E3 $3.67 + E5 $11.72 ≈ $16.31 of $50**, plus the running E5
+  condition-5 job. Regenerate `SPEND_TOTAL.md` (which skips subtotals) on master, now that the
+  ledgers are merged.
