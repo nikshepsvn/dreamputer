@@ -17,8 +17,13 @@ fi
 mkdir -p results/e3/$OUT
 pack() { tar -czf /root/e3_out.tgz -C /root/dp "results/e3/$OUT" results/e3/pod 2>/dev/null; }
 trap pack EXIT
-bash code/e3/pod/setup.sh > results/e3/$OUT/setup.log 2>&1
-bash code/e3/pod/fla_setup.sh > results/e3/$OUT/fla.log 2>&1
-bash code/e3/pod/fetch_qwen.sh > results/e3/$OUT/fetch.log 2>&1
+# a slow node must not eat the job's budget in setup (one spent >52 min in uv sync): give up
+# after 25 min; the job then ends and the pod is removed
+timeout 1500 bash code/e3/pod/setup.sh > results/e3/$OUT/setup.log 2>&1 \
+  || { echo "setup timed out or failed"; exit 4; }
+timeout 600 bash code/e3/pod/fla_setup.sh > results/e3/$OUT/fla.log 2>&1 \
+  || { echo "fla setup timed out or failed"; exit 4; }
+timeout 900 bash code/e3/pod/fetch_qwen.sh > results/e3/$OUT/fetch.log 2>&1 \
+  || { echo "Qwen download timed out or failed"; exit 4; }
 grep -E "fast=|SETUP_DONE|FETCH_DONE" results/e3/$OUT/*.log
 bash code/e3/pod/stage_b.sh "$OUT" 40 8 "$SKIP" 4 2>&1 | tee results/e3/$OUT/job.out
