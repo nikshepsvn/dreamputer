@@ -138,6 +138,12 @@ rows only show that every condition runs end to end and is measured the same way
 
 ## Stage B: real Qwen on 160 held-out worlds (pre-registered verdict)
 
+**Verdict: PASS under the pre-registered rule, fragile:** 1 world above the bar, made of
+condition-2 turns cut at 1,536 tokens, some possibly converging; the Qwen-side test (3b) fails.
+(Margin 25 worlds vs a bar of 24: one rescued condition-2 world still passes at 0.150, two flip it.)
+Any larger-cap run would be a separate, separately pre-registered sensitivity experiment, not a
+replacement verdict.
+
 **Headline.** 3 vs 2 passes the pre-registered bar narrowly (+0.156 vs 0.15), and almost all of
 the margin has one cause: **given the 800-move log as text, Qwen often runs into the 1,536-token
 turn cap; given the skill, it rarely does** (24 of 26 wins are text_exp truncations). **3b vs 2,
