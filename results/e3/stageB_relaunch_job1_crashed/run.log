@@ -1,0 +1,434 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 470/723 [00:00<00:00, 4676.37it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5421.55it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+{"progress": "alone", "done": 1, "of": 80, "world": 1005, "elapsed_s": 202.8, "decode_tok_per_s_so_far": 4.1}
+{"progress": "alone", "done": 2, "of": 80, "world": 1006, "elapsed_s": 242.0, "decode_tok_per_s_so_far": 6.3}
+{"progress": "alone", "done": 3, "of": 80, "world": 1003, "elapsed_s": 266.4, "decode_tok_per_s_so_far": 12.9}
+{"progress": "alone", "done": 4, "of": 80, "world": 1000, "elapsed_s": 275.8, "decode_tok_per_s_so_far": 15.9}
+{"progress": "alone", "done": 5, "of": 80, "world": 1002, "elapsed_s": 275.8, "decode_tok_per_s_so_far": 19.2}
+{"progress": "alone", "done": 6, "of": 80, "world": 1001, "elapsed_s": 355.1, "decode_tok_per_s_so_far": 19.6}
+{"progress": "alone", "done": 7, "of": 80, "world": 1004, "elapsed_s": 368.5, "decode_tok_per_s_so_far": 21.6}
+{"progress": "alone", "done": 8, "of": 80, "world": 1008, "elapsed_s": 368.5, "decode_tok_per_s_so_far": 24.0}
+{"progress": "alone", "done": 9, "of": 80, "world": 1010, "elapsed_s": 390.4, "decode_tok_per_s_so_far": 24.3}
+{"progress": "alone", "done": 10, "of": 80, "world": 1009, "elapsed_s": 431.9, "decode_tok_per_s_so_far": 26.2}
+{"progress": "alone", "done": 11, "of": 80, "world": 1012, "elapsed_s": 446.0, "decode_tok_per_s_so_far": 27.3}
+{"progress": "alone", "done": 12, "of": 80, "world": 1016, "elapsed_s": 540.7, "decode_tok_per_s_so_far": 24.8}
+{"progress": "alone", "done": 13, "of": 80, "world": 1007, "elapsed_s": 555.8, "decode_tok_per_s_so_far": 28.1}
+{"progress": "alone", "done": 14, "of": 80, "world": 1014, "elapsed_s": 609.6, "decode_tok_per_s_so_far": 28.3}
+{"progress": "alone", "done": 15, "of": 80, "world": 1017, "elapsed_s": 651.5, "decode_tok_per_s_so_far": 28.4}
+{"progress": "alone", "done": 16, "of": 80, "world": 1021, "elapsed_s": 651.6, "decode_tok_per_s_so_far": 29.5}
+{"progress": "alone", "done": 17, "of": 80, "world": 1011, "elapsed_s": 709.5, "decode_tok_per_s_so_far": 29.7}
+{"progress": "alone", "done": 18, "of": 80, "world": 1018, "elapsed_s": 784.9, "decode_tok_per_s_so_far": 28.9}
+{"progress": "alone", "done": 19, "of": 80, "world": 1023, "elapsed_s": 813.4, "decode_tok_per_s_so_far": 29.0}
+{"progress": "alone", "done": 20, "of": 80, "world": 1020, "elapsed_s": 828.0, "decode_tok_per_s_so_far": 30.4}
+{"progress": "alone", "done": 21, "of": 80, "world": 1024, "elapsed_s": 876.6, "decode_tok_per_s_so_far": 29.6}
+{"progress": "alone", "done": 22, "of": 80, "world": 1015, "elapsed_s": 910.8, "decode_tok_per_s_so_far": 30.6}
+{"progress": "alone", "done": 23, "of": 80, "world": 1022, "elapsed_s": 969.3, "decode_tok_per_s_so_far": 30.9}
+{"progress": "alone", "done": 24, "of": 80, "world": 1028, "elapsed_s": 969.3, "decode_tok_per_s_so_far": 31.4}
+{"progress": "alone", "done": 25, "of": 80, "world": 1026, "elapsed_s": 985.1, "decode_tok_per_s_so_far": 32.2}
+{"progress": "alone", "done": 26, "of": 80, "world": 1027, "elapsed_s": 985.1, "decode_tok_per_s_so_far": 32.9}
+{"progress": "alone", "done": 27, "of": 80, "world": 1030, "elapsed_s": 1179.1, "decode_tok_per_s_so_far": 28.5}
+{"progress": "alone", "done": 28, "of": 80, "world": 1025, "elapsed_s": 1196.8, "decode_tok_per_s_so_far": 29.2}
+{"progress": "alone", "done": 29, "of": 80, "world": 1034, "elapsed_s": 1334.0, "decode_tok_per_s_so_far": 27.2}
+{"progress": "alone", "done": 30, "of": 80, "world": 1035, "elapsed_s": 1348.3, "decode_tok_per_s_so_far": 27.3}
+{"progress": "alone", "done": 31, "of": 80, "world": 1029, "elapsed_s": 1415.5, "decode_tok_per_s_so_far": 26.9}
+{"progress": "alone", "done": 32, "of": 80, "world": 1037, "elapsed_s": 1540.7, "decode_tok_per_s_so_far": 25.5}
+{"progress": "alone", "done": 33, "of": 80, "world": 1038, "elapsed_s": 1552.3, "decode_tok_per_s_so_far": 25.6}
+{"progress": "alone", "done": 34, "of": 80, "world": 1040, "elapsed_s": 1618.5, "decode_tok_per_s_so_far": 25.0}
+{"progress": "alone", "done": 35, "of": 80, "world": 1032, "elapsed_s": 1715.8, "decode_tok_per_s_so_far": 25.7}
+{"progress": "alone", "done": 36, "of": 80, "world": 1036, "elapsed_s": 1715.8, "decode_tok_per_s_so_far": 26.3}
+{"progress": "alone", "done": 37, "of": 80, "world": 1039, "elapsed_s": 1779.8, "decode_tok_per_s_so_far": 25.9}
+{"progress": "alone", "done": 38, "of": 80, "world": 1042, "elapsed_s": 1914.0, "decode_tok_per_s_so_far": 24.5}
+{"progress": "alone", "done": 39, "of": 80, "world": 1043, "elapsed_s": 2173.1, "decode_tok_per_s_so_far": 22.6}
+{"progress": "alone", "done": 40, "of": 80, "world": 1045, "elapsed_s": 2282.5, "decode_tok_per_s_so_far": 21.9}
+{"progress": "alone", "done": 41, "of": 80, "world": 1041, "elapsed_s": 2592.7, "decode_tok_per_s_so_far": 20.5}
+{"progress": "alone", "done": 42, "of": 80, "world": 1047, "elapsed_s": 2687.8, "decode_tok_per_s_so_far": 20.1}
+{"progress": "alone", "done": 43, "of": 80, "world": 1048, "elapsed_s": 2975.8, "decode_tok_per_s_so_far": 18.5}
+{"progress": "alone", "done": 44, "of": 80, "world": 1033, "elapsed_s": 3102.7, "decode_tok_per_s_so_far": 19.2}
+[W1102 07:16:22.316052794 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5963776, total: 25252724736).
+[W1102 07:17:02.803190827 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:17:32.480621760 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+{"progress": "alone", "done": 45, "of": 80, "world": 1044, "elapsed_s": 3260.1, "decode_tok_per_s_so_far": 19.8}
+[W1102 07:18:01.894369622 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+{"progress": "alone", "done": 46, "of": 80, "world": 1051, "elapsed_s": 3289.8, "decode_tok_per_s_so_far": 20.0}
+[W1102 07:18:41.698950174 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:19:11.295552008 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:19:14.787020638 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:19:16.228686071 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:19:16.817918531 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:19:17.041578206 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+[W1102 07:19:39.558792582 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:19:42.318732275 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14352384, total: 25252724736).
+[W1102 07:19:45.821218581 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:19:46.842613208 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:19:47.071377042 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+[W1102 07:20:10.407468450 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:20:13.953055140 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14352384, total: 25252724736).
+[W1102 07:20:15.207736257 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14352384, total: 25252724736).
+[W1102 07:20:16.064379373 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:20:16.514470500 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+[W1102 07:20:17.109133128 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12255232, total: 25252724736).
+{"oom_split": 8, "total_splits": 1, "episodes": [[1013, "alone", 139], [1019, "alone", 128], [1031, "alone", 97], [1046, "alone", 41], [1049, "alone", 22], [1050, "alone", 13], [1052, "alone", 4], [1053, "alone", 3]]}
+[W1102 07:20:17.263359637 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+[W1102 07:20:17.270132859 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+{"oom_split": 4, "total_splits": 2, "episodes": [[1013, "alone", 139], [1019, "alone", 128], [1031, "alone", 97], [1046, "alone", 41]]}
+[W1102 07:20:17.408780860 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+[W1102 07:20:17.413269497 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+{"oom_split": 2, "total_splits": 3, "episodes": [[1013, "alone", 139], [1019, "alone", 128]]}
+[W1102 07:20:17.489345857 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8060928, total: 25252724736).
+[W1102 07:20:17.491537385 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10158080, total: 25252724736).
+Traceback (most recent call last):
+  File "/root/dp/code/e3/harness.py", line 580, in generate_batch
+    out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2982, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3182, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4293, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1851, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1645, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1282, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 879, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1010, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 629, in forward
+    core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 1040, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/backends.py", line 200, in wrapper
+    return default_function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/ops/gated_delta_rule/chunk.py", line 571, in chunk_gated_delta_rule
+    o, final_state = ChunkGatedDeltaRuleFunction.apply(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/utils/decorators.py", line 152, in wrapper
+    return fn(*processed_args, **processed_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py", line 481, in decorate_fwd
+    return fwd(*args, **kwargs)  # pyrefly: ignore [not-callable]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/ops/gated_delta_rule/chunk.py", line 292, in forward
+    g, o, A, final_state, initial_state, g_input = chunk_gated_delta_rule_fwd(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/ops/gated_delta_rule/chunk.py", line 111, in chunk_gated_delta_rule_fwd
+    o = chunk_fwd_o(
+        ^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/backends.py", line 200, in wrapper
+    return default_function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/fla_pkgs/fla/ops/common/chunk_o.py", line 565, in chunk_fwd_o
+    o = torch.empty_like(v)
+        ^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 654.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 631.69 MiB is free. Process 2342090 has 22.89 GiB memory in use. Of the allocated memory 22.15 GiB is allocated by PyTorch, and 280.30 MiB is reserved by PyTorch but unallocated.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/dp/code/e3/harness.py", line 580, in generate_batch
+    out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2982, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3182, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4293, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1851, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1645, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1274, in forward
+    "full_attention": create_causal_mask(**mask_kwargs),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 983, in create_causal_mask
+    causal_mask = mask_interface(
+                  ^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 519, in sdpa_mask
+    attention_mask = mask_function(*_non_vmap_expansion_sdpa(batch_arange, head_arange, q_arange, kv_arange))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 57, in and_mask
+    result = result & mask(batch_idx, head_idx, q_idx, kv_idx).to(result.device)
+             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 418.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 309.69 MiB is free. Process 2342090 has 23.21 GiB memory in use. Of the allocated memory 22.46 GiB is allocated by PyTorch, and 291.62 MiB is reserved by PyTorch but unallocated.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/dp/code/e3/harness.py", line 580, in generate_batch
+    out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2982, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3182, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4293, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1851, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1645, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1274, in forward
+    "full_attention": create_causal_mask(**mask_kwargs),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 983, in create_causal_mask
+    causal_mask = mask_interface(
+                  ^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 519, in sdpa_mask
+    attention_mask = mask_function(*_non_vmap_expansion_sdpa(batch_arange, head_arange, q_arange, kv_arange))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/masking_utils.py", line 57, in and_mask
+    result = result & mask(batch_idx, head_idx, q_idx, kv_idx).to(result.device)
+             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 106.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 109.69 MiB is free. Process 2342090 has 23.40 GiB memory in use. Of the allocated memory 22.66 GiB is allocated by PyTorch, and 284.19 MiB is reserved by PyTorch but unallocated.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/dp/code/e3/harness.py", line 1170, in <module>
+    main()
+  File "/root/dp/code/e3/harness.py", line 1144, in main
+    eps, layout = run_all(ws, build, make_backend, model_factory, args, out)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 963, in run_all
+    eps += run_condition(cond, ws, build, make_backend, model_factory, args, skill_dir,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 924, in run_condition
+    secs = step_round([a[1] for a in active], [a[2] for a in active])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 818, in step_round
+    outs = shared.generate_batch(prompts, runs[0].tools, tags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 593, in generate_batch
+    return (self.generate_batch(batch[:h], tools, tags[:h])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 593, in generate_batch
+    return (self.generate_batch(batch[:h], tools, tags[:h])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 593, in generate_batch
+    return (self.generate_batch(batch[:h], tools, tags[:h])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/code/e3/harness.py", line 580, in generate_batch
+    out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2982, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3182, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4293, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1851, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1645, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1282, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 875, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 841, in forward
+    output = self._norm(x.float())
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/dp/vendor/QwenPU/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 838, in _norm
+    return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+                           ^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 104.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 69.69 MiB is free. Process 2342090 has 23.44 GiB memory in use. Of the allocated memory 22.71 GiB is allocated by PyTorch, and 272.14 MiB is reserved by PyTorch but unallocated.

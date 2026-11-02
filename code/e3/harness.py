@@ -549,7 +549,8 @@ class HFModel:
         import transformers
         return {"padding_side": "left", "dtype": str(self.model.dtype), "device": self.dev,
                 "deltanet_kernels": self.kernels(),
-                "loader": self.loader, "oom_splits": self.oom_splits, "split_log": self.split_log,
+                "loader": self.loader, "max_batch_tokens": self.max_batch_tokens,
+                "oom_splits": self.oom_splits, "split_log": self.split_log,
                 "do_sample": False, "max_new_tokens": self.max_new,
                 "torch": self.torch.__version__, "transformers": transformers.__version__}
 
@@ -567,33 +568,55 @@ class HFModel:
 
     oom_splits = 0
     split_log: list = []  # which episodes and turns were split (review: not just a count)
+    max_batch_tokens = 24000  # padded prompt tokens per generate call; larger batches split first
+
+    def _lengths(self, batch: list[list[dict]], tools: list[dict]) -> list[int]:
+        return [len(self.tok(self._prompt(m, tools), add_special_tokens=False)["input_ids"])
+                for m in batch]
+
+    def _generate_raw(self, batch: list[list[dict]], tools: list[dict]) -> list[str]:
+        enc = self.tok([self._prompt(m, tools) for m in batch], return_tensors="pt",
+                       padding=True, add_special_tokens=False).to(self.dev)
+        with self.torch.no_grad():
+            out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
+                                      pad_token_id=self.tok.pad_token_id)
+        n = enc["input_ids"].shape[1]
+        return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
+
+    def _split(self, kind: str, batch, tools, tags) -> list[str]:
+        self.oom_splits += 1
+        tags = tags or [None] * len(batch)
+        ev = {"split": kind, "rows": len(batch), "total_splits": self.oom_splits, "episodes": tags}
+        self.split_log.append(ev)
+        print(json.dumps(ev), flush=True)
+        h = len(batch) // 2
+        return (self.generate_batch(batch[:h], tools, tags[:h])
+                + self.generate_batch(batch[h:], tools, tags[h:]))
 
     def generate_batch(self, batch: list[list[dict]], tools: list[dict],
                        tags: list | None = None) -> list[str]:
-        """On CUDA out of memory, the batch is split in halves (recursively) for that turn.
-        This changes that turn's batch composition, so every split is printed and counted
-        (layout()["oom_splits"]); the fixed layout holds otherwise."""
+        """Split a turn's batch in halves (recursively) when (a) its padded prompt tokens exceed
+        max_batch_tokens (deterministic, decided before running), or (b) CUDA runs out of memory
+        anyway. Each split changes that turn's batch composition, so every one is printed and
+        logged with its episodes' (world, condition, turn).
+        The retry runs OUTSIDE the except block: inside it, the caught exception's traceback
+        keeps the failed forward pass's activations alive, so the smaller retries ran out of
+        memory too (retry job 1 of the relaunch, world 1013)."""
+        if len(batch) > 1 and max(self._lengths(batch, tools)) * len(batch) > self.max_batch_tokens:
+            return self._split("tokens", batch, tools, tags)
+        failed = False
         try:
-            enc = self.tok([self._prompt(m, tools) for m in batch], return_tensors="pt",
-                           padding=True, add_special_tokens=False).to(self.dev)
-            with self.torch.no_grad():
-                out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False,
-                                          pad_token_id=self.tok.pad_token_id)
+            return self._generate_raw(batch, tools)
         except self.torch.OutOfMemoryError:
-            enc = out = None
+            failed = True
+        if failed:  # the exception and its frames are released here
+            import gc
+            gc.collect()
             self.torch.cuda.empty_cache()
             if len(batch) == 1:
-                raise
-            self.oom_splits += 1
-            tags = tags or [None] * len(batch)
-            ev = {"oom_split": len(batch), "total_splits": self.oom_splits, "episodes": tags}
-            self.split_log.append(ev)
-            print(json.dumps(ev), flush=True)
-            h = len(batch) // 2
-            return (self.generate_batch(batch[:h], tools, tags[:h])
-                    + self.generate_batch(batch[h:], tools, tags[h:]))
-        n = enc["input_ids"].shape[1]
-        return [self._cut(self.tok.decode(o[n:], skip_special_tokens=False)) for o in out]
+                raise RuntimeError("CUDA out of memory on a single episode's turn")
+            return self._split("oom", batch, tools, tags)
+        return []
 
     def generate(self, messages: list[dict], tools: list[dict]) -> str:
         return self.generate_batch([messages], tools)[0]
