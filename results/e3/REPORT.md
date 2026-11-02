@@ -159,6 +159,14 @@ the bit-exact mirror, with every call replayed on `ref.py` (`replay_ref.py`; on 
 see `harness_stub_mirror/replay_ref.json`). Qwen runs alongside in transformers. Only the optional
 stage C runs whole episodes inside the merged model.
 
+## Episode rule (all conditions, from the stage B relaunch on)
+
+Each episode lasts **until the first success or k = 3 failed attempts**, the same for every
+condition. The explanation question is asked right after that point (after the first success,
+or after the last failed attempt). A backstop cap of `52 × k + 20` turns exists but shouldn't
+bind. The pilot ran under the older rule (episodes could continue after success), so pilot
+explanations are kept but unscored.
+
 ## Caveats and open items
 
 - **Not done (needs the GPU stage):** any Qwen run; reading the skill block back from, and writing it
