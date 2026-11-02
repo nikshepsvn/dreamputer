@@ -61,6 +61,19 @@ case "$STEP" in
     mkdir -p "runs/sel_$M" && cp -r runs/sweep_${M}_x* "runs/sel_$M/"
     python -I code/e5/select_lr.py "runs/sel_$M" "$M" "$C" > "runs/sel_$M.log" 2>&1
     ;;
+  post)  # review E5-20 null condition on dev, then samples + red-team (code/e5/samples.py);
+    # args: models, e.g. "s1 s2 b2"; inputs /root/in_ckpt_<M>.tgz holding runs/<M>_kd/final.pt
+    CK=()
+    for M in $1; do
+      tar xzf "/root/in_ckpt_$M.tgz" || { echo "missing ckpt $M" >> runs/jobs.status; exit 4; }
+      CK+=("runs/${M}_kd/final.pt")
+      case "$M" in s1|s2) NC=null ;; text) NC=text_null ;; *) NC= ;; esac
+      [ -n "$NC" ] && $J "${M}_kd_dev_null" python -I code/e5/eval.py --ckpt "runs/${M}_kd/final.pt" \
+        --split A-dev --conds "$NC" --out "runs/${M}_kd/eval_dev_null"
+    done
+    $J "samples_${1// /_}" python -I code/e5/samples.py --ckpts "${CK[@]}" --out runs/samples
+    find runs -name final.pt -delete
+    ;;
   full)
     need_kd
     M=$1; E=$2

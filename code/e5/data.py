@@ -186,6 +186,14 @@ def readout_table(w, sk) -> np.ndarray:
     return np.stack([readout(w, sk, s) for s in range(2 * w.ns)])
 
 
+def null_table(table: np.ndarray) -> np.ndarray:
+    """Review E5-20: a valid skill that knows nothing (present = 1, every value 0, all moves
+    unseen). Same shape as table; carries the task-generic signal of 'a skill is loaded' only."""
+    t = np.zeros_like(table)
+    t[:, 28] = ONE
+    return t
+
+
 def render_readout(w, v: np.ndarray) -> str:
     """Condition 5: the same 32 values as a fixed-format text line."""
     if v[28] == 0:
@@ -412,7 +420,8 @@ def t4_sequence(w, con: dict, text_table: np.ndarray | None = None,
 
 # ---------------------------------------------------------------- per world bundle
 
-def world_bundle(w, budget_name: str, seed: int, text: bool = False, b2: bool = False) -> dict:
+def world_bundle(w, budget_name: str, seed: int, text: bool = False, b2: bool = False,
+                 text_null: bool = False) -> dict:
     """Everything E5 needs about one (world, budget): skill readouts, tasks (as pieces).
     text=True renders the readout into the prompt (condition 5); b2=True puts the practice log
     after the map (baseline B2). The questions are identical in every variant, because neither
@@ -421,7 +430,8 @@ def world_bundle(w, budget_name: str, seed: int, text: bool = False, b2: bool = 
     table = readout_table(w, sk)
     rng = random.Random(f"e5-tasks:{w.wid}:{budget_name}:{seed}")
     prefix = [b2_piece(w, log)] if b2 else None
-    pieces, items = qa_sequence(w, sk, rng, text_table=table if text else None, prefix=prefix)
+    tt = null_table(table) if text_null else table if text else None
+    pieces, items = qa_sequence(w, sk, rng, text_table=tt, prefix=prefix)
     cons = t4_constraints(w, route, rng)
     return {"wid": w.wid, "budget": budget_name, "table": table, "route": route,
             "route_ok": route_ok, "states": reachable(w), "qa": (pieces, items), "t4": cons,
