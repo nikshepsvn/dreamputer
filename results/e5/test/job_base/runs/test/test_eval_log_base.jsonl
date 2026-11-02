@@ -1,0 +1,4 @@
+{"time": "2026-11-02T14:52:59Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": null, "split": "A-test-world", "n": 300, "cond": "base"}
+{"time": "2026-11-02T14:55:55Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": null, "split": "A-test-world", "n": 300, "cond": "text"}
+{"time": "2026-11-02T15:07:51Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": null, "split": "A-test-mech", "n": 300, "cond": "base"}
+{"time": "2026-11-02T15:09:08Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": null, "split": "A-test-mech", "n": 300, "cond": "text"}

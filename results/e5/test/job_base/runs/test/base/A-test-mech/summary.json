@@ -1,0 +1,57 @@
+{
+ "split": "A-test-mech",
+ "n_worlds": 300,
+ "budget": "high",
+ "mode": "base",
+ "ckpt": null,
+ "ckpt_sha256": null,
+ "commit": "227419c0edd1aa52020e9551da5595aff42b7fac",
+ "conds": {
+  "base": {
+   "T1": {
+    "n": 4766,
+    "acc": 0.445
+   },
+   "T2": {
+    "n": 2400,
+    "acc": 0.2621
+   },
+   "T2_seen_differs": {
+    "n": 981,
+    "acc": 0.2518
+   },
+   "T4": {
+    "n": 590,
+    "acc": 0.0034
+   },
+   "T4_binding": {
+    "n": 290,
+    "acc": 0.0034
+   },
+   "seconds": 76.2
+  },
+  "text": {
+   "T1": {
+    "n": 4766,
+    "acc": 0.4872
+   },
+   "T2": {
+    "n": 2400,
+    "acc": 0.2737
+   },
+   "T2_seen_differs": {
+    "n": 981,
+    "acc": 0.2671
+   },
+   "T4": {
+    "n": 590,
+    "acc": 0.0102
+   },
+   "T4_binding": {
+    "n": 290,
+    "acc": 0.0069
+   },
+   "seconds": 430.2
+  }
+ }
+}

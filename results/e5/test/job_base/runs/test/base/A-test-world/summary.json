@@ -1,0 +1,57 @@
+{
+ "split": "A-test-world",
+ "n_worlds": 300,
+ "budget": "high",
+ "mode": "base",
+ "ckpt": null,
+ "ckpt_sha256": null,
+ "commit": "227419c0edd1aa52020e9551da5595aff42b7fac",
+ "conds": {
+  "base": {
+   "T1": {
+    "n": 4909,
+    "acc": 0.4166
+   },
+   "T2": {
+    "n": 2400,
+    "acc": 0.2483
+   },
+   "T2_seen_differs": {
+    "n": 992,
+    "acc": 0.247
+   },
+   "T4": {
+    "n": 578,
+    "acc": 0.0035
+   },
+   "T4_binding": {
+    "n": 278,
+    "acc": 0.0036
+   },
+   "seconds": 176.1
+  },
+  "text": {
+   "T1": {
+    "n": 4909,
+    "acc": 0.4539
+   },
+   "T2": {
+    "n": 2400,
+    "acc": 0.2667
+   },
+   "T2_seen_differs": {
+    "n": 992,
+    "acc": 0.2853
+   },
+   "T4": {
+    "n": 578,
+    "acc": 0.0
+   },
+   "T4_binding": {
+    "n": 278,
+    "acc": 0.0
+   },
+   "seconds": 685.8
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{"time": "2026-11-02T14:59:52Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "70bb67999012e562b2f3127bdc73d26b51499be8388d279bd9fdc7038158fa50", "split": "A-test-world", "n": 300, "cond": "text"}
+{"time": "2026-11-02T15:06:25Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "70bb67999012e562b2f3127bdc73d26b51499be8388d279bd9fdc7038158fa50", "split": "A-test-world", "n": 300, "cond": "text_null"}
+{"time": "2026-11-02T15:11:40Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "70bb67999012e562b2f3127bdc73d26b51499be8388d279bd9fdc7038158fa50", "split": "A-test-mech", "n": 300, "cond": "text"}
+{"time": "2026-11-02T15:14:16Z", "commit": "227419c0edd1aa52020e9551da5595aff42b7fac", "ckpt_sha256": "70bb67999012e562b2f3127bdc73d26b51499be8388d279bd9fdc7038158fa50", "split": "A-test-mech", "n": 300, "cond": "text_null"}

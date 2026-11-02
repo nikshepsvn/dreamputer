@@ -1,0 +1,9 @@
+verify_code: 48 files, 0 differ
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3455.03it/s]
+none {"T1": {"n": 4909, "acc": 0.7639}, "T2": {"n": 2400, "acc": 0.8417}, "T2_seen_differs": {"n": 992, "acc": 0.8659}, "T4": {"n": 578, "acc": 0.0277}, "T4_binding": {"n": 278, "acc": 0.0144}, "seconds": 195.4}
+correct {"T1": {"n": 4909, "acc": 0.9639}, "T2": {"n": 2400, "acc": 0.9733}, "T2_seen_differs": {"n": 992, "acc": 0.999}, "T4": {"n": 578, "acc": 0.6211}, "T4_binding": {"n": 278, "acc": 0.3813}, "seconds": 109.0}
+wrong {"T1": {"n": 4909, "acc": 0.496}, "T2": {"n": 2400, "acc": 0.7142}, "T2_seen_differs": {"n": 992, "acc": 0.5091}, "T4": {"n": 578, "acc": 0.0087}, "T4_binding": {"n": 278, "acc": 0.0072}, "seconds": 109.0}
+shuffled {"T1": {"n": 4909, "acc": 0.5476}, "T2": {"n": 2400, "acc": 0.7371}, "T2_seen_differs": {"n": 992, "acc": 0.5433}, "T4": {"n": 578, "acc": 0.0069}, "T4_binding": {"n": 278, "acc": 0.0036}, "seconds": 95.4}
+null {"T1": {"n": 4909, "acc": 0.7586}, "T2": {"n": 2400, "acc": 0.8375}, "T2_seen_differs": {"n": 992, "acc": 0.8518}, "T4": {"n": 578, "acc": 0.0311}, "T4_binding": {"n": 278, "acc": 0.018}, "seconds": 90.7}
+b1 {"T1": {"n": 4909, "acc": 0.9142}, "T4": {"n": 578, "acc": 0.4619}, "T4_binding": {"n": 278, "acc": 0.0}, "seconds": 0.1}

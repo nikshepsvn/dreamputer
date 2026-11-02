@@ -1,0 +1,372 @@
+{
+ "model": "s2",
+ "margin": 0.0367,
+ "h4_base": "none",
+ "test_n": 300,
+ "reps": 10000,
+ "bars": {
+  "H1": {
+   "diff": 0.3669,
+   "lo": 0.3094,
+   "hi": 0.4245,
+   "worlds": 278,
+   "decisions": 278,
+   "vs_b1": {
+    "diff": 0.3813,
+    "lo": 0.3237,
+    "hi": 0.4388,
+    "worlds": 278,
+    "decisions": 278
+   },
+   "b1_acc": {
+    "n": 278,
+    "acc": 0.0
+   },
+   "correct_minus_text": {
+    "diff": -0.1655,
+    "lo": -0.2194,
+    "hi": -0.1079,
+    "worlds": 278,
+    "decisions": 278
+   },
+   "pass": true
+  },
+  "H2": {
+   "diff": 0.0581,
+   "lo": 0.0429,
+   "hi": 0.0742,
+   "worlds": 297,
+   "decisions": 981,
+   "pass": false
+  },
+  "H3": {
+   "mech_H2_pairs": {
+    "diff": -0.055,
+    "lo": -0.0694,
+    "hi": -0.0412,
+    "worlds": 297,
+    "decisions": 981
+   },
+   "world_T2": {
+    "diff": 0.0108,
+    "lo": 0.0033,
+    "hi": 0.0183,
+    "worlds": 300,
+    "decisions": 2400
+   },
+   "pass": false
+  },
+  "H4": {
+   "base": "none",
+   "world:wrong:T1": {
+    "diff": -0.2679,
+    "lo": -0.2867,
+    "hi": -0.2493,
+    "worlds": 300,
+    "decisions": 4909
+   },
+   "world:wrong:T2": {
+    "diff": -0.1275,
+    "lo": -0.1479,
+    "hi": -0.1075,
+    "worlds": 300,
+    "decisions": 2400
+   },
+   "world:wrong:T4": {
+    "diff": -0.019,
+    "lo": -0.038,
+    "hi": -0.0017,
+    "worlds": 300,
+    "decisions": 578
+   },
+   "world:shuffled:T1": {
+    "diff": -0.2163,
+    "lo": -0.2344,
+    "hi": -0.1988,
+    "worlds": 300,
+    "decisions": 4909
+   },
+   "world:shuffled:T2": {
+    "diff": -0.1046,
+    "lo": -0.1237,
+    "hi": -0.0862,
+    "worlds": 300,
+    "decisions": 2400
+   },
+   "world:shuffled:T4": {
+    "diff": -0.0208,
+    "lo": -0.0393,
+    "hi": -0.0035,
+    "worlds": 300,
+    "decisions": 578
+   },
+   "mech:wrong:T1": {
+    "diff": -0.1807,
+    "lo": -0.1994,
+    "hi": -0.1619,
+    "worlds": 300,
+    "decisions": 4766
+   },
+   "mech:wrong:T2": {
+    "diff": 0.0125,
+    "lo": -0.0083,
+    "hi": 0.0338,
+    "worlds": 300,
+    "decisions": 2400
+   },
+   "mech:wrong:T4": {
+    "diff": -0.0593,
+    "lo": -0.0862,
+    "hi": -0.0338,
+    "worlds": 300,
+    "decisions": 590
+   },
+   "mech:shuffled:T1": {
+    "diff": -0.1465,
+    "lo": -0.1644,
+    "hi": -0.1288,
+    "worlds": 300,
+    "decisions": 4766
+   },
+   "mech:shuffled:T2": {
+    "diff": 0.0296,
+    "lo": 0.0088,
+    "hi": 0.0496,
+    "worlds": 300,
+    "decisions": 2400
+   },
+   "mech:shuffled:T4": {
+    "diff": -0.0254,
+    "lo": -0.0558,
+    "hi": 0.0051,
+    "worlds": 300,
+    "decisions": 590
+   },
+   "pass": false
+  },
+  "N1": {
+   "diff": 0.2,
+   "lo": 0.1872,
+   "hi": 0.2129,
+   "worlds": 300,
+   "decisions": 4909,
+   "pass": true
+  },
+  "N2": {
+   "diff": 0.179,
+   "lo": 0.1645,
+   "hi": 0.1936,
+   "worlds": 300,
+   "decisions": 4766,
+   "pass": true
+  }
+ },
+ "H4_secondary_vs_null": {
+  "world:wrong:T1": {
+   "diff": -0.2626,
+   "lo": -0.2814,
+   "hi": -0.2437,
+   "worlds": 300,
+   "decisions": 4909
+  },
+  "world:wrong:T2": {
+   "diff": -0.1233,
+   "lo": -0.1433,
+   "hi": -0.1033,
+   "worlds": 300,
+   "decisions": 2400
+  },
+  "world:wrong:T4": {
+   "diff": -0.0225,
+   "lo": -0.041,
+   "hi": -0.0052,
+   "worlds": 300,
+   "decisions": 578
+  },
+  "world:shuffled:T1": {
+   "diff": -0.211,
+   "lo": -0.2298,
+   "hi": -0.1929,
+   "worlds": 300,
+   "decisions": 4909
+  },
+  "world:shuffled:T2": {
+   "diff": -0.1004,
+   "lo": -0.1196,
+   "hi": -0.0817,
+   "worlds": 300,
+   "decisions": 2400
+  },
+  "world:shuffled:T4": {
+   "diff": -0.0242,
+   "lo": -0.0414,
+   "hi": -0.0087,
+   "worlds": 300,
+   "decisions": 578
+  },
+  "mech:wrong:T1": {
+   "diff": -0.1746,
+   "lo": -0.1929,
+   "hi": -0.1562,
+   "worlds": 300,
+   "decisions": 4766
+  },
+  "mech:wrong:T2": {
+   "diff": 0.0112,
+   "lo": -0.0096,
+   "hi": 0.0325,
+   "worlds": 300,
+   "decisions": 2400
+  },
+  "mech:wrong:T4": {
+   "diff": -0.0593,
+   "lo": -0.088,
+   "hi": -0.0338,
+   "worlds": 300,
+   "decisions": 590
+  },
+  "mech:shuffled:T1": {
+   "diff": -0.1404,
+   "lo": -0.1582,
+   "hi": -0.1233,
+   "worlds": 300,
+   "decisions": 4766
+  },
+  "mech:shuffled:T2": {
+   "diff": 0.0283,
+   "lo": 0.0075,
+   "hi": 0.0483,
+   "worlds": 300,
+   "decisions": 2400
+  },
+  "mech:shuffled:T4": {
+   "diff": -0.0254,
+   "lo": -0.0548,
+   "hi": 0.0034,
+   "worlds": 300,
+   "decisions": 590
+  }
+ },
+ "acc": {
+  "world:none:T1": {
+   "n": 4909,
+   "acc": 0.7639
+  },
+  "world:none:T2": {
+   "n": 2400,
+   "acc": 0.8417
+  },
+  "world:none:T4": {
+   "n": 578,
+   "acc": 0.0277
+  },
+  "world:correct:T1": {
+   "n": 4909,
+   "acc": 0.9639
+  },
+  "world:correct:T2": {
+   "n": 2400,
+   "acc": 0.9733
+  },
+  "world:correct:T4": {
+   "n": 578,
+   "acc": 0.6211
+  },
+  "world:wrong:T1": {
+   "n": 4909,
+   "acc": 0.496
+  },
+  "world:wrong:T2": {
+   "n": 2400,
+   "acc": 0.7142
+  },
+  "world:wrong:T4": {
+   "n": 578,
+   "acc": 0.0087
+  },
+  "world:shuffled:T1": {
+   "n": 4909,
+   "acc": 0.5476
+  },
+  "world:shuffled:T2": {
+   "n": 2400,
+   "acc": 0.7371
+  },
+  "world:shuffled:T4": {
+   "n": 578,
+   "acc": 0.0069
+  },
+  "world:null:T1": {
+   "n": 4909,
+   "acc": 0.7586
+  },
+  "world:null:T2": {
+   "n": 2400,
+   "acc": 0.8375
+  },
+  "world:null:T4": {
+   "n": 578,
+   "acc": 0.0311
+  },
+  "mech:none:T1": {
+   "n": 4766,
+   "acc": 0.6989
+  },
+  "mech:none:T2": {
+   "n": 2400,
+   "acc": 0.5617
+  },
+  "mech:none:T4": {
+   "n": 590,
+   "acc": 0.078
+  },
+  "mech:correct:T1": {
+   "n": 4766,
+   "acc": 0.8779
+  },
+  "mech:correct:T2": {
+   "n": 2400,
+   "acc": 0.7096
+  },
+  "mech:correct:T4": {
+   "n": 590,
+   "acc": 0.4864
+  },
+  "mech:wrong:T1": {
+   "n": 4766,
+   "acc": 0.5183
+  },
+  "mech:wrong:T2": {
+   "n": 2400,
+   "acc": 0.5742
+  },
+  "mech:wrong:T4": {
+   "n": 590,
+   "acc": 0.0186
+  },
+  "mech:shuffled:T1": {
+   "n": 4766,
+   "acc": 0.5525
+  },
+  "mech:shuffled:T2": {
+   "n": 2400,
+   "acc": 0.5913
+  },
+  "mech:shuffled:T4": {
+   "n": 590,
+   "acc": 0.0525
+  },
+  "mech:null:T1": {
+   "n": 4766,
+   "acc": 0.6928
+  },
+  "mech:null:T2": {
+   "n": 2400,
+   "acc": 0.5629
+  },
+  "mech:null:T4": {
+   "n": 590,
+   "acc": 0.078
+  }
+ }
+}
