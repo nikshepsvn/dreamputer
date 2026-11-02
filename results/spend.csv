@@ -23,3 +23,4 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T08:35:25Z,lium,RTX4090 (lium job job-71922ebe),1.16,0.40,E5 KD full S1 + dev eval + H5,OK; pod removed by the job
 2026-11-02T10:17:43Z,lium,RTX4090 (lium job job-e2c8a1c6),2.68,0.94,E5 KD full S2 + dev eval + H5,OK; pod removed by the job
 2026-11-02T10:17:34Z,lium,RTX4090 (lium job job-3bb4b270),2.24,0.78,E5 KD full B2 + dev eval + H5,OK; pod removed by the job; E5 total $11.72 (text full job-f19cbabb still running; budget $1.40 + resume $0.90)
+2026-11-02T11:40:00Z,lium,RTX4090 (lium job; post_s1s2b2),0.28,0.10,E5 null condition (E5-20) S1/S2 dev + samples/red-team,OK; pod removed by the job; E5 total $11.82
