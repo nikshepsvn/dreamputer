@@ -164,8 +164,11 @@ useful / B. "Row tok/s" is one row's step rate, including padding after shorter 
   linearly past B = 8, so the GPU is compute- or bandwidth-bound there.
 - **Fused wins at B = 1, Triton `Executor2` wins at B ≥ 8** (24.8k vs 21.5k at B = 64), matching
   QwenPU's own note that its per-value-head programs scale badly with batch.
-- **64 skills in 8.7 min** (Triton, B = 64) vs about 46 min learning them one at a time at B = 1
-  (64 × 0.72 min), about 5.3× faster in wall time. Each learner is about 11× slower than when alone.
+- **64 skills in 8.7 min** (Triton, B = 64) vs **42.5 min** learning the same 64 one at a time
+  on the fused executor at B = 1 (12,979,239 useful tokens / 5,088 tok/s; ≈ 4.9× faster), or
+  50.2 min on Triton at B = 1 (≈ 5.8×). (Corrected per review E2-1: an earlier "about 46 min,
+  5.3×" assumed every seed's trace was as long as seed 1's.) Each learner is about 11× slower
+  than when alone.
 - **Padding costs 23% at B = 32–64**: useful tokens are 77% of the 64 × 264,302 steps run,
   because trace lengths vary from 94,565 to 264,302 tokens across the 64 seeds. Refilling finished rows with new learners
   (as QwenPU's `rvbatch` does for text) would recover most of it.

@@ -2,7 +2,7 @@
 
   python3 -I code/spend_total.py [--out results/SPEND_TOTAL.md]
 
-Each branch's ledger is read from its commit (git show BRANCH:results/spend.csv). If the
+Ledgers: master and every worktree-dp-* branch. Each branch's ledger is read from its commit (git show BRANCH:results/spend.csv). If the
 worktree's working copy differs (rows not committed yet), the working copy wins, since it is the
 newer record. Only dollars actually logged in the usd column count as "logged". Rows with no usd
 that record a rental at a $/h rate, and that no later priced row closes (same pod/node name),
@@ -21,11 +21,20 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CAP_USD = 50.0  # brief section 4: ask before > $50 total
-SOURCES = [  # (label, branch, worktree dir or None)
-    ("master", "master", REPO),
-    ("dp-e3-worlds", "worktree-dp-e3-worlds", REPO / ".claude/worktrees/dp-e3-worlds"),
-    ("dp-e5-design", "worktree-dp-e5-design", REPO / ".claude/worktrees/dp-e5-design"),
-]
+
+
+def sources() -> list[tuple[str, str, Path | None]]:
+    """master plus every worktree-dp-* branch (label, branch, worktree dir)."""
+    out = subprocess.run(["git", "-C", str(REPO), "for-each-ref", "--format=%(refname:short)",
+                          "refs/heads/worktree-dp-*"], capture_output=True, text=True).stdout
+    found = [("master", "master", REPO)]
+    for branch in sorted(out.split()):
+        label = branch.removeprefix("worktree-")
+        tree = REPO / ".claude/worktrees" / label
+        found.append((label, branch, tree if tree.exists() else None))
+    return found
+
+
 POD_NAME = re.compile(r"\b[a-z]+-[a-z]+-[0-9a-f]{2}\b")  # lium names, e.g. zesty-raven-86
 RATE = re.compile(r"\$(\d+(?:\.\d+)?)/h")
 
@@ -115,7 +124,7 @@ def report(now: datetime) -> str:
              f"Cap: ${CAP_USD:.0f} total (brief section 4).", ""]
     per_exp: dict[str, list[float]] = {}
     src_rows, opens, skipped, seen = [], [], [], set()
-    for label, branch, tree in SOURCES:
+    for label, branch, tree in sources():
         rows, origin = load(branch, tree)
         skipped += [(label, r, "subtotal") for r in rows if is_subtotal(r)]
         rows = [r for r in rows if not is_subtotal(r)]
