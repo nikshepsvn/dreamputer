@@ -1751,3 +1751,16 @@ nothing was tuned on their *scores*, and they stay unscored, so that's acceptabl
 budget is confirmed on dev.
 
 **Spend:** smoke $0.095, E3 **$3.77 of $12**.
+
+**E5 null-skill condition + samples (`57a0d67`, `9421616`; reviewed ~12:45Z 11-02).**
+- `data.null_table`: all values zero except v28 (present) = 4096. In other words, a loaded skill
+  that knows nothing, with all moves unseen. That's the content-free reference proposed for E5-20 ✓.
+  `text_null` renders the same thing as text for condition 5 ("unseen" for every move), and the
+  questions are unchanged (`null_check.py`).
+- `post.sh` / `job_entry.sh post`: the null condition runs on **A-dev only** (S1/S2 → `null`,
+  text → `text_null`; B2 has none), in a bounded job ($0.50, 1 h). No test split. ✓ Running the
+  null condition on dev is fine whichever E5-20 option the user picks. Choosing *which* statistic
+  is primary for H4 is still the user's decision.
+- `samples.py` (red-team + H5 sample outputs): it's descriptive. Keep the "red-team probe" label
+  modest. Greedy outputs under existing readouts aren't the optimise-r-by-gradient bound DESIGN
+  §10 proposed, so don't report them as that bound.
