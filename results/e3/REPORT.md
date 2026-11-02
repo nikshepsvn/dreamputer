@@ -138,6 +138,12 @@ rows only show that every condition runs end to end and is measured the same way
 
 ## Stage B: real Qwen on 160 held-out worlds (pre-registered verdict)
 
+**Headline.** 3 vs 2 passes the pre-registered bar narrowly (+0.156 vs 0.15), and almost all of
+the margin has one cause: **given the 800-move log as text, Qwen often runs into the 1,536-token
+turn cap; given the skill, it rarely does** (24 of 26 wins are text_exp truncations). **3b vs 2,
+the evidence that Qwen itself used the skill, fails** (+0.113). The budget was fixed on dev, and
+dev under-predicted condition-2 truncation: 1 of 20 episodes on dev, 30 of 160 here (5% vs 19%).
+
 Qwen3.5-4B bf16, vLLM 0.32.0, greedy, prefix caching **off** (the serving check failed),
 1,536 tokens per turn, refill batch 32, worlds 1000–1159 (test 100 + testb 60), random glyphs.
 Four bounded Lium jobs (1×RTX 4090 each) by the declared partition. **All 18,390 tool calls
@@ -173,8 +179,23 @@ were replayed on `ref.py`: 160/160 worlds match** (`stageB_full_v_job*/replay_re
 - So the PASS is real under the rule fixed in advance (a truncated turn is a failure in every
   condition), but what it shows is narrow: **with the 800-move log as text, Qwen often reasons
   past the turn budget; with the skill it rarely does.** When the text-log turn finishes, Qwen
-  solves these worlds about as well as with the skill. The truncated text_exp turns weren't
-  inspected for content here (on dev, the 4 truncated turns were repetitive runaways).
+  solves these worlds about as well as with the skill.
+- **Inspection of the truncated text_exp turns** (`stageB_full/truncated_text_exp.json`;
+  `python3 -I code/e3/inspect_truncated.py text_exp results/e3/stageB_full_v_job{1,2,3,4} --sample 8 --seed 0`).
+  All 30: 28 occur during attempt 1; median 733 words; median unique-word ratio
+  0.31; only 4 show heavy verbatim repetition (a 12-word span repeated ≥ 5 times: worlds 1009,
+  1011, 1065, 1141). So most are **not** verbatim loops like the dev runaways. In my reading of
+  the tails of a seeded sample of 8 (not blind):
+  - 2 runaways: 1060 transcribes the log move by move; 1065 repeats one sentence.
+  - 4 circling, no plan in sight: 1003, 1023, 1050, 1127 keep re-reading the map because it
+    seems to contradict the log ("(1,3) is a wall but the log shows moves to (1,3)"), or keep
+    re-listing the same path.
+  - 2 possibly converging: 1044 and 1145 had just corrected a misreading of the map when cut off.
+  So the cap ended some turns that might have converged. **Whether the budget decided the outcome
+  is unresolved, and the margin is too thin to absorb it:** the win margin is 25 worlds, the bar is
+  24, so if 2 of the 24 truncated text_exp worlds had been solved with more tokens (and nothing
+  else changed), 3 vs 2 would fail. Testing this needs a run with a larger cap for every
+  condition, which wasn't pre-registered and hasn't been run.
 - The margin barely clears the bar (0.156 vs 0.15) and its bootstrap interval reaches 0.100.
   3b, the evidence that Qwen itself used the skill (act(skill) blocked), doesn't reach it.
 - By split, 3 vs 2: test 0.94 vs 0.77 (100 worlds), testb 0.967 vs 0.833 (60 worlds).

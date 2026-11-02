@@ -112,3 +112,6 @@ loops.
 - Not pre-registered, reported beside it: 24 of the 26 3-vs-2 wins are text_exp episodes ended by
   truncation; excluding truncated worlds the difference is +0.8 points (130 worlds). See
   `REPORT.md` (stage B) and `stageB_full/sensitivity.json`.
+- Dev under-predicted condition-2 truncation: 1/20 dev episodes vs 30/160 here. A post-hoc read of
+  8 of the 30 truncated turns found 2 runaways, 4 circling and 2 possibly converging, so whether the
+  1,536 budget decided the outcome is unresolved (2 rescued worlds would flip 3 vs 2 to FAIL).

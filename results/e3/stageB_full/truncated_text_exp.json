@@ -1,0 +1,290 @@
+{
+ "command": "code/e3/inspect_truncated.py text_exp results/e3/stageB_full_v_job1 results/e3/stageB_full_v_job2 results/e3/stageB_full_v_job3 results/e3/stageB_full_v_job4 --sample 8 --seed 0",
+ "n": 30,
+ "rows": [
+  {
+   "world": 1001,
+   "attempts": 1,
+   "words": 682,
+   "unique_word_ratio": 0.386,
+   "repeated_line_frac": 0.232,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1003,
+   "attempts": 1,
+   "words": 733,
+   "unique_word_ratio": 0.334,
+   "repeated_line_frac": 0.169,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1009,
+   "attempts": 1,
+   "words": 808,
+   "unique_word_ratio": 0.278,
+   "repeated_line_frac": 0.352,
+   "max_12gram_repeats": 5
+  },
+  {
+   "world": 1011,
+   "attempts": 3,
+   "words": 780,
+   "unique_word_ratio": 0.129,
+   "repeated_line_frac": 0.5,
+   "max_12gram_repeats": 10
+  },
+  {
+   "world": 1012,
+   "attempts": 1,
+   "words": 719,
+   "unique_word_ratio": 0.289,
+   "repeated_line_frac": 0.223,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1014,
+   "attempts": 1,
+   "words": 788,
+   "unique_word_ratio": 0.207,
+   "repeated_line_frac": 0.0,
+   "max_12gram_repeats": 4
+  },
+  {
+   "world": 1015,
+   "attempts": 1,
+   "words": 737,
+   "unique_word_ratio": 0.36,
+   "repeated_line_frac": 0.222,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1017,
+   "attempts": 1,
+   "words": 719,
+   "unique_word_ratio": 0.35,
+   "repeated_line_frac": 0.412,
+   "max_12gram_repeats": 4
+  },
+  {
+   "world": 1023,
+   "attempts": 1,
+   "words": 769,
+   "unique_word_ratio": 0.309,
+   "repeated_line_frac": 0.236,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1031,
+   "attempts": 1,
+   "words": 740,
+   "unique_word_ratio": 0.335,
+   "repeated_line_frac": 0.205,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1037,
+   "attempts": 1,
+   "words": 733,
+   "unique_word_ratio": 0.356,
+   "repeated_line_frac": 0.2,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1040,
+   "attempts": 1,
+   "words": 760,
+   "unique_word_ratio": 0.382,
+   "repeated_line_frac": 0.057,
+   "max_12gram_repeats": 4
+  },
+  {
+   "world": 1044,
+   "attempts": 1,
+   "words": 707,
+   "unique_word_ratio": 0.317,
+   "repeated_line_frac": 0.129,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1050,
+   "attempts": 1,
+   "words": 742,
+   "unique_word_ratio": 0.294,
+   "repeated_line_frac": 0.212,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1054,
+   "attempts": 1,
+   "words": 552,
+   "unique_word_ratio": 0.342,
+   "repeated_line_frac": 0.051,
+   "max_12gram_repeats": 1
+  },
+  {
+   "world": 1060,
+   "attempts": 1,
+   "words": 493,
+   "unique_word_ratio": 0.284,
+   "repeated_line_frac": 0.0,
+   "max_12gram_repeats": 1
+  },
+  {
+   "world": 1065,
+   "attempts": 1,
+   "words": 796,
+   "unique_word_ratio": 0.142,
+   "repeated_line_frac": 0.324,
+   "max_12gram_repeats": 25
+  },
+  {
+   "world": 1072,
+   "attempts": 1,
+   "words": 788,
+   "unique_word_ratio": 0.307,
+   "repeated_line_frac": 0.073,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1081,
+   "attempts": 2,
+   "words": 527,
+   "unique_word_ratio": 0.294,
+   "repeated_line_frac": 0.0,
+   "max_12gram_repeats": 1
+  },
+  {
+   "world": 1083,
+   "attempts": 3,
+   "words": 825,
+   "unique_word_ratio": 0.257,
+   "repeated_line_frac": 0.02,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1091,
+   "attempts": 1,
+   "words": 689,
+   "unique_word_ratio": 0.396,
+   "repeated_line_frac": 0.182,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1094,
+   "attempts": 1,
+   "words": 793,
+   "unique_word_ratio": 0.288,
+   "repeated_line_frac": 0.267,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1117,
+   "attempts": 1,
+   "words": 709,
+   "unique_word_ratio": 0.282,
+   "repeated_line_frac": 0.018,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1119,
+   "attempts": 1,
+   "words": 559,
+   "unique_word_ratio": 0.449,
+   "repeated_line_frac": 0.02,
+   "max_12gram_repeats": 1
+  },
+  {
+   "world": 1127,
+   "attempts": 1,
+   "words": 654,
+   "unique_word_ratio": 0.291,
+   "repeated_line_frac": 0.124,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1138,
+   "attempts": 1,
+   "words": 747,
+   "unique_word_ratio": 0.337,
+   "repeated_line_frac": 0.117,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1141,
+   "attempts": 1,
+   "words": 764,
+   "unique_word_ratio": 0.116,
+   "repeated_line_frac": 0.05,
+   "max_12gram_repeats": 618
+  },
+  {
+   "world": 1145,
+   "attempts": 1,
+   "words": 611,
+   "unique_word_ratio": 0.37,
+   "repeated_line_frac": 0.143,
+   "max_12gram_repeats": 2
+  },
+  {
+   "world": 1149,
+   "attempts": 1,
+   "words": 573,
+   "unique_word_ratio": 0.323,
+   "repeated_line_frac": 0.03,
+   "max_12gram_repeats": 3
+  },
+  {
+   "world": 1152,
+   "attempts": 1,
+   "words": 677,
+   "unique_word_ratio": 0.474,
+   "repeated_line_frac": 0.021,
+   "max_12gram_repeats": 1
+  }
+ ],
+ "sample_worlds": [
+  1003,
+  1023,
+  1044,
+  1050,
+  1060,
+  1065,
+  1127,
+  1145
+ ],
+ "excerpts": {
+  "1003": {
+   "head": "Good, I'm at (0,1). Now let me try going down to (1,1)... wait, I just came from (1,1) to (0,1), so going down should take me back to (1,1).\n\nActually, let me think about this differently. The goal is at (5,4). Looking at row 4:\nRow 4: #.#..G\n- (0,4) = #\n- (1,4) = .\n- (2,4) = #\n- (3,4) = .\n- (4,4) = .\n- (5,4) = G\n\nSo the goal is at (5,4). To get there, I need to reach (5,4).\n\nLooking at the successful runs, they often end with \"... right (5,3)[k] down -> GOAL\". So they reach (5,3) and then go down to (5,4).\n\nLet me check what's at (5,3):\nRow 3: .L#...\n- (0,3) = .\n- (1,3) = L\n- (2,3) = #\n- (3,3) = .\n- (4,3) = .\n- (5,3) = .\n\nSo (5,3) is '.', which is fine. And (5,4) is G, the goal.\n\nSo I need ",
+   "tail": " very confusing.\n\nLet me just try to follow the pattern from the successful runs. They seem to go through (1,2), (2,2), (3,2), (3,3), (4,3), (5,3), and then down to the goal.\n\nBut if (3,2) is a wall, how can they go through it? Maybe the grid representation is different, or maybe I'm misreading it.\n\nLet me try a different approach. Let me look at the grid again and see if there's a path that makes sense.\n\nActually, wait. Let me re-read the grid. Maybe I'm miscounting the columns.\n\nThe grid shows:\n```\n    012345\n 0  .##...\n 1  S.#...\n 2  ..D.#.\n 3  .L#...\n 4  #.#..G\n```\n\nSo column 0 is the first character after the row number. Let me count:\n\nRow 0: .##...\n- Column 0: .\n- Column 1: #\n- Column "
+  },
+  "1023": {
+   "head": "I'm at (4,1). Let me try to navigate to (1,4) as many successful runs do. From (4,1), I need to go left to (3,1), then left to (2,1), then left to (1,1), then down to (1,2), then down to (1,3), then down to (1,4), then left to (0,4)... wait, that doesn't seem right.\n\nLet me think about this differently. Looking at the map:\n```\n    0123456\n 0  ...S...\n 1  ..U#...\n 2  .......\n 3  .U...#.\n 4  G......\n```\n\nRow 0: ...S... (positions 0,1,2 are '.', 3 is 'S', 4,5,6 are '.')\nRow 1: ..U#... (positions 0,1 are '.', 2 is 'U', 3 is '#', 4,5,6 are '.')\nRow 2: ....... (all '.')\nRow 3: .U...#. (positions 0 is '.', 1 is 'U', 2,3,4 are '.', 5 is '#', 6 is '.')\nRow 4: G...... (position 0 is 'G', 1-6 are '.')\n",
+   "tail": "rows are labeled 0-4, suggesting 5 rows.\n\nSo the map is 7x5, which matches the problem statement \"World 1023 (7x5)\".\n\nLet me re-examine the map row by row:\n- Row 0: ...S... -> columns 0,1,2 are '.', 3 is 'S', 4,5,6 are '.'\n- Row 1: ..U#... -> columns 0,1 are '.', 2 is 'U', 3 is '#', 4,5,6 are '.'\n- Row 2: ....... -> all columns 0-6 are '.'\n- Row 3: .U...#. -> column 0 is '.', 1 is 'U', 2,3,4 are '.', 5 is '#', 6 is '.'\n- Row 4: G...... -> column 0 is 'G', 1-6 are '.'\n\nSo G is at (0,4). And (1,3) is '#', which is a wall. But the log shows moves to (1,3). This is confusing.\n\nWait, maybe I'm misinterpreting the map. Let me look at the log again. The log shows moves like \"down (1,3)\" which means"
+  },
+  "1044": {
+   "head": "I'm at (2,2). Looking at the map:\n```\n    012345\n 0  #...#.\n 1  .....J\n 2  ..S...\n 3  m#####\n 4  ..##..\n 5  .....G\n```\n\nThe goal G is at (5,5). I'm at (2,2). I need to navigate to (5,5).\n\nLooking at the map, row 3 is `m#####` which is a wall. So I can't go down from row 2 to row 3. I need to go around.\n\nLet me check the path:\n- From (2,2), I can go right to (3,2), (4,2), (5,2)\n- From (5,2), I can go down to (5,3)? But row 3 is `m#####` which seems to be a wall.\n\nWait, let me re-read the map. Row 3 is `m#####`. That's 6 characters: m, #, #, #, #, #. So positions (3,0) to (5,0) are walls? No, the columns are 0-5.\n\nLet me parse row 3: `m#####` at columns 0-5:\n- (3,0) = m\n- (3,1) = #\n- (3,2) = #",
+   "tail": "(from row 0: `#...#.`)\n- (3,1) = column 3, row 1 = . (from row 1: `.....J`)\n- (3,2) = column 3, row 2 = . (from row 2: `..S...`)\n- (3,3) = column 3, row 3 = # (from row 3: `m#####`)\n- (3,4) = column 3, row 4 = # (from row 4: `..##..`)\n- (3,5) = column 3, row 5 = . (from row 5: `.....G`)\n\nOh! I was reading the map wrong. The map shows rows 0-5, and each row has 6 characters for columns 0-5.\n\nSo row 3 is `m#####` which means:\n- (0,3) = m\n- (1,3) = #\n- (2,3) = #\n- (3,3) = #\n- (4,3) = #\n- (5,3) = #\n\nSo the wall is at row 3, columns 1-5. And (0,3) = m.\n\nSo to get past row 3, I need to go through column 0.\n\nFrom (2,2), I can:\n- Go left to (1,2), (0,2)\n- From (0,2), go down to (0,3) = m (not a wall"
+  },
+  "1050": {
+   "head": "Interesting, I'm still at (3,4) after moving right. This suggests that (4,4) might be a wall '#' or there's something blocking the move. Let me check the map again.\n\nLooking at row 4: `.#c.#.G`\n- (0,4) = '.'\n- (1,4) = '#'\n- (2,4) = 'c'\n- (3,4) = '.'\n- (4,4) = '#'\n- (5,4) = '.'\n- (6,4) = 'G'\n\nSo (4,4) is actually a wall '#', not the goal! The goal G is at (6,4).\n\nLet me reconsider the path. From (3,4), I need to get to (6,4). But (4,4) is a wall, so I can't go directly right.\n\nLet me think of another path:\n- From (3,4), I could go left to (2,4) which has 'c'\n- Then from (2,4), I could go down to (2,5)... wait, the grid is 7x5, so y goes from 0 to 4. There's no row 5.\n\nActually, looking at the",
+   "tail": "ft (5,3)[k] down (5,3)[k]`\n\nSo they were at (5,3) coming from (6,3) or (5,2).\n\nLet me try to navigate to (5,3) from (3,4):\n- From (3,4), left to (2,4)\n- From (2,4), up to (2,3)\n- From (2,3), right to (3,3)\n- From (3,3), up to (3,2)\n- From (3,2), up to (3,1)\n- From (3,1), left to (2,1)\n- From (2,1), down to (2,2)\n- From (2,2), right to (3,2)... no, that's where I was.\n\nWait, from (2,2), I can go right to (3,2), but (3,2) is '.'. Or I can go down to (2,3), but (2,3) is '.'.\n\nActually, let me try:\n- From (3,4), left to (2,4)\n- From (2,4), up to (2,3)\n- From (2,3), right to (3,3)\n- From (3,3), up to (3,2)\n- From (3,2), up to (3,1)\n- From (3,1), left to (2,1)\n- From (2,1), down to (2,2)\n- From (2"
+  },
+  "1060": {
+   "head": "Back at (3,4). Let me try a different approach. Looking at the grid again:\n\nRow 4: `G.h....` - G at (0,4), h at (2,4). So (2,4) might be an obstacle.\n\nLet me try going down from (3,4) to (3,5), then left to (2,5)... but (2,5) is a wall (#) based on row 5: `..#....` which is (0,5)=., (1,5)=., (2,5)=#, (3,5)=., (4,5)=., (5,5)=., (6,5)=.\n\nSo (2,5) is blocked. Let me try going down to (3,5), then right to (4,5), then down to (4,6), then left to (3,6), then up to (3,5)... this seems like a loop.\n\nWait, let me look at the log more carefully. In run 1, there's a path that goes:\n- down to (5,3)\n- right to (6,3)\n- down to (6,4)\n- down to (6,5)\n- down to (6,6)\n- left to (5,6)\n- down to (5,6) - wait, t",
+   "tail": "eft (3,2)[k] up (3,2)[k] down (3,3)[k] left (3,3)[k] up (3,2)[k] left (3,2)[k] down (3,3)[k] right (4,3)[k] left (3,3)[k] up (3,2)[k] up (3,2)[k] left (3,2)[k] down (3,3)[k] right (4,3)[k] right (5,3)[k] down (5,4)[k] left (4,4)[k] left (3,4)[k] left (2,4)[k] down (2,4)[k] up (2,4)[k] right (3,4)[k] left (2,4)[k] left (1,4)[k] up (1,3)[k] left (0,3)[k] left (0,3)[k] left (0,3)[k] up (0,2)[k] up (0,1)[k] right (1,1)[k] down (1,2)[k] left (0,2)[k] right (1,2)[k] up (1,1)[k] left (0,1)[k] down (0,2)[k] up (0,1)[k] up (0,0)[k] up (0,0)[k] down (0,1)[k] left (0,1)[k] up (0,0)[k] right (1,0)[k] left (0,0)[k] left (0,0)[k] up (0,0)[k] left (0,0)[k] right (1,0)[k] down (1,1)[k] up (1,0)[k] up (1,0)["
+  },
+  "1065": {
+   "head": "Moving left from (3,0) doesn't work, suggesting (2,0) is blocked. Let me try going down from (3,0) to (3,1), then right to (4,1), then down to (4,2), then left to (4,3), then up to (4,4), then left to (3,4), then down to (3,5), then down to (3,6), then down to (3,7), then right to (4,7), then right to (5,7), then up to (5,6), then left to (4,6), then left to (3,6)... this seems like a long path.\n\nLet me think about this differently. The goal is at (0,0). I need to get to column 0. Looking at the map:\n- (0,0) = G (goal)\n- (1,0) = # (wall)\n- (2,0) = a\n- (3,0) = .\n- (4,0) = .\n- (5,0) = X\n\nSo (1,0) is a wall, which means I can't reach (0,0) from (1,0). But maybe I can reach (0,0) from (0,1)? Let",
+   "tail": " then right to (5,1), then up to (5,0), then left to (4,0)... \n\nActually, let me try going from (4,0) down to (4,1), then right to (5,1), then up to (5,0), then left to (4,0)... \n\nI think I need to try going from (4,0) down to (4,1), then right to (5,1), then up to (5,0), then left to (4,0)... \n\nLet me try going from (4,0) down to (4,1), then right to (5,1), then up to (5,0), then left to (4,0)... \n\nActually, let me try going from (4,0) down to (4,1), then right to (5,1), then up to (5,0), then left to (4,0)... \n\nI'm stuck. Let me try going from (4,0) down to (4,1), then right to (5,1), then up to (5,0), then left to (4,0)... \n\nWait, let me try going from (4,0) down to (4,1), then right to ("
+  },
+  "1127": {
+   "head": "I'm at (1,3). Looking at the map:\n```\n    012345\n 0  ......\n 1  .u...G\n 2  #T####\n 3  .Su..U\n 4  ...#..\n 5  ......\n```\n\nThe goal G is at (5,1). I need to get there. Let me analyze the map:\n- Row 0: all clear\n- Row 1: (1,1) is 'u' (probably a skill), (5,1) is G\n- Row 2: (2,2) is 'T' (probably a trap), rest are walls '#'\n- Row 3: (3,3) is 'S' (start), (3,3) is 'U' (skill)\n- Row 4: (4,3) is '#', rest clear\n- Row 5: all clear\n\nI'm at (1,3). I need to get to (5,1). Let me think about a path:\n- From (1,3), I can go right to (2,3), then right to (3,3), then right to (4,3)... but (4,3) is a wall '#'.\n\nLet me check the map again:\n- (4,3) is '#' - wall\n- (3,3) is 'S' and 'U' - start and skill\n\nSo I ne",
+   "tail": "5)\n- Right to (5,5)\n- Up to (5,4)\n- Up to (5,3)\n- Up to (5,2)... wall\n\nHmm, (5,2) is wall. Let me check row 1 again: .u...G\nSo (1,1)='u', (2,1)='.', (3,1)='.', (4,1)='.', (5,1)='G'\n\nFrom (5,3), I can go left to (4,3)... but (4,3) is '#'.\n\nLet me try going up from (3,3) to (3,2)... but (3,2) is '#'.\n\nWait, let me re-read the map:\n```\n 0  ......\n 1  .u...G\n 2  #T####\n 3  .Su..U\n 4  ...#..\n 5  ......\n```\n\nRow 0: (0,0)='.', (1,0)='.', (2,0)='.', (3,0)='.', (4,0)='.', (5,0)='.'\nRow 1: (1,1)='u', (2,1)='.', (3,1)='.', (4,1)='.', (5,1)='G'\nRow 2: (2,2)='#', (2,3)='#', (2,4)='#', (2,5)='#' (and (2,0)='#', (2,1)='T')\nRow 3: (3,3)='S', (3,4)='.', (3,5)='U'\nRow 4: (4,3)='#'\nRow 5: all clear\n\nSo from (1"
+  },
+  "1145": {
+   "head": "I'm at (3,0). Looking at the map:\n```\n    0123456\n 0  .i.S...\n 1  ...#.##\n 2  .i#...#\n 3  #i.#.#.\n 4  .i.....\n 5  ...#..i\n 6  G...#.#\n```\n\nI need to reach G at (6,6). Let me analyze the path. From the successful runs, I can see a pattern:\n- Start at (3,0)\n- Go right to (4,0)\n- Go down to (4,1), (4,2), (4,3), (4,4)\n- Go left to (3,4), (2,4)\n- Go down to (2,5)\n- Go left to (1,5)\n- Go down to (1,6)\n- Go right to (2,6), (3,6)\n- Go down to (3,6)... wait, that's already at (3,6)\n\nLet me trace more carefully. Looking at run 11 which succeeded:\n(3,0) right (4,0) down (4,1) down (4,2) down (4,3) down (4,4) left (3,4) left (2,4) right (3,4) up (3,4) left (2,4) down (2,5) up (2,4) up (2,3) up (2,3) dow",
+   "tail": "olumn 0 (x=0). So G is at (0,6), not (6,6)!\n\nI misread the coordinate system. The format is (x,y) where x is column and y is row. So:\n- G is at (0,6) - column 0, row 6\n- S is at (3,0) - column 3, row 0\n\nLet me verify with the map:\n```\n    0123456\n 0  .i.S...   -> row 0: (0,0)=., (1,0)=i, (2,0)=., (3,0)=S, (4,0)=., (5,0)=., (6,0)=.\n 1  ...#.##   -> row 1: (0,1)=., (1,1)=., (2,1)=., (3,1)=#, (4,1)=., (5,1)=#, (6,1)=#\n 2  .i#...#   -> row 2: (0,2)=., (1,2)=i, (2,2)=#, (3,2)=., (4,2)=., (5,2)=., (6,2)=#\n 3  #i.#.#.   -> row 3: (0,3)=#, (1,3)=i, (2,3)=., (3,3)=#, (4,3)=., (5,3)=#, (6,3)=.\n 4  .i.....   -> row 4: (0,4)=., (1,4)=i, (2,4)=., (3,4)=., (4,4)=., (5,4)=., (6,4)=.\n 5  ...#..i   -> row 5:"
+  }
+ }
+}
