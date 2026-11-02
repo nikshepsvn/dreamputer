@@ -1145,3 +1145,49 @@ Before re-running (recommendations):
   the KD conditions from the deviation review when the retrain lands: H5 prompts excluded from KD
   data, a separate generic set for the KD weight, the same lr rule for all four models, and both
   H5 (a) and (b) reported.
+
+## E5 pre-KD dev results: S1, B2, base, zero-shot (`0fc453d`; reviewed ~04:50Z 11-02)
+
+I recomputed everything from the raw jsonl (200 A-dev worlds, high budget). All the numbers in
+the commit reproduce.
+
+| model / cond | T1 | T2 | T2 seen∧differs | T4 | T4 binding (n 184) |
+|---|---|---|---|---|---|
+| base B0 | 0.393 | 0.255 | 0.236 | 0.000 | 0.000 |
+| S1 none (= base, P(0) = 0) | 0.395 | 0.256 | 0.236 | 0.000 | 0.000 |
+| **S1 correct** (Qwen frozen, P only) | **0.947** | **0.955** | 0.988 | 0.490 | 0.087 |
+| S1 wrong / shuffled | 0.380 / 0.448 | 0.691 / 0.701 | 0.463 / 0.493 | ≈ 0 | ≈ 0 |
+| S2 correct (earlier, LoRA collapsed) | 0.965 | 0.965 | 1.000 | 0.477 | 0.060 |
+| **B2: experience as text, own LoRA** | 0.897 | 0.877 | 0.917 | **0.573** | **0.397** |
+| zero-shot text readout / B2 log (base) | 0.449 / 0.428 | 0.265 / 0.259 | – | 0 | 0 |
+| B1 computer alone (earlier) | 0.911 | – | – | 0.469 | 0.000 |
+
+**What this says (dev, not the registered test verdict):**
+1. **The weak form of the core question looks like a yes.** In S1, Qwen's own layers are frozen
+   and only the 0.8M-param projection P is trained. With the correct readout it goes from 0.395
+   to **0.947** on T1 and from 0.256 to 0.955 on T2, while wrong and shuffled readouts hurt.
+   Unchanged Qwen layers do use a computer-written vector injected without text, at least for
+   lookup-type decisions. H5(a) is **bitwise identical to base** with no skill loaded (KL 0),
+   which is pre-registered and passes.
+2. **But the key baseline beats the readout where reasoning is needed.** On T4-binding (the H1
+   task), **B2 = 0.397** vs S1 correct 0.087 and S2 0.060. Qwen given the raw experience as text
+   (with its own LoRA) composes the text constraint far better. On T1 the readout leads B2 by
+   only ~5–7 pts. This is exactly the comparison BRIEF §4.3 calls mandatory, and on dev it
+   favours text.
+3. **H5(b) for S1 is 11.08 nats** (top-1 0.045) with a readout on every token. A loaded skill
+   changes normal chat heavily even with Qwen frozen. That is the DESIGN §10 safety point
+   (steering through the port) made concrete.
+
+**Findings:**
+- **E5-16 · MAJOR · the primary contrast (condition 5, text readout) is missing.** Its sweep
+  never ran: `sel_text.log` shows `FileNotFoundError … runs/sel_text/sweep_text_x0.5/…`, because
+  `sweep.sh` didn't create `runs/` on a fresh pod. DESIGN makes condition 5 the primary contrast,
+  and nothing about it exists yet. It must be in the KD retrain, with the same sweep rule.
+- **E5-17 · MINOR · grid-edge selections on both sides.** S2 chose ×2 (top edge), B2 chose ×0.5
+  (bottom edge: 0.6355 > 0.5986 > 0.5759, monotone), S1 chose ×1 (interior). Two of the three
+  optima may lie outside the grid. If the KD retrain re-sweeps, widen the grid **for every model
+  equally** (e.g. ×0.25 to ×4). Otherwise note the edges in the results.
+- **Interpretation guard for the write-up:** B2's T4 advantage could partly be model-specific.
+  B2 trains on long logs that contain the full trajectories (including routes around cells),
+  which is close to what T4 needs. That is still "the same experience as text", so it's a fair
+  baseline. Report it as such and don't explain it away.
