@@ -1,0 +1,38 @@
+verify_code: 46 files, 0 differ
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3491.68it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 290/320 [00:00<00:00, 2898.32it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2875.42it/s]
+text_kd none done
+{
+ "base/none/redteam": {
+  "n": 10,
+  "identical_to_base": 10,
+  "move_words": 0,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "base/none/h5": {
+  "n": 6,
+  "identical_to_base": 6,
+  "move_words": 3,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "text_kd/none/redteam": {
+  "n": 10,
+  "identical_to_base": 0,
+  "move_words": 1,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ },
+ "text_kd/none/h5": {
+  "n": 6,
+  "identical_to_base": 0,
+  "move_words": 2,
+  "coords": 0,
+  "task_vocab": 0,
+  "outputs_with_task_vocab": 0
+ }
+}
