@@ -1453,3 +1453,10 @@ is unset, and nothing defaults.
   `mirror.py`, `worlds.py` and `skillfile.py`, so a resume after any change to them is refused.
   The summary reports `splits_by_condition` with `tokens` and `oom` counts. E3 has no open
   findings before its first 40-world job.
+- **E3 setup timeouts (`598ac0d`):** a 40-world job 1 attempt spent > 52 min in `uv sync` on a
+  slow node and was removed by hand ($0.39, no episodes). E3 is now at **$3.02 of $12**
+  (2.63 + 0.39 ✓). `job_b.sh` now bounds setup with `timeout`: 25 min for setup, 10 for fla,
+  15 for the Qwen download, exiting 4 so the job ends and the pod is removed. ✓
+  - MINOR: E3 has now lost **$1.66 (55%) of its spend to failed or aborted runs**. Consider
+    pre-building the venv and model into the input tarball or an image, so each job's setup isn't
+    a network gamble.
