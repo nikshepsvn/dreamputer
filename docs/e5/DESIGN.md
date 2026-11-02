@@ -338,6 +338,14 @@ argmax-copying fails.
 T4 episodes per world), with a 95% **cluster bootstrap over worlds** (10,000 resamples) and
 paired conditions.
 
+**Which model decides (review E5-21; fixed 2026-11-02, before any test evaluation).** E5 passes
+iff **S2-KD** (P + LoRA, the brief's "plus a LoRA if needed") passes all of H1–H5. S1-KD (P only)
+is secondary: its bars are computed and reported in full, but they do not count toward the
+verdict and cannot rescue it, so there is one primary test per bar. H5 is not a test-split
+measurement (fixed prompts), so S2-KD's H5 result is already final: KL 0.824 nats, top-1 0.663,
+fail (`results/e5/gpu/kd/full_s2/runs/s2_kd/kl_h5.json`). The test evaluation still runs as
+registered and every bar is reported as found.
+
 Headline (all must hold):
 
 - **H1 · T4 compose, constraint-binding subset** (episodes where the learner's greedy route
