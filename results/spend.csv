@@ -10,3 +10,4 @@ date,provider,gpu,hours,usd,job,notes
 2026-11-02T04:52:25Z,lium,RTX4090 (golden-fox-f5; pod e5-kdA / eager-wolf-08),,,E5 KD retrain pod A RENTED at $0.35/h (lambda selection; S2; S1; B2),running; TTL 12 h (server-side auto-terminate 16:52Z); volume e5-kdA-runs
 2026-11-02T04:57:00Z,lium,RTX4090 (pods e5-kdA eager-wolf-08 + e5-kdB noble-matrix-0c),0.07,0.02,E5 KD retrain pods (rented with TTL + volumes),REMOVED after ~5 min: volumes did not mount; switching to bounded lium job run per review; E5 total $6.76
 2026-11-02T05:14:38Z,lium,RTX4090 (lium job job-a1328d70),0.30,0.10,E5 KD lambda step (attempt 1),FAILED: generic text OK; KD training crashed (checkpoint recompute read a swapped readout); fixed with per-part backward; pod removed by the job
+2026-11-02T05:44:47Z,lium,RTX4090 (lium job job-f6ff6e91),0.48,0.17,E5 KD smoke job,OK: KD steps + select-set KL + 4-world eval; pod removed by the job; E5 total $7.03
