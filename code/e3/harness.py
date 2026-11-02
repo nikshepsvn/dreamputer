@@ -1099,6 +1099,19 @@ def attach_gpu_costs(eps: list[Episode], path: Path) -> int:
     return n
 
 
+def split_counts(model_factory) -> dict:
+    """Batch splits per condition and kind ("tokens": over the padded-token budget, decided
+    before running; "oom": CUDA ran out of memory anyway), from the model's split log."""
+    log = getattr(model_factory, "layout", lambda: {})().get("split_log", [])
+    out: dict = {}
+    for ev in log:
+        conds = {t[1] for t in ev["episodes"] if t}
+        for c in conds:
+            out.setdefault(c, {"tokens": 0, "oom": 0})
+            out[c][ev.get("split", "oom")] += 1
+    return out
+
+
 def make_models(args) -> Callable:
     if args.model == "stub":
         def stub_factory(w: WL.World, cond: str) -> StubModel:
@@ -1160,6 +1173,10 @@ def main() -> None:
                                          "budget", "attempts", "batch_size", "batch_size_text_exp",
                                          "schedule")}
     key["build_id"] = build["build_id"]
+    # the code that shapes episodes: a resume after any change to it is refused
+    key["code_sha256"] = hashlib.sha256(b"".join(
+        (HERE / f).read_bytes() for f in ("harness.py", "mirror.py", "worlds.py", "skillfile.py"))
+    ).hexdigest()
     argf = out / "run_args.json"
     if argf.exists() and json.loads(argf.read_text()) != key:  # never resume into another layout
         raise SystemExit(f"{out} holds a run with other arguments: {argf.read_text()}")
@@ -1177,6 +1194,7 @@ def main() -> None:
                "text_token_count": "chars/4 approximation" if args.model == "stub" else "tokenizer",
                "seconds": round(time.time() - t0, 1), "conditions": summarize(eps, worlds),
                "blind_explanations": write_blind(eps, worlds, out),
+               "splits_by_condition": split_counts(model_factory),
                "gpu_practice_costs_attached": gpu_attached,
                "batch_layout": {"per_condition": layout,
                                 "model": getattr(model_factory, "layout", lambda: {})()},
