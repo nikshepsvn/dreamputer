@@ -1382,3 +1382,18 @@ is unset, and nothing defaults.
 - So the flat r = 0 drift (0.152–0.170) is a real property of this recipe, not this bug, and
   **the λ = 3 choice stands**. The λ = 0 control is still needed to say whether KD reduces r = 0
   drift at all (E5-19).
+
+**E5-19 resolved: the λ = 0 control (`f20247d`) is verified.**
+- `lam_0/summary.json`: kd 0.0, `--mode s2 --limit 600 --epochs 2`, lrs 1e-4 / 1e-3,
+  tokens/batch 16384. That's the same setting as the λ sweep. `select_kl.json`: n = 128 (same
+  select set size), **r = 0 KL 1.989** (top-1 0.388), and with a skill loaded **KL 10.27**
+  (top-1 0.003).
+- Ratios: 1.989 / 0.152 to 0.170 = **11.7–13.1×** at r = 0, and 10.27 / 1.218 to 0.635 =
+  **8.4–16.2×** with a skill loaded. The stated "about 12× / 8–16×" ✓.
+- The supported wording, which the agent will use: "KD reduces drift in the same setting (≈ 12×
+  at r = 0, 8–16× with a skill loaded); above λ = 0.3 the r = 0 drift is flat in λ; no λ reaches
+  the 0.02 bar."
+- Second sweep attempt failed in 3 min (`need_kd` read an unset `$1` under `set -u`, $0.07),
+  fixed and relaunched. The agent is checking a live log for kd = 3 before trusting the third
+  attempt. When it lands I'll check that each sweep's `summary.json` records `kd: 3.0` and the
+  generic path.
