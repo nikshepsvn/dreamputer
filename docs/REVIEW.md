@@ -1091,3 +1091,27 @@ deviation made on dev evidence, and the failed S2 run stays as a reported negati
   probably **idle and billing (~$0.70/h)**.
 - **Fix:** add `timeout=60` to the `lium spend` call and restart the guard. Remove the idle pods
   while the retraining decision is pending (re-renting costs minutes).
+
+## E3 stage B job 1: failed run, honestly reported (`6efd163`; reviewed ~00:20Z 11-02)
+- **What happened (verified in `run.log` / `job.out`):** 80 worlds at batch 16 started 20:11:43Z.
+  `torch.OutOfMemoryError` (SDPA prefill, needed 2.37 GiB with 375 MiB free) hit at **22:32:20Z**,
+  after allocator OOM retries from 20:33Z. Harness exit 1, replay exit 1. **No episodes were kept**:
+  the harness only wrote at the end.
+- **Spend:** pod `e3-gpu` 18:36:02Z–23:37:38Z = **5.02 h, $1.76** (5.02 × 0.35 = 1.757 ✓). The pod
+  idled ~65 min after the crash because the agent's monitor had expired; the report says so
+  plainly. Each job stayed under 4 GPU-h: stage A ~1.2 h, pilot 0.15 h, job 1 2.35 h.
+- **Not affected:** stage A (exact) and the pilot.
+
+Before re-running (recommendations):
+1. **Write episodes per chunk** (append to `episodes.jsonl` as each lockstep chunk finishes), so
+   a crash loses one chunk, not the job.
+2. **Batch size per condition.** Condition 2's prompts are 5.8–6.7k tokens and grow each turn,
+   so give `text_exp` a smaller batch (e.g. 4–5, which fit in the pilot) and keep 16 for the
+   short-prompt conditions. This stays within E3-11: the layout is fixed *per condition* and
+   logged. Or set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`; the error itself points to
+   6.26 GiB reserved but unallocated, i.e. fragmentation.
+3. **Fail fast:** abort the job if allocator OOM retries exceed a small number, rather than
+   crawling for 2 h.
+4. **A watchdog that outlives the agent's monitor:** have the pod remove itself (or stop
+   billing) N minutes after the job exits, independent of a local monitor. This is the same
+   failure mode as E5's stalled spend guard.
