@@ -2027,3 +2027,40 @@ the per-model base, the joint simulation, the margin, n and resamples), and cond
     looks unlikely to be met if test resembles dev. The bars were committed earlier
     (`f88548a`, before these dev results), so they **must not be adjusted now**. Report the test
     outcome as found.
+
+**Stage 1 design, revised and committed (`dp-skilltokens` @ `2647693`; reviewed ~14:30Z 11-02): ST-1 to ST-7 addressed.**
+- **ST-1:** a new **I-enc** arm (X's encoder with the mixer → flattened → E5's P), so X − I-enc
+  isolates query vs nudge. **X-nomix** vs raw I-full is a second leg. Both are in SQ2. ✓
+- **ST-2:** SQ1 and SQ4 use **null** as the reference, with −none reported. ✓
+- **ST-3:** **SQ8** (X − B3t > 0 on the composite) is a necessary bar, with a pre-stated
+  "Qwen as parser" reading if it fails, and B1c is beside SQ1. ✓
+- **ST-4:** a dev power gate jointly over SQ1, SQ2, SQ3 and SQ4 (n 300 → 1,000). SQ3 is pre-declared
+  *inconclusive*, not failed, if power < 0.8 at 1,000, and the composite clause is demoted to a
+  probe if underpowered. ✓
+- **ST-5:** SQ5b′ adds near-domain unrelated prompts (≥ 300: grids, mazes, sudoku and chess
+  coordinates, ASCII art), with gate negatives drawn from **disjoint template families**. ✓
+- **ST-6:** drift is compared like for like (frozen X vs I-enc; X+L vs T-full, I-full-PL, S2). ✓
+- **ST-7:** the composite is evaluated on dev for its variance only (never trained on, never
+  used for a choice). ✓
+- Closed-gate exactness: branches are **skipped or selected away, not multiplied by 0**. The
+  NaN-poisoning test shows it. ✓
+
+**§9 prototype verified from `results/stage1/proto_seed0.json`.**
+- E1/E2 bitwise checks hold for X, X+L and C.
+- E3: the MLP gate closes on 200/200 chat prompts with a skill loaded, and all of them are bitwise
+  base, with the gate open on 100% of task tokens. The linear-gate draft is kept and reported
+  (0/200).
+- E4: forced-open gives KL 0.029, and arm C in context gives 0.003, not exact.
+- E5: NaN-poisoned branches are still exact (forced closed, and 50/50 learned-closed prompts).
+- Gradients reach every group with none to base params, and the encoder holds no Qwen params.
+- The toy table matches: correct ≈ null for every arm.
+
+Reading notes:
+- **The toy is a null result,** stated honestly. The prototype hasn't shown that addressing can
+  be learned through this plumbing, and on GPU, task L on dev is the first go/no-go (risk 2). Put
+  an explicit **stop rule** in §11: if L on dev shows correct − shuffled_rows below some X pts after
+  the decisive subset's X run, stop before the remaining arms.
+- The toy's "chat vs task" prompts are trivially separable, so E3's 200/200 says the mechanism
+  works, not that the gate will be selective on real prompts. SQ5b′ is the real test.
+- No remaining MAJOR findings on the design. GPU work still waits for user approval and E5's
+  condition 5, as the doc says.
