@@ -1705,3 +1705,8 @@ condition-5 job. `SPEND_TOTAL.md`'s **$21.69 double-counts $5.38.**
      working-copy rows.
   4. Add a self-check: the total must equal the per-experiment sum of master's priced rows when no
      branch has unmerged rows.
+- **Fixed (master `cb183af`):** `spend_total.py` now drops exact-duplicate rows across ledgers and
+  matches `job-` ids. `SPEND_TOTAL.md` shows **$16.31** (E1+E2 $0.92, E3 $3.67, E5 $11.72),
+  matching my reconciliation. ✓ Remaining MINOR: "Open rentals: none" while the E5 condition-5
+  job (`job-f19cbabb`) is running, because bounded-job rentals get a ledger row only when they
+  finish. Note running jobs in the ledger at launch.
