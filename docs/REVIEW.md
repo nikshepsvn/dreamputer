@@ -2064,3 +2064,8 @@ Reading notes:
   works, not that the gate will be selective on real prompts. SQ5b′ is the real test.
 - No remaining MAJOR findings on the design. GPU work still waits for user approval and E5's
   condition 5, as the doc says.
+- **Stage 1 stop rule added (`7cf017b`).** After X's dev eval, task L fails if correct −
+  shuffled_rows has lower CI ≤ 0, or correct − null < +10 pts. If it fails, no other arm runs and
+  no test split is touched; X+L needs its own approval. §9 now says the toy's 200/200 shows the
+  mechanism, not selectivity (the chat tokens come from a disjoint id range). ✓ The design has no
+  open findings.
