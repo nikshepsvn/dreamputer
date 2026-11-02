@@ -1,0 +1,159 @@
+{
+ "reps": 2000,
+ "inner": 1000,
+ "seed": 5,
+ "models": {
+  "s2": {
+   "ctl_dir": "results/e5/gpu/kd/full_s2/runs/s2_kd/eval_dev",
+   "base": "results/e5/gpu/kd/full_s2/runs/s2_kd/eval_dev/none.jsonl",
+   "base_cond": "none",
+   "statistics": [
+    "wrong:T1",
+    "wrong:T2",
+    "wrong:T4",
+    "shuffled:T1",
+    "shuffled:T2",
+    "shuffled:T4"
+   ],
+   "per_statistic": {
+    "wrong:T1": {
+     "dev_worlds": 200,
+     "decisions": 3310,
+     "decisions_per_world": 16.55,
+     "dev_mean_diff": -0.2798,
+     "discordance": 0.4024,
+     "icc": 0.0088
+    },
+    "wrong:T2": {
+     "dev_worlds": 200,
+     "decisions": 1600,
+     "decisions_per_world": 8.0,
+     "dev_mean_diff": -0.1163,
+     "discordance": 0.285,
+     "icc": -0.0018
+    },
+    "wrong:T4": {
+     "dev_worlds": 200,
+     "decisions": 384,
+     "decisions_per_world": 1.92,
+     "dev_mean_diff": -0.0365,
+     "discordance": 0.0365,
+     "icc": 0.3834
+    },
+    "shuffled:T1": {
+     "dev_worlds": 200,
+     "decisions": 3310,
+     "decisions_per_world": 16.55,
+     "dev_mean_diff": -0.2387,
+     "discordance": 0.3795,
+     "icc": 0.0174
+    },
+    "shuffled:T2": {
+     "dev_worlds": 200,
+     "decisions": 1600,
+     "decisions_per_world": 8.0,
+     "dev_mean_diff": -0.105,
+     "discordance": 0.2737,
+     "icc": -0.0251
+    },
+    "shuffled:T4": {
+     "dev_worlds": 200,
+     "decisions": 384,
+     "decisions_per_world": 1.92,
+     "dev_mean_diff": -0.0286,
+     "discordance": 0.0339,
+     "icc": 0.2621
+    }
+   },
+   "tried": {
+    "300": {
+     "margin_p80_joint": 0.0367,
+     "max_upper_quantiles": [
+      0.031,
+      0.0367,
+      0.0425
+     ]
+    }
+   },
+   "margin": 0.0367,
+   "margin_points": 3.7
+  },
+  "s1": {
+   "ctl_dir": "results/e5/gpu/kd/full_s1/runs/s1_kd/eval_dev",
+   "base": "results/e5/gpu/kd/post_s1s2b2/runs/s1_kd/eval_dev_null/null.jsonl",
+   "base_cond": "null",
+   "statistics": [
+    "wrong:T1",
+    "wrong:T2",
+    "wrong:T4",
+    "shuffled:T1",
+    "shuffled:T2",
+    "shuffled:T4"
+   ],
+   "per_statistic": {
+    "wrong:T1": {
+     "dev_worlds": 200,
+     "decisions": 3310,
+     "decisions_per_world": 16.55,
+     "dev_mean_diff": -0.1568,
+     "discordance": 0.4015,
+     "icc": 0.0198
+    },
+    "wrong:T2": {
+     "dev_worlds": 200,
+     "decisions": 1600,
+     "decisions_per_world": 8.0,
+     "dev_mean_diff": -0.0169,
+     "discordance": 0.2344,
+     "icc": 0.0155
+    },
+    "wrong:T4": {
+     "dev_worlds": 200,
+     "decisions": 384,
+     "decisions_per_world": 1.92,
+     "dev_mean_diff": 0.0,
+     "discordance": 0.0,
+     "icc": 0.0
+    },
+    "shuffled:T1": {
+     "dev_worlds": 200,
+     "decisions": 3310,
+     "decisions_per_world": 16.55,
+     "dev_mean_diff": -0.0909,
+     "discordance": 0.3689,
+     "icc": 0.0143
+    },
+    "shuffled:T2": {
+     "dev_worlds": 200,
+     "decisions": 1600,
+     "decisions_per_world": 8.0,
+     "dev_mean_diff": 0.0013,
+     "discordance": 0.2338,
+     "icc": 0.0359
+    },
+    "shuffled:T4": {
+     "dev_worlds": 200,
+     "decisions": 384,
+     "decisions_per_world": 1.92,
+     "dev_mean_diff": 0.0078,
+     "discordance": 0.0078,
+     "icc": 0.6509
+    }
+   },
+   "tried": {
+    "300": {
+     "margin_p80_joint": 0.0387,
+     "max_upper_quantiles": [
+      0.0329,
+      0.0387,
+      0.045
+     ]
+    }
+   },
+   "margin": 0.0387,
+   "margin_points": 3.9
+  }
+ },
+ "test_n": 300,
+ "rule": "per model, margin = 80th percentile, over simulated null replicates, of the maximum of its 12 H4 upper bounds; test n = smallest in (300, 500, 700, 1000) with every model's margin <= 5 points, else n = 1000 and the margins it needs"
+}
