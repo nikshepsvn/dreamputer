@@ -1883,3 +1883,78 @@ findings**. E3's full stage B may run as parallel GPU jobs over a fixed world-id
   **committed** before the four jobs launch, with `CACHE` set from the pre-registered criterion
   and the 1,536 dev confirmation recorded in `PREREGISTRATION.md`. I'll check for those commits
   before any full-run results.
+
+## Stage 1 design: queryable skill tokens (`dp-skilltokens`, uncommitted `docs/stage1/DESIGN.md`; reviewed ~13:40Z 11-02)
+Requested by @organizer. A design with a CPU prototype; nothing is trained or spent. §9's toy
+results aren't in yet (`PROTO_RESULTS` placeholder), so I'll recheck §9 once it's committed.
+
+**§1 E5 numbers: accurately sourced.** I checked them against my recomputation of
+`0795012`.
+- S1-KD .392/.254/.000/.000 vs .933/.944/.432/**.082**; S2-KD .771/.838/.037/.027 vs
+  .962/.969/.672/**.473**; B2-KD .862/.864/.542/**.321**; B1 .911/.469/.000.
+- H5: S1 0 bitwise / 0.348; S2 0.824 (top-1 .663) / 1.325. All ✓. "KD ≈ 12×" ✓ (select set).
+- Diagnosis 2 ("the host did the addressing") ✓: E5's T2 question piece is `Piece(q, s)`
+  with the focus set to the asked state (`data.py:330`).
+- MINOR: the B2-KD H5 cell says "–", but it was measured (0.305 nats, top-1 .805, `kl_h5.json`).
+  Fill it in, since it bears on the "text arms drift too" comparison.
+
+**Gate exactness: the claim is sound as scoped.**
+- The gate is read at the input of the first injection layer (6), and injections and gated LoRA
+  are only at layers ≥ 6. So layers 0–5 at every token are base Qwen's, and the gate is a function
+  of base Qwen for *every* token, including after the gate has opened elsewhere ✓.
+- Closed gate: the xattn hook skips (`skilltok.py` ~l.195), and gated LoRA adds `0·Δ`.
+  `h + 0.0·x` is bit-exact in IEEE arithmetic unless x is inf/NaN. Assert finiteness, or skip the
+  LoRA branch entirely when m = 0, as the xattn hook already does.
+- Limits (i)–(iii) are stated correctly: per prompt, batch 1, and the recall bar against a gate
+  that never opens.
+
+Findings (what would undermine a claim):
+
+**ST-1 · MAJOR · SQ2 ("queryable beats the nudge at equal information") is confounded by the
+encoder.** Arm X's `SkillEncoder` includes a 2-layer Transformer **mixer over rows**: 2.19M
+params; "lets rows exchange information, for example to propagate values". I-full feeds E5's P
+the *raw* flattened 128 × 32 table, with no mixer. A win for X over I-full could then come from
+the mixer **pre-computing plan-relevant features over the table** (value propagation is half of
+path planning), not from Qwen querying.
+- **Fix:** give the I-full arms the **same encoder output** (mixer included), flattened or pooled
+  into P, so the only difference is nudge vs query. Or add an ablation, X without the mixer, and
+  make SQ2 hold for it too.
+
+**ST-2 · MAJOR · SQ1's reference (`none`) is base Qwen for the frozen arm X.** Same as E5-20: with
+Qwen frozen and the gate/α unused, X-none is base Qwen, which never learned the task format
+(E5 S1-none T4-binding = 0.000). "correct − none ≥ +25" is then nearly automatic once X learns the
+format at all. **Fix:** judge SQ1 as *correct − null* (the header-valid all-zero table §6 already
+defines). Keep −none reported.
+
+**ST-3 · MAJOR · the "is Qwen needed?" control has no bar.** B3t (a Transformer over rows plus
+the parsed constraint cells, no LM) is "reported without a bar". The constraint reaches B3t
+pre-parsed, so if B3t ≈ X on T4/composite, the composition is the table model's, and Qwen only
+parses coordinates. E5's analogue (H3, beat B3) was a headline bar.
+- **Fix:** add a headline or at least a necessary bar, X − B3t lower CI > 0 on the composite, or
+  state in advance that a pass with X ≈ B3t is read as "Qwen as parser only".
+- Similarly, X vs **B1c** on the supported subset is the ceiling. Report it beside SQ1.
+
+**ST-4 · MAJOR (statistics) · SQ3's non-inferiority margin (−5 pts) has no power plan.** The power
+gate is defined only for SQ4. On T4-binding with ~300 worlds (≥ 50% binding, so ~150–300 binding
+episodes), the paired CI half-width is likely ±6–8 pts. A true tie would then *fail* SQ3 by
+noise, and "text still wins" would be read into it.
+- **Fix:** extend the dev-based power gate to SQ3 (and to SQ2's +10), fixing n before test, as
+  for SQ4.
+
+**ST-5 · MINOR · the SQ5b unrelated prompts are too easy to separate.** H5 + SELECT generic text
+looks nothing like task prompts, so a gate keyed on "a grid map is present" passes trivially.
+Add a **near-domain unrelated** set: maze or grid puzzles with no skill relevance, coordinate
+chat, ASCII art. That's where gate leakage (risk 3) would show.
+
+**ST-6 · MINOR · T-full vs X tuning parity.** T-full trains a LoRA (always on), while X is frozen
+Qwen plus a 6.1M adapter. That's fine for SQ3, which is accuracy only. But the bars should not
+cite T-full's H5 drift as X's advantage without also showing X+L's, the like-for-like adapted
+arm.
+
+**ST-7 · NOTE · held-out composite is test-only:** there's no dev estimate of composite
+performance or variance, so SQ1's +15 on the composite is unpowered. Acceptable as a
+generalisation probe, but set its n from the T4 power and say so.
+
+Cost and process: the decisive subset is $4–6, under a $6 cap, after E5 condition 5 and with
+approval. Within the cap: $16.31 logged + E5 test + E3 stage B + $6 ≈ $30 of $50. The "frozen
+before training" bars and Gate 0 (`readout()` on every reachable state) are right.
