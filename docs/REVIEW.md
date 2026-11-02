@@ -1258,3 +1258,15 @@ removal, as E3 now does, rather than long-lived pods watched from the Mac.
 - Committed worst case from the job bounds I reviewed: E3 retry ≤ $4.96 total, E5 KD ≤ $16.66
   total, so the project is ≤ **$22.5 of $50**. The ledger still reports spent, not committed,
   headroom (my earlier minor).
+- **E5 KD bug fix (`2d078fe`):** the first λ job failed ($0.10, logged). Gradient checkpointing
+  recomputes layers in backward, and the injection hooks then read whatever `inj.readout` held
+  at that moment, which was the generic batch's readout, not the task batch's. Each part now has
+  its own backward with its own readout in place, and gradients accumulate before the step. This
+  is the right fix.
+  - The first-round (no-KD) runs aren't affected: one readout was set per step, before forward,
+    and left unchanged through backward.
+  - A smoke gate now runs first (a few KD steps, select-set KL, a 4-world dev eval, budget $0.25)
+    and stops the orchestrator if it fails. ✓
+  - MINOR: add a unit check that the gradient with checkpointing equals the gradient without
+    it, for one mixed step on the tiny model. That would catch this class of hook/recompute bug
+    directly.
