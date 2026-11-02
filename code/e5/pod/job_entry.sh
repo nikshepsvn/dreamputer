@@ -30,6 +30,13 @@ case "$STEP" in
     $J smoke_eval python -I code/e5/eval.py --ckpt runs/smoke/final.pt --split A-dev --n 4 \
       --conds none,correct --out runs/smoke/eval
     ;;
+  lam0)  # review E5-19: the lambda = 0 control in the identical setting as the lambda sweep
+    O=runs/kd_sel/lam_0
+    $J kdsel_0 python -I code/e5/train.py --mode s2 --train A-train --limit 600 --epochs 2 \
+      --tokens-per-batch 16384 --out "$O"
+    $J kdsel_0_kl python -I code/e5/kl_check.py --ckpt "$O/final.pt" --select "$GENERIC" \
+      --out "$O/select_kl.json"
+    ;;
   lambda)
     $J generic python -I code/e5/generic_text.py --out "$GENERIC"
     for L in 0.3 1.0 3.0; do
