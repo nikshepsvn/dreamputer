@@ -8,7 +8,7 @@ RV32IM CPU compiled into Qwen3.5-4B with RAM held in Gated DeltaNet state. Dream
 learners (Dyna-Q, bandits) as firmware on that circuit. It then tests, under pre-registered pass
 bars, whether what they learn helps Qwen more than the same information given as text.
 
-**Paper (draft):** [`docs/paper/paper.pdf`](docs/paper/paper.pdf), "Just Write It Down:
+**Paper:** [`docs/paper/paper.pdf`](docs/paper/paper.pdf), "Just Write It Down:
 Pre-registered Tests of Whether a Language Model Gains from Skills Learned on an Exact Inner
 Computer".
 
@@ -19,15 +19,19 @@ Computer".
 | E1 | Does the learner run exactly on the compiled layers, at the projected speed? | **PASS**: exact over full traces (up to 891,580 steps), 5,078 tok/s on a 4090 |
 | E2 | How many learners run side by side? | measured: saturates near B = 32; 64 skills in 8.7 min |
 | E3 | Does practice on the inner computer beat the same experience as text? (Qwen3.5-4B, 160 held-out worlds) | **PASS, fragile**: 0.950 vs 0.794, but the margin comes from text turns cut at the token cap; the Qwen-side control (3b) fails |
-| E4 | Does an on-machine bandit learn preferences faster than Qwen with text notes? | CPU stage only; the bar was never evaluated |
+| E4 | Does an on-machine bandit learn preferences faster than Qwen with text notes? | closed, no verdict: the CPU stage ran (0.806 acceptance, oracle 0.850); the bar needs a text-notes baseline that was not run |
 | E5 | Can Qwen use computer-written skill state injected without text? (Qwen3.5-0.8B) | **FAIL**: the same 32 values as text beat injection by 16.6 pts [10.8, 21.9] |
 | E6 | Does a fused TD-update instruction cut learning cost 10–20×? | negative: 1.08–1.23× |
-| Stage 1 | Can Qwen query the whole skill table through gated cross-attention? | designed and reviewed, not run (shelved given E5) |
+| Stage 1 | Can Qwen query the whole skill table through gated cross-attention? | closed, not run: designed and reviewed, then dropped after E5 failed and its CPU prototype did not learn the lookup |
 
 **Bottom line:** the inner computer is exact and can learn. At 0.8B–4B, though, the best way to
 give Qwen what it learned was to write it down as text.
 
 Total GPU spend: **$21.96** (E1+E2 $0.92, E3 $6.50, E5 $14.54) on rented RTX 4090s.
+
+**Status: complete.** Every experiment above has a final verdict or is closed, and no further runs are
+planned here. Design documents and pre-registrations are kept exactly as they were written, so they
+still contain questions and plans that the results later settled.
 
 ## Where things are
 
@@ -61,3 +65,8 @@ To build the paper: `cd docs/paper && tectonic paper.tex`.
 The compiled circuit, the bridge, the reference machine (`ref.py`) and the text-check tooling are
 Divyansh Agrawal's work: QwenPU / Qwenputer, code MIT, weights Apache-2.0. This repository adds the
 learning firmware, the experiments and the analysis.
+
+## Licence
+
+This repository's code and documents are MIT-licensed ([`LICENSE`](LICENSE)). QwenPU and Qwenputer keep
+their own licences (code MIT, weights Apache-2.0).

@@ -14,7 +14,7 @@
 \newcommand{\pts}{\,pts}
 
 \title{Just Write It Down: Pre-registered Tests of Whether a Language Model Gains from Skills Learned on an Exact Inner Computer}
-\author{nikshepsvn\\\small Draft, 2026-11-03}
+\author{Nikshep Saravanan\\\small 10 November 2026}
 \date{}
 
 \begin{document}
@@ -79,30 +79,32 @@ We test this idea and find little support for it at 0.8B--4B. Our contributions 
 \section{Related work}
 
 \paragraph{Compiled and neural executors.} Tracr (Lindner et al., 2023); looped transformers as
-programmable computers (Giannou et al., 2023); Percepta, ``Can LLMs Be Computers?'' (2026), a
-standalone WebAssembly executor whose stated next step is wiring it to an LLM; Tracr-injection
-(ACL Findings 2025), which distils RASP algorithms into a pretrained model's residual stream with
-no text baseline; Neural Comprehension (2023); neurally compiled libraries (Saldyt \&
-Kambhampati, 2024). Qwenputer is the substrate for all our experiments. Our addition is learning
-firmware on top of it and controlled tests of the hand-off to the model.
+programmable computers (Giannou et al., 2023); Percepta's ``Can LLMs Be Computers?'' (Tzamos et
+al., 2026), a standalone WebAssembly executor whose stated next step is wiring it to an LLM;
+Tracr-injection (Vergara Browne \& Soto, 2025), which distils RASP algorithms into a pretrained
+model's residual stream with no text baseline; Neural Comprehension (Weng et al., 2024); neurally
+compiled libraries (Saldyt \& Kambhampati, 2024). Qwenputer is the substrate for all our
+experiments. Our addition is learning firmware on top of it and controlled tests of the hand-off
+to the model.
 
 \paragraph{Latent vs text conditioning.} Findings are mixed. Latent channels match or beat text
-in several settings: soft injection of task embeddings (arXiv 2507.20906), Cartridges (trained KV
-caches; ICLR 2026), activation-vector prompt compression (arXiv 2607.08399) and Doc-to-LoRA
-(arXiv 2602.15902). Text wins on fine-grained content: soft prompt compression loses numbers,
-dates and multi-hop facts (Łajewska et al., EMNLP Findings 2025). E5 sits on the second side.
-The format of an information-equivalent text also matters (HyperWorld, arXiv 2609.00002). We
+in several settings: soft injection of task embeddings (Park et al., 2026), Cartridges (trained
+KV caches; Eyuboglu et al., 2025), activation-vector prompt compression (Ardoin et al., 2026) and
+Doc-to-LoRA (Charakorn et al., 2026). Text wins on fine-grained content: soft prompt compression
+loses numbers, dates and multi-hop facts (Łajewska et al., 2025). E5 sits on the second side.
+The format of an information-equivalent text also matters (HyperWorld; Zhang et al., 2026). We
 used one text format, which is a limitation.
 
 \paragraph{Token caps as a confound.} Output-length caps can decide model comparisons: ``The
-Coupling Tax'' (arXiv 2605.07686), ``Mind the Cap'' (arXiv 2608.04160; gaps swing by up to 57
-points with the cap), budget-dependent rankings (arXiv 2608.12150) and a strict output-length
-study at EMNLP 2025. E3 is an instance of this confound, not a discovery of it.
+Coupling Tax'' (Nie et al., 2026), ``Mind the Cap'' (Goyal \& Ray, 2026; gaps swing by up to 57
+points with the cap) and budget-dependent rankings (Guedes de Souza \& Panisson, 2026). E3 is an
+instance of this confound, not a discovery of it.
 
-\paragraph{Practice and in-context RL.} In-context RL and algorithm distillation; ``Yes,
-Q-learning helps offline in-context RL'' (RLJ 2026); PARL (arXiv 2510.21306); Cogito ergo ludo
-(arXiv 2509.25052); in-context training (arXiv 2605.20477). We know of no direct comparison of
-practising on an inner computer against the same experience given as text.
+\paragraph{Practice and in-context RL.} In-context RL and algorithm distillation (Laskin et al.,
+2023); ``Yes, Q-learning helps offline in-context RL'' (Tarasov et al., 2026); PARL (Menchaca
+Resendiz \& Klinger, 2025); Cogito, ergo ludo (Wang et al., 2025); training language agents to
+learn from experience (Shalev et al., 2026). We know of no direct comparison of practising on an
+inner computer against the same experience given as text.
 
 \section{Setup}
 
@@ -379,21 +381,29 @@ compiled circuit, the bridge, the reference machine and the text-check tooling a
 (\code{results/SPEND\_TOTAL.md}).
 
 \section*{References}
-\small
-\begin{itemize}[leftmargin=*,label={}]
-\item Agrawal, D. (2026). Qwenputer / QwenPU. divagr.com/blog/qwenputer.md.
-\item Eyuboglu, S. et al. (2026). Cartridges. ICLR 2026.
-\item Giannou, A. et al. (2023). Looped Transformers as Programmable Computers. ICML 2023.
-\item Lindner, D. et al. (2023). Tracr: Compiled Transformers as a Laboratory for Interpretability. NeurIPS 2023.
-\item Łajewska, W. et al. (2025). arXiv 2503.19114. EMNLP Findings 2025.
-\item Percepta (2026). Can LLMs Be Computers?
-\item Saldyt, L. \& Kambhampati, S. (2024). Neurally compiled libraries.
-\item Tracr-injection (2025). ACL Findings 2025.
-\item Neural Comprehension (2023).
-\item arXiv 2507.20906 (SITE); 2607.08399; 2602.15902 (Doc-to-LoRA); 2609.00002 (HyperWorld);
-  2605.07686 (The Coupling Tax); 2608.04160 (Mind the Cap); 2608.12150; 2510.21306 (PARL);
-  2509.25052 (Cogito ergo ludo); 2605.20477 (In-context Training).
+\small\emergencystretch=3em
+\begin{itemize}[leftmargin=1.5em,itemindent=-1.5em,label={}]
+\item Agrawal, D. (2026). Qwenputer / QwenPU: an RV32IM CPU compiled into Qwen3.5-4B. \url{https://divagr.com/blog/qwenputer.md}.
+\item Ardoin, T., Einsele, S., Bregu, E., \& Wunder, G. (2026). Prompt Compression via Activation Aggregation. arXiv:2607.08399.
+\item Charakorn, R., Cetin, E., Uesaka, S., \& Lange, R. T. (2026). Doc-to-LoRA: Learning to Instantly Internalize Contexts. arXiv:2602.15902.
+\item Eyuboglu, S., Ehrlich, R., Arora, S., et al. (2025). Cartridges: Lightweight and General-Purpose Long Context Representations via Self-Study. arXiv:2506.06266.
+\item Giannou, A., Rajput, S., Sohn, J., Lee, K., Lee, J. D., \& Papailiopoulos, D. (2023). Looped Transformers as Programmable Computers. ICML 2023. arXiv:2301.13196.
+\item Goyal, A., \& Ray, J. (2026). Mind the Cap: Output-Budget Regimes Change the Measured Multilingual Reasoning Gap. arXiv:2608.04160.
+\item Guedes de Souza, R., \& Panisson, A. R. (2026). Who Thinks Best Depends on How Long You Let Them: Budget-Dependent Rankings in LLM Evaluation. arXiv:2608.12150.
+\item Łajewska, W., Hardalov, M., Aina, L., John, N. A., et al. (2025). Understanding and Improving Information Preservation in Prompt Compression for LLMs. Findings of EMNLP 2025. arXiv:2503.19114.
+\item Laskin, M., Wang, L., Oh, J., Parisotto, E., et al. (2023). In-context Reinforcement Learning with Algorithm Distillation. ICLR 2023. arXiv:2210.14215.
+\item Lindner, D., Kramár, J., Farquhar, S., Rahtz, M., McGrath, T., \& Mikulik, V. (2023). Tracr: Compiled Transformers as a Laboratory for Interpretability. NeurIPS 2023. arXiv:2301.05062.
+\item Menchaca Resendiz, Y., \& Klinger, R. (2025). PARL: Prompt-based Agents for Reinforcement Learning. arXiv:2510.21306.
+\item Nie, W., Liu, J., Wu, J., Meng, Z., et al. (2026). The Coupling Tax: How Shared Token Budgets Undermine Visible Chain-of-Thought Under Fixed Output Limits. arXiv:2605.07686.
+\item Park, J., Kim, J., Choi, C., \& Rhee, W. (2026). Soft Head Selection for Injecting ICL-Derived Task Embeddings. Findings of ACL 2026. arXiv:2507.20906.
+\item Saldyt, L., \& Kambhampati, S. (2024). Algorithmic Language Models with Neurally Compiled Libraries. arXiv:2407.04899.
+\item Shalev, Y., Ding, Z., \& Jamnik, M. (2026). Training Language Agents to Learn from Experience. arXiv:2605.20477.
+\item Tarasov, D., Nikulin, A., Zisman, I., Klepach, A., et al. (2026). Yes, Q-learning Helps Offline In-Context RL. Reinforcement Learning Journal, vol.~7. arXiv:2502.17666.
+\item Tzamos, C., et al. (2026). Can LLMs Be Computers? Percepta, 11 March 2026. Code: \url{https://github.com/Percepta-Core/transformer-vm}.
+\item Vergara Browne, T., \& Soto, A. (2025). Tracr-Injection: Distilling Algorithms into Pre-trained Language Models. Findings of ACL 2025, 2831--2843.
+\item Wang, S., Wu, Y., \& Xu, Z. (2025). Cogito, Ergo Ludo: An Agent that Learns to Play by Reasoning and Planning. arXiv:2509.25052.
+\item Weng, Y., Zhu, M., Xia, F., Li, B., He, S., Liu, K., \& Zhao, J. (2024). Mastering Symbolic Operations: Augmenting Language Models with Compiled Neural Networks. ICLR 2024. arXiv:2304.01665.
+\item Zhang, Y.-J., Liang, C.-W., Zhang, T.-Y., Ding, J., et al. (2026). HyperWorld: Hypergraph-Structured State Serialization Improves Learned Textual World Models. arXiv:2609.00002.
 \end{itemize}
-\emph{Reference details (full author lists, titles, venues) still need checking before submission.}
 
 \end{document}

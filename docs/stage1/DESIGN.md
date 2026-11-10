@@ -1,5 +1,10 @@
 # Stage 1 design: queryable skill tokens
 
+> **Closed 2026-11-02: not run.** This design was written before E5's condition-5 result. That result
+> (the same 32 values as text beat injection by 16.6 points) and the CPU prototype in §9, which did not
+> learn the lookup, are why no GPU run followed. The document is kept as written, including cells
+> marked pending; final numbers are in `results/ALL_RESULTS.md`.
+
 Status: **design for approval, with a CPU prototype.** No GPU has been rented and nothing has been
 spent. The only runs behind this document are the CPU checks in §9 (tiny random model and the
 real tokenizer). Every other number is either copied from E5, with its source, or an estimate

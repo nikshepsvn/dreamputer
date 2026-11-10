@@ -1,5 +1,9 @@
 # Dreamputer: all data and results
 
+**Closed 2026-11-10.** This is the final record; no further experiments are planned. A side note on a
+product integration, which reported no experiment and no spend, was removed from this file and the
+repository on that date. Nothing else below has changed since 2026-11-02.
+
 **Final state, 2026-11-02, local `master` @ `3846705`** (every experiment branch merged; nothing
 pushed). This replaces the 10:40Z snapshot, which still showed E3 and E5 as pending, and it folds
 in the organizer's final hand-off.
@@ -44,7 +48,6 @@ better:
 | **E5** | Can Qwen's layers use computer-written skill state without text? (the core question; Qwen3.5-0.8B) | **FAIL** | S2-KD decides (E5-21), n = 300 worlds per split. H1 PASS +36.7 [30.9, 42.5]; H2 FAIL +5.8; H3 FAIL −5.5; H4 FAIL (shuffled +3.0 [0.9, 5.0]); H5 FAIL, KL 0.824 nats; N1/N2 pass (N1 exactly at the bar). **The same 32 values as text beat injection by 16.6 pts [10.8, 21.9].** (`results/e5/VERDICT.md`, `7d9bbc6` / `53bed08`) |
 | **E6** | Can a fused TD-update instruction cut learning cost 10–20×? | **negative** (modelling) | Bit-identical in 120/120 configs, but only **1.08–1.23×** fewer trace tokens (bracket 1.04–1.30× over the assumed record cost). Even a free TD op gives at most 1.17–1.52×, because the RNG, `REMU` and loads dominate a dream. Don't build the TD-op circuit. (`results/e6/REPORT.md`, `60c1a35`) |
 | Stage 1 | Can Qwen query the whole skill table (gated cross-attention)? | **designed, reviewed, not run** | No open review findings. CPU toy: the gate keeps chat bitwise base (200/200 prompts with a skill loaded; this shows the mechanism only), but no arm learned the lookup (correct ≈ null). Recommended shelved given E5. (`docs/stage1/DESIGN.md`, `7cf017b`) |
-| side | Dreamputer × life sim | exploration only | Design doc. Nothing built, run or spent. (`53b341e`) |
 
 **Spend:** **$21.96 of the $50 cap** (`results/SPEND_TOTAL.md`): E1+E2 $0.92, E3 $6.50 of its $12
 cap, E5 $14.54 of its $20 cap. No GPUs rented, no open Lium jobs.
@@ -506,29 +509,6 @@ The full table is in `results/e6/savings.md`.
 
 ---
 
-## Side track: Dreamputer × life sim — **exploration only**
-
-Source: `docs/integration/EXPLORATION.md`, `53b341e`.
-
-The doc explores how Dreamputer could plug into the life-sim game "Main Character" / Slowburn.
-That game already follows "the LLM writes, Jev judges, code decides", with exact TypeScript rules.
-Running that engine on QwenPU would be "about a million times slower and no more exact".
-
-It recommends option C:
-- tiny per-character learners and rule modules (E4-style bandits, E3-style off-screen practice);
-- an exact native coordinator;
-- a guardrail layer the coordinator can't override (ping budget, quiet hours, care mode, why-log);
-- a fact log plus per-character beliefs for gossip;
-- E5's direct readout as a long-shot research bet.
-
-It says not to build per-player LoRA, QwenPU as the production engine, or anything rewarded on
-retention. Verdict: "native for production; QwenPU for the demo and for the E5 research bet".
-
-Nothing was built, run or spent. Next step proposed, not started: a CPU-only Director v0
-simulator (~3–5 days, $0). It has four open product questions for the user (§8).
-
----
-
 ## Review status (`docs/REVIEW.md`, final at `e5100a0`)
 
 **No open findings blocking any verdict.** Resolved since the 10:40Z snapshot: E5-16 (condition 5
@@ -561,7 +541,7 @@ dedupes rentals by pod and job id).
 | E3 | 18.94 | $6.50 | $12 (E3) |
 | E4 | 0 | $0 | — |
 | E5 | 41.29 | $14.54 | $20 (0.8B phase) |
-| E6, Stage 1, life sim, review | 0 | $0 | — |
+| E6, Stage 1, review | 0 | $0 | — |
 | **Total** | | **$21.96** | **$50 project cap (43.9%)** |
 
 No open rentals. Headroom $28.04.
@@ -581,7 +561,6 @@ No open rentals. Headroom $28.04.
 | 11-01 15:33 | master | E1: 12×8 exact on the checkpoint chip layers | `7bd715e` |
 | 11-01 16:14 | e4 | E4 CPU stage | `fd6cfa5` |
 | 11-01 16:22 | master | E2 batching; pod removed | `6265e4a` |
-| 11-01 17:23 | lifesim | Integration exploration | `53b341e` |
 | 11-01 19:00–19:50 | e5 | 0.8B pipeline, readout check, baselines, power gate, S2 lr sweep | `186895e` → `def948b` |
 | 11-01 20:01 | e3 | Stage A: 160 practices exact on the circuit | `6eeb231` |
 | 11-01 20:05 | e5 | Readout check, all test worlds: 0 mismatches | `3190e70` |
