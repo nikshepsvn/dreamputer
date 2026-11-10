@@ -1,0 +1,38 @@
+{
+ "source": "results/e5/splits (frozen), first 300 worlds per split",
+ "budget": "high",
+ "seed": 0,
+ "files": {
+  "data/A-test-world.jsonl.gz": "8dfefa26b36bc62398a8a5a6b11e23cd4863616a920a68dde7a78fcbdb167f4b",
+  "data/A-test-mech.jsonl.gz": "ff6773161f92d41d52964f80abfb8b23567bd29bfba439c0f8aa3a66fccda121",
+  "baselines/text.jsonl.gz": "f69407e34b1b2ff53c9e0bfe7ea5f65e5669fa765d62f5cbf91477c2a95aee3b",
+  "baselines/text_null.jsonl.gz": "aedff6acdc105e3efb9b9793d1a067cc8700990adbc5e015d5e103a2154a13b6",
+  "baselines/s2_correct.jsonl.gz": "1a881d16c22bf9603fd7dd7624ebec67f478c5f9e5887c1c30f3d41f015799ea",
+  "baselines/s2_none.jsonl.gz": "be4e6326f08b78cc11fc596fcd720d6ebfc14cc86d889e54a8ec2f70c2dc8da7",
+  "baselines/s1_correct.jsonl.gz": "68ea00c2c29b075e4bf7df59757cfa9b6e410a3c54845cc9e284dbf888971abe",
+  "baselines/s1_none.jsonl.gz": "a0bc35bf35bf2d777f47dc4839240dd50100fc1d04c644d968099d77c5f17311",
+  "baselines/b1.jsonl.gz": "500af89fc9665c3dc51bdf8d886bd146b4c1a23787dede55cf936a88388fea6b",
+  "baselines/b2.jsonl.gz": "57f71e50f5ae03386e5d65c19200e955d00069254e122d0f8165a997a85d3f68",
+  "baselines/b3.jsonl.gz": "82080ef344f25ac804b1d409da2995d0604526d25feffd39339778a645590607",
+  "baselines/base.jsonl.gz": "2429e6d5a71db20eea1c3ed7c666a67c47a4e958e84a377ae32f8406b6844c9e",
+  "baselines/text_zero_shot.jsonl.gz": "c7d18929860273b4f2d111311005a79444110611cb60349856248cc4604f035e"
+ },
+ "checks": {
+  "A-test-world": {
+   "items": 7309,
+   "t4": 578,
+   "b1_t1": 4909,
+   "b1_t4": 578,
+   "b1_t4_vs_text_record": 578,
+   "gold_plan_ok": 578
+  },
+  "A-test-mech": {
+   "items": 7166,
+   "t4": 590,
+   "b1_t1": 0,
+   "b1_t4": 0,
+   "b1_t4_vs_text_record": 590,
+   "gold_plan_ok": 590
+  }
+ }
+}

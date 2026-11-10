@@ -3,7 +3,14 @@
 Dreamputer tests whether a language model gains from skills learned on an exact computer compiled
 into its own weights.
 
-It is built on Divyansh Agrawal's [QwenPU / Qwenputer](https://divagr.com/blog/qwenputer.md), an
+**Independent replication.** This project re-verified the exactness of
+[Qwenputer](https://divagr.com/blog/qwenputer.md) on its own firmware: Dyna-Q learners written for this
+project, not Qwenputer's test programs. Every executor matched the reference machine (`ref.py`) over full traces of 185,338
+and 891,580 steps. 160 batched practice runs (120,477,583 trace tokens) were all exact. All 18,390
+tool calls from the Qwen run replayed identically on `ref.py`. Speed was 5,078 tok/s on an RTX
+4090, and the whole project cost $21.96 in GPU time. (`results/ALL_RESULTS.md`, E1 and E3.)
+
+Dreamputer is built on Divyansh Agrawal's [QwenPU / Qwenputer](https://divagr.com/blog/qwenputer.md), an
 RV32IM CPU compiled into Qwen3.5-4B with RAM held in Gated DeltaNet state. Dreamputer runs small
 learners (Dyna-Q, bandits) as firmware on that circuit. It then tests, under pre-registered pass
 bars, whether what they learn helps Qwen more than the same information given as text.
@@ -27,6 +34,10 @@ Computer".
 **Bottom line:** the inner computer is exact and can learn. At 0.8B–4B, though, the best way to
 give Qwen what it learned was to write it down as text.
 
+**Beat text: an open baseline.** Can any non-text channel hand a model the computer's 32 values
+better than writing them down? Frozen test items, a CPU scorer and every E5 baseline are in
+[`challenge/README.md`](challenge/README.md).
+
 Total GPU spend: **$21.96** (E1+E2 $0.92, E3 $6.50, E5 $14.54) on rented RTX 4090s.
 
 **Status: complete.** Every experiment above has a final verdict or is closed, and no further runs are
@@ -48,6 +59,8 @@ still contain questions and plans that the results later settled.
 | [`docs/stage1/DESIGN.md`](docs/stage1/DESIGN.md) | Stage 1 design (not run) |
 | [`docs/notes-related-work.md`](docs/notes-related-work.md) | Related work and literature check |
 | [`results/SPEND_TOTAL.md`](results/SPEND_TOTAL.md) | Spend ledger (`code/spend_total.py`) |
+| [`challenge/`](challenge/README.md) | "Beat text": the frozen E5 test items, the text baseline's exact format, a scorer, and every condition's per-item outcomes |
+| `video/` | Source of a 30-second film of the learner improving on the 12×8 maze, drawn from the real run |
 | `code/` | Firmware, harnesses and analysis, per experiment (`e1_run.py`, `e2_*`, `e3/` … `e6/`, `stage1/`) |
 | `results/` | Raw results per experiment |
 

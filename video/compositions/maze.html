@@ -1,0 +1,229 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground, #f5f3ee); color: var(--ink, #1b1c19); font-family: Inter, sans-serif; }
+    #board { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .line { position: absolute; left: 96px; top: 64px; width: 1728px; font: 700 60px/1.1 Inter, sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
+    .line .in { display: block; }
+    #start-mark { position: absolute; left: 96px; top: 240px; width: 92px; height: 92px; font: 700 40px/92px Inter, sans-serif; text-align: center; opacity: 0.55; }
+    #ep-label { position: absolute; left: 1300px; top: 244px; font: 400 30px/1 Inter, sans-serif; opacity: 0.65; }
+    #ep-num { position: absolute; left: 1292px; top: 286px; font: 900 200px/1 Inter, sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    #outcome { position: absolute; left: 1300px; top: 500px; width: 524px; font: 700 44px/1 Inter, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+    #chart-label { position: absolute; left: 1300px; top: 712px; font: 400 30px/1 Inter, sans-serif; opacity: 0.65; }
+    .tick { position: absolute; left: 1300px; width: 60px; font: 400 28px/1 Inter, sans-serif; opacity: 0.6; font-variant-numeric: tabular-nums; }
+    #note { position: absolute; left: 96px; top: 990px; width: 1728px; white-space: nowrap; font: 400 28px/1.3 Inter, sans-serif; opacity: 0.6; }
+  </style>
+  <div id="root" data-composition-id="maze" data-width="1920" data-height="1080">
+    <canvas id="board" class="clip" width="1920" height="1080" data-start="0" data-duration="25.5"></canvas>
+    <div id="start-mark" class="clip" data-start="0" data-duration="25.5">S</div>
+
+    <h1 id="line-1" class="line clip" data-start="0" data-duration="3.75"><span class="in">A learner, running as RISC-V firmware inside Qwen3.5-4B's weights.</span></h1>
+    <h1 id="line-dream" class="line clip" data-start="3.8" data-duration="4.1"><span class="in">After every real step it dreams: 10 updates replayed from memory.</span></h1>
+    <h1 id="line-2" class="line clip" data-start="21.4" data-duration="4.1"><span class="in">891,580 steps on the compiled layers. Every one matched the reference machine.</span></h1>
+
+    <p id="ep-label" class="clip" data-start="0" data-duration="25.5">Episode</p>
+    <p id="ep-num" class="clip" data-start="0" data-duration="25.5">1</p>
+    <p id="outcome" class="clip" data-start="0" data-duration="25.5"></p>
+    <p id="chart-label" class="clip" data-start="0" data-duration="25.5">Return per episode</p>
+    <p id="tick-top" class="tick clip" data-start="0" data-duration="25.5">+1</p>
+    <p id="tick-zero" class="tick clip" data-start="0" data-duration="25.5">0</p>
+    <p id="tick-bot" class="tick clip" data-start="0" data-duration="25.5">−2</p>
+    <p id="note" class="clip" data-start="0" data-duration="25.5">Paths replayed from the reference run that the compiled layers matched token for token · lava maze 12×8, seed 1</p>
+  </div>
+  <script>
+    // Everything drawn here comes from window.RUN (assets/data/run.js, made by scripts/extract.py and
+    // scripts/schedule.py from the real learner). Only the playback speed was chosen.
+    const R = window.RUN;
+    const W = R.w, H = R.h, CELL = 92, MX = 96, MY = 240;
+    const INK = "#1b1c19", LAVA = "#a8452e", GREEN = "#2e6b45", GRID = "#dcd8cc", PAPER = "#f5f3ee";
+    const EXIT = R.map.findIndex((row) => row.includes("E")) * W + R.map.find((row) => row.includes("E")).indexOf("E");
+    const STRIP = { x: 1300, y: 572, size: 30, gap: 7, perRow: 14 };
+    const CHART = { x: 1370, y: 760, w: 454, h: 200, top: 1, bot: -2 };
+    const ctx = document.querySelector("#board").getContext("2d");
+    const epNum = document.querySelector("#ep-num"), outcomeEl = document.querySelector("#outcome");
+
+    const cx = (s) => MX + (s % W) * CELL + CELL / 2;
+    const cy = (s) => MY + Math.floor(s / W) * CELL + CELL / 2;
+    const cellAt = (s) => R.map[Math.floor(s / W)][s % W];
+    const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+    const chartY = (q) => CHART.y + ((CHART.top - q / 4096) / (CHART.top - CHART.bot)) * CHART.h;
+
+    function placeTicks() {
+      [["#tick-top", 4096], ["#tick-zero", 0], ["#tick-bot", -8192]].forEach(([id, q]) => {
+        document.querySelector(id).style.top = chartY(q) - 14 + "px";
+      });
+    }
+
+    function drawMaze(values, valueMix) {
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, 1920, 1080);
+      for (let s = 0; s < W * H; s++) {
+        const x = MX + (s % W) * CELL, y = MY + Math.floor(s / W) * CELL, c = cellAt(s);
+        if (c === "#") { ctx.fillStyle = INK; ctx.fillRect(x, y, CELL, CELL); continue; }
+        if (c === "~") { ctx.fillStyle = LAVA; ctx.fillRect(x, y, CELL, CELL); continue; }
+        if (c === "E") { ctx.fillStyle = GREEN; ctx.fillRect(x, y, CELL, CELL); continue; }
+        const v = values ? values[s] * valueMix : 0;
+        if (v > 0) { ctx.fillStyle = `rgba(46,107,69,${0.38 * Math.pow(v / 4096, 0.8)})`; ctx.fillRect(x, y, CELL, CELL); }
+      }
+      ctx.strokeStyle = GRID;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= W; i++) { ctx.moveTo(MX + i * CELL, MY); ctx.lineTo(MX + i * CELL, MY + H * CELL); }
+      for (let j = 0; j <= H; j++) { ctx.moveTo(MX, MY + j * CELL); ctx.lineTo(MX + W * CELL, MY + j * CELL); }
+      ctx.stroke();
+    }
+
+    function trail(path, upto, frac, width, color) {
+      if (upto < 1 && frac <= 0) return;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx(path[0]), cy(path[0]));
+      for (let i = 1; i <= upto && i < path.length; i++) ctx.lineTo(cx(path[i]), cy(path[i]));
+      if (frac > 0 && upto + 1 < path.length) {
+        const a = path[upto], b = path[upto + 1];
+        ctx.lineTo(cx(a) + (cx(b) - cx(a)) * frac, cy(a) + (cy(b) - cy(a)) * frac);
+      }
+      ctx.stroke();
+    }
+
+    function disc(x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawDreams(ep, sched, t) {
+      const n = ep.steps, dur = (sched.t1 - sched.t0) / n;
+      const vis = Math.max(0, Math.min(1, (dur - 0.025) / 0.12));
+      if (vis <= 0) return;
+      const now = Math.floor((t - sched.t0) / dur);
+      for (let j = Math.max(0, now - 2); j <= Math.min(n - 1, now); j++) {
+        ep.dreams[j].forEach((s, m) => {
+          const td = sched.t0 + dur * (j + 0.5 + 0.045 * m), age = t - td;
+          if (age < 0 || age > 0.35) return;
+          const size = 44 * (0.55 + 0.45 * Math.min(1, age / 0.07));
+          ctx.strokeStyle = `rgba(27,28,25,${0.75 * vis * (1 - age / 0.35)})`;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(cx(s) - size / 2, cy(s) - size / 2, size, size);
+        });
+      }
+    }
+
+    function drawStrip(doneUpTo, current) {
+      R.episodes.forEach((e, i) => {
+        const x = STRIP.x + (i % STRIP.perRow) * (STRIP.size + STRIP.gap);
+        const y = STRIP.y + Math.floor(i / STRIP.perRow) * (STRIP.size + STRIP.gap);
+        if (i < doneUpTo) {
+          ctx.fillStyle = e.outcome === "exit" ? GREEN : e.outcome === "lava" ? LAVA : INK;
+          ctx.fillRect(x, y, STRIP.size, STRIP.size);
+        } else {
+          ctx.strokeStyle = i === current ? INK : GRID;
+          ctx.lineWidth = i === current ? 3 : 2;
+          ctx.strokeRect(x + 1, y + 1, STRIP.size - 2, STRIP.size - 2);
+        }
+      });
+    }
+
+    function drawChart(doneUpTo) {
+      ctx.strokeStyle = GRID;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      [4096, -8192].forEach((q) => { ctx.moveTo(CHART.x, chartY(q)); ctx.lineTo(CHART.x + CHART.w, chartY(q)); });
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(27,28,25,0.45)";
+      ctx.beginPath();
+      ctx.moveTo(CHART.x, chartY(0));
+      ctx.lineTo(CHART.x + CHART.w, chartY(0));
+      ctx.stroke();
+      const px = (i) => CHART.x + 8 + (i / (R.episodes.length - 1)) * (CHART.w - 16);
+      if (doneUpTo > 1) {
+        ctx.strokeStyle = "rgba(27,28,25,0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < doneUpTo; i++) (i ? ctx.lineTo : ctx.moveTo).call(ctx, px(i), chartY(R.episodes[i].ret));
+        ctx.stroke();
+      }
+      for (let i = 0; i < doneUpTo; i++) {
+        const e = R.episodes[i];
+        disc(px(i), chartY(e.ret), 6, e.outcome === "exit" ? GREEN : e.outcome === "lava" ? LAVA : INK);
+      }
+    }
+
+    // The line under the episode number: a running count of how the finished episodes ended.
+    function setStatus(finished) {
+      if (finished === 0) { outcomeEl.textContent = ""; return; }
+      const done = R.episodes.slice(0, finished), last = done[finished - 1];
+      const count = (o) => done.filter((e) => e.outcome === o).length;
+      const [text, color] = last.outcome === "lava" ? ["Into the lava: " + count("lava") + "×", LAVA]
+        : last.outcome === "exit" ? ["Reached the exit: " + count("exit") + "×", GREEN]
+        : ["200 steps, no exit", INK];
+      outcomeEl.textContent = text;
+      outcomeEl.style.color = color;
+    }
+
+    function draw(t) {
+      const S = R.schedule;
+      let k = 0;
+      while (k + 1 < S.length && t >= S[k + 1].t0) k++;
+      const sc = S[k], ep = R.episodes[k];
+      const greedy = t >= R.greedyT0;
+      const values = k > 0 ? R.episodes[k - 1].value : null;
+      const done = greedy ? S.length : t >= sc.t1 ? k + 1 : k;
+      drawMaze(greedy ? R.episodes[S.length - 1].value : values, 1);
+
+      for (let i = 0; i < (greedy ? S.length : k); i++) trail(R.episodes[i].path, R.episodes[i].path.length - 1, 0, 2, "rgba(27,28,25,0.07)");
+
+      if (!greedy) {
+        const n = ep.steps;
+        const p = Math.max(0, Math.min(1, (t - sc.t0) / (sc.t1 - sc.t0))) * n;
+        const i = Math.min(n - 1, Math.floor(p));
+        const dur = (sc.t1 - sc.t0) / n;
+        // each step: move in the first 55% of its slot, then the dreams play in the rest
+        const frac = p >= n ? 1 : Math.min(1, (p - i) / 0.55);
+        const f = ease(frac);
+        trail(ep.path, i, f, 6, "rgba(27,28,25,0.55)");
+        drawDreams(ep, sc, t);
+        const a = ep.path[i], b = ep.path[i + 1];
+        const x = cx(a) + (cx(b) - cx(a)) * f, y = cy(a) + (cy(b) - cy(a)) * f;
+        if (t >= sc.t1) {
+          const age = Math.min(1, (t - sc.t1) / (sc.end - sc.t1));
+          const flash = ep.outcome === "lava" ? "rgba(245,243,238,0.45)" : ep.outcome === "exit" ? "rgba(245,243,238,0.35)" : null;
+          if (flash) { ctx.fillStyle = flash; ctx.fillRect(MX + (b % W) * CELL, MY + Math.floor(b / W) * CELL, CELL, CELL); }
+          disc(x, y, 17 * (1 - 0.6 * age), INK);
+        } else {
+          disc(x, y, 17, INK);
+        }
+        epNum.textContent = String(ep.ep);
+        setStatus(t >= sc.t1 ? k + 1 : k);
+      } else {
+        const last = R.episodes[S.length - 1];
+        const path = last.evalPath.concat(last.evalOk ? [EXIT] : []);
+        const steps = path.length - 1;
+        const p = Math.max(0, Math.min(1, (t - R.greedyT0) / (R.greedyT1 - R.greedyT0))) * steps;
+        const i = Math.min(steps - 1, Math.floor(p)), f = p >= steps ? 1 : p - i;
+        trail(path, i, f, 9, GREEN);
+        const a = path[i], b = path[i + 1];
+        disc(cx(a) + (cx(b) - cx(a)) * f, cy(a) + (cy(b) - cy(a)) * f, 17, INK);
+        epNum.textContent = String(last.ep);
+        outcomeEl.textContent = "Greedy path: " + steps + " steps";
+        outcomeEl.style.color = GREEN;
+      }
+      drawStrip(done, greedy ? -1 : k);
+      drawChart(done);
+    }
+
+    placeTicks();
+    const clock = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(clock, { t: 25.5, duration: 25.5, ease: "none", onUpdate: () => draw(clock.t) }, 0);
+    tl.fromTo("#line-dream .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 3.82);
+    tl.to("#line-dream .in", { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power3.in" }, 7.75);
+    tl.to("#line-1 .in", { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power3.in" }, 3.6);
+    tl.fromTo("#line-2 .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 21.42);
+    draw(0);
+    window.__timelines["maze"] = tl;
+  </script>
+</template>
