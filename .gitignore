@@ -5,5 +5,7 @@ code/build/*
 __pycache__/
 *.pyc
 .DS_Store
+Thumbs.db
+.venv/
 code/e4/bin/
 /vendor

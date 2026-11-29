@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Just Write It Down: Pre-registered Tests of Whether a Language Model Gains from Skills Learned on an Exact Inner Computer"
+type: software
+authors:
+  - family-names: Saravanan
+    given-names: Nikshep
+repository-code: "https://github.com/nikshepsvn/dreamputer"
+license: MIT
+date-released: "2026-11-10"
+keywords:
+  - language models
+  - pre-registration
+  - negative results
+  - RV32
+  - Qwen
+preferred-citation:
+  type: article
+  title: "Just Write It Down: Pre-registered Tests of Whether a Language Model Gains from Skills Learned on an Exact Inner Computer"
+  authors:
+    - family-names: Saravanan
+      given-names: Nikshep
+  year: 2026
+  url: "https://github.com/nikshepsvn/dreamputer/blob/master/docs/paper/paper.pdf"
