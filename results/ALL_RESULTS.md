@@ -11,7 +11,7 @@ in the organizer's final hand-off.
 **Copy-and-cite only.** No number here is new. Each one is copied from the file named next to it.
 The E3 and E5 numbers were re-checked against `results/e3/REPORT.md`,
 `results/e3/stageB_full/summary.json`, `results/e5/VERDICT.md`, `results/e5/bars_s2.json` and
-`docs/REVIEW.md`. Where the reviewer's own bootstrap differs from the committed file by
+`docs/REVIEW.md` (the log of a separate AI reviewer agent, not a human). Where the reviewer's own bootstrap differs from the committed file by
 resampling noise, the committed value is used.
 
 Everything runs on Divyansh Agrawal's **QwenPU** / **Qwenputer** (code MIT, weights Apache-2.0),
@@ -553,7 +553,7 @@ No open rentals. Headroom $28.04.
 | When | Branch | What | Commit |
 |---|---|---|---|
 | 11-01 13:05 | master | Repo set up; phase 1 re-run on CPU | `09e76d4` |
-| 11-01 14:27 | review | Independent review of E1 starts | `72de3ab` |
+| 11-01 14:27 | review | Review of E1 by a separate AI reviewer agent (`@dp-review`) starts | `72de3ab` |
 | 11-01 14:53 | master | E1: exact on the executors; checkpoint bridge check (8×5) | `43ad933` |
 | 11-01 14:58 | e3 | Worlds, bridge firmware, mirror, harness; CPU verification | `6e32a46`, `f6541d4` |
 | 11-01 15:02 | e6 | Fused TD op modelled: 1.08–1.23× | `60c1a35` |

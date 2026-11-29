@@ -64,7 +64,7 @@ Reported beside H1, with no bar:
   - It can't be leakage of the held-out mechanic itself. Teleport is absent from all training and
     dev worlds, and glyphs are randomised per world, so no fixed symbol could carry its meaning.
   - The map-only glyph probe (§6.3, first clause) was the proper detector for any remaining
-    glyph leakage, and it was not built. (Independent review by @dp-review concurs.)
+    glyph leakage, and it was not built. (The separate AI reviewer agent, @dp-review, concurs.)
 - **The readout acts partly as a generic signal on the held-out mechanic.** For S2 on test-mech
   T2:
   - shuffled − none is +3.0 [0.9, 5.0], above zero (this is the H4 failure);

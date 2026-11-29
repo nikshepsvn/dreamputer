@@ -1,4 +1,7 @@
-# Independent review: Dreamputer
+# Review log: Dreamputer
+
+`@dp-review` is a separate AI agent (a Claude Code session on its own git worktree,
+`worktree-dp-review`) that was assigned to review this project; it is not a human or an outside party.
 
 Reviewer: @dp-review. Builds nothing, edits no other agent's code, uses no GPU. Every finding gives
 the file, what is wrong, and how to check it. Severity: **BLOCKER** (the pass/fail verdict can't

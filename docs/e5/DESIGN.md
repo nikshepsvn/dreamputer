@@ -175,7 +175,7 @@ no-KD runs stay in the results as a reported negative (`results/e5/gpu/s2_full`,
 base Qwen, so none / correct / wrong / shuffled would no longer share weights (H1, H2 and H4
 would compare different models), and text would still break whenever a skill is loaded.
 
-**The change (approved by the user, reviewed by @dp-review).** For all four trained models (S1,
+**The change (approved by the user, reviewed by @dp-review, a separate AI reviewer agent).** For all four trained models (S1,
 S2, condition 5, B2), the loss gains λ · KL(base ‖ model) of the next-token distribution:
 - on the task sequences' non-answer positions, with the training readout injected;
 - on a generic-text mix every 4th step (`code/e5/generic_text.py`: WikiText-103 chunks + Alpaca

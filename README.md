@@ -53,7 +53,7 @@ still contain questions and plans that the results later settled.
 | [`RESULTS-e4.md`](RESULTS-e4.md) | E4 CPU stage |
 | [`BRIEF.md`](BRIEF.md) | The original research brief and pass bars |
 | [`docs/paper/`](docs/paper/) | Paper source (`paper.tex`) and PDF |
-| [`docs/REVIEW.md`](docs/REVIEW.md) | Independent review log (all findings and resolutions) |
+| [`docs/REVIEW.md`](docs/REVIEW.md) | Review log by a separate AI reviewer agent (`@dp-review`), not a human: all findings and resolutions |
 | [`docs/e5/DESIGN.md`](docs/e5/DESIGN.md) | E5 design and pre-registered bars, with deviations |
 | [`results/e3/PREREGISTRATION.md`](results/e3/PREREGISTRATION.md) | E3 pre-registration |
 | [`docs/stage1/DESIGN.md`](docs/stage1/DESIGN.md) | Stage 1 design (not run) |
