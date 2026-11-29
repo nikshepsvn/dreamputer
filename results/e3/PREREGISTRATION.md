@@ -13,6 +13,11 @@ Committed before any full-run episode, after the dev calibration below. Fixed fo
 | Batching | refill, batch 32 (condition 2: same), layout logged; no mixing of backends or schedules within a condition |
 | Primary comparison | condition 3 vs condition 2 (experience as text), and condition 3b vs 2, on success_any per world. Explanations scored blind (the pilot's unscored) |
 
+> **Note added 2026-11-29 (deviation; the text above is unchanged):** the explanations were not
+> scored blind. The 825 explanations were scored by a heuristic and were never blind-graded. See
+> the paper's Limitations section ("E3 is cap-sensitive", `docs/paper/paper.tex`) and
+> `results/ALL_RESULTS.md` (E3, "Not done").
+
 ## Parallel partition (declared before the run)
 
 The full run is split into 4 bounded Lium jobs running in parallel, by world id:
