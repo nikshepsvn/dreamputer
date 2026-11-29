@@ -3,7 +3,8 @@
 # (budget 800, the primary test budget), in banks of 250 (E3's DROM bank limit), one process per
 # split, at low priority.  -> results/e5/readout_check/SPLIT_LO-HI.json
 cd "$(dirname "$0")/../.."
-PY=/Users/nikshepsvn/Code/dreamputer/vendor/QwenPU/.venv/bin/python
+# Run from the repo root (cd above); override PY to use another interpreter.
+PY="${PY:-vendor/QwenPU/.venv/bin/python}"
 mkdir -p results/e5/readout_check
 for SPLIT in A-test-world A-test-mech B-test-mech; do
   (

@@ -12,7 +12,7 @@ Apache-2.0 weights).
 
 ## E1: phase 1 on the compiled layers (reviewed 2026-11-01, ~19:55 IST / 14:25Z)
 
-State reviewed: **uncommitted** files in the main checkout (`/Users/nikshepsvn/Code/dreamputer`,
+State reviewed: **uncommitted** files in the main checkout (the repository root,
 branch `master` @ `09e76d4`): `results/e1/*`, `code/e1_run.py`, `code/ckpt_check.py`,
 `results/spend.csv`, `RESULTS.md`. None of the GPU results are in git yet.
 
